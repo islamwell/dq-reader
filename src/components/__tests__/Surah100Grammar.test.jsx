@@ -96,6 +96,24 @@ describe('Surah 100 (Al-ʿĀdiyāt) Clean Grammar UX, Color Guide in ? Modal, Co
 
       const idafaWords = allWords100.filter((w) => w.idafa);
       expect(idafaWords).toHaveLength(5);
+
+      for (const word of allWords100) {
+        expect(word.in_verse).toBeDefined();
+        expect(word.in_verse.result).toBeTruthy();
+        expect(word.ending_note).toBeDefined();
+        expect(word.ending_note.badge).toBeTruthy();
+        expect(word.ending_note.title).toBeTruthy();
+        expect(word.ending_note.reason).toBeTruthy();
+      }
+
+      // 4:1 فَأَثَرْنَ and 5:1 فَوَسَطْنَ keep their feminine plural ending (نَ) unified in Verb Green ('fil')
+      for (const ayahKey of ['4', '5']) {
+        const suffix = surah100.ayahs[ayahKey].words[0].segments[2];
+        expect(suffix.text).toBe('نَ');
+        expect(suffix.category).toBe('fil');
+        expect(suffix.is_subject_ending).toBe(true);
+        expect(suffix.pos_name_en).toBe('They (f.)');
+      }
     });
   });
 
@@ -300,8 +318,8 @@ describe('Surah 100 (Al-ʿĀdiyāt) Clean Grammar UX, Color Guide in ? Modal, Co
     });
   });
 
-  describe('Clean Reading Page & Muḍāf / Muḍāf Ilayhi (Iḍāfa)', () => {
-    it('removes Arabic التركيب explanation banner under ayahs while keeping Iḍāfa word badges', () => {
+  describe('Clean Surah 103-style Main Reading Page & Modal Cards (EndingReasonCard + IdafaCard)', () => {
+    it('removes underlining sarf cards, idafa dashed underlines, and sub-word labels on the main Surah 100 page', () => {
       render(
         <AyahGrammarText
           words={surah100.ayahs['8'].words}
@@ -311,27 +329,47 @@ describe('Surah 100 (Al-ʿĀdiyāt) Clean Grammar UX, Color Guide in ? Modal, Co
       );
 
       expect(screen.queryByTestId('ayah-structure-banner')).not.toBeInTheDocument();
+      expect(screen.queryByTestId('interlinear-word')).not.toBeInTheDocument();
+      expect(screen.queryByTestId('idafa-word-badge')).not.toBeInTheDocument();
       expect(screen.queryByText(/التركيب/)).not.toBeInTheDocument();
+      expect(screen.queryByText('Muḍāf (of…)')).not.toBeInTheDocument();
+      expect(screen.queryByText('Muḍāf Ilayhi')).not.toBeInTheDocument();
 
-      const idafaBadges = screen.getAllByTestId('idafa-word-badge');
-      expect(idafaBadges).toHaveLength(2);
-      expect(idafaBadges[0]).toHaveTextContent('Muḍāf (of…)');
-      expect(idafaBadges[1]).toHaveTextContent('Muḍāf Ilayhi');
+      const words = screen.getAllByRole('button');
+      expect(words).toHaveLength(4);
+      for (const wordBtn of words) {
+        expect(wordBtn).toHaveAttribute('data-arabic-word', 'true');
+        expect(wordBtn.className).not.toContain('border-b');
+      }
     });
 
-    it('renders clean English IdafaCard with Muḍāf and Muḍāf Ilayhi words', () => {
-      const lihubbi = surah100.ayahs['8'].words[1];
-      render(<IdafaCard idafa={lihubbi.idafa} theme="light" />);
+    it('renders EndingReasonCard inside GrammarBottomSheet and IdafaCard for Muḍāf / Muḍāf Ilayhi words', () => {
+      const alkhayr = { ...surah100.ayahs['8'].words[2], ayahNumber: 8, surahNumber: 100, color_palette: 'surah_100' };
+      render(
+        <GrammarBottomSheet
+          word={alkhayr}
+          theme="light"
+          onClose={vi.fn()}
+          onNavigateWord={vi.fn()}
+          hasPreviousWord={true}
+          hasNextWord={true}
+        />
+      );
+
+      const endingCard = screen.getByTestId('ending-reason-card');
+      expect(endingCard).toHaveTextContent(/Muḍāf Ilayhi/i);
+      expect(endingCard).toHaveTextContent(/Kasra/i);
 
       const card = screen.getByTestId('idafa-card');
       expect(card).toHaveTextContent('1. Muḍāf');
       expect(card).toHaveTextContent('2. Muḍāf Ilayhi');
-      expect(card).toHaveTextContent(lihubbi.idafa.mudaf_ar);
-      expect(card).toHaveTextContent(lihubbi.idafa.mudaf_ilayhi_ar);
+      expect(card).toHaveTextContent(alkhayr.idafa.mudaf_ar);
+      expect(card).toHaveTextContent(alkhayr.idafa.mudaf_ilayhi_ar);
     });
 
-    it('renders Red, Green, Royal Blue dots on GrammarToggle for Surah 100', () => {
+    it('omits Ṣarf Cards toggle and renders Red, Green, Royal Blue dots on GrammarToggle for Surah 100', () => {
       const { container } = render(<GrammarToggle surahNumber={100} />);
+      expect(screen.queryByTestId('interlinear-toggle')).not.toBeInTheDocument();
       expect(container.querySelector('.bg-red-600')).toBeTruthy();
       expect(container.querySelector('.bg-emerald-600')).toBeTruthy();
       expect(container.querySelector('.bg-blue-600')).toBeTruthy();
@@ -352,11 +390,11 @@ describe('Surah 100 (Al-ʿĀdiyāt) Clean Grammar UX, Color Guide in ? Modal, Co
         />
       );
 
-      const cards = screen.getAllByTestId('interlinear-word');
-      expect(cards[0]).toHaveAttribute('data-active-word', 'true');
-      expect(cards[0].className).toContain('scale-105');
-      expect(cards[1]).not.toHaveAttribute('data-active-word');
-      expect(cards[1].className).toContain('opacity-40');
+      const pills = screen.getAllByRole('button');
+      expect(pills[0]).toHaveAttribute('data-active-word', 'true');
+      expect(pills[0].className).toContain('scale-110');
+      expect(pills[1]).not.toHaveAttribute('data-active-word');
+      expect(pills[1].className).toContain('opacity-40');
 
       expect(getAyahWordClass({ isActive: true, hasActive: true })).toContain('[text-shadow:0_0_22px_currentColor]');
       expect(getAyahWordClass({ isActive: false, hasActive: true })).toContain('opacity-40');

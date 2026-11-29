@@ -22,7 +22,9 @@ const AyahGrammarText = ({
 
   const surahGrammar = grammarData?.[surahNumber];
   const isEnhanced = Boolean(surahGrammar?.enhanced);
-  const supportsInterlinearCards = Boolean(isEnhanced && Number(surahNumber) !== 103);
+  const supportsInterlinearCards = Boolean(
+    isEnhanced && Number(surahNumber) !== 103 && Number(surahNumber) !== 100
+  );
   const colorPalette = surahGrammar?.color_palette || 'default';
   const ayahGrammar = surahGrammar?.ayahs?.[String(ayahNumber)];
   const interlinear = supportsInterlinearCards && showInterlinear;

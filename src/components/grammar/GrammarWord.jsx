@@ -408,13 +408,9 @@ const GrammarWord = ({
             }`
           : hasActiveWord
             ? 'opacity-40 hover:opacity-80'
-            : idafa
-              ? darkCard
-                ? 'border-b border-dashed border-amber-400/70 hover:bg-slate-800/70'
-                : 'border-b border-dashed border-amber-500/80 hover:bg-amber-50/70'
-              : darkCard
-                ? 'hover:bg-slate-800/70 hover:shadow-xs'
-                : 'hover:bg-slate-200/60 hover:shadow-xs'
+            : darkCard
+              ? 'hover:bg-slate-800/70 hover:shadow-xs'
+              : 'hover:bg-slate-200/60 hover:shadow-xs'
       }`}
       title={word.translation ? `${word.translation} • Click for grammar` : 'Click for grammar'}
     >

@@ -196,7 +196,31 @@
           "root": "ع د و",
           "root_meaning": "to run swiftly, gallop, charge forward",
           "wazn": "فَاعِلَات",
-          "color_palette": "surah_100"
+          "color_palette": "surah_100",
+          "in_verse": {
+            "a": {
+              "ar": "وَ",
+              "en": "By… (oath)",
+              "tone": "harf"
+            },
+            "op": "+",
+            "b": {
+              "ar": "ٱلْعَـٰدِيَـٰتِ",
+              "en": "charging horses",
+              "tone": "ism"
+            },
+            "result": "By the charging horses…",
+            "note": "opens the dramatic dawn oath"
+          },
+          "ending_note": {
+            "badge": "Kasra ( ـِ )",
+            "title": "Why Kasra? — Oath Preposition (Jārr wa-Majrūr)",
+            "trigger_ar": "وَ",
+            "trigger_en": "oath 'By…' (ḥarf jarr)",
+            "target_ar": "ٱلْعَـٰدِيَـٰتِ",
+            "target_en": "kasra on تِ",
+            "reason": "The oath letter وَ ('By…') acts as a preposition (ḥarf jarr), pulling the sound feminine plural ٱلْعَـٰدِيَـٰتِ into the genitive case (majrūr) marked by kasra on تِ."
+          }
         },
         {
           "position": 2,
@@ -283,7 +307,31 @@
           "root": "ض ب ح",
           "root_meaning": "to pant heavily from the chest while galloping",
           "wazn": "فَعْلًا",
-          "color_palette": "surah_100"
+          "color_palette": "surah_100",
+          "in_verse": {
+            "a": {
+              "ar": "ٱلْعَـٰدِيَـٰتِ",
+              "en": "charging horses",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "ضَبْحًا",
+              "en": "panting heavily",
+              "tone": "ism"
+            },
+            "result": "Charging, panting breathlessly",
+            "note": "describes the sound of their gallop"
+          },
+          "ending_note": {
+            "badge": "Double Fatḥa ( ـًا )",
+            "title": "Why Double Fatḥa? — Action Manner Noun",
+            "trigger_ar": "ٱلْعَـٰدِيَـٰتِ",
+            "trigger_en": "'those that charge'",
+            "target_ar": "ضَبْحًا",
+            "target_en": "double fatḥa (ـًا)",
+            "reason": "Carries double fatḥa (tanwīn ـًا) as a verbal action/manner noun (mafʿūl muṭlaq / ḥāl) describing how the horses run — panting heavily."
+          }
         }
       ]
     },
@@ -464,7 +512,31 @@
           "root": "و ر ي",
           "root_meaning": "to kindle fire, strike sparks from stone",
           "wazn": "مُفْعِلَات",
-          "color_palette": "surah_100"
+          "color_palette": "surah_100",
+          "in_verse": {
+            "a": {
+              "ar": "فَ",
+              "en": "and then",
+              "tone": "harf"
+            },
+            "op": "+",
+            "b": {
+              "ar": "ٱلْمُورِيَـٰتِ",
+              "en": "spark-strikers",
+              "tone": "ism"
+            },
+            "result": "And the hooves striking sparks",
+            "note": "continues the oath sequence"
+          },
+          "ending_note": {
+            "badge": "Kasra ( ـِ )",
+            "title": "Why Kasra? — Linked to the Opening Oath",
+            "trigger_ar": "فَـ",
+            "trigger_en": "connects to oath وَ",
+            "target_ar": "ٱلْمُورِيَـٰتِ",
+            "target_en": "kasra on تِ",
+            "reason": "Linked by فَـ ('and then') back to ٱلْعَـٰدِيَـٰتِ under the oath preposition وَ, so it inherits the same genitive kasra ending on تِ."
+          }
         },
         {
           "position": 2,
@@ -551,7 +623,31 @@
           "root": "ق د ح",
           "root_meaning": "to strike flint or stone to make sparks",
           "wazn": "فَعْلًا",
-          "color_palette": "surah_100"
+          "color_palette": "surah_100",
+          "in_verse": {
+            "a": {
+              "ar": "ٱلْمُورِيَـٰتِ",
+              "en": "spark-strikers",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "قَدْحًا",
+              "en": "forceful striking",
+              "tone": "ism"
+            },
+            "result": "Striking sparks of fire",
+            "note": "stresses the clash of hooves on stone"
+          },
+          "ending_note": {
+            "badge": "Double Fatḥa ( ـًا )",
+            "title": "Why Double Fatḥa? — Cognate Action Noun",
+            "trigger_ar": "ٱلْمُورِيَـٰتِ",
+            "trigger_en": "'those striking fire'",
+            "target_ar": "قَدْحًا",
+            "target_en": "double fatḥa (ـًا)",
+            "reason": "Takes double fatḥa (tanwīn ـًا) as an action noun (mafʿūl muṭlaq) reinforcing the spark-striking force of their hooves."
+          }
         }
       ]
     },
@@ -730,7 +826,31 @@
           "root": "غ و ر",
           "root_meaning": "to sweep down in a swift raid; a deep hollow or cave",
           "wazn": "مُفْعِلَات",
-          "color_palette": "surah_100"
+          "color_palette": "surah_100",
+          "in_verse": {
+            "a": {
+              "ar": "فَ",
+              "en": "and then",
+              "tone": "harf"
+            },
+            "op": "+",
+            "b": {
+              "ar": "ٱلْمُغِيرَٰتِ",
+              "en": "raiding chargers",
+              "tone": "ism"
+            },
+            "result": "And the chargers launching the raid",
+            "note": "climactic step of the oath"
+          },
+          "ending_note": {
+            "badge": "Kasra ( ـِ )",
+            "title": "Why Kasra? — Linked to the Opening Oath",
+            "trigger_ar": "فَـ",
+            "trigger_en": "connects to oath وَ",
+            "target_ar": "ٱلْمُغِيرَٰتِ",
+            "target_en": "kasra on تِ",
+            "reason": "Joined via فَـ ('and then') to the previous sworn-by nouns governed by the oath preposition وَ, keeping the genitive kasra on تِ."
+          }
         },
         {
           "position": 2,
@@ -833,7 +953,31 @@
           "root": "ص ب ح",
           "root_meaning": "dawn, morning light",
           "wazn": "فُعْلًا",
-          "color_palette": "surah_100"
+          "color_palette": "surah_100",
+          "in_verse": {
+            "a": {
+              "ar": "ٱلْمُغِيرَٰتِ",
+              "en": "raiding",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "صُبْحًا",
+              "en": "at dawn",
+              "tone": "ism"
+            },
+            "result": "Raiding at the break of dawn",
+            "note": "pins down the exact moment"
+          },
+          "ending_note": {
+            "badge": "Double Fatḥa ( ـًا )",
+            "title": "Why Double Fatḥa? — Time Expression (Ẓarf Zamān)",
+            "trigger_ar": "ٱلْمُغِيرَٰتِ",
+            "trigger_en": "when they raid",
+            "target_ar": "صُبْحًا",
+            "target_en": "double fatḥa (ـًا)",
+            "reason": "Time expressions answering 'when?' (ẓarf zamān — 'at dawn') take the accusative case marked by double fatḥa (ـًا)."
+          }
         }
       ]
     },
@@ -873,12 +1017,13 @@
             },
             {
               "text": "نَ",
-              "category": "ism",
+              "category": "fil",
               "tag": "PRON",
               "role": "suffix",
-              "pos_name_en": "Pronoun: \"they (f.)\"",
-              "desc_en": "Attached ending meaning \"they (feminine)\" — referring to the horses.",
-              "subclass": "pronoun"
+              "pos_name_en": "They (f.)",
+              "desc_en": "Attached subject ending: the charging horses (feminine plural)",
+              "subclass": "pronoun",
+              "is_subject_ending": true
             }
           ],
           "sarf": {
@@ -1167,7 +1312,31 @@
           "root": "ث و ر",
           "root_meaning": "to stir up, rise and billow (dust or clouds)",
           "wazn": "أَفَلْنَ",
-          "color_palette": "surah_100"
+          "color_palette": "surah_100",
+          "in_verse": {
+            "a": {
+              "ar": "أَثَرْ",
+              "en": "stirred up",
+              "tone": "verb"
+            },
+            "op": "+",
+            "b": {
+              "ar": "نَ",
+              "en": "they (f.)",
+              "tone": "verb"
+            },
+            "result": "Then they stirred up clouds of dust",
+            "note": "fast past action with feminine plural subject"
+          },
+          "ending_note": {
+            "badge": "Sukūn + Fatḥa ( رْنَ )",
+            "title": "Why Sukūn on رْ? — Attached 'They (f.)' Ending",
+            "trigger_ar": "نَ",
+            "trigger_en": "feminine 'they' suffix",
+            "target_ar": "فَأَثَرْنَ",
+            "target_en": "sukūn on رْ before نَ",
+            "reason": "Past verbs lock onto sukūn on the last root letter (رْ) whenever the feminine plural subject نَ ('they [f.]') attaches."
+          }
         },
         {
           "position": 2,
@@ -1208,7 +1377,31 @@
           "root": null,
           "root_meaning": null,
           "wazn": null,
-          "color_palette": "surah_100"
+          "color_palette": "surah_100",
+          "in_verse": {
+            "a": {
+              "ar": "بِ",
+              "en": "thereby / at",
+              "tone": "harf"
+            },
+            "op": "+",
+            "b": {
+              "ar": "هِۦ",
+              "en": "it (that dawn)",
+              "tone": "ism"
+            },
+            "result": "Thereby / at that time",
+            "note": "links the dust directly to the dawn charge"
+          },
+          "ending_note": {
+            "badge": "Kasra Stretch ( هِۦ )",
+            "title": "Fixed Preposition بِـ + Attached Pronoun هِۦ",
+            "trigger_ar": "بِـ",
+            "trigger_en": "preposition with kasra",
+            "target_ar": "هِۦ",
+            "target_en": "pronoun takes ـِۦ",
+            "reason": "بِـ is a fixed preposition (always kasra), and the attached pronoun هُ shifts to kasra (هِۦ) to blend smoothly after the kasra of بِـ."
+          }
         },
         {
           "position": 3,
@@ -1295,7 +1488,31 @@
           "root": "ن ق ع",
           "root_meaning": "billowing dust raised by hooves",
           "wazn": "فَعْلًا",
-          "color_palette": "surah_100"
+          "color_palette": "surah_100",
+          "in_verse": {
+            "a": {
+              "ar": "فَأَثَرْنَ",
+              "en": "they stirred up",
+              "tone": "verb"
+            },
+            "op": "+",
+            "b": {
+              "ar": "نَقْعًا",
+              "en": "billowing dust",
+              "tone": "ism"
+            },
+            "result": "Stirring up clouds of dust",
+            "note": "what the verb acts upon"
+          },
+          "ending_note": {
+            "badge": "Double Fatḥa ( ـًا )",
+            "title": "Why Double Fatḥa? — Direct Object (Mafʿūl Bihi)",
+            "trigger_ar": "فَأَثَرْنَ",
+            "trigger_en": "verb 'they stirred up'",
+            "target_ar": "نَقْعًا",
+            "target_en": "double fatḥa (ـًا)",
+            "reason": "Takes double fatḥa (ـًا) because it is the direct object receiving the action of فَأَثَرْنَ ('what did they stir up? billowing dust')."
+          }
         }
       ]
     },
@@ -1335,12 +1552,13 @@
             },
             {
               "text": "نَ",
-              "category": "ism",
+              "category": "fil",
               "tag": "PRON",
               "role": "suffix",
-              "pos_name_en": "Pronoun: \"they (f.)\"",
-              "desc_en": "Attached ending meaning \"they (feminine)\" — the horses.",
-              "subclass": "pronoun"
+              "pos_name_en": "They (f.)",
+              "desc_en": "Attached subject ending: the charging horses (feminine plural)",
+              "subclass": "pronoun",
+              "is_subject_ending": true
             }
           ],
           "sarf": {
@@ -1593,7 +1811,31 @@
           "root": "و س ط",
           "root_meaning": "middle, center, heart of something; balanced",
           "wazn": "فَعَلْنَ",
-          "color_palette": "surah_100"
+          "color_palette": "surah_100",
+          "in_verse": {
+            "a": {
+              "ar": "وَسَطْ",
+              "en": "plunged into the center",
+              "tone": "verb"
+            },
+            "op": "+",
+            "b": {
+              "ar": "نَ",
+              "en": "they (f.)",
+              "tone": "verb"
+            },
+            "result": "And plunged right into the center",
+            "note": "shows fearless speed into the midst"
+          },
+          "ending_note": {
+            "badge": "Sukūn + Fatḥa ( طْنَ )",
+            "title": "Why Sukūn on طْ? — Attached 'They (f.)' Ending",
+            "trigger_ar": "نَ",
+            "trigger_en": "feminine 'they' suffix",
+            "target_ar": "فَوَسَطْنَ",
+            "target_en": "sukūn on طْ before نَ",
+            "reason": "The root ends with sukūn on طْ because the feminine plural subject pronoun نَ ('they [f.]') attaches directly to the past verb."
+          }
         },
         {
           "position": 2,
@@ -1634,7 +1876,31 @@
           "root": null,
           "root_meaning": null,
           "wazn": null,
-          "color_palette": "surah_100"
+          "color_palette": "surah_100",
+          "in_verse": {
+            "a": {
+              "ar": "بِ",
+              "en": "cloaked in / at",
+              "tone": "harf"
+            },
+            "op": "+",
+            "b": {
+              "ar": "هِۦ",
+              "en": "it (the dust)",
+              "tone": "ism"
+            },
+            "result": "Right through the midst of it",
+            "note": "hidden inside the rising dust cloud"
+          },
+          "ending_note": {
+            "badge": "Kasra Stretch ( هِۦ )",
+            "title": "Fixed Preposition بِـ + Attached Pronoun هِۦ",
+            "trigger_ar": "بِـ",
+            "trigger_en": "preposition with kasra",
+            "target_ar": "هِۦ",
+            "target_en": "pronoun takes ـِۦ",
+            "reason": "بِـ is a fixed preposition built on kasra, pulling the attached pronoun هِۦ to harmonize with kasra (jarr position)."
+          }
         },
         {
           "position": 3,
@@ -1737,7 +2003,31 @@
           "root": "ج م ع",
           "root_meaning": "to gather, assemble into one group",
           "wazn": "فَعْلًا",
-          "color_palette": "surah_100"
+          "color_palette": "surah_100",
+          "in_verse": {
+            "a": {
+              "ar": "فَوَسَطْنَ",
+              "en": "they penetrated",
+              "tone": "verb"
+            },
+            "op": "+",
+            "b": {
+              "ar": "جَمْعًا",
+              "en": "a gathered host",
+              "tone": "ism"
+            },
+            "result": "Plunging into the enemy crowd",
+            "note": "direct object of the verb"
+          },
+          "ending_note": {
+            "badge": "Double Fatḥa ( ـًا )",
+            "title": "Why Double Fatḥa? — Direct Object (Mafʿūl Bihi)",
+            "trigger_ar": "فَوَسَطْنَ",
+            "trigger_en": "verb 'they penetrated'",
+            "target_ar": "جَمْعًا",
+            "target_en": "double fatḥa (ـًا)",
+            "reason": "Direct objects in Arabic take the accusative case — here marked with double fatḥa (tanwīn ـًا) since 'a host' is indefinite."
+          }
         }
       ]
     },
@@ -1779,7 +2069,31 @@
           "root": null,
           "root_meaning": null,
           "wazn": null,
-          "color_palette": "surah_100"
+          "color_palette": "surah_100",
+          "in_verse": {
+            "a": {
+              "ar": "إِنَّ",
+              "en": "Indeed",
+              "tone": "harf"
+            },
+            "op": "+",
+            "b": {
+              "ar": "ٱلْإِنسَـٰنَ",
+              "en": "mankind",
+              "tone": "ism"
+            },
+            "result": "Indeed, mankind…",
+            "note": "strong certainty answering the oath"
+          },
+          "ending_note": {
+            "badge": "Causes Fatḥa ( ـَ )",
+            "title": "Fixed on Fatḥa · Gives Fatḥa to Its Subject",
+            "trigger_ar": "إِنَّ",
+            "trigger_en": "emphasis particle",
+            "target_ar": "ٱلْإِنسَـٰنَ",
+            "target_en": "fatḥa on subject",
+            "reason": "إِنَّ is fixed on fatḥa (نَّ), puts its subject noun after it (ٱلْإِنسَـٰنَ) into fatḥa, and keeps its predicate (لَكَنُودٌ) in ḍamma."
+          }
         },
         {
           "position": 2,
@@ -1899,7 +2213,31 @@
           "root": "أ ن س",
           "root_meaning": "to be sociable, familiar, at ease; also linked by some scholars to forgetfulness",
           "wazn": "فِعْلَان",
-          "color_palette": "surah_100"
+          "color_palette": "surah_100",
+          "in_verse": {
+            "a": {
+              "ar": "إِنَّ",
+              "en": "Indeed",
+              "tone": "harf"
+            },
+            "op": "+",
+            "b": {
+              "ar": "ٱلْإِنسَـٰنَ",
+              "en": "mankind",
+              "tone": "ism"
+            },
+            "result": "Indeed, human beings as a whole",
+            "note": "subject governed by inna"
+          },
+          "ending_note": {
+            "badge": "Fatḥa ( ـَ )",
+            "title": "Why Fatḥa? — Subject of إِنَّ (Ism Inna)",
+            "trigger_ar": "إِنَّ",
+            "trigger_en": "'Indeed' before it",
+            "target_ar": "ٱلْإِنسَـٰنَ",
+            "target_en": "fatḥa on نَ",
+            "reason": "Takes fatḥa on the final نَ because إِنَّ ('Indeed') puts its subject noun (ism inna) into the accusative case (manṣūb)."
+          }
         },
         {
           "position": 3,
@@ -2058,7 +2396,31 @@
           "root": "ر ب ب",
           "root_meaning": "to nurture, care for, sustain, and own",
           "wazn": "فَعْل",
-          "color_palette": "surah_100"
+          "color_palette": "surah_100",
+          "in_verse": {
+            "a": {
+              "ar": "لِرَبِّ",
+              "en": "to Lord of",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "هِۦ",
+              "en": "his",
+              "tone": "ism"
+            },
+            "result": "Toward his Sustainer and Lord",
+            "note": "preposition لِ + Muḍāf/Muḍāf Ilayhi pair"
+          },
+          "ending_note": {
+            "badge": "Kasra ( ـِ )",
+            "title": "Why Kasra? — Preposition لِـ + Muḍāf Pair",
+            "trigger_ar": "لِـ",
+            "trigger_en": "preposition 'to'",
+            "target_ar": "رَبِّهِۦ",
+            "target_en": "single kasra on بِّ",
+            "reason": "The preposition لِـ ('to') pulls رَبِّ into kasra (jārr wa-majrūr). It takes one kasra (not ـٍ) because رَبِّ is Muḍāf linked to the Muḍāf Ilayhi pronoun هِۦ ('his')."
+          }
         },
         {
           "position": 4,
@@ -2156,7 +2518,31 @@
           "root": "ك ن د",
           "root_meaning": "barren soil that yields nothing; deeply ungrateful",
           "wazn": "فَعُول",
-          "color_palette": "surah_100"
+          "color_palette": "surah_100",
+          "in_verse": {
+            "a": {
+              "ar": "لَ",
+              "en": "surely",
+              "tone": "harf"
+            },
+            "op": "+",
+            "b": {
+              "ar": "كَنُودٌ",
+              "en": "deeply ungrateful",
+              "tone": "ism"
+            },
+            "result": "Is surely deeply ungrateful",
+            "note": "predicate completing 'Indeed, mankind…'"
+          },
+          "ending_note": {
+            "badge": "Double Ḍamma ( ـٌ )",
+            "title": "Why Double Ḍamma? — Predicate of إِنَّ (Khabar Inna)",
+            "trigger_ar": "إِنَّ",
+            "trigger_en": "'Indeed' predicate",
+            "target_ar": "لَكَنُودٌ",
+            "target_en": "double ḍamma (ـٌ)",
+            "reason": "Predicate of إِنَّ stays in the nominative case (double ḍamma ـٌ). Notice لَـ with fatḥa is the emphatic 'surely' — NOT the preposition لِـ — so it does not trigger kasra."
+          }
         }
       ]
     },
@@ -2216,7 +2602,31 @@
           "root": null,
           "root_meaning": null,
           "wazn": null,
-          "color_palette": "surah_100"
+          "color_palette": "surah_100",
+          "in_verse": {
+            "a": {
+              "ar": "وَإِنَّ",
+              "en": "and indeed",
+              "tone": "harf"
+            },
+            "op": "+",
+            "b": {
+              "ar": "هُۥ",
+              "en": "he",
+              "tone": "ism"
+            },
+            "result": "And indeed, he himself…",
+            "note": "pronoun هُۥ is the subject of inna"
+          },
+          "ending_note": {
+            "badge": "Fixed Subject ( هُۥ )",
+            "title": "Particle إِنَّ + Attached Subject Pronoun هُۥ",
+            "trigger_ar": "إِنَّ",
+            "trigger_en": "'indeed'",
+            "target_ar": "هُۥ",
+            "target_en": "pronoun subject (naṣb slot)",
+            "reason": "وَ and إِنَّ are fixed on fatḥa, and the attached pronoun هُۥ ('he') fills the accusative subject slot of إِنَّ without changing its fixed vowel."
+          }
         },
         {
           "position": 2,
@@ -2248,7 +2658,31 @@
           "root": null,
           "root_meaning": null,
           "wazn": null,
-          "color_palette": "surah_100"
+          "color_palette": "surah_100",
+          "in_verse": {
+            "a": {
+              "ar": "عَلَىٰ",
+              "en": "to / upon",
+              "tone": "harf"
+            },
+            "op": "+",
+            "b": {
+              "ar": "ذَٰلِكَ",
+              "en": "that",
+              "tone": "ism"
+            },
+            "result": "To that very ingratitude",
+            "note": "links 'witness' to what is witnessed"
+          },
+          "ending_note": {
+            "badge": "Causes Jarr",
+            "title": "Fixed Preposition · Places What Follows in Jarr",
+            "trigger_ar": "عَلَىٰ",
+            "trigger_en": "preposition 'upon / to'",
+            "target_ar": "ذَٰلِكَ",
+            "target_en": "genitive position",
+            "reason": "عَلَىٰ is a fixed preposition (ḥarf jarr) whose spelling never inflects; it places ذَٰلِكَ right after it into the genitive (jarr) grammatical role."
+          }
         },
         {
           "position": 3,
@@ -2299,7 +2733,31 @@
           "root": null,
           "root_meaning": null,
           "wazn": null,
-          "color_palette": "surah_100"
+          "color_palette": "surah_100",
+          "in_verse": {
+            "a": {
+              "ar": "عَلَىٰ",
+              "en": "to / upon",
+              "tone": "harf"
+            },
+            "op": "+",
+            "b": {
+              "ar": "ذَٰلِكَ",
+              "en": "that",
+              "tone": "ism"
+            },
+            "result": "Witness to that behavior",
+            "note": "points back to mankind's ingratitude"
+          },
+          "ending_note": {
+            "badge": "Fixed Fatḥa ( ـَ )",
+            "title": "Why Fatḥa? — Fixed Pointer Word After عَلَىٰ",
+            "trigger_ar": "عَلَىٰ",
+            "trigger_en": "preposition 'to'",
+            "target_ar": "ذَٰلِكَ",
+            "target_en": "always ends in كَ",
+            "reason": "Stands in the genitive (jarr) slot because of عَلَىٰ ('to'), so you might expect a kasra — but pointer words like ذَٰلِكَ are fixed (mabnī) on fatḥa and never take kasra."
+          }
         },
         {
           "position": 4,
@@ -2413,7 +2871,31 @@
           "root": "ش ه د",
           "root_meaning": "to witness firsthand, be present, testify",
           "wazn": "فَعِيل",
-          "color_palette": "surah_100"
+          "color_palette": "surah_100",
+          "in_verse": {
+            "a": {
+              "ar": "لَ",
+              "en": "surely",
+              "tone": "harf"
+            },
+            "op": "+",
+            "b": {
+              "ar": "شَهِيدٌ",
+              "en": "a witness",
+              "tone": "ism"
+            },
+            "result": "Is surely a witness against himself",
+            "note": "predicate completing 'and indeed he…'"
+          },
+          "ending_note": {
+            "badge": "Double Ḍamma ( ـٌ )",
+            "title": "Why Double Ḍamma? — Predicate of إِنَّ (Khabar Inna)",
+            "trigger_ar": "إِنَّ",
+            "trigger_en": "'indeed' predicate",
+            "target_ar": "لَشَهِيدٌ",
+            "target_en": "double ḍamma (ـٌ)",
+            "reason": "Predicate of إِنَّ stays in double ḍamma (rafʿ). The prefix لَـ with fatḥa is the emphatic 'surely', not a preposition, leaving the ḍamma intact."
+          }
         }
       ]
     },
@@ -2473,7 +2955,31 @@
           "root": null,
           "root_meaning": null,
           "wazn": null,
-          "color_palette": "surah_100"
+          "color_palette": "surah_100",
+          "in_verse": {
+            "a": {
+              "ar": "وَإِنَّ",
+              "en": "and indeed",
+              "tone": "harf"
+            },
+            "op": "+",
+            "b": {
+              "ar": "هُۥ",
+              "en": "he",
+              "tone": "ism"
+            },
+            "result": "And indeed, he…",
+            "note": "introduces the root cause: love of wealth"
+          },
+          "ending_note": {
+            "badge": "Fixed Subject ( هُۥ )",
+            "title": "Particle إِنَّ + Attached Subject Pronoun هُۥ",
+            "trigger_ar": "إِنَّ",
+            "trigger_en": "'indeed'",
+            "target_ar": "هُۥ",
+            "target_en": "pronoun subject (naṣb slot)",
+            "reason": "وَ and إِنَّ stay fixed on fatḥa, while the attached pronoun هُۥ ('he') occupies the accusative subject slot of إِنَّ without changing its ending."
+          }
         },
         {
           "position": 2,
@@ -2615,7 +3121,31 @@
           "root": "ح ب ب",
           "root_meaning": "to love deeply; also a seed or core (ḥabba)",
           "wazn": "فُعْل",
-          "color_palette": "surah_100"
+          "color_palette": "surah_100",
+          "in_verse": {
+            "a": {
+              "ar": "لِحُبِّ",
+              "en": "in love of",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "ٱلْخَيْرِ",
+              "en": "wealth",
+              "tone": "ism"
+            },
+            "result": "In his love of wealth",
+            "note": "preposition لِ + Muḍāf noun"
+          },
+          "ending_note": {
+            "badge": "Kasra ( ـِ )",
+            "title": "Why Kasra? — Attached Preposition لِـ + Muḍāf",
+            "trigger_ar": "لِـ",
+            "trigger_en": "preposition 'because of'",
+            "target_ar": "حُبِّ",
+            "target_en": "kasra on بِّ (no tanwīn)",
+            "reason": "Preposition لِـ ('in / because of') gives حُبِّ a kasra (jārr wa-majrūr). Only one kasra appears (not ـٍ) because حُبِّ is Muḍāf ('love of…') paired with ٱلْخَيْرِ."
+          }
         },
         {
           "position": 3,
@@ -2725,7 +3255,31 @@
           "root": "خ ي ر",
           "root_meaning": "good, benefit, wealth",
           "wazn": "فَعْل",
-          "color_palette": "surah_100"
+          "color_palette": "surah_100",
+          "in_verse": {
+            "a": {
+              "ar": "حُبِّ",
+              "en": "love of",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "ٱلْخَيْرِ",
+              "en": "worldly wealth",
+              "tone": "ism"
+            },
+            "result": "Love of worldly wealth",
+            "note": "2nd half of the possessive pair"
+          },
+          "ending_note": {
+            "badge": "Kasra ( ـِ )",
+            "title": "Why Kasra? — Muḍāf Ilayhi (2nd Word of 'of' Pair)",
+            "trigger_ar": "حُبِّ",
+            "trigger_en": "Muḍāf ('love of…')",
+            "target_ar": "ٱلْخَيْرِ",
+            "target_en": "kasra on رِ",
+            "reason": "Takes kasra on the final رِ because it is Muḍāf Ilayhi — the second noun in the possessive pair حُبِّ ٱلْخَيْرِ ('love of wealth'). Every Muḍāf Ilayhi takes kasra (jarr)."
+          }
         },
         {
           "position": 4,
@@ -2834,7 +3388,31 @@
           "root": "ش د د",
           "root_meaning": "to tie tightly, grip hard, be intense or stingy",
           "wazn": "فَعِيل",
-          "color_palette": "surah_100"
+          "color_palette": "surah_100",
+          "in_verse": {
+            "a": {
+              "ar": "لَ",
+              "en": "surely",
+              "tone": "harf"
+            },
+            "op": "+",
+            "b": {
+              "ar": "شَدِيدٌ",
+              "en": "intense / tight-fisted",
+              "tone": "ism"
+            },
+            "result": "Is surely fiercely devoted & tight-fisted",
+            "note": "predicate completing 'and indeed he…'"
+          },
+          "ending_note": {
+            "badge": "Double Ḍamma ( ـٌ )",
+            "title": "Why Double Ḍamma? — Predicate of إِنَّ (Khabar Inna)",
+            "trigger_ar": "إِنَّ",
+            "trigger_en": "'indeed' predicate",
+            "target_ar": "لَشَدِيدٌ",
+            "target_en": "double ḍamma (ـٌ)",
+            "reason": "Predicate of إِنَّ takes double ḍamma (ـٌ). Notice emphatic لَـ ('surely') has a fatḥa, unlike the kasra preposition لِـ ('in') on لِحُبِّ right before it."
+          }
         }
       ]
     },
@@ -2891,7 +3469,31 @@
           "root": null,
           "root_meaning": null,
           "wazn": null,
-          "color_palette": "surah_100"
+          "color_palette": "surah_100",
+          "in_verse": {
+            "a": {
+              "ar": "أَفَلَا",
+              "en": "does not then…?",
+              "tone": "harf"
+            },
+            "op": "+",
+            "b": {
+              "ar": "يَعْلَمُ",
+              "en": "he know",
+              "tone": "verb"
+            },
+            "result": "Does he not then know…?",
+            "note": "pointed wake-up question"
+          },
+          "ending_note": {
+            "badge": "Fixed Particles",
+            "title": "Question + Connector + Negation (No Case Change)",
+            "trigger_ar": "أَفَلَا",
+            "trigger_en": "a- + fa- + lā",
+            "target_ar": "يَعْلَمُ",
+            "target_en": "keeps ḍamma on مُ",
+            "reason": "All three particles (أَ question, فَـ 'then', لَا 'not') are fixed words; unlike لَمْ ('did not'), negation with لَا leaves the present verb يَعْلَمُ with ḍamma."
+          }
         },
         {
           "position": 2,
@@ -3172,7 +3774,31 @@
           "root": "ع ل م",
           "root_meaning": "to know with certainty",
           "wazn": "يَفْعَلُ",
-          "color_palette": "surah_100"
+          "color_palette": "surah_100",
+          "in_verse": {
+            "a": {
+              "ar": "أَفَلَا",
+              "en": "does not",
+              "tone": "harf"
+            },
+            "op": "+",
+            "b": {
+              "ar": "يَعْلَمُ",
+              "en": "he know",
+              "tone": "verb"
+            },
+            "result": "Does he not realize?",
+            "note": "present verb in default ḍamma state"
+          },
+          "ending_note": {
+            "badge": "Ḍamma ( ـُ )",
+            "title": "Why Ḍamma on مُ? — Default Present Verb",
+            "trigger_ar": "لَا",
+            "trigger_en": "negation that preserves ḍamma",
+            "target_ar": "يَعْلَمُ",
+            "target_en": "ḍamma on مُ",
+            "reason": "A present-tense verb (fiʿl muḍāriʿ) always defaults to ḍamma on its final letter (مُ) unless a special particle like أَنْ or لَمْ changes it."
+          }
         },
         {
           "position": 3,
@@ -3205,7 +3831,31 @@
           "root": null,
           "root_meaning": null,
           "wazn": null,
-          "color_palette": "surah_100"
+          "color_palette": "surah_100",
+          "in_verse": {
+            "a": {
+              "ar": "إِذَا",
+              "en": "when",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "بُعْثِرَ",
+              "en": "is overturned",
+              "tone": "verb"
+            },
+            "result": "When the graves are overturned",
+            "note": "certain future event"
+          },
+          "ending_note": {
+            "badge": "Fixed Word ( ـَا )",
+            "title": "Fixed Time Word · Never Changes Ending",
+            "trigger_ar": "إِذَا",
+            "trigger_en": "time word 'when'",
+            "target_ar": "بُعْثِرَ",
+            "target_en": "introduces time clause",
+            "reason": "إِذَا is a fixed time word (mabnī) always ending in alif (sukūn); it opens a guaranteed future time clause."
+          }
         },
         {
           "position": 4,
@@ -3484,7 +4134,31 @@
           "root": "ب ع ث ر",
           "root_meaning": "to turn upside down and scatter out what was buried",
           "wazn": "فُعْلِلَ",
-          "color_palette": "surah_100"
+          "color_palette": "surah_100",
+          "in_verse": {
+            "a": {
+              "ar": "بُعْثِرَ",
+              "en": "is scattered out",
+              "tone": "verb"
+            },
+            "op": "+",
+            "b": {
+              "ar": "مَا فِى ٱلْقُبُورِ",
+              "en": "what is in the graves",
+              "tone": "ism"
+            },
+            "result": "What lies in the graves is thrown out",
+            "note": "passive verb: focus is on what is uncovered"
+          },
+          "ending_note": {
+            "badge": "Passive ( بُـ / ثِـ / رَ )",
+            "title": "Why Ḍamma + Kasra Inside & Fatḥa on رَ?",
+            "trigger_ar": "بُعْثِرَ",
+            "trigger_en": "passive voice pattern",
+            "target_ar": "بُ + ثِ + رَ",
+            "target_en": "'u - i' signals passive",
+            "reason": "Past passive verbs switch their internal vowels to ḍamma first (بُـ) and kasra before the end (ثِ) to mean 'is overturned', while the final رَ stays built on fatḥa."
+          }
         },
         {
           "position": 5,
@@ -3517,7 +4191,31 @@
           "root": null,
           "root_meaning": null,
           "wazn": null,
-          "color_palette": "surah_100"
+          "color_palette": "surah_100",
+          "in_verse": {
+            "a": {
+              "ar": "بُعْثِرَ",
+              "en": "is overturned",
+              "tone": "verb"
+            },
+            "op": "+",
+            "b": {
+              "ar": "مَا",
+              "en": "that which",
+              "tone": "ism"
+            },
+            "result": "Whatever is buried inside",
+            "note": "deputy subject of the passive verb"
+          },
+          "ending_note": {
+            "badge": "Fixed Word ( ـَا )",
+            "title": "Fixed Pronoun · Deputy Subject of بُعْثِرَ",
+            "trigger_ar": "بُعْثِرَ",
+            "trigger_en": "passive verb",
+            "target_ar": "مَا",
+            "target_en": "stands in rafʿ slot",
+            "reason": "مَا ('that which') serves as the deputy subject (nāʾib fāʿil, nominative role) of بُعْثِرَ, though its alif ending stays fixed and never inflects."
+          }
         },
         {
           "position": 6,
@@ -3549,7 +4247,31 @@
           "root": null,
           "root_meaning": null,
           "wazn": null,
-          "color_palette": "surah_100"
+          "color_palette": "surah_100",
+          "in_verse": {
+            "a": {
+              "ar": "فِى",
+              "en": "inside",
+              "tone": "harf"
+            },
+            "op": "+",
+            "b": {
+              "ar": "ٱلْقُبُورِ",
+              "en": "the graves",
+              "tone": "ism"
+            },
+            "result": "Inside the graves",
+            "note": "preposition triggering kasra on ٱلْقُبُورِ"
+          },
+          "ending_note": {
+            "badge": "Causes Kasra ( ـِ )",
+            "title": "Fixed Preposition · Gives Kasra to ٱلْقُبُورِ",
+            "trigger_ar": "فِى",
+            "trigger_en": "preposition 'in'",
+            "target_ar": "ٱلْقُبُورِ",
+            "target_en": "kasra on رِ",
+            "reason": "فِى is a fixed preposition (ḥarf jarr) built on sukūn; it always pulls the noun right after it (ٱلْقُبُورِ) into kasra."
+          }
         },
         {
           "position": 7,
@@ -3658,7 +4380,31 @@
           "root": "ق ب ر",
           "root_meaning": "to bury in the earth; a grave",
           "wazn": "فُعُول",
-          "color_palette": "surah_100"
+          "color_palette": "surah_100",
+          "in_verse": {
+            "a": {
+              "ar": "فِى",
+              "en": "in",
+              "tone": "harf"
+            },
+            "op": "+",
+            "b": {
+              "ar": "ٱلْقُبُورِ",
+              "en": "the graves",
+              "tone": "ism"
+            },
+            "result": "What is inside the graves",
+            "note": "Jārr wa-Majrūr prepositional phrase"
+          },
+          "ending_note": {
+            "badge": "Kasra ( ـِ )",
+            "title": "Why Kasra? — After Preposition فِى (Jārr wa-Majrūr)",
+            "trigger_ar": "فِى",
+            "trigger_en": "preposition 'in'",
+            "target_ar": "ٱلْقُبُورِ",
+            "target_en": "single kasra on رِ",
+            "reason": "Takes kasra on the final رِ because of the preposition فِى ('in') right before it (jārr wa-majrūr). Single kasra (not ـٍ) because ٱلْ makes it definite."
+          }
         }
       ]
     },
@@ -3931,7 +4677,31 @@
           "root": "ح ص ل",
           "root_meaning": "to extract the true kernel, peel away the husk, sum up",
           "wazn": "فُعِّلَ",
-          "color_palette": "surah_100"
+          "color_palette": "surah_100",
+          "in_verse": {
+            "a": {
+              "ar": "وَحُصِّلَ",
+              "en": "and is extracted",
+              "tone": "verb"
+            },
+            "op": "+",
+            "b": {
+              "ar": "مَا فِى ٱلصُّدُورِ",
+              "en": "what is in the chests",
+              "tone": "ism"
+            },
+            "result": "And the secrets of the hearts are laid bare",
+            "note": "passive verb focusing on every hidden motive"
+          },
+          "ending_note": {
+            "badge": "Passive ( حُـ / صِّـ / لَ )",
+            "title": "Why Ḍamma + Kasra Inside & Fatḥa on لَ?",
+            "trigger_ar": "وَحُصِّلَ",
+            "trigger_en": "Form II passive pattern",
+            "target_ar": "حُ + صِّ + لَ",
+            "target_en": "'u - i' signals passive",
+            "reason": "Form II past passive changes vowels to ḍamma first (حُـ) and kasra on the middle (صِّ) to mean 'is brought out and sorted', ending on fixed fatḥa لَ."
+          }
         },
         {
           "position": 2,
@@ -3964,7 +4734,31 @@
           "root": null,
           "root_meaning": null,
           "wazn": null,
-          "color_palette": "surah_100"
+          "color_palette": "surah_100",
+          "in_verse": {
+            "a": {
+              "ar": "حُصِّلَ",
+              "en": "is extracted",
+              "tone": "verb"
+            },
+            "op": "+",
+            "b": {
+              "ar": "مَا",
+              "en": "that which",
+              "tone": "ism"
+            },
+            "result": "Whatever was hidden within",
+            "note": "deputy subject of the passive verb"
+          },
+          "ending_note": {
+            "badge": "Fixed Word ( ـَا )",
+            "title": "Fixed Pronoun · Deputy Subject of حُصِّلَ",
+            "trigger_ar": "حُصِّلَ",
+            "trigger_en": "passive verb",
+            "target_ar": "مَا",
+            "target_en": "stands in rafʿ slot",
+            "reason": "مَا ('that which') acts as the deputy subject (nāʾib fāʿil) of حُصِّلَ while keeping its fixed alif ending."
+          }
         },
         {
           "position": 3,
@@ -3996,7 +4790,31 @@
           "root": null,
           "root_meaning": null,
           "wazn": null,
-          "color_palette": "surah_100"
+          "color_palette": "surah_100",
+          "in_verse": {
+            "a": {
+              "ar": "فِى",
+              "en": "inside",
+              "tone": "harf"
+            },
+            "op": "+",
+            "b": {
+              "ar": "ٱلصُّدُورِ",
+              "en": "the chests",
+              "tone": "ism"
+            },
+            "result": "Inside the chests",
+            "note": "preposition triggering kasra on ٱلصُّدُورِ"
+          },
+          "ending_note": {
+            "badge": "Causes Kasra ( ـِ )",
+            "title": "Fixed Preposition · Gives Kasra to ٱلصُّدُورِ",
+            "trigger_ar": "فِى",
+            "trigger_en": "preposition 'in'",
+            "target_ar": "ٱلصُّدُورِ",
+            "target_en": "kasra on رِ",
+            "reason": "فِى is a fixed preposition (ḥarf jarr) built on sukūn; it pulls the following noun ٱلصُّدُورِ into kasra."
+          }
         },
         {
           "position": 4,
@@ -4110,7 +4928,31 @@
           "root": "ص د ر",
           "root_meaning": "chest, breast, forefront",
           "wazn": "فُعُول",
-          "color_palette": "surah_100"
+          "color_palette": "surah_100",
+          "in_verse": {
+            "a": {
+              "ar": "فِى",
+              "en": "in",
+              "tone": "harf"
+            },
+            "op": "+",
+            "b": {
+              "ar": "ٱلصُّدُورِ",
+              "en": "the chests",
+              "tone": "ism"
+            },
+            "result": "What is hidden in the chests",
+            "note": "Jārr wa-Majrūr prepositional phrase"
+          },
+          "ending_note": {
+            "badge": "Kasra ( ـِ )",
+            "title": "Why Kasra? — After Preposition فِى (Jārr wa-Majrūr)",
+            "trigger_ar": "فِى",
+            "trigger_en": "preposition 'in'",
+            "target_ar": "ٱلصُّدُورِ",
+            "target_en": "single kasra on رِ",
+            "reason": "Takes kasra on رِ because of the preposition فِى ('in') directly before it (jārr wa-majrūr). Single kasra (not ـٍ) because ٱل makes it definite."
+          }
         }
       ]
     },
@@ -4152,7 +4994,31 @@
           "root": null,
           "root_meaning": null,
           "wazn": null,
-          "color_palette": "surah_100"
+          "color_palette": "surah_100",
+          "in_verse": {
+            "a": {
+              "ar": "إِنَّ",
+              "en": "Indeed",
+              "tone": "harf"
+            },
+            "op": "+",
+            "b": {
+              "ar": "رَبَّهُم",
+              "en": "their Lord",
+              "tone": "ism"
+            },
+            "result": "Indeed, their Lord…",
+            "note": "seals the sūrah with emphatic certainty"
+          },
+          "ending_note": {
+            "badge": "Causes Fatḥa ( ـَ )",
+            "title": "Fixed on Fatḥa · Gives Fatḥa to رَبَّهُم",
+            "trigger_ar": "إِنَّ",
+            "trigger_en": "emphasis particle",
+            "target_ar": "رَبَّهُم",
+            "target_en": "fatḥa on رَبَّ",
+            "reason": "إِنَّ is fixed on fatḥa (نَّ), puts its subject noun رَبَّ into fatḥa (manṣūb), and keeps its predicate لَّخَبِيرٌۢ in ḍamma."
+          }
         },
         {
           "position": 2,
@@ -4297,7 +5163,31 @@
           "root": "ر ب ب",
           "root_meaning": "to nurture, sustain, own, and hold accountable",
           "wazn": "فَعْل",
-          "color_palette": "surah_100"
+          "color_palette": "surah_100",
+          "in_verse": {
+            "a": {
+              "ar": "رَبَّ",
+              "en": "Lord of",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "هُم",
+              "en": "them",
+              "tone": "ism"
+            },
+            "result": "Their Lord and Sustainer",
+            "note": "subject of inna + Muḍāf/Muḍāf Ilayhi pair"
+          },
+          "ending_note": {
+            "badge": "Fatḥa ( ـَ )",
+            "title": "Why Fatḥa on رَبَّ? — Subject of إِنَّ + Muḍāf",
+            "trigger_ar": "إِنَّ",
+            "trigger_en": "'Indeed' before it",
+            "target_ar": "رَبَّهُم",
+            "target_en": "fatḥa on بَّ",
+            "reason": "رَبَّ takes fatḥa because it is the subject (ism inna) of إِنَّ right before it, and acts as Muḍāf paired with the attached pronoun هُم ('their', Muḍāf Ilayhi)."
+          }
         },
         {
           "position": 3,
@@ -4338,7 +5228,31 @@
           "root": null,
           "root_meaning": null,
           "wazn": null,
-          "color_palette": "surah_100"
+          "color_palette": "surah_100",
+          "in_verse": {
+            "a": {
+              "ar": "بِ",
+              "en": "about / of",
+              "tone": "harf"
+            },
+            "op": "+",
+            "b": {
+              "ar": "هِمْ",
+              "en": "them",
+              "tone": "ism"
+            },
+            "result": "Fully aware concerning them",
+            "note": "links to لَّخَبِيرٌۢ (All-Aware)"
+          },
+          "ending_note": {
+            "badge": "Preposition + Pronoun",
+            "title": "Fixed Preposition بِـ + Attached Pronoun هِمْ",
+            "trigger_ar": "بِـ",
+            "trigger_en": "preposition with kasra",
+            "target_ar": "هِمْ",
+            "target_en": "harmonized kasra on هِ",
+            "reason": "بِـ is a fixed preposition built on kasra, pulling the attached pronoun هِمْ ('them') into the genitive (jarr) slot with kasra on هِ."
+          }
         },
         {
           "position": 4,
@@ -4447,7 +5361,31 @@
           "root": "ي و م",
           "root_meaning": "a day or momentous time",
           "wazn": "فَعْل",
-          "color_palette": "surah_100"
+          "color_palette": "surah_100",
+          "in_verse": {
+            "a": {
+              "ar": "يَوْمَ",
+              "en": "on the Day of",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "ئِذٍ",
+              "en": "that moment",
+              "tone": "ism"
+            },
+            "result": "On that very Day",
+            "note": "time expression in a Muḍāf/Muḍāf Ilayhi link"
+          },
+          "ending_note": {
+            "badge": "Fatḥa + Double Kasra",
+            "title": "Why Fatḥa on يَوْمَ & Kasra on ئِذٍ? — Ẓarf + Muḍāf",
+            "trigger_ar": "يَوْمَ",
+            "trigger_en": "time noun (Muḍāf)",
+            "target_ar": "ئِذٍ",
+            "target_en": "double kasra on ئِذٍ",
+            "reason": "يَوْمَ ('on the Day of…') takes fatḥa because it is a time expression (ẓarf zamān), and إِذٍ ('that moment') joins it in a possessive link (Muḍāf Ilayhi) with tanwīn kasra (ـٍ) marking the compressed phrase."
+          }
         },
         {
           "position": 5,
@@ -4561,7 +5499,31 @@
           "root": "خ ب ر",
           "root_meaning": "to know the hidden inner truth thoroughly; news/report",
           "wazn": "فَعِيل",
-          "color_palette": "surah_100"
+          "color_palette": "surah_100",
+          "in_verse": {
+            "a": {
+              "ar": "لَّ",
+              "en": "surely",
+              "tone": "harf"
+            },
+            "op": "+",
+            "b": {
+              "ar": "خَبِيرٌۢ",
+              "en": "All-Aware",
+              "tone": "ism"
+            },
+            "result": "Is surely All-Aware of them",
+            "note": "predicate completing 'Indeed, their Lord…'"
+          },
+          "ending_note": {
+            "badge": "Double Ḍamma ( ـٌۢ )",
+            "title": "Why Double Ḍamma? — Predicate of إِنَّ (Khabar Inna)",
+            "trigger_ar": "إِنَّ",
+            "trigger_en": "'Indeed' predicate",
+            "target_ar": "لَّخَبِيرٌۢ",
+            "target_en": "double ḍamma (ـٌۢ)",
+            "reason": "Completes إِنَّ رَبَّهُم ('Indeed, their Lord is surely All-Aware') in the nominative case (double ḍamma ـٌۢ). Emphatic لَّـ ('surely') adds certainty without altering the ḍamma."
+          }
         }
       ]
     }

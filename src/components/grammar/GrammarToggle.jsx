@@ -19,7 +19,9 @@ const GrammarToggle = ({ className = '', surahNumber = null }) => {
   const isDark = theme === 'dark';
   const resolvedSurah = surahNumber ? Number(surahNumber) : null;
   const surahGrammar = resolvedSurah ? grammarData?.[resolvedSurah] : null;
-  const supportsInterlinearCards = Boolean(surahGrammar?.enhanced && resolvedSurah !== 103);
+  const supportsInterlinearCards = Boolean(
+    surahGrammar?.enhanced && resolvedSurah !== 103 && resolvedSurah !== 100
+  );
   const isSurah100Palette = surahGrammar?.color_palette === 'surah_100';
   const isSurah103Palette =
     surahGrammar?.color_palette === 'surah_103' || resolvedSurah === 103;

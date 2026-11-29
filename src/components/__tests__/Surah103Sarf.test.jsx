@@ -592,7 +592,7 @@ describe('Surah 103 Enhanced Sarf Data & UI', () => {
       expect(screen.queryByTestId('ayah-structure-banner')).not.toBeInTheDocument();
     });
 
-    it('omits Ṣarf Cards toggle button on Surah 103 and Surah 32, showing Red/Green/Yellow dots on Surah 103', () => {
+    it('omits Ṣarf Cards toggle button on Surah 103, Surah 100, and Surah 32, showing Red/Green/Yellow dots on Surah 103', () => {
       const { rerender, container } = render(<GrammarToggle surahNumber={103} />);
       expect(screen.queryByTestId('interlinear-toggle')).not.toBeInTheDocument();
       expect(container.querySelector('.bg-red-600')).toBeTruthy();
@@ -603,11 +603,7 @@ describe('Surah 103 Enhanced Sarf Data & UI', () => {
       expect(screen.queryByTestId('interlinear-toggle')).not.toBeInTheDocument();
 
       rerender(<GrammarToggle surahNumber={100} />);
-      const toggleBtn = screen.getByTestId('interlinear-toggle');
-      expect(toggleBtn).toHaveAttribute('aria-pressed', 'true');
-
-      fireEvent.click(toggleBtn);
-      expect(mockContextState.setShowInterlinear).toHaveBeenCalled();
+      expect(screen.queryByTestId('interlinear-toggle')).not.toBeInTheDocument();
     });
 
     it('handles keyboard shortcut I only when interlinearAvailable is true and skips inputs', () => {

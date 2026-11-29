@@ -104,7 +104,10 @@ const Layout = () => {
   const activeSurahMatch = location.pathname.match(/^\/surah\/(\d+)/);
   const activeSurahNumber = activeSurahMatch ? Number(activeSurahMatch[1]) : null;
   const interlinearAvailable = Boolean(
-    activeSurahNumber && activeSurahNumber !== 103 && grammarData?.[activeSurahNumber]?.enhanced
+    activeSurahNumber &&
+      activeSurahNumber !== 103 &&
+      activeSurahNumber !== 100 &&
+      grammarData?.[activeSurahNumber]?.enhanced
   );
 
   // Register global G shortcut and enhanced-surah I shortcut
@@ -256,7 +259,7 @@ const Layout = () => {
             <Link to="/credits" className="opacity-80 hover:opacity-100 hover:underline transition-opacity">Credits</Link>
           </div>
           <div className="text-xs opacity-75 font-mono">
-            v1.1.34 (updated 2026-11-29 11:20)
+            v1.1.35 (updated 2026-11-29 11:45)
           </div>
         </div>
       </footer>
