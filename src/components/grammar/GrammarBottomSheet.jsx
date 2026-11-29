@@ -985,12 +985,27 @@ export const buildFeatureGroups = (word, palette, dark) => {
       key: 'fixed',
       icon: 'anchor',
       title: 'Fixed word',
-      subtitle: 'stays the same — never inflects',
+      subtitle: 'Never changes form · no 3-letter root',
       color: getToneColor('role', dark, palette)
     }
   ];
 
-  if (word?.has_emphasis) {
+  const segTextCombined = segments
+    .map((seg) => `${seg.pos_name_en || ''} ${seg.desc_en || ''}`)
+    .join(' ')
+    .toLowerCase();
+  const segmentsCoverEmphasis =
+    segments.some((seg) => Boolean(seg.emphasis) && /emph|stress|certainty/i.test(`${seg.pos_name_en || ''} ${seg.desc_en || ''}`)) ||
+    /strong emphasis|emphatic/.test(segTextCombined);
+
+  const isRoleRedundant = (() => {
+    if (!word?.role_en || segments.length > 1) return true;
+    const roleLow = word.role_en.toLowerCase();
+    const sharedStems = ['except', 'preposition', 'pronoun', 'emph', 'question', 'negat', 'time word', 'pointer'];
+    return sharedStems.some((stem) => roleLow.includes(stem) && segTextCombined.includes(stem));
+  })();
+
+  if (word?.has_emphasis && !segmentsCoverEmphasis) {
     leftTiles.push({
       key: 'emphasis',
       icon: 'emphasis',
@@ -998,12 +1013,12 @@ export const buildFeatureGroups = (word, palette, dark) => {
       subtitle: 'adds certainty & emphasis',
       color: getToneColor('emphasis', dark, palette)
     });
-  } else if (word?.role_en) {
+  } else if (!isRoleRedundant) {
     leftTiles.push({
       key: 'role',
       icon: 'link',
       title: word.role_en,
-      subtitle: isHarf ? 'shapes the clause around it' : 'points to the group that follows',
+      subtitle: 'grammatical role in this verse',
       color: getToneColor('link', dark, palette)
     });
   }
@@ -1026,7 +1041,7 @@ export const buildFeatureGroups = (word, palette, dark) => {
     },
     {
       key: 'effect-col',
-      title: 'Effect',
+      title: segments.length > 1 ? 'Parts' : isHarf ? 'Effect' : 'Meaning',
       ar: '',
       color: getToneColor('habit', dark, palette),
       tiles: rightTiles
@@ -1081,13 +1096,14 @@ const VisualDuoRow = ({ word, palette, dark, cardBg, reduce }) => {
   }, [word, dark, palette]);
 
   const rootLetters = word?.sarf?.root || [];
+  const hasRoot = rootLetters.length > 0;
   const deletedRadicals = word?.sarf?.deleted_radicals || [];
   const slotKeys = rootLetters.length === 4 ? ['f', 'a', 'l', 'l2'] : ['f', 'a', 'l'];
 
   return (
     <div
       data-testid="visual-duo-row"
-      className="grid grid-cols-1 sm:grid-cols-[1.45fr_1fr] gap-3 pt-1"
+      className={`grid grid-cols-1 ${hasRoot ? 'sm:grid-cols-[1.45fr_1fr]' : ''} gap-3 pt-1`}
     >
       {/* Left Card: In this verse */}
       <motion.div
@@ -1177,23 +1193,23 @@ const VisualDuoRow = ({ word, palette, dark, cardBg, reduce }) => {
         )}
       </motion.div>
 
-      {/* Right Card: Root letter blocks (RTL popping tiles) */}
-      <motion.div
-        data-testid="visual-root-card"
-        initial={reduce ? false : { opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={reduce ? { duration: 0.01 } : { delay: 0.28, duration: 0.35 }}
-        className={`rounded-[20px] p-3.5 border flex flex-col justify-between ${cardBg}`}
-      >
-        <h4
-          className="flex items-center gap-2 text-[11px] font-bold tracking-[0.14em] uppercase mb-2.5"
-          style={{ color: rootColor }}
+      {/* Right Card: Root letter blocks (RTL popping tiles) — omitted for rootless fixed words */}
+      {hasRoot && (
+        <motion.div
+          data-testid="visual-root-card"
+          initial={reduce ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={reduce ? { duration: 0.01 } : { delay: 0.28, duration: 0.35 }}
+          className={`rounded-[20px] p-3.5 border flex flex-col justify-between ${cardBg}`}
         >
-          <GrammarVisualIcon name="root" className="w-[18px] h-[18px] shrink-0" />
-          <span>{rootLetters.length ? 'Root' : 'Fixed Word'}</span>
-        </h4>
+          <h4
+            className="flex items-center gap-2 text-[11px] font-bold tracking-[0.14em] uppercase mb-2.5"
+            style={{ color: rootColor }}
+          >
+            <GrammarVisualIcon name="root" className="w-[18px] h-[18px] shrink-0" />
+            <span>Root</span>
+          </h4>
 
-        {rootLetters.length > 0 ? (
           <div className="my-auto">
             <div dir="rtl" className="flex items-center justify-center gap-2">
               {rootLetters.map((letter, idx) => {
@@ -1220,21 +1236,8 @@ const VisualDuoRow = ({ word, palette, dark, cardBg, reduce }) => {
               {word.sarf.root_meaning}
             </p>
           </div>
-        ) : (
-          <div className="my-auto text-center py-1">
-            <span
-              className={`inline-flex items-center justify-center w-11 h-11 rounded-2xl mb-2 ${
-                dark ? 'bg-amber-500/20 text-amber-300' : 'bg-amber-100 text-amber-800'
-              }`}
-            >
-              <GrammarVisualIcon name="anchor" className="w-5 h-5" />
-            </span>
-            <p className="text-xs font-semibold leading-relaxed opacity-85">
-              {word?.sarf_note_en || 'Particles and fixed words do not derive from a 3-letter root.'}
-            </p>
-          </div>
-        )}
-      </motion.div>
+        </motion.div>
+      )}
     </div>
   );
 };
@@ -1320,7 +1323,7 @@ const FactsPanel = ({ word, theme, palette, cardBg, dark, reduce, onOpenAyah }) 
       {/* Bottom Duo Cards: "In this verse" + "Root" */}
       <VisualDuoRow word={word} palette={palette} dark={dark} cardBg={cardBg} reduce={reduce} />
 
-      {/* Verbs: Conjugation Table trigger (details live directly inside VerbConjugationModal) */}
+      {/* Verbs: Conjugation Table trigger; Inflected nouns: inline MorphologyTab; Fixed particles: no duplicate sarf-note */}
       {hasVerbConjugation ? (
         <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
           <button
@@ -1337,7 +1340,7 @@ const FactsPanel = ({ word, theme, palette, cardBg, dark, reduce, onOpenAyah }) 
             <span>Conjugation Table</span>
           </button>
         </div>
-      ) : (
+      ) : word?.sarf || word?.idafa ? (
         <div className="pt-1" data-testid="inline-more-details-body">
           <MorphologyTab
             word={word}
@@ -1347,7 +1350,7 @@ const FactsPanel = ({ word, theme, palette, cardBg, dark, reduce, onOpenAyah }) 
             hideConjugationButton={true}
           />
         </div>
-      )}
+      ) : null}
 
       {hasVerbConjugation && (
         <VerbConjugationModal

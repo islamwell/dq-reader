@@ -425,6 +425,36 @@ describe('Surah 103 Enhanced Sarf Data & UI', () => {
       expect(handleClose).toHaveBeenCalledTimes(1);
     });
 
+    it('renders fixed particles like إِلَّا cleanly with zero duplicate Fixed Word or Particle of exception blocks', () => {
+      const illa = { ...surah103.ayahs['3'].words[0], ayahNumber: 3, surahNumber: 103, color_palette: 'surah_103' };
+
+      render(
+        <GrammarBottomSheet
+          word={illa}
+          theme="light"
+          onClose={vi.fn()}
+          onNavigateWord={vi.fn()}
+          hasPreviousWord={true}
+          hasNextWord={true}
+        />
+      );
+
+      // Single crisp Fixed word tile + single Exceptive particle tile + In this verse equation
+      expect(screen.getByText('Fixed word')).toBeInTheDocument();
+      expect(screen.getByText('Never changes form · no 3-letter root')).toBeInTheDocument();
+      expect(screen.getAllByText('Exceptive particle').length).toBeGreaterThanOrEqual(1);
+      expect(screen.getByText('Removes what follows from the ruling before it')).toBeInTheDocument();
+      expect(screen.getByTestId('visual-duo-row')).toHaveTextContent('Except those who…');
+
+      // Redundant duplicate cards & filler tiles are gone
+      expect(screen.queryByText('Particle of exception')).not.toBeInTheDocument();
+      expect(screen.queryByText('shapes the clause around it')).not.toBeInTheDocument();
+      expect(screen.queryByTestId('visual-root-card')).not.toBeInTheDocument();
+      expect(screen.queryByTestId('sarf-note')).not.toBeInTheDocument();
+      expect(screen.queryByText(/Fixed Word — Never Changes Form/i)).not.toBeInTheDocument();
+      expect(screen.queryByText(/no morphological pattern/i)).not.toBeInTheDocument();
+    });
+
     it('renders animated Before -> Dropped -> After Arabic letter transformation in Sound Tip for وَتَوَاصَوْا۟', () => {
       const tawasaw = surah103.ayahs['3'].words[5];
       render(
