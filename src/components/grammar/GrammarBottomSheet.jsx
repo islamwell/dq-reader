@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { motion, AnimatePresence, useDragControls, useReducedMotion } from 'framer-motion';
+import { motion, useDragControls, useReducedMotion } from 'framer-motion';
 import * as FiIcons from 'react-icons/fi';
 import SafeIcon from '../../common/SafeIcon';
 import GrammarVisualIcon from './GrammarVisualIcons';
@@ -1455,7 +1455,6 @@ const Sheet = ({
       data-testid="grammar-floating-wrapper"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      exit={{ opacity: 0, pointerEvents: 'none', transition: { duration: 0.14 } }}
       className="fixed inset-x-0 bottom-6 sm:bottom-10 md:bottom-12 z-[70] flex justify-center px-3 sm:px-6 pointer-events-none"
     >
       {/* Animated conic-gradient border frame */}
@@ -1470,11 +1469,6 @@ const Sheet = ({
         }}
         initial={reduce ? { opacity: 0 } : { y: 40, scale: 0.95, opacity: 0 }}
         animate={reduce ? { opacity: 1 } : { y: 0, scale: 1, opacity: 1 }}
-        exit={
-          reduce
-            ? { opacity: 0, transition: { duration: 0.01 } }
-            : { y: 32, scale: 0.96, opacity: 0, transition: { duration: 0.14, ease: 'easeOut' } }
-        }
         transition={reduce ? { duration: 0.01 } : { type: 'spring', damping: 24, stiffness: 320 }}
         style={{
           '--gf-c1': frameColors[0],
@@ -2015,27 +2009,25 @@ const GrammarBottomSheet = ({
     };
   }, [word, onClose]);
 
-  return (
-    <AnimatePresence>
-      {word && (
-        <Sheet
-          key="grammar-sheet"
-          word={word}
-          theme={theme}
-          activeTab={activeTab}
-          setActiveTab={setActiveTab}
-          navDir={navDir}
-          dialogRef={dialogRef}
-          tabRefs={tabRefs}
-          onClose={onClose}
-          onNavigateWord={handleNavigate}
-          hasPreviousWord={hasPreviousWord}
-          hasNextWord={hasNextWord}
-          onOpenAyah={onOpenAyah}
-        />
-      )}
-    </AnimatePresence>
-  );
+  // Closing must remove the hit area immediately. Presence exit bookkeeping can
+  // retain this tree after its keyed word content/shared-layout tabs remount,
+  // leaving an invisible pointer-events-auto frame over the reader.
+  return word ? (
+    <Sheet
+      word={word}
+      theme={theme}
+      activeTab={activeTab}
+      setActiveTab={setActiveTab}
+      navDir={navDir}
+      dialogRef={dialogRef}
+      tabRefs={tabRefs}
+      onClose={onClose}
+      onNavigateWord={handleNavigate}
+      hasPreviousWord={hasPreviousWord}
+      hasNextWord={hasNextWord}
+      onOpenAyah={onOpenAyah}
+    />
+  ) : null;
 };
 
 export default GrammarBottomSheet;
