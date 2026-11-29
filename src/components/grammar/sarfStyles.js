@@ -17,6 +17,9 @@ const DARK_SURFACE_THEMES = ['dark'];
 
 export const isDarkSurface = (theme) => DARK_SURFACE_THEMES.includes(theme);
 
+// Surahs that display clean flowing colored text on the main reading page (no interlinear cards or underlines)
+export const CLEAN_INLINE_GRAMMAR_SURAHS = new Set([1, 100, 103]);
+
 export const CATEGORY_LABELS = {
   fil: {
     ar: 'فعل',
@@ -388,4 +391,79 @@ export const getSpecificityReason = (word, nounData, segments = []) => {
   }
 
   return 'Particular known word (“the”)';
+};
+
+export const ISM_CASE_META = {
+  jar: {
+    key: 'jar',
+    label: 'Jar',
+    ar: 'جَرّ',
+    englishRole: 'Linked',
+    icon: 'link',
+    toneKey: 'caseGen',
+    summary: 'Genitive (Jar · جَرّ) — follows a preposition or Muḍāf'
+  },
+  nasab: {
+    key: 'nasab',
+    label: 'Nasab',
+    ar: 'نَصْب',
+    englishRole: 'Target',
+    icon: 'target',
+    toneKey: 'caseAcc',
+    summary: 'Accusative (Nasab · نَصْب) — receives the action or focus'
+  },
+  rafa: {
+    key: 'rafa',
+    label: 'Rafa',
+    ar: 'رَفْع',
+    englishRole: 'Main part',
+    icon: 'verb',
+    toneKey: 'caseNom',
+    summary: 'Nominative (Rafa · رَفْع) — subject or main statement'
+  }
+};
+
+/**
+ * Resolves whether an Arabic noun/pronoun (ism) is in Rafa (رَفْع), Nasab (نَصْب), or Jar (جَرّ).
+ */
+export const getIsmCaseMeta = (caseOrWord, irabInput = '') => {
+  const isObj = caseOrWord && typeof caseOrWord === 'object';
+  const caseStr = isObj
+    ? caseOrWord.sarf?.noun?.case_en || caseOrWord.case_en || ''
+    : String(caseOrWord ?? '');
+  const irabStr = isObj
+    ? typeof caseOrWord.irab === 'string'
+      ? caseOrWord.irab
+      : caseOrWord.irab?.en || ''
+    : String(irabInput ?? '');
+  const roleStr = isObj ? caseOrWord.role_en || '' : '';
+
+  const cLow = String(caseStr).toLowerCase();
+  const iLow = `${cLow} ${String(irabStr).toLowerCase()} ${String(roleStr).toLowerCase()}`;
+
+  if (/\bacc|\bna[sṣ]a?b\b|man[sṣ]ūb|direct object|mustathn[aā]/.test(cLow)) {
+    return ISM_CASE_META.nasab;
+  }
+  if (/\bgen\b|genitive|\bjar[r]?\b|majr[uū]r|muḍāf ilayhi|after.*oath|after.*preposition|follows.*preposition|connected to the oath/.test(cLow)) {
+    return ISM_CASE_META.jar;
+  }
+  if (/\bnom|\braf[aʿ]?\b|marf[uū]|main predicate|main statement|mubtada|khabar|deputy subject/.test(cLow)) {
+    return ISM_CASE_META.rafa;
+  }
+
+  // Fallback checks for curations using plain-English markers or uninflected ism slots
+  if (/\bacc|\bna[sṣ]a?b\b|man[sṣ]ūb|direct object|mustathn[aā]|-an\b|ends in ["']?-a\b|time expression|time word|manner|reinforces the action|subject of إِنَّ|subject after ["']?indeed/.test(iLow)) {
+    return ISM_CASE_META.nasab;
+  }
+  if (/\bgen\b|genitive|\bjar[r]?\b|majr[uū]r|-i\b|preposition|iḍāfa|muḍāf ilayhi|oath/.test(iLow)) {
+    return ISM_CASE_META.jar;
+  }
+  if (/\bnom|\braf[aʿ]?\b|marf[uū]|-un\b|main predicate|main statement|mubtada|khabar|deputy subject|subject receiving.*passive/.test(iLow)) {
+    return ISM_CASE_META.rafa;
+  }
+
+  if (isObj && caseOrWord.primary_category === 'ism') {
+    return ISM_CASE_META.rafa;
+  }
+  return cLow ? ISM_CASE_META.rafa : null;
 };

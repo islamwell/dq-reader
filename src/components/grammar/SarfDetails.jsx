@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import * as FiIcons from 'react-icons/fi';
 import SafeIcon from '../../common/SafeIcon';
 import {
+  getIsmCaseMeta,
   getSpecificityReason,
   isDarkSurface,
   parseQuranRef
@@ -358,9 +359,13 @@ export const MorphologyTab = ({ word, theme, cardBg, onOpenAyah, hideConjugation
                   label="Specificity & Ending"
                   valueEn={(() => {
                     const specReason = getSpecificityReason(word, sarf.noun, word.segments);
+                    const caseMeta = getIsmCaseMeta(word);
+                    const caseDisplay = caseMeta
+                      ? `${caseMeta.label} (${caseMeta.ar}) — ${sarf.noun.case_en}`
+                      : sarf.noun.case_en;
                     return specReason
-                      ? `${sarf.noun.definiteness_en} (${specReason}) · ${sarf.noun.case_en}`
-                      : `${sarf.noun.definiteness_en} · ${sarf.noun.case_en}`;
+                      ? `${sarf.noun.definiteness_en} (${specReason}) · ${caseDisplay}`
+                      : `${sarf.noun.definiteness_en} · ${caseDisplay}`;
                   })()}
                   theme={theme}
                   cardBg={cardBg}

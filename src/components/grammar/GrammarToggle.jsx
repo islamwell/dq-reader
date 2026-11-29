@@ -1,6 +1,7 @@
 import React from 'react';
 import * as FiIcons from 'react-icons/fi';
 import SafeIcon from '../../common/SafeIcon';
+import { CLEAN_INLINE_GRAMMAR_SURAHS } from './sarfStyles';
 import { useQuranData } from '../../contexts/QuranContext';
 
 const { FiSliders, FiLayers } = FiIcons;
@@ -20,11 +21,11 @@ const GrammarToggle = ({ className = '', surahNumber = null }) => {
   const resolvedSurah = surahNumber ? Number(surahNumber) : null;
   const surahGrammar = resolvedSurah ? grammarData?.[resolvedSurah] : null;
   const supportsInterlinearCards = Boolean(
-    surahGrammar?.enhanced && resolvedSurah !== 103 && resolvedSurah !== 100
+    surahGrammar?.enhanced && !CLEAN_INLINE_GRAMMAR_SURAHS.has(resolvedSurah)
   );
   const isSurah100Palette = surahGrammar?.color_palette === 'surah_100';
   const isSurah103Palette =
-    surahGrammar?.color_palette === 'surah_103' || resolvedSurah === 103;
+    surahGrammar?.color_palette === 'surah_103' || resolvedSurah === 103 || resolvedSurah === 1;
   const cardsActive = Boolean(supportsInterlinearCards && showInterlinear && grammarMode !== 'off');
 
   const getButtonStyles = () => {

@@ -7,6 +7,7 @@ import {
   getCategoryMeta,
   getCategoryBadgeClass,
   getCategoryTextClass,
+  getIsmCaseMeta,
   getSpecificityReason,
   isDarkSurface
 } from './sarfStyles';
@@ -263,13 +264,12 @@ export const buildTraits = (word) => {
 
   const c = pick(n, 'case_en', 'case', 'irab_case');
   if (c != null) {
-    const cText = s(c);
-    if (/raf|marf|nom|-un\b|main statement|predicate/.test(cText))
-      add('role', 'Role', 'Main part', 'The one doing it or being described', { icon: Fi('FiStar') });
-    else if (/nasb|mansub|acc|-an\b|-a\b|direct object|time expression|manner/.test(cText))
-      add('role', 'Role', 'Target', 'Receives the action or adds detail', { icon: Fi('FiCrosshair') });
-    else if (/jar|jr|gen|-i\b|preposition|iḍāfa|oath/.test(cText))
-      add('role', 'Role', 'Linked', 'Follows a word like in, of or by', { icon: Fi('FiLink') });
+    const caseMeta = getIsmCaseMeta(c, word?.irab?.en || '');
+    if (caseMeta) {
+      add('role', 'Role', caseMeta.englishRole, `${caseMeta.label} (${caseMeta.ar})`, {
+        icon: Fi(caseMeta.icon === 'link' ? 'FiLink' : caseMeta.icon === 'target' ? 'FiCrosshair' : 'FiStar')
+      });
+    }
   }
 
   if (word?.has_emphasis || word?.subclass === 'emphasis') {
@@ -400,8 +400,24 @@ export const buildDiagramChips = (word, palette, dark) => {
           color: getToneColor('harf', dark, palette)
         };
       }
+      if (seg.tag === 'NEG' || posLow.includes('negat')) {
+        return {
+          segIndex: idx,
+          id: `seg-${idx}`,
+          icon: 'particle',
+          title: 'Not',
+          value: 'negates',
+          color: getToneColor('harf', dark, palette)
+        };
+      }
       if (seg.tag === 'P' || posLow.includes('preposition')) {
-        const gloss = seg.text.startsWith('ب') ? 'to / with' : seg.text.startsWith('ف') ? 'inside' : 'link';
+        const gloss = seg.text.startsWith('ل')
+          ? 'for / to'
+          : seg.text.startsWith('ب')
+            ? 'in / with'
+            : seg.text.startsWith('ف')
+              ? 'inside'
+              : 'link';
         return {
           segIndex: idx,
           id: `seg-${idx}`,
@@ -441,6 +457,17 @@ export const buildDiagramChips = (word, palette, dark) => {
         icon: 'plur',
         title: 'Who',
         value: 'those who',
+        color: getToneColor('ism', dark, palette)
+      };
+    }
+
+    if (seg.tag === 'PRON' || s(seg.pos_name_en).includes('pronoun')) {
+      return {
+        segIndex: idx,
+        id: `seg-${idx}`,
+        icon: 'person',
+        title: 'Pronoun',
+        value: cleanShortMeaning(word.translation, 'you / who'),
         color: getToneColor('ism', dark, palette)
       };
     }
@@ -775,7 +802,7 @@ export const buildFeatureGroups = (word, palette, dark) => {
         key: 'tense',
         icon: 'command',
         title: 'Command',
-        subtitle: 'telling someone to do it',
+        subtitle: 'request or command (Amr)',
         color: getToneColor('command', dark, palette)
       });
     } else if (has(tenseRaw, 'present', 'imperfect') && !has(tenseRaw, 'past', 'perfect')) {
@@ -905,30 +932,16 @@ export const buildFeatureGroups = (word, palette, dark) => {
       color: getToneColor(isIndef ? 'indef' : 'def', dark, palette)
     });
 
-    const caseLow = s(n.case_en);
-    if (/gen|jar|iḍāfa|oath/.test(caseLow)) {
+    const caseMeta = getIsmCaseMeta(word);
+    if (caseMeta) {
       nounTiles.push({
         key: 'case',
-        icon: 'link',
-        title: 'Linked',
-        subtitle: 'follows “by”, “in”, or “to”',
-        color: getToneColor('caseGen', dark, palette)
-      });
-    } else if (/acc|nasb|object/.test(caseLow)) {
-      nounTiles.push({
-        key: 'case',
-        icon: 'target',
-        title: 'Target',
-        subtitle: 'receives the action or focus',
-        color: getToneColor('caseAcc', dark, palette)
-      });
-    } else {
-      nounTiles.push({
-        key: 'case',
-        icon: 'verb',
-        title: 'Main part',
-        subtitle: 'subject or main statement',
-        color: getToneColor('caseNom', dark, palette)
+        icon: caseMeta.icon,
+        title: caseMeta.englishRole,
+        badge: `${caseMeta.label} · ${caseMeta.ar}`,
+        badgeTestId: 'ism-case-pill',
+        subtitle: caseMeta.summary,
+        color: getToneColor(caseMeta.toneKey, dark, palette)
       });
     }
 
@@ -1037,6 +1050,21 @@ export const buildFeatureGroups = (word, palette, dark) => {
       subtitle: 'grammatical role in this verse',
       color: getToneColor('link', dark, palette)
     });
+  }
+
+  if (!isHarf) {
+    const fixedIsmCase = getIsmCaseMeta(word);
+    if (fixedIsmCase) {
+      leftTiles.push({
+        key: 'fixed-ism-case',
+        icon: fixedIsmCase.icon,
+        title: `${fixedIsmCase.englishRole} (Slot)`,
+        badge: `${fixedIsmCase.label} · ${fixedIsmCase.ar}`,
+        badgeTestId: 'ism-case-pill',
+        subtitle: fixedIsmCase.summary,
+        color: getToneColor(fixedIsmCase.toneKey, dark, palette)
+      });
+    }
   }
 
   const segColorKeys = ['habit', 'segAlt', 'segExtra'];
@@ -1414,12 +1442,27 @@ const FactsPanel = ({ word, theme, palette, cardBg, dark, reduce, onOpenAyah }) 
                     <GrammarVisualIcon name={tile.icon} className="w-5 h-5" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <b
-                      className="block text-[15px] font-extrabold tracking-tight leading-tight"
-                      style={{ color: tile.color }}
-                    >
-                      <MixedArabicText text={tile.title} />
-                    </b>
+                    <div className="flex flex-wrap items-center justify-between gap-1.5">
+                      <b
+                        className="block text-[15px] font-extrabold tracking-tight leading-tight"
+                        style={{ color: tile.color }}
+                      >
+                        <MixedArabicText text={tile.title} />
+                      </b>
+                      {tile.badge && (
+                        <span
+                          data-testid={tile.badgeTestId || undefined}
+                          className="text-[11px] font-extrabold px-2 py-0.5 rounded-full border shrink-0"
+                          style={{
+                            color: tile.color,
+                            borderColor: `${tile.color}45`,
+                            backgroundColor: `${tile.color}14`
+                          }}
+                        >
+                          <MixedArabicText text={tile.badge} />
+                        </span>
+                      )}
+                    </div>
                     <span className="block text-xs opacity-75 leading-snug mt-0.5">
                       <MixedArabicText text={tile.subtitle} />
                     </span>
@@ -1517,7 +1560,7 @@ const Sheet = ({
   const palette =
     word.color_palette === 'surah_100'
       ? 'surah_100'
-      : word.color_palette === 'surah_103' || Number(word.surahNumber) === 103
+      : word.color_palette === 'surah_103' || Number(word.surahNumber) === 103 || Number(word.surahNumber) === 1
         ? 'surah_103'
         : 'default';
   const dark = isDarkSurface(theme);

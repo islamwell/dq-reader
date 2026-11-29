@@ -1,0 +1,207 @@
+import React from 'react';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { render, screen, fireEvent } from '@testing-library/react';
+import fs from 'node:fs';
+import path from 'node:path';
+import AyahGrammarText from '../grammar/AyahGrammarText';
+import GrammarToggle from '../grammar/GrammarToggle';
+import GrammarBottomSheet from '../grammar/GrammarBottomSheet';
+import { CLEAN_INLINE_GRAMMAR_SURAHS, getIsmCaseMeta } from '../grammar/sarfStyles';
+
+const surah1 = JSON.parse(
+  fs.readFileSync(path.resolve(process.cwd(), 'public/data/grammar/surah_1.json'), 'utf8')
+);
+const surah100 = JSON.parse(
+  fs.readFileSync(path.resolve(process.cwd(), 'public/data/grammar/surah_100.json'), 'utf8')
+);
+const surah103 = JSON.parse(
+  fs.readFileSync(path.resolve(process.cwd(), 'public/data/grammar/surah_103.json'), 'utf8')
+);
+const quranVerses = JSON.parse(
+  fs.readFileSync(path.resolve(process.cwd(), 'public/data/quran-verses.json'), 'utf8')
+);
+
+const mockContextState = {
+  grammarMode: 'colored',
+  theme: 'light',
+  selectedGrammarWord: null,
+  setSelectedGrammarWord: vi.fn(),
+  grammarData: {
+    1: surah1,
+    100: surah100,
+    103: surah103,
+  },
+  showInterlinear: true,
+  setShowInterlinear: vi.fn(),
+  toggleGrammarMode: vi.fn(),
+  setGrammarMode: vi.fn(),
+};
+
+vi.mock('../../contexts/QuranContext', () => ({
+  useQuranData: () => mockContextState,
+  GRAMMAR_SURAHS: new Set([1, 32, 100, 103]),
+}));
+
+const getSurahWords = (surah) =>
+  Object.values(surah.ayahs)
+    .sort((a, b) => a.verse_number - b.verse_number)
+    .flatMap((ayah) =>
+      ayah.words.map((word) => ({
+        ...word,
+        surahNumber: surah.surah_number,
+        ayahNumber: ayah.verse_number,
+        color_palette: surah.color_palette,
+        wordsInAyah: ayah.words,
+      }))
+    );
+
+describe('Surah Al-Fatiha (Surah 1) grammar data & clean inline UX', () => {
+  beforeEach(() => {
+    mockContextState.grammarMode = 'colored';
+    mockContextState.theme = 'light';
+    mockContextState.selectedGrammarWord = null;
+    mockContextState.setSelectedGrammarWord = vi.fn();
+    mockContextState.toggleGrammarMode = vi.fn();
+    mockContextState.setGrammarMode = vi.fn();
+  });
+
+  it('matches public/data/quran-verses.json Uthmani text verbatim across all 7 ayahs (29 words)', () => {
+    expect(surah1.surah_number).toBe(1);
+    expect(surah1.enhanced).toBe(true);
+    expect(surah1.version).toBe(2);
+    expect(surah1.color_palette).toBe('surah_103');
+    expect(Object.keys(surah1.ayahs)).toHaveLength(7);
+
+    const allWords = getSurahWords(surah1);
+    expect(allWords).toHaveLength(29);
+
+    const expectedVerses = quranVerses['1'].verses;
+    expect(expectedVerses).toHaveLength(7);
+
+    expectedVerses.forEach((expected) => {
+      const ayah = surah1.ayahs[String(expected.verse_number)];
+      expect(ayah).toBeDefined();
+      expect(ayah.verse_number).toBe(expected.verse_number);
+      const joinedWords = ayah.words.map((w) => w.text_uthmani).join(' ');
+      expect(joinedWords).toBe(expected.text_uthmani);
+
+      ayah.words.forEach((word) => {
+        expect(word.segments.map((s) => s.text).join('')).toBe(word.text_uthmani);
+        expect(word.ending_note).toBeTruthy();
+        expect(word.in_verse).toBeTruthy();
+        expect(word.irab).toBeTruthy();
+      });
+    });
+  });
+
+  it('includes complete conjugation tables for all 4 verbs in Surah 1 (5:2, 5:4, 6:1, 7:3)', () => {
+    const words = getSurahWords(surah1);
+    const verbs = words.filter((w) => w.segments.some((s) => s.tag === 'V'));
+    expect(verbs.map((v) => `${v.ayahNumber}:${v.position}`)).toEqual([
+      '5:2',
+      '5:4',
+      '6:1',
+      '7:3',
+    ]);
+
+    verbs.forEach((verb) => {
+      const ct = verb.sarf?.verb?.conjugation_table;
+      expect(ct).toBeTruthy();
+      expect(Array.isArray(ct.rows)).toBe(true);
+      expect(ct.rows.length).toBeGreaterThanOrEqual(5);
+      expect(Array.isArray(ct.passive)).toBe(true);
+      expect(ct.passive.length).toBeGreaterThanOrEqual(2);
+      expect(Array.isArray(ct.imperative)).toBe(true);
+      expect(ct.imperative.length).toBeGreaterThanOrEqual(3);
+    });
+  });
+
+  it('excludes Surah 1 from inline interlinear cards and underlines', () => {
+    expect(CLEAN_INLINE_GRAMMAR_SURAHS.has(1)).toBe(true);
+
+    const { container } = render(
+      <AyahGrammarText
+        words={surah1.ayahs['1'].words}
+        surahNumber={1}
+        ayahNumber={1}
+      />
+    );
+
+    const buttons = container.querySelectorAll('[data-arabic-word="true"]');
+    expect(buttons.length).toBe(4);
+    expect(container.querySelector('.interlinear-word')).toBeNull();
+    expect(container.querySelector('.border-b')).toBeNull();
+
+    fireEvent.click(buttons[0]);
+    expect(mockContextState.setSelectedGrammarWord).toHaveBeenCalledTimes(1);
+  });
+
+  it('renders Surah 1 GrammarToggle without interlinear-toggle and shows Red/Green/Yellow dots', () => {
+    const { container } = render(<GrammarToggle surahNumber={1} />);
+    expect(screen.queryByTestId('interlinear-toggle')).not.toBeInTheDocument();
+    expect(container.querySelector('.bg-red-600')).toBeTruthy();
+    expect(container.querySelector('.bg-emerald-600')).toBeTruthy();
+    expect(container.querySelector('.bg-yellow-500')).toBeTruthy();
+  });
+});
+
+describe('Ism case (Rafa / Nasab / Jar) classification and modal badges', () => {
+  it('classifies every ism word across Surahs 1, 100, and 103 as rafa, nasab, or jar', () => {
+    const checkSurah = (surah, expectedCount) => {
+      const ismWords = getSurahWords(surah).filter((w) => w.primary_category === 'ism');
+      expect(ismWords).toHaveLength(expectedCount);
+      ismWords.forEach((word) => {
+        const meta = getIsmCaseMeta(word);
+        expect(['rafa', 'nasab', 'jar']).toContain(meta.key);
+      });
+      return ismWords;
+    };
+
+    const s1 = checkSurah(surah1, 22);
+    const s100 = checkSurah(surah100, 24);
+    const s103 = checkSurah(surah103, 7);
+
+    const findWord = (list, ayah, index) =>
+      list.find((w) => w.ayahNumber === ayah && w.position === index);
+
+    expect(getIsmCaseMeta(findWord(s1, 1, 1)).key).toBe('jar');
+    expect(getIsmCaseMeta(findWord(s1, 1, 2)).key).toBe('jar');
+    expect(getIsmCaseMeta(findWord(s1, 2, 1)).key).toBe('rafa');
+    expect(getIsmCaseMeta(findWord(s1, 5, 1)).key).toBe('nasab');
+    expect(getIsmCaseMeta(findWord(s1, 6, 2)).key).toBe('nasab');
+    expect(getIsmCaseMeta(findWord(s1, 7, 2)).key).toBe('jar');
+
+    expect(getIsmCaseMeta(findWord(s100, 6, 2)).key).toBe('nasab');
+    expect(getIsmCaseMeta(findWord(s100, 9, 7)).key).toBe('jar');
+    expect(getIsmCaseMeta(findWord(s100, 11, 2)).key).toBe('nasab');
+
+    expect(getIsmCaseMeta(findWord(s103, 2, 4)).key).toBe('jar');
+    expect(getIsmCaseMeta(findWord(s103, 3, 2)).key).toBe('nasab');
+    expect(getIsmCaseMeta(findWord(s103, 3, 5)).key).toBe('nasab');
+  });
+
+  it.each([
+    { surah: surah1, ayah: 2, index: 1, label: 'Rafa', ar: 'رَفْع', desc: '1:2 ٱلْحَمْدُ' },
+    { surah: surah1, ayah: 5, index: 1, label: 'Nasab', ar: 'نَصْب', desc: '1:5 إِيَّاكَ' },
+    { surah: surah1, ayah: 6, index: 2, label: 'Nasab', ar: 'نَصْب', desc: '1:6 ٱلصِّرَٰطَ' },
+    { surah: surah1, ayah: 1, index: 1, label: 'Jar', ar: 'جَرّ', desc: '1:1 بِسْمِ' },
+    { surah: surah1, ayah: 1, index: 2, label: 'Jar', ar: 'جَرّ', desc: '1:1 ٱللَّهِ' },
+    { surah: surah1, ayah: 7, index: 2, label: 'Jar', ar: 'جَرّ', desc: '1:7 ٱلَّذِينَ' },
+    { surah: surah100, ayah: 6, index: 2, label: 'Nasab', ar: 'نَصْب', desc: '100:6 ٱلْإِنسَـٰنَ' },
+    { surah: surah100, ayah: 9, index: 7, label: 'Jar', ar: 'جَرّ', desc: '100:9 ٱلْقُبُورِ' },
+    { surah: surah103, ayah: 3, index: 2, label: 'Nasab', ar: 'نَصْب', desc: '103:3 ٱلَّذِينَ' },
+    { surah: surah103, ayah: 3, index: 5, label: 'Nasab', ar: 'نَصْب', desc: '103:3 ٱلصَّـٰلِحَـٰتِ' },
+    { surah: surah103, ayah: 2, index: 4, label: 'Jar', ar: 'جَرّ', desc: '103:2 خُسْرٍ' },
+  ])('displays $label badge inside GrammarBottomSheet for $desc', ({ surah, ayah, index, label, ar }) => {
+    const word = getSurahWords(surah).find(
+      (w) => w.ayahNumber === ayah && w.position === index
+    );
+    expect(word).toBeTruthy();
+
+    render(<GrammarBottomSheet word={word} onClose={vi.fn()} />);
+
+    const badge = screen.getByTestId('ism-case-pill');
+    expect(badge).toHaveTextContent(label);
+    expect(badge).toHaveTextContent(ar);
+  });
+});

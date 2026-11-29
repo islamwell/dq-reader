@@ -7,6 +7,7 @@ import { useQuranData } from '../contexts/QuranContext';
 import SearchBar from './SearchBar';
 import FloatingVideoViewport from './FloatingVideoViewport';
 import GrammarBottomSheet from './grammar/GrammarBottomSheet';
+import { CLEAN_INLINE_GRAMMAR_SURAHS } from './grammar/sarfStyles';
 import useGrammarKeyboardShortcuts from '../hooks/useGrammarKeyboardShortcuts';
 
 const { FiSettings, FiCornerDownRight } = FiIcons;
@@ -105,8 +106,7 @@ const Layout = () => {
   const activeSurahNumber = activeSurahMatch ? Number(activeSurahMatch[1]) : null;
   const interlinearAvailable = Boolean(
     activeSurahNumber &&
-      activeSurahNumber !== 103 &&
-      activeSurahNumber !== 100 &&
+      !CLEAN_INLINE_GRAMMAR_SURAHS.has(activeSurahNumber) &&
       grammarData?.[activeSurahNumber]?.enhanced
   );
 
@@ -259,7 +259,7 @@ const Layout = () => {
             <Link to="/credits" className="opacity-80 hover:opacity-100 hover:underline transition-opacity">Credits</Link>
           </div>
           <div className="text-xs opacity-75 font-mono">
-            v1.1.37 (updated 2026-11-29 20:20)
+            v1.1.38 (updated 2026-11-29 20:38)
           </div>
         </div>
       </footer>

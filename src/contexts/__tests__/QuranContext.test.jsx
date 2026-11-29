@@ -777,14 +777,14 @@ describe('QuranContext - CRUD Operations', () => {
           expect(result.current.loading).toBe(false);
         });
 
-        // Non-grammar surahs (e.g. Al-Fatihah) should return null without issuing any fetch
+        // Non-grammar surahs (e.g. Al-Baqarah) should return null without issuing any fetch
         let nonGrammarResult;
         await act(async () => {
-          nonGrammarResult = await result.current.fetchSurahGrammar(1);
+          nonGrammarResult = await result.current.fetchSurahGrammar(2);
         });
         expect(nonGrammarResult).toBeNull();
         expect(
-          fetchMock.mock.calls.some(([url]) => String(url).includes('/data/grammar/surah_1.json'))
+          fetchMock.mock.calls.some(([url]) => String(url).includes('/data/grammar/surah_2.json'))
         ).toBe(false);
 
         // Concurrent requests for a grammar surah (Surah 103) should share one network fetch

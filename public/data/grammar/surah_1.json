@@ -1,0 +1,2938 @@
+{
+  "surah_number": 1,
+  "surah_name": "Al-Fātiḥah",
+  "surah_name_ar": "الفاتحة",
+  "total_verses": 7,
+  "version": 2,
+  "enhanced": true,
+  "color_palette": "surah_103",
+  "sources": [
+    "Quranic Arabic Corpus (corpus.quran.com) — morphology v0.4",
+    "Classic Sunni Iʿrāb & Ṣarf (Al-Fātiḥah)"
+  ],
+  "ayahs": {
+    "1": {
+      "verse_key": "1:1",
+      "verse_number": 1,
+      "structure_en": "Prepositional phrase (bi-smi) linked as Muḍāf to Allah + two adjectives of mercy (al-Raḥmān, al-Raḥīm) in Jar, anchored to an implied beginning: \"I begin in the name of Allah.\"",
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "بِسْمِ",
+          "translation": "In the name of",
+          "primary_category": "ism",
+          "role_en": "Preposition + Muḍāf (in the name of…)",
+          "segments": [
+            {
+              "text": "بِ",
+              "category": "harf",
+              "tag": "P",
+              "role": "prefix",
+              "pos_name_ar": "حرف جر",
+              "pos_name_en": "Preposition (In / With)",
+              "desc_en": "Preposition pulling the noun after it into Jar (kasra)"
+            },
+            {
+              "text": "سْمِ",
+              "category": "ism",
+              "tag": "N",
+              "role": "stem",
+              "pos_name_ar": "اسم مجرور",
+              "pos_name_en": "Noun (Jar — Muḍāf)",
+              "desc_en": "Name; paired with ٱللَّهِ in a possessive link"
+            }
+          ],
+          "idafa": {
+            "type": "mudaf",
+            "pair_id": "1:1-1-2",
+            "label_en": "Muḍāf (of…)",
+            "mudaf_ar": "بِسْمِ",
+            "mudaf_en": "In the name of",
+            "mudaf_ilayhi_ar": "ٱللَّهِ",
+            "mudaf_ilayhi_en": "Allah",
+            "explanation_en": "بِسْمِ drops the final tanwīn because it connects directly to ٱللَّهِ (name of Allah)."
+          },
+          "sarf": {
+            "root": [
+              "س",
+              "م",
+              "و"
+            ],
+            "deleted_radicals": [
+              "l"
+            ],
+            "root_meaning": "to be high, lofty; a name or mark that raises and identifies",
+            "word_type_en": "Noun from a defective root (dropped final wāw)",
+            "wazn": "اِفْع / فِعْل",
+            "transformation": {
+              "type_en": "Dropped hamzat al-waṣl in بِسْمِ",
+              "en": "Starting with بِـ drops the connecting اِ from بِاِسْمِ in writing and speech to yield بِسْمِ. Its 3rd root letter و was also replaced long ago in the base noun اِسْم.",
+              "steps": [
+                {
+                  "label": "Before",
+                  "parts": [
+                    {
+                      "t": "بِ",
+                      "s": "normal"
+                    },
+                    {
+                      "t": "اِ",
+                      "s": "dropped"
+                    },
+                    {
+                      "t": "سْمِ",
+                      "s": "normal"
+                    }
+                  ]
+                },
+                {
+                  "label": "After",
+                  "parts": [
+                    {
+                      "t": "بِ",
+                      "s": "normal"
+                    },
+                    {
+                      "t": "سْمِ",
+                      "s": "result"
+                    }
+                  ]
+                }
+              ]
+            },
+            "noun": {
+              "number_en": "Singular",
+              "gender_en": "Masculine",
+              "definiteness_en": "Definite (Muḍāf)",
+              "case_en": "Genitive (Jar)"
+            }
+          },
+          "ending_note": {
+            "badge": "Kasra · Jar (جَرّ)",
+            "title": "Why Kasra? — Preposition بِـ + Muḍāf",
+            "trigger_ar": "بِـ",
+            "trigger_en": "preposition 'in'",
+            "target_ar": "بِسْمِ",
+            "target_en": "single kasra on مِ",
+            "reason": "Takes kasra (Jar) because of the attached preposition بِـ ('in') right before it (jārr wa-majrūr). Only a single kasra appears (not ـٍ) because سْمِ is Muḍāf attached to ٱللَّهِ."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "بِسْمِ",
+              "en": "In the name of",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "ٱللَّهِ",
+              "en": "Allah",
+              "tone": "ism"
+            },
+            "result": "In the name of Allah",
+            "note": "begins every righteous act seeking Allah's help"
+          },
+          "irab": {
+            "en": "bi-: preposition. ismi: genitive noun (Jar) governed by بِـ, marked by visible kasra on مِ, and acting as Muḍāf to ٱللَّهِ."
+          },
+          "insight": {
+            "title_en": "Starting in His name",
+            "en": "You begin not in your own strength, but under the authority, care, and blessing of ٱللَّهِ."
+          }
+        },
+        {
+          "position": 2,
+          "text_uthmani": "ٱللَّهِ",
+          "translation": "of Allah",
+          "primary_category": "ism",
+          "role_en": "Proper Name (Muḍāf Ilayhi)",
+          "segments": [
+            {
+              "text": "ٱللَّهِ",
+              "category": "ism",
+              "tag": "PN",
+              "role": "stem",
+              "pos_name_ar": "لفظ الجلالة",
+              "pos_name_en": "Proper Name (Allah)",
+              "desc_en": "The unique divine proper name; 2nd word in بِسْمِ ٱللَّهِ (Jar)"
+            }
+          ],
+          "idafa": {
+            "type": "mudaf_ilayhi",
+            "pair_id": "1:1-1-2",
+            "label_en": "Muḍāf Ilayhi",
+            "mudaf_ar": "بِسْمِ",
+            "mudaf_en": "In the name of",
+            "mudaf_ilayhi_ar": "ٱللَّهِ",
+            "mudaf_ilayhi_en": "Allah",
+            "explanation_en": "Every Muḍāf Ilayhi (2nd word in an 'of' pair) takes Jar (kasra)."
+          },
+          "sarf": {
+            "root": [
+              "أ",
+              "ل",
+              "ه"
+            ],
+            "root_meaning": "to worship, adore, turn to in awe and refuge (al-Ilāh)",
+            "word_type_en": "Unique Proper Name (Ism ʿAlam)",
+            "wazn": "فِعَال (مُعرَّف)",
+            "noun": {
+              "number_en": "Singular",
+              "gender_en": "Masculine",
+              "definiteness_en": "Definite (Proper Name)",
+              "definiteness_reason_en": "Unique divine proper name — intrinsically specific",
+              "case_en": "Genitive (Jar — Muḍāf Ilayhi)"
+            }
+          },
+          "ending_note": {
+            "badge": "Kasra · Jar (جَرّ)",
+            "title": "Why Kasra? — Muḍāf Ilayhi (After بِسْمِ)",
+            "trigger_ar": "بِسْمِ",
+            "trigger_en": "Muḍāf ('name of…')",
+            "target_ar": "ٱللَّهِ",
+            "target_en": "kasra on هِ",
+            "reason": "Takes kasra (Jar) on the final هِ because it is Muḍāf Ilayhi completing the possessive pair بِسْمِ ٱللَّهِ ('in the name of Allah')."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "بِسْمِ",
+              "en": "In the name of",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "ٱللَّهِ",
+              "en": "Allah",
+              "tone": "ism"
+            },
+            "result": "Whose name we begin with",
+            "note": "possessive link putting Allah first"
+          },
+          "irab": {
+            "en": "Proper Name (Lafẓ al-Jalāla), genitive (Jar) as Muḍāf Ilayhi after بِسْمِ, marked by visible kasra on هِ."
+          },
+          "insight": {
+            "title_en": "The name belonging to none else",
+            "en": "ٱللَّهِ gathers every attribute of perfection — and the very first attributes named right after it are two forms of His boundless mercy."
+          }
+        },
+        {
+          "position": 3,
+          "text_uthmani": "ٱلرَّحْمَـٰنِ",
+          "translation": "the Entirely Merciful",
+          "primary_category": "ism",
+          "role_en": "First adjective describing ٱللَّهِ (Naʿt)",
+          "segments": [
+            {
+              "text": "ٱل",
+              "category": "harf",
+              "tag": "DET",
+              "role": "prefix",
+              "pos_name_ar": "أل التعريف",
+              "pos_name_en": "Definite article",
+              "desc_en": "Sun-letter Alif-Lām: the ل blends silently into رّ"
+            },
+            {
+              "text": "رَّحْمَـٰنِ",
+              "category": "ism",
+              "tag": "ADJ",
+              "role": "stem",
+              "pos_name_ar": "صيغة مبالغة",
+              "pos_name_en": "Intensive adjective (faʿlān)",
+              "desc_en": "Overflowing, vast all-encompassing mercy right now"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "ر",
+              "ح",
+              "م"
+            ],
+            "root_meaning": "mercy, tender compassion, nurturing warmth (like a womb)",
+            "word_type_en": "Intensive attribute on فَعْلَان (exclusive to Allah)",
+            "wazn": "فَعْلَان",
+            "noun": {
+              "number_en": "Singular",
+              "gender_en": "Masculine",
+              "definiteness_en": "Definite (al-)",
+              "case_en": "Genitive (Jar — follows ٱللَّهِ)"
+            }
+          },
+          "ending_note": {
+            "badge": "Kasra · Jar (جَرّ)",
+            "title": "Why Kasra? — Adjective Matching ٱللَّهِ (Jar)",
+            "trigger_ar": "ٱللَّهِ",
+            "trigger_en": "noun in Jar",
+            "target_ar": "ٱلرَّحْمَـٰنِ",
+            "target_en": "kasra on نِ",
+            "reason": "An Arabic adjective (naʿt) copies the case of the noun it describes. Because ٱللَّهِ is in Jar (kasra), ٱلرَّحْمَـٰنِ also takes kasra on نِ."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "ٱللَّهِ",
+              "en": "Allah",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "ٱلرَّحْمَـٰنِ",
+              "en": "Entirely Merciful",
+              "tone": "ism"
+            },
+            "result": "Vast, overflowing mercy",
+            "note": "the فَعْلَان pattern signals fullness and immediacy"
+          },
+          "irab": {
+            "en": "First adjective (naʿt) of ٱللَّهِ, matching it in genitive case (Jar), marked by visible kasra on نِ."
+          },
+          "insight": {
+            "title_en": "Mercy like an ocean",
+            "en": "The فَعْلَان pattern (compare 'full', 'overflowing') expresses mercy pouring over all creation in the present moment — a title Arabs never gave to anyone other than Allah."
+          }
+        },
+        {
+          "position": 4,
+          "text_uthmani": "ٱلرَّحِيمِ",
+          "translation": "the Especially Merciful",
+          "primary_category": "ism",
+          "role_en": "Second adjective describing ٱللَّهِ (Naʿt)",
+          "segments": [
+            {
+              "text": "ٱل",
+              "category": "harf",
+              "tag": "DET",
+              "role": "prefix",
+              "pos_name_ar": "أل التعريف",
+              "pos_name_en": "Definite article",
+              "desc_en": "Sun-letter Alif-Lām blending into رّ"
+            },
+            {
+              "text": "رَّحِيمِ",
+              "category": "ism",
+              "tag": "ADJ",
+              "role": "stem",
+              "pos_name_ar": "صفة مشبهة",
+              "pos_name_en": "Constant attribute (faʿīl)",
+              "desc_en": "Continuous, enduring, ever-returning mercy"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "ر",
+              "ح",
+              "م"
+            ],
+            "root_meaning": "mercy, compassion, loving care",
+            "word_type_en": "Permanent attribute on فَعِيل (ever-constant)",
+            "wazn": "فَعِيل",
+            "noun": {
+              "number_en": "Singular",
+              "gender_en": "Masculine",
+              "definiteness_en": "Definite (al-)",
+              "case_en": "Genitive (Jar — follows ٱللَّهِ)"
+            }
+          },
+          "ending_note": {
+            "badge": "Kasra · Jar (جَرّ)",
+            "title": "Why Kasra? — Second Adjective Matching ٱللَّهِ",
+            "trigger_ar": "ٱللَّهِ",
+            "trigger_en": "noun in Jar",
+            "target_ar": "ٱلرَّحِيمِ",
+            "target_en": "kasra on مِ",
+            "reason": "Follows ٱللَّهِ as a second adjective (naʿt), copying both its definiteness (ٱل) and its genitive case (Jar) with a kasra on مِ."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "ٱلرَّحْمَـٰنِ",
+              "en": "vast mercy",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "ٱلرَّحِيمِ",
+              "en": "constant mercy",
+              "tone": "ism"
+            },
+            "result": "Both immense & perpetual mercy",
+            "note": "pairs vastness (فَعْلَان) with permanence (فَعِيل)"
+          },
+          "irab": {
+            "en": "Second adjective (naʿt) of ٱللَّهِ, genitive (Jar), marked by visible kasra on مِ."
+          },
+          "insight": {
+            "title_en": "Vastness paired with permanence",
+            "en": "ٱلرَّحْمَـٰنِ is mercy that is immense and immediate; ٱلرَّحِيمِ on فَعِيل is mercy that stays permanent and faithful toward believers in this world and the Next."
+          }
+        }
+      ]
+    },
+    "2": {
+      "verse_key": "1:2",
+      "verse_number": 2,
+      "structure_en": "Nominal sentence: Subject (al-ḥamdu, Rafa) + Prepositional predicate (lillāhi, Jar) + Substitute & Muḍāf pair (rabbil-ʿālamīn, Jar).",
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "ٱلْحَمْدُ",
+          "translation": "All praise",
+          "primary_category": "ism",
+          "role_en": "Main Subject starting the sentence (Mubtadaʾ)",
+          "segments": [
+            {
+              "text": "ٱلْ",
+              "category": "harf",
+              "tag": "DET",
+              "role": "prefix",
+              "pos_name_ar": "أل الاستغراقية",
+              "pos_name_en": "All-encompassing Alif-Lām",
+              "desc_en": "Moon-letter lām meaning ALL praise and gratitude combined"
+            },
+            {
+              "text": "حَمْدُ",
+              "category": "ism",
+              "tag": "N",
+              "role": "stem",
+              "pos_name_ar": "مبتدأ مرفوع",
+              "pos_name_en": "Verbal noun (Rafa — Mubtadaʾ)",
+              "desc_en": "Loving praise paired with reverence and gratitude"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "ح",
+              "م",
+              "د"
+            ],
+            "root_meaning": "to praise with love, gratitude, and admiration for genuine goodness",
+            "word_type_en": "Verbal Noun (Maṣdar, Form I)",
+            "wazn": "فَعْل",
+            "noun": {
+              "number_en": "Singular",
+              "gender_en": "Masculine",
+              "definiteness_en": "Definite (al- — all praise)",
+              "definiteness_reason_en": "Alif-Lām (ٱلْ) covers every kind of praise (all-inclusive)",
+              "case_en": "Nominative (Rafa — Mubtadaʾ)"
+            }
+          },
+          "ending_note": {
+            "badge": "Ḍamma · Rafa (رَفْع)",
+            "title": "Why Ḍamma? — Main Subject (Mubtadaʾ · Rafa)",
+            "trigger_ar": "ٱلْحَمْدُ",
+            "trigger_en": "starts nominal sentence",
+            "target_ar": "دُ",
+            "target_en": "ḍamma marks Rafa",
+            "reason": "Takes ḍamma on دُ because it opens a nominal sentence as the main subject (mubtadaʾ). Every mubtadaʾ defaults to nominative (Rafa · رَفْع)."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "ٱلْحَمْدُ",
+              "en": "All praise (Rafa)",
+              "tone": "ism"
+            },
+            "op": "→",
+            "b": {
+              "ar": "لِلَّهِ",
+              "en": "belongs to Allah",
+              "tone": "ism"
+            },
+            "result": "All praise and thanks belong exclusively to Allah",
+            "note": "timeless nominal statement (not bound to one tense)"
+          },
+          "irab": {
+            "en": "Main subject (mubtadaʾ), nominative (Rafa · رَفْع), marked by visible ḍamma on دُ."
+          },
+          "insight": {
+            "title_en": "Timeless praise",
+            "en": "Choosing a noun (ٱلْحَمْدُ) rather than a verb ('I praise') makes the statement timeless and universal: whether anyone speaks it or not, all praise inherently belongs to Allah."
+          }
+        },
+        {
+          "position": 2,
+          "text_uthmani": "لِلَّهِ",
+          "translation": "to Allah",
+          "primary_category": "ism",
+          "role_en": "Preposition لِـ + Divine Name (Predicate)",
+          "segments": [
+            {
+              "text": "لِ",
+              "category": "harf",
+              "tag": "P",
+              "role": "prefix",
+              "pos_name_ar": "لام الملك والاستحقاق",
+              "pos_name_en": "Preposition (belongs to)",
+              "desc_en": "Pulls the noun after it into Jar (kasra)"
+            },
+            {
+              "text": "لَّهِ",
+              "category": "ism",
+              "tag": "PN",
+              "role": "stem",
+              "pos_name_ar": "اسم مجرور",
+              "pos_name_en": "Proper Name (Jar — belongs to Allah)",
+              "desc_en": "Original ٱللَّهِ after hamzat al-waṣl and initial lām drop visually"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "أ",
+              "ل",
+              "ه"
+            ],
+            "root_meaning": "the One worthy of all worship and devotion",
+            "word_type_en": "Unique Proper Name with prefix لِـ",
+            "wazn": "فِعَال (مُعرَّف)",
+            "transformation": {
+              "type_en": "Alif drops when لِـ joins ٱللَّهِ",
+              "en": "When the preposition لِـ joins ٱللَّهِ, the silent ا (alif) is dropped completely so two lāms do not collide: لِ + ٱللَّهِ → لِلَّهِ.",
+              "steps": [
+                {
+                  "label": "Before",
+                  "parts": [
+                    {
+                      "t": "لِ",
+                      "s": "normal"
+                    },
+                    {
+                      "t": "ٱ",
+                      "s": "dropped"
+                    },
+                    {
+                      "t": "للَّهِ",
+                      "s": "normal"
+                    }
+                  ]
+                },
+                {
+                  "label": "After",
+                  "parts": [
+                    {
+                      "t": "لِ",
+                      "s": "normal"
+                    },
+                    {
+                      "t": "لَّهِ",
+                      "s": "result"
+                    }
+                  ]
+                }
+              ]
+            },
+            "noun": {
+              "number_en": "Singular",
+              "gender_en": "Masculine",
+              "definiteness_en": "Definite (Proper Name)",
+              "definiteness_reason_en": "Unique divine proper name — intrinsically specific",
+              "case_en": "Genitive (Jar — after لِـ)"
+            }
+          },
+          "ending_note": {
+            "badge": "Kasra · Jar (جَرّ)",
+            "title": "Why Kasra? — Preposition لِـ (Jārr wa-Majrūr)",
+            "trigger_ar": "لِـ",
+            "trigger_en": "preposition 'belongs to'",
+            "target_ar": "لِلَّهِ",
+            "target_en": "kasra on هِ",
+            "reason": "Takes kasra on هِ (Jar · جَرّ) because it comes directly after the attached preposition لِـ ('to / belongs to'). Together, لِلَّهِ forms the predicate completing ٱلْحَمْدُ."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "لِ",
+              "en": "belongs solely to",
+              "tone": "harf"
+            },
+            "op": "+",
+            "b": {
+              "ar": "لَّهِ",
+              "en": "Allah",
+              "tone": "ism"
+            },
+            "result": "Exclusively belongs to Allah",
+            "note": "completes ٱلْحَمْدُ as predicate"
+          },
+          "irab": {
+            "en": "li-: preposition of possession/deserving. llāhi: Proper Name in Jar governed by لِـ, marked by kasra; the phrase is the predicate (khabar) of ٱلْحَمْدُ."
+          },
+          "insight": {
+            "title_en": "Ownership of praise",
+            "en": "The preposition لِـ does not just say Allah receives praise — it says He owns it by right (istiḥqāq)."
+          }
+        },
+        {
+          "position": 3,
+          "text_uthmani": "رَبِّ",
+          "translation": "Lord of",
+          "primary_category": "ism",
+          "role_en": "Adjective/Substitute for ٱللَّهِ + Muḍāf",
+          "segments": [
+            {
+              "text": "رَبِّ",
+              "category": "ism",
+              "tag": "N",
+              "role": "stem",
+              "pos_name_ar": "نعت / مضاف مجرور",
+              "pos_name_en": "Noun (Jar — Muḍāf)",
+              "desc_en": "Owner, Nurturer, and Sustainer of… (paired with ٱلْعَـٰلَمِينَ)"
+            }
+          ],
+          "idafa": {
+            "type": "mudaf",
+            "pair_id": "1:2-3-4",
+            "label_en": "Muḍāf (of…)",
+            "mudaf_ar": "رَبِّ",
+            "mudaf_en": "Lord & Nurturer of",
+            "mudaf_ilayhi_ar": "ٱلْعَـٰلَمِينَ",
+            "mudaf_ilayhi_en": "the worlds",
+            "explanation_en": "رَبِّ loses tanwīn because it connects directly to ٱلْعَـٰلَمِينَ as a possessive pair."
+          },
+          "sarf": {
+            "root": [
+              "ر",
+              "ب",
+              "ب"
+            ],
+            "root_meaning": "to nurture, raise stage by stage, govern, and own with care",
+            "word_type_en": "Geminate Noun (double ب merged with shadda)",
+            "wazn": "فَعْل",
+            "transformation": {
+              "type_en": "Merged identical letters",
+              "en": "Two identical ب letters merge under one shadda (بِّ), carrying both the 2nd and 3rd root letters in one stressed sound.",
+              "steps": [
+                {
+                  "label": "Before",
+                  "parts": [
+                    {
+                      "t": "رَ",
+                      "s": "normal"
+                    },
+                    {
+                      "t": "بْ",
+                      "s": "dropped"
+                    },
+                    {
+                      "t": "بِ",
+                      "s": "changed"
+                    }
+                  ]
+                },
+                {
+                  "label": "After",
+                  "parts": [
+                    {
+                      "t": "رَ",
+                      "s": "normal"
+                    },
+                    {
+                      "t": "بِّ",
+                      "s": "result"
+                    }
+                  ]
+                }
+              ]
+            },
+            "noun": {
+              "number_en": "Singular",
+              "gender_en": "Masculine",
+              "definiteness_en": "Definite (Muḍāf to ٱلْعَـٰلَمِينَ)",
+              "case_en": "Genitive (Jar — follows لِلَّهِ)"
+            }
+          },
+          "ending_note": {
+            "badge": "Kasra · Jar (جَرّ)",
+            "title": "Why Kasra? — Follows لِلَّهِ in Jar & Acts as Muḍāf",
+            "trigger_ar": "لِلَّهِ",
+            "trigger_en": "noun in Jar",
+            "target_ar": "رَبِّ",
+            "target_en": "single kasra on بِّ",
+            "reason": "Describes ٱللَّهِ inside لِلَّهِ, so it copies its genitive case (Jar · جَرّ). It shows a single kasra (not ـٍ) because it is Muḍāf linked to ٱلْعَـٰلَمِينَ."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "رَبِّ",
+              "en": "Lord & Sustainer of",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "ٱلْعَـٰلَمِينَ",
+              "en": "all the worlds",
+              "tone": "ism"
+            },
+            "result": "Sustainer & Owner of all creation",
+            "note": "explains why all praise belongs to Him"
+          },
+          "irab": {
+            "en": "Adjective (naʿt) or substitute (badal) following لِلَّهِ in Jar, marked by single kasra, and acting as Muḍāf to ٱلْعَـٰلَمِينَ."
+          },
+          "insight": {
+            "title_en": "Nurturer, not merely master",
+            "en": "رَبِّ combines absolute authority with tender upbringing (tarbiyah) — developing every realm of creation moment by moment."
+          }
+        },
+        {
+          "position": 4,
+          "text_uthmani": "ٱلْعَـٰلَمِينَ",
+          "translation": "the worlds",
+          "primary_category": "ism",
+          "role_en": "Muḍāf Ilayhi (second noun in 'of' pair)",
+          "segments": [
+            {
+              "text": "ٱلْ",
+              "category": "harf",
+              "tag": "DET",
+              "role": "prefix",
+              "pos_name_ar": "أل التعريف",
+              "pos_name_en": "Definite article",
+              "desc_en": "Moon-letter lām making the plural definite"
+            },
+            {
+              "text": "عَـٰلَمِينَ",
+              "category": "ism",
+              "tag": "N",
+              "role": "stem",
+              "pos_name_ar": "ملحق بجمع المذكر السالم",
+              "pos_name_en": "Masculine plural noun (Jar — ـِينَ)",
+              "desc_en": "All realms and worlds of creation; Muḍāf Ilayhi"
+            }
+          ],
+          "idafa": {
+            "type": "mudaf_ilayhi",
+            "pair_id": "1:2-3-4",
+            "label_en": "Muḍāf Ilayhi",
+            "mudaf_ar": "رَبِّ",
+            "mudaf_en": "Lord of",
+            "mudaf_ilayhi_ar": "ٱلْعَـٰلَمِينَ",
+            "mudaf_ilayhi_en": "all the worlds",
+            "explanation_en": "Second noun of رَبِّ ٱلْعَـٰلَمِينَ — every Muḍāf Ilayhi is always in Jar."
+          },
+          "sarf": {
+            "root": [
+              "ع",
+              "ل",
+              "م"
+            ],
+            "root_meaning": "to know; a mark or realm of creation by which the Creator is known",
+            "word_type_en": "Masculine plural (ـِينَ for Jar/Nasab)",
+            "wazn": "فَاعَلِينَ",
+            "noun": {
+              "singular_ar": "عَالَم",
+              "singular_en": "a world / realm of creation",
+              "number_en": "Plural (sound masculine ending ـِينَ)",
+              "gender_en": "Masculine",
+              "definiteness_en": "Definite (al-)",
+              "case_en": "Genitive (Jar — marked by ـِينَ)"
+            }
+          },
+          "ending_note": {
+            "badge": "ـِينَ Marks Jar (جَرّ)",
+            "title": "Why ـِينَ Instead of Kasra? — Masculine Plural in Jar",
+            "trigger_ar": "رَبِّ",
+            "trigger_en": "Muḍāf ('Lord of…')",
+            "target_ar": "ٱلْعَـٰلَمِينَ",
+            "target_en": "ـِينَ marks Jar",
+            "reason": "As Muḍāf Ilayhi after رَبِّ, it must be in Jar (جَرّ). Sound masculine plurals end in ـُونَ in Rafa, and switch to ـِينَ to signal Jar (while the final نَ always stays on fatḥa)."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "رَبِّ",
+              "en": "Lord of",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "ٱلْعَـٰلَمِينَ",
+              "en": "all worlds (Jar ـِينَ)",
+              "tone": "ism"
+            },
+            "result": "Lord of humans, jinn, angels & every realm",
+            "note": "uses intelligent masculine plural"
+          },
+          "irab": {
+            "en": "Muḍāf Ilayhi after رَبِّ, genitive (Jar · جَرّ) marked by the yāʾ (ـِينَ) instead of kasra."
+          },
+          "insight": {
+            "title_en": "From the same root as Knowledge",
+            "en": "ٱلْعَـٰلَمِينَ shares its root (ع ل م — 'sign / knowledge') with 'ilm': every created world is a sign pointing back to the One who made it."
+          }
+        }
+      ]
+    },
+    "3": {
+      "verse_key": "1:3",
+      "verse_number": 3,
+      "structure_en": "Two continuing adjectives of ٱللَّهِ (from Ayah 2): al-Raḥmāni al-Raḥīm, both in Jar.",
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "ٱلرَّحْمَـٰنِ",
+          "translation": "The Entirely Merciful",
+          "primary_category": "ism",
+          "role_en": "Continuing adjective of ٱللَّهِ in Ayah 2 (Naʿt)",
+          "segments": [
+            {
+              "text": "ٱل",
+              "category": "harf",
+              "tag": "DET",
+              "role": "prefix",
+              "pos_name_ar": "أل التعريف",
+              "pos_name_en": "Definite article",
+              "desc_en": "Sun-letter Alif-Lām"
+            },
+            {
+              "text": "رَّحْمَـٰنِ",
+              "category": "ism",
+              "tag": "ADJ",
+              "role": "stem",
+              "pos_name_ar": "صيغة مبالغة مجرورة",
+              "pos_name_en": "Intensive adjective (Jar)",
+              "desc_en": "Overflowing, vast all-encompassing mercy"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "ر",
+              "ح",
+              "م"
+            ],
+            "root_meaning": "mercy, compassion, tender care",
+            "word_type_en": "Intensive attribute (فَعْلَان)",
+            "wazn": "فَعْلَان",
+            "noun": {
+              "number_en": "Singular",
+              "gender_en": "Masculine",
+              "definiteness_en": "Definite (al-)",
+              "case_en": "Genitive (Jar — follows لِلَّهِ)"
+            }
+          },
+          "ending_note": {
+            "badge": "Kasra · Jar (جَرّ)",
+            "title": "Why Kasra? — Adjective Following لِلَّهِ (Jar)",
+            "trigger_ar": "لِلَّهِ",
+            "trigger_en": "noun in Jar (Ayah 2)",
+            "target_ar": "ٱلرَّحْمَـٰنِ",
+            "target_en": "kasra on نِ",
+            "reason": "Continues describing Allah (لِلَّهِ) from Ayah 2, so as an adjective (naʿt) it copies Allah's genitive case (Jar · جَرّ) with kasra on نِ."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "رَبِّ ٱلْعَـٰلَمِينَ",
+              "en": "Lord of the worlds",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "ٱلرَّحْمَـٰنِ",
+              "en": "Entirely Merciful",
+              "tone": "ism"
+            },
+            "result": "His Lordship is governed by vast mercy",
+            "note": "balances awe with hope"
+          },
+          "irab": {
+            "en": "Adjective (naʿt) describing ٱللَّهِ in Ayah 2, genitive (Jar · جَرّ), marked by kasra on نِ."
+          },
+          "insight": {
+            "title_en": "Why mercy follows Lordship immediately",
+            "en": "Hearing 'Lord of all worlds' might inspire fear; immediately repeating ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ reassures the believer that His rule is steeped in mercy."
+          }
+        },
+        {
+          "position": 2,
+          "text_uthmani": "ٱلرَّحِيمِ",
+          "translation": "The Especially Merciful",
+          "primary_category": "ism",
+          "role_en": "Second continuing adjective of ٱللَّهِ (Naʿt)",
+          "segments": [
+            {
+              "text": "ٱل",
+              "category": "harf",
+              "tag": "DET",
+              "role": "prefix",
+              "pos_name_ar": "أل التعريف",
+              "pos_name_en": "Definite article",
+              "desc_en": "Sun-letter Alif-Lām"
+            },
+            {
+              "text": "رَّحِيمِ",
+              "category": "ism",
+              "tag": "ADJ",
+              "role": "stem",
+              "pos_name_ar": "صفة مشبهة مجرورة",
+              "pos_name_en": "Constant adjective (Jar)",
+              "desc_en": "Perpetual, faithful mercy"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "ر",
+              "ح",
+              "م"
+            ],
+            "root_meaning": "mercy, compassion, tender care",
+            "word_type_en": "Permanent attribute (فَعِيل)",
+            "wazn": "فَعِيل",
+            "noun": {
+              "number_en": "Singular",
+              "gender_en": "Masculine",
+              "definiteness_en": "Definite (al-)",
+              "case_en": "Genitive (Jar — follows لِلَّهِ)"
+            }
+          },
+          "ending_note": {
+            "badge": "Kasra · Jar (جَرّ)",
+            "title": "Why Kasra? — Adjective Following لِلَّهِ (Jar)",
+            "trigger_ar": "لِلَّهِ",
+            "trigger_en": "noun in Jar (Ayah 2)",
+            "target_ar": "ٱلرَّحِيمِ",
+            "target_en": "kasra on مِ",
+            "reason": "Another continuing adjective describing لِلَّهِ from Ayah 2 — copying its Jar (جَرّ) ending with kasra on مِ."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "ٱلرَّحْمَـٰنِ",
+              "en": "vast mercy",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "ٱلرَّحِيمِ",
+              "en": "constant mercy",
+              "tone": "ism"
+            },
+            "result": "Mercy both overwhelming and unbroken",
+            "note": "prepares the heart before Day of Judgment in Ayah 4"
+          },
+          "irab": {
+            "en": "Adjective (naʿt) describing ٱللَّهِ in Ayah 2, genitive (Jar · جَرّ), marked by kasra on مِ."
+          },
+          "insight": {
+            "title_en": "Mercy before justice",
+            "en": "Before mentioning 'Master of the Day of Judgment' in Ayah 4, Allah anchors our hearts twice in His mercy."
+          }
+        }
+      ]
+    },
+    "4": {
+      "verse_key": "1:4",
+      "verse_number": 4,
+      "structure_en": "Another adjective of ٱللَّهِ (Māliki, Jar) + chained possessive phrase (yawmi d-dīn, both in Jar).",
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "مَـٰلِكِ",
+          "translation": "Sovereign of",
+          "primary_category": "ism",
+          "role_en": "Adjective of ٱللَّهِ (Jar) + Muḍāf to يَوْمِ",
+          "segments": [
+            {
+              "text": "مَـٰلِكِ",
+              "category": "ism",
+              "tag": "N",
+              "role": "stem",
+              "pos_name_ar": "اسم فاعل / نعت مجرور",
+              "pos_name_en": "Active Participle (Jar — Muḍāf)",
+              "desc_en": "Master, Owner & Sovereign of…"
+            }
+          ],
+          "idafa": {
+            "type": "mudaf",
+            "pair_id": "1:4-1-2",
+            "label_en": "Muḍāf (of…)",
+            "mudaf_ar": "مَـٰلِكِ",
+            "mudaf_en": "Sovereign & Owner of",
+            "mudaf_ilayhi_ar": "يَوْمِ",
+            "mudaf_ilayhi_en": "the Day (of Judgment)",
+            "explanation_en": "Note: an active participle (مَـٰلِكِ) linked in Iḍāfa stays indefinite unless viewed as a standing title (already definite in Allah's attributes)."
+          },
+          "sarf": {
+            "root": [
+              "م",
+              "ل",
+              "ك"
+            ],
+            "root_meaning": "to own, possess, hold full sovereignty and command",
+            "word_type_en": "Active Participle (Ism Fāʿil, Form I)",
+            "wazn": "فَاعِل",
+            "noun": {
+              "number_en": "Singular",
+              "gender_en": "Masculine",
+              "definiteness_en": "Definite (standing attribute of ٱللَّهِ / Muḍāf)",
+              "definiteness_reason_en": "Linked (Muḍāf) to يَوْمِ ٱلدِّينِ and describes ٱللَّهِ",
+              "case_en": "Genitive (Jar — follows لِلَّهِ)"
+            }
+          },
+          "ending_note": {
+            "badge": "Kasra · Jar (جَرّ)",
+            "title": "Why Kasra? — Follows ٱللَّهِ in Jar & Acts as Muḍāf",
+            "trigger_ar": "لِلَّهِ",
+            "trigger_en": "noun in Jar (Ayah 2)",
+            "target_ar": "مَـٰلِكِ",
+            "target_en": "single kasra on كِ",
+            "reason": "Continues describing لِلَّهِ in Jar (جَرّ), so it takes kasra on كِ. Only one kasra (not ـٍ) because it is Muḍāf linked to يَوْمِ."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "مَـٰلِكِ",
+              "en": "Owner & King of",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "يَوْمِ ٱلدِّينِ",
+              "en": "the Day of Recompense",
+              "tone": "ism"
+            },
+            "result": "Absolute Owner & Judge of that Day",
+            "note": "no other claim of ownership remains on that Day"
+          },
+          "irab": {
+            "en": "Adjective (naʿt) describing ٱللَّهِ in Ayah 2, genitive (Jar · جَرّ) marked by kasra on كِ, and Muḍāf to يَوْمِ."
+          },
+          "insight": {
+            "title_en": "Owner when all earthly owners vanish",
+            "en": "Earthly rulers have limits and end; on يَوْمِ ٱلدِّينِ, Allah alone is Sovereign (Mālik / Malik) with zero partners."
+          }
+        },
+        {
+          "position": 2,
+          "text_uthmani": "يَوْمِ",
+          "translation": "the Day of",
+          "primary_category": "ism",
+          "role_en": "Muḍāf Ilayhi of مَـٰلِكِ + Muḍāf to ٱلدِّينِ",
+          "segments": [
+            {
+              "text": "يَوْمِ",
+              "category": "ism",
+              "tag": "N",
+              "role": "stem",
+              "pos_name_ar": "مضاف إليه ومضاف",
+              "pos_name_en": "Time Noun (Jar — nested Iḍāfa)",
+              "desc_en": "The Day of…; closes مَـٰلِكِ يَوْمِ and opens يَوْمِ ٱلدِّينِ"
+            }
+          ],
+          "idafa": {
+            "type": "mudaf",
+            "pair_id": "1:4-2-3",
+            "label_en": "Nested Muḍāf Ilayhi & Muḍāf",
+            "mudaf_ar": "يَوْمِ",
+            "mudaf_en": "Day of",
+            "mudaf_ilayhi_ar": "ٱلدِّينِ",
+            "mudaf_ilayhi_en": "Recompense",
+            "explanation_en": "يَوْمِ acts as a bridge: it is Muḍāf Ilayhi to مَـٰلِكِ AND Muḍāf to ٱلدِّينِ."
+          },
+          "sarf": {
+            "root": [
+              "ي",
+              "و",
+              "م"
+            ],
+            "root_meaning": "a day, a decisive era or occasion",
+            "word_type_en": "Hollow Noun (middle radical و)",
+            "wazn": "فَعْل",
+            "noun": {
+              "number_en": "Singular",
+              "gender_en": "Masculine",
+              "definiteness_en": "Definite (Muḍāf to ٱلدِّينِ)",
+              "case_en": "Genitive (Jar — Muḍāf Ilayhi)"
+            }
+          },
+          "ending_note": {
+            "badge": "Kasra · Jar (جَرّ)",
+            "title": "Why Kasra? — Muḍāf Ilayhi After مَـٰلِكِ",
+            "trigger_ar": "مَـٰلِكِ",
+            "trigger_en": "Muḍāf ('Owner of…')",
+            "target_ar": "يَوْمِ",
+            "target_en": "single kasra on مِ",
+            "reason": "Takes kasra (Jar · جَرّ) because it is Muḍāf Ilayhi to مَـٰلِكِ. Only one kasra (not ـٍ) because it is also Muḍāf connected to ٱلدِّينِ."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "يَوْمِ",
+              "en": "the Day of",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "ٱلدِّينِ",
+              "en": "Judgment & Recompense",
+              "tone": "ism"
+            },
+            "result": "The Day every deed is repaid in full",
+            "note": "3-word possessive chain: مَـٰلِكِ يَوْمِ ٱلدِّينِ"
+          },
+          "irab": {
+            "en": "Muḍāf Ilayhi after مَـٰلِكِ, genitive (Jar · جَرّ) marked by single kasra on مِ, and simultaneously Muḍāf to ٱلدِّينِ."
+          },
+          "insight": {
+            "title_en": "A 3-word chain of accountability",
+            "en": "Arabic stacks three nouns in one unbroken Iḍāfa chain: Owner → Day → Recompense."
+          }
+        },
+        {
+          "position": 3,
+          "text_uthmani": "ٱلدِّينِ",
+          "translation": "the Recompense",
+          "primary_category": "ism",
+          "role_en": "Muḍāf Ilayhi (closes the 3-noun Iḍāfa chain)",
+          "segments": [
+            {
+              "text": "ٱل",
+              "category": "harf",
+              "tag": "DET",
+              "role": "prefix",
+              "pos_name_ar": "أل التعريف",
+              "pos_name_en": "Definite article",
+              "desc_en": "Sun-letter Alif-Lām blending into دّ"
+            },
+            {
+              "text": "دِّينِ",
+              "category": "ism",
+              "tag": "N",
+              "role": "stem",
+              "pos_name_ar": "مضاف إليه مجرور",
+              "pos_name_en": "Noun (Jar — Muḍāf Ilayhi)",
+              "desc_en": "Repayment, requital, reckoning, and judgment"
+            }
+          ],
+          "idafa": {
+            "type": "mudaf_ilayhi",
+            "pair_id": "1:4-2-3",
+            "label_en": "Muḍāf Ilayhi",
+            "mudaf_ar": "يَوْمِ",
+            "mudaf_en": "Day of",
+            "mudaf_ilayhi_ar": "ٱلدِّينِ",
+            "mudaf_ilayhi_en": "the Recompense",
+            "explanation_en": "Final word in the Iḍāfa chain مَـٰلِكِ يَوْمِ ٱلدِّينِ, locked into Jar."
+          },
+          "sarf": {
+            "root": [
+              "د",
+              "ي",
+              "ن"
+            ],
+            "root_meaning": "to repay, hold to account, give each person what is due",
+            "word_type_en": "Hollow Verbal Noun (middle radical ي)",
+            "wazn": "فِعْل",
+            "noun": {
+              "number_en": "Singular",
+              "gender_en": "Masculine",
+              "definiteness_en": "Definite (al-)",
+              "case_en": "Genitive (Jar — Muḍāf Ilayhi)"
+            }
+          },
+          "ending_note": {
+            "badge": "Kasra · Jar (جَرّ)",
+            "title": "Why Kasra? — Muḍāf Ilayhi After يَوْمِ",
+            "trigger_ar": "يَوْمِ",
+            "trigger_en": "Muḍāf ('Day of…')",
+            "target_ar": "ٱلدِّينِ",
+            "target_en": "kasra on نِ",
+            "reason": "Takes kasra (Jar · جَرّ) on the final نِ because it is Muḍāf Ilayhi completing يَوْمِ ٱلدِّينِ ('Day of Recompense')."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "يَوْمِ",
+              "en": "Day of",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "ٱلدِّينِ",
+              "en": "Recompense",
+              "tone": "ism"
+            },
+            "result": "Perfect justice & repayment",
+            "note": "concludes the praise half of Al-Fātiḥah"
+          },
+          "irab": {
+            "en": "Muḍāf Ilayhi after يَوْمِ, genitive (Jar · جَرّ), marked by visible kasra on نِ."
+          },
+          "insight": {
+            "title_en": "From praise to standing before Him",
+            "en": "In Al-Fātiḥah, Ayahs 1–4 move us from third-person praise to suddenly addressing Him directly ('You alone!') in Ayah 5 — right after remembering the Day of Judgment."
+          }
+        }
+      ]
+    },
+    "5": {
+      "verse_key": "1:5",
+      "verse_number": 5,
+      "structure_en": "Fronted direct object (iyyāka, Nasab) + 1st-person plural present verb (naʿbudu) + coordinated fronted object (wa-iyyāka, Nasab) + present Form X verb (nastaʿīn).",
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "إِيَّاكَ",
+          "translation": "You alone",
+          "primary_category": "ism",
+          "role_en": "Fronted Direct Object (Mafʿūl Bihi · Nasab)",
+          "case_en": "Accusative (Nasab — fronted direct object)",
+          "segments": [
+            {
+              "text": "إِيَّا",
+              "category": "ism",
+              "tag": "PRON",
+              "role": "stem",
+              "pos_name_ar": "ضمير نصب منفصل",
+              "pos_name_en": "Detached Nasab pronoun",
+              "desc_en": "Dedicated object-case pronoun placed BEFORE the verb for exclusivity ('You ALONE')"
+            },
+            {
+              "text": "كَ",
+              "category": "ism",
+              "tag": "PRON",
+              "role": "suffix",
+              "pos_name_ar": "حرف خطاب",
+              "pos_name_en": "You (m. sg.)",
+              "desc_en": "Direct 2nd-person address to Allah"
+            }
+          ],
+          "sarf": null,
+          "sarf_note_en": "Built-in (mabnī) accusative pronoun used whenever an object pronoun stands before its verb for restriction ('You alone').",
+          "ending_note": {
+            "badge": "Nasab Slot (نَصْب)",
+            "title": "Why Nasab? — Fronted Object ('You Alone')",
+            "trigger_ar": "نَعْبُدُ",
+            "trigger_en": "verb 'we worship'",
+            "target_ar": "إِيَّاكَ",
+            "target_en": "Nasab pronoun placed first",
+            "reason": "Normally Arabic puts the object after the verb (نَعْبُدُكَ 'we worship You'). Putting إِيَّاكَ in the Nasab (object) slot FIRST before نَعْبُدُ creates exclusivity: 'You ALONE we worship'."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "إِيَّاكَ",
+              "en": "You ALONE (Nasab)",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "نَعْبُدُ",
+              "en": "we worship",
+              "tone": "verb"
+            },
+            "result": "You alone do we worship (zero partners)",
+            "note": "word order gives exclusive devotion (ḥaṣr)"
+          },
+          "irab": {
+            "en": "Detached pronoun built in the accusative (Nasab · نَصْب) position as fronted direct object of نَعْبُدُ; كَ is the marker of 2nd-person masculine singular address."
+          },
+          "insight": {
+            "title_en": "The shift from 'He' to 'You!'",
+            "en": "Notice how Ayahs 1–4 spoke about Allah ('Allah, Lord, Most Merciful'), and right here the believer looks up and speaks directly: 'You alone!'"
+          }
+        },
+        {
+          "position": 2,
+          "text_uthmani": "نَعْبُدُ",
+          "translation": "we worship",
+          "primary_category": "fil",
+          "role_en": "Present Active Verb (1st person plural — We)",
+          "segments": [
+            {
+              "text": "نَعْبُدُ",
+              "category": "fil",
+              "tag": "V",
+              "role": "stem",
+              "pos_name_ar": "فعل مضارع مرفوع",
+              "pos_name_en": "Present active verb (We)",
+              "desc_en": "نَـ at the front means 'We' — continuous, humble worship"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "ع",
+              "ب",
+              "د"
+            ],
+            "root_meaning": "to worship, serve with humility, love, and obedience",
+            "word_type_en": "Form I Present Active Verb (We)",
+            "wazn": "نَفْعُلُ",
+            "verb": {
+              "form": "I",
+              "pattern": "نَفْعُلُ",
+              "meaning_of_form_en": "Base Form — direct heartfelt action of worship",
+              "tense_en": "Present / Ongoing (Imperfect — fiʿl muḍāriʿ)",
+              "person_en": "1st person plural (We — community of believers)",
+              "voice_en": "Active",
+              "conjugation": [
+                {
+                  "label_en": "He (Perfect)",
+                  "ar": "عَبَدَ"
+                },
+                {
+                  "label_en": "He (Imperfect)",
+                  "ar": "يَعْبُدُ"
+                },
+                {
+                  "label_en": "We (In Ayah)",
+                  "ar": "نَعْبُدُ"
+                },
+                {
+                  "label_en": "Command (You)",
+                  "ar": "اُعْبُدْ"
+                },
+                {
+                  "label_en": "Worshipper",
+                  "ar": "عَابِد"
+                }
+              ],
+              "conjugation_table": {
+                "verb_lemma_ar": "عَبَدَ",
+                "verb_lemma_en": "to worship / serve humbly",
+                "form": "Form I (فَعَلَ / يَفْعُلُ)",
+                "rows": [
+                  {
+                    "pronoun_ar": "هُوَ",
+                    "pronoun_en": "He",
+                    "past_ar": "عَبَدَ",
+                    "past_en": "he worshipped",
+                    "present_ar": "يَعْبُدُ",
+                    "present_en": "he worships",
+                    "future_ar": "سَيَعْبُدُ",
+                    "future_en": "he will worship"
+                  },
+                  {
+                    "pronoun_ar": "هِيَ",
+                    "pronoun_en": "She",
+                    "past_ar": "عَبَدَتْ",
+                    "past_en": "she worshipped",
+                    "present_ar": "تَعْبُدُ",
+                    "present_en": "she worships",
+                    "future_ar": "سَتَعْبُدُ",
+                    "future_en": "she will worship"
+                  },
+                  {
+                    "pronoun_ar": "هُمْ",
+                    "pronoun_en": "They (m.)",
+                    "past_ar": "عَبَدُوا",
+                    "past_en": "they worshipped",
+                    "present_ar": "يَعْبُدُونَ",
+                    "present_en": "they worship",
+                    "future_ar": "سَيَعْبُدُونَ",
+                    "future_en": "they will worship"
+                  },
+                  {
+                    "pronoun_ar": "أَنْتَ",
+                    "pronoun_en": "You (m.)",
+                    "past_ar": "عَبَدْتَ",
+                    "past_en": "you worshipped",
+                    "present_ar": "تَعْبُدُ",
+                    "present_en": "you worship",
+                    "future_ar": "سَتَعْبُدُ",
+                    "future_en": "you will worship"
+                  },
+                  {
+                    "pronoun_ar": "أَنْتُمْ",
+                    "pronoun_en": "You all",
+                    "past_ar": "عَبَدْتُمْ",
+                    "past_en": "you all worshipped",
+                    "present_ar": "تَعْبُدُونَ",
+                    "present_en": "you all worship",
+                    "future_ar": "سَتَعْبُدُونَ",
+                    "future_en": "you all will worship"
+                  },
+                  {
+                    "pronoun_ar": "أَنَا",
+                    "pronoun_en": "I",
+                    "past_ar": "عَبَدْتُ",
+                    "past_en": "I worshipped",
+                    "present_ar": "أَعْبُدُ",
+                    "present_en": "I worship",
+                    "future_ar": "سَأَعْبُدُ",
+                    "future_en": "I will worship"
+                  },
+                  {
+                    "pronoun_ar": "نَحْنُ",
+                    "pronoun_en": "We",
+                    "past_ar": "عَبَدْنَا",
+                    "past_en": "we worshipped",
+                    "present_ar": "نَعْبُدُ",
+                    "present_en": "we worship",
+                    "future_ar": "سَنَعْبُدُ",
+                    "future_en": "we will worship",
+                    "in_ayah": true
+                  }
+                ],
+                "passive": [
+                  {
+                    "label_en": "Past Passive",
+                    "ar": "عُبِدَ",
+                    "en": "He/It was worshipped"
+                  },
+                  {
+                    "label_en": "Present Passive",
+                    "ar": "يُعْبَدُ",
+                    "en": "He/It is worshipped"
+                  }
+                ],
+                "imperative": [
+                  {
+                    "pronoun_ar": "أَنْتَ",
+                    "pronoun_en": "You (sg.)",
+                    "ar": "اُعْبُدْ",
+                    "en": "Worship!"
+                  },
+                  {
+                    "pronoun_ar": "أَنْتُمْ",
+                    "pronoun_en": "You all",
+                    "ar": "اُعْبُدُوا",
+                    "en": "Worship! (pl.)"
+                  },
+                  {
+                    "pronoun_ar": "لَا تَعْبُدُوا",
+                    "pronoun_en": "Do not (pl.)",
+                    "ar": "لَا تَعْبُدُوا",
+                    "en": "Do not worship!"
+                  }
+                ]
+              }
+            }
+          },
+          "ending_note": {
+            "badge": "Ḍamma on دُ ( ـُ )",
+            "title": "Why Ḍamma on دُ? — Present Verb 'We Worship'",
+            "trigger_ar": "نَـ",
+            "trigger_en": "prefix 'we'",
+            "target_ar": "نَعْبُدُ",
+            "target_en": "ḍamma on final دُ",
+            "reason": "Present-tense verbs (fiʿl muḍāriʿ) default to ḍamma on the final letter (دُ) whenever no special particle before them changes their ending."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "إِيَّاكَ",
+              "en": "You alone",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "نَعْبُدُ",
+              "en": "we worship",
+              "tone": "verb"
+            },
+            "result": "Even alone in prayer, we say 'WE worship'",
+            "note": "continuous present habit of the whole Ummah"
+          },
+          "irab": {
+            "en": "Present active verb (fiʿl muḍāriʿ marfūʿ), marked by ḍamma on دُ; its hidden subject pronoun is نَحْنُ ('we')."
+          },
+          "insight": {
+            "title_en": "Why 'WE worship', not 'I worship'?",
+            "en": "Even when you pray alone in a quiet room, you stand with the whole chorus of believers, angels, and prophets saying نَعْبُدُ — uniting humility with solidarity."
+          }
+        },
+        {
+          "position": 3,
+          "text_uthmani": "وَإِيَّاكَ",
+          "translation": "and You alone",
+          "primary_category": "ism",
+          "role_en": "And + Fronted Direct Object (Nasab)",
+          "case_en": "Accusative (Nasab — fronted direct object)",
+          "segments": [
+            {
+              "text": "وَ",
+              "category": "harf",
+              "tag": "CONJ",
+              "role": "prefix",
+              "pos_name_ar": "واو العطف",
+              "pos_name_en": "Conjunction (And)",
+              "desc_en": "Connects seeking help right onto worship"
+            },
+            {
+              "text": "إِيَّا",
+              "category": "ism",
+              "tag": "PRON",
+              "role": "stem",
+              "pos_name_ar": "ضمير نصب منفصل",
+              "pos_name_en": "Detached Nasab pronoun",
+              "desc_en": "Fronted object pronoun placing Allah alone first ('and You ALONE')"
+            },
+            {
+              "text": "كَ",
+              "category": "ism",
+              "tag": "PRON",
+              "role": "suffix",
+              "pos_name_ar": "حرف خطاب",
+              "pos_name_en": "You (m. sg.)",
+              "desc_en": "2nd-person direct address"
+            }
+          ],
+          "sarf": null,
+          "sarf_note_en": "Built-in (mabnī) accusative object pronoun إِيَّا + كَ repeated before نَسْتَعِينُ to mirror the same exclusivity.",
+          "ending_note": {
+            "badge": "Nasab Slot (نَصْب)",
+            "title": "Why Nasab? — Second Fronted Object ('And You Alone')",
+            "trigger_ar": "نَسْتَعِينُ",
+            "trigger_en": "verb 'we seek help'",
+            "target_ar": "وَإِيَّاكَ",
+            "target_en": "Nasab pronoun placed first",
+            "reason": "Stands in the Nasab (direct object) slot of نَسْتَعِينُ. Repeating إِيَّاكَ instead of joining the verbs reminds us that BOTH worship AND every plea for help belong solely to Allah."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "وَإِيَّاكَ",
+              "en": "and You ALONE (Nasab)",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "نَسْتَعِينُ",
+              "en": "we ask for help",
+              "tone": "verb"
+            },
+            "result": "We rely on none but You even to worship You",
+            "note": "links servitude (نَعْبُدُ) to utter reliance (نَسْتَعِينُ)"
+          },
+          "irab": {
+            "en": "wa-: conjunction. iyyāka: detached pronoun in the accusative (Nasab · نَصْب) position as fronted direct object of نَسْتَعِينُ."
+          },
+          "insight": {
+            "title_en": "Worship requires His help first",
+            "en": "Notice the order: You pledge worship first (إِيَّاكَ نَعْبُدُ), then immediately admit you cannot even fulfill that worship without His help (وَإِيَّاكَ نَسْتَعِينُ)."
+          }
+        },
+        {
+          "position": 4,
+          "text_uthmani": "نَسْتَعِينُ",
+          "translation": "we ask for help",
+          "primary_category": "fil",
+          "role_en": "Form X Present Active Verb (We)",
+          "segments": [
+            {
+              "text": "نَسْتَعِينُ",
+              "category": "fil",
+              "tag": "V",
+              "role": "stem",
+              "pos_name_ar": "فعل مضارع (استفعل)",
+              "pos_name_en": "Form X Present Verb (We)",
+              "desc_en": "نَـ ('we') + سْتَـ ('ask/seek') + root ع-و-ن ('aid')"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "ع",
+              "و",
+              "ن"
+            ],
+            "root_meaning": "help, assistance, backing, strength in time of need",
+            "word_type_en": "Form X Hollow Verb (اِسْتَفْعَلَ — to ask/seek help)",
+            "wazn": "نَسْتَفْعِلُ (نَسْتَعِينُ)",
+            "transformation": {
+              "type_en": "Form X hollow-root shift (و → ي)",
+              "en": "From root ع-و-ن, the Form X present pattern would be نَسْتَعْوِنُ; the weak middle و yields its vowel to ع and turns into a long ي: نَسْتَعِينُ.",
+              "steps": [
+                {
+                  "label": "Before",
+                  "parts": [
+                    {
+                      "t": "نَسْتَعْ",
+                      "s": "normal"
+                    },
+                    {
+                      "t": "وِ",
+                      "s": "dropped"
+                    },
+                    {
+                      "t": "نُ",
+                      "s": "normal"
+                    }
+                  ]
+                },
+                {
+                  "label": "After",
+                  "parts": [
+                    {
+                      "t": "نَسْتَعِ",
+                      "s": "normal"
+                    },
+                    {
+                      "t": "ي",
+                      "s": "result"
+                    },
+                    {
+                      "t": "نُ",
+                      "s": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            "verb": {
+              "form": "X",
+              "pattern": "اِسْتَفْعَلَ / يَسْتَفْعِلُ",
+              "meaning_of_form_en": "Form X (سْتَـ) — Asking, seeking, earnestly requesting help",
+              "tense_en": "Present / Ongoing (Imperfect — fiʿl muḍāriʿ)",
+              "person_en": "1st person plural (We)",
+              "voice_en": "Active",
+              "conjugation": [
+                {
+                  "label_en": "He (Perfect)",
+                  "ar": "اِسْتَعَانَ"
+                },
+                {
+                  "label_en": "He (Imperfect)",
+                  "ar": "يَسْتَعِينُ"
+                },
+                {
+                  "label_en": "We (In Ayah)",
+                  "ar": "نَسْتَعِينُ"
+                },
+                {
+                  "label_en": "Command",
+                  "ar": "اِسْتَعِنْ"
+                },
+                {
+                  "label_en": "Seeking help",
+                  "ar": "مُسْتَعِين"
+                }
+              ],
+              "conjugation_table": {
+                "verb_lemma_ar": "اِسْتَعَانَ",
+                "verb_lemma_en": "to seek / ask for help (Form X)",
+                "form": "Form X (اِسْتَفْعَلَ / يَسْتَفْعِلُ)",
+                "rows": [
+                  {
+                    "pronoun_ar": "هُوَ",
+                    "pronoun_en": "He",
+                    "past_ar": "اِسْتَعَانَ",
+                    "past_en": "he sought help",
+                    "present_ar": "يَسْتَعِينُ",
+                    "present_en": "he seeks help",
+                    "future_ar": "سَيَسْتَعِينُ",
+                    "future_en": "he will seek help"
+                  },
+                  {
+                    "pronoun_ar": "هِيَ",
+                    "pronoun_en": "She",
+                    "past_ar": "اِسْتَعَانَتْ",
+                    "past_en": "she sought help",
+                    "present_ar": "تَسْتَعِينُ",
+                    "present_en": "she seeks help",
+                    "future_ar": "سَتَسْتَعِينُ",
+                    "future_en": "she will seek help"
+                  },
+                  {
+                    "pronoun_ar": "هُمْ",
+                    "pronoun_en": "They (m.)",
+                    "past_ar": "اِسْتَعَانُوا",
+                    "past_en": "they sought help",
+                    "present_ar": "يَسْتَعِينُونَ",
+                    "present_en": "they seek help",
+                    "future_ar": "سَيَسْتَعِينُونَ",
+                    "future_en": "they will seek help"
+                  },
+                  {
+                    "pronoun_ar": "أَنْتَ",
+                    "pronoun_en": "You (m.)",
+                    "past_ar": "اِسْتَعَنْتَ",
+                    "past_en": "you sought help",
+                    "present_ar": "تَسْتَعِينُ",
+                    "present_en": "you seek help",
+                    "future_ar": "سَتَسْتَعِينُ",
+                    "future_en": "you will seek help"
+                  },
+                  {
+                    "pronoun_ar": "أَنَا",
+                    "pronoun_en": "I",
+                    "past_ar": "اِسْتَعَنْتُ",
+                    "past_en": "I sought help",
+                    "present_ar": "أَسْتَعِينُ",
+                    "present_en": "I seek help",
+                    "future_ar": "سَأَسْتَعِينُ",
+                    "future_en": "I will seek help"
+                  },
+                  {
+                    "pronoun_ar": "نَحْنُ",
+                    "pronoun_en": "We",
+                    "past_ar": "اِسْتَعَنَّا",
+                    "past_en": "we sought help",
+                    "present_ar": "نَسْتَعِينُ",
+                    "present_en": "we seek help",
+                    "future_ar": "سَنَسْتَعِينُ",
+                    "future_en": "we will seek help",
+                    "in_ayah": true
+                  }
+                ],
+                "passive": [
+                  {
+                    "label_en": "Past Passive",
+                    "ar": "اُسْتُعِينَ",
+                    "en": "Help was sought"
+                  },
+                  {
+                    "label_en": "Present Passive",
+                    "ar": "يُسْتَعَانُ",
+                    "en": "Help is sought"
+                  }
+                ],
+                "imperative": [
+                  {
+                    "pronoun_ar": "أَنْتَ",
+                    "pronoun_en": "You (sg.)",
+                    "ar": "اِسْتَعِنْ",
+                    "en": "Seek help!"
+                  },
+                  {
+                    "pronoun_ar": "أَنْتُمْ",
+                    "pronoun_en": "You all",
+                    "ar": "اِسْتَعِينُوا",
+                    "en": "Seek help! (pl.)"
+                  },
+                  {
+                    "pronoun_ar": "لَا تَسْتَعِنْ",
+                    "pronoun_en": "Do not",
+                    "ar": "لَا تَسْتَعِنْ",
+                    "en": "Do not seek help from others!"
+                  }
+                ]
+              }
+            }
+          },
+          "ending_note": {
+            "badge": "Ḍamma on نُ ( ـُ )",
+            "title": "Why Ḍamma on نُ? — Form X Present Verb 'We Ask'",
+            "trigger_ar": "نَسْتَـ",
+            "trigger_en": "Form X 'we seek'",
+            "target_ar": "نَسْتَعِينُ",
+            "target_en": "ḍamma on final نُ",
+            "reason": "Ends in ḍamma (rafʿ) as an unaffected present-tense verb. Note how the سْتَـ prefix turns 'help' (عَوْن) into 'we earnestly seek help'."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "وَإِيَّاكَ",
+              "en": "and You alone",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "نَسْتَعِينُ",
+              "en": "we seek help",
+              "tone": "verb"
+            },
+            "result": "Seeking strength solely from Allah",
+            "note": "sīn + tāʾ (سْتَـ) carries the nuance of asking/seeking"
+          },
+          "irab": {
+            "en": "Present active verb (Form X, fiʿl muḍāriʿ marfūʿ), marked by ḍamma on نُ; implied subject is نَحْنُ ('we')."
+          },
+          "insight": {
+            "title_en": "What help are we asking for?",
+            "en": "Notice نَسْتَعِينُ leaves the object open — help in worship, help in daily life, help in hardship — and immediately Ayah 6 names the single greatest help we need: Guidance!"
+          }
+        }
+      ]
+    },
+    "6": {
+      "verse_key": "1:6",
+      "verse_number": 6,
+      "structure_en": "Prayer verb in imperative form (ihdi) + attached 1st-object pronoun (nā, 'us') + 2nd direct object (al-ṣirāṭa al-mustaqīm, both Nasab).",
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "ٱهْدِنَا",
+          "translation": "Guide us",
+          "primary_category": "fil",
+          "role_en": "Prayer / Command Verb + Object 'us' (نَا)",
+          "segments": [
+            {
+              "text": "ٱهْدِ",
+              "category": "fil",
+              "tag": "V",
+              "role": "stem",
+              "pos_name_ar": "فعل أمر للدعاء",
+              "pos_name_en": "Prayer verb (Guide)",
+              "desc_en": "Imperative form used as a humble Duʿāʾ to Allah"
+            },
+            {
+              "text": "نَا",
+              "category": "ism",
+              "tag": "PRON",
+              "role": "suffix",
+              "pos_name_ar": "مفعول به",
+              "pos_name_en": "Us (object)",
+              "desc_en": "1st-person plural object receiving guidance"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "ه",
+              "د",
+              "ي"
+            ],
+            "deleted_radicals": [
+              "l"
+            ],
+            "root_meaning": "to guide gently, show the right way, grant guidance to the goal",
+            "word_type_en": "Form I Defective Prayer/Command Verb (weak final ي)",
+            "wazn": "اِفْعِ",
+            "transformation": {
+              "type_en": "Final weak letter dropped in command",
+              "en": "The base verb is هَدَىٰ / يَهْدِى (final root letter ي). When turning a defective verb into a command/prayer, the weak ending ي drops cleanly — leaving ٱهْدِ!",
+              "steps": [
+                {
+                  "label": "Before",
+                  "parts": [
+                    {
+                      "t": "تَهْدِ",
+                      "s": "normal"
+                    },
+                    {
+                      "t": "ى",
+                      "s": "dropped"
+                    }
+                  ]
+                },
+                {
+                  "label": "Command",
+                  "parts": [
+                    {
+                      "t": "ٱهْدِ",
+                      "s": "result"
+                    }
+                  ]
+                },
+                {
+                  "label": "After",
+                  "parts": [
+                    {
+                      "t": "ٱهْدِ",
+                      "s": "result"
+                    },
+                    {
+                      "t": "نَا",
+                      "s": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            "verb": {
+              "form": "I",
+              "pattern": "اِفْعِلْ (اِفْعِ)",
+              "meaning_of_form_en": "Imperative shape expressing humble Duʿāʾ ('Please guide us')",
+              "tense_en": "Imperative (Prayer / Duʿāʾ)",
+              "person_en": "2nd person masculine singular (You — Allah)",
+              "voice_en": "Active",
+              "conjugation": [
+                {
+                  "label_en": "He (Perfect)",
+                  "ar": "هَدَىٰ"
+                },
+                {
+                  "label_en": "He (Imperfect)",
+                  "ar": "يَهْدِى"
+                },
+                {
+                  "label_en": "Command",
+                  "ar": "ٱهْدِ"
+                },
+                {
+                  "label_en": "In Ayah",
+                  "ar": "ٱهْدِنَا"
+                },
+                {
+                  "label_en": "Guide (Noun)",
+                  "ar": "هَادٍ"
+                }
+              ],
+              "conjugation_table": {
+                "verb_lemma_ar": "هَدَىٰ",
+                "verb_lemma_en": "to guide gently & steadily",
+                "form": "Form I (فَعَلَ / يَفْعِلُ)",
+                "rows": [
+                  {
+                    "pronoun_ar": "هُوَ",
+                    "pronoun_en": "He",
+                    "past_ar": "هَدَىٰ",
+                    "past_en": "He guided",
+                    "present_ar": "يَهْدِى",
+                    "present_en": "He guides",
+                    "future_ar": "سَيَهْدِى",
+                    "future_en": "He will guide"
+                  },
+                  {
+                    "pronoun_ar": "هِيَ",
+                    "pronoun_en": "She",
+                    "past_ar": "هَدَتْ",
+                    "past_en": "she guided",
+                    "present_ar": "تَهْدِى",
+                    "present_en": "she guides",
+                    "future_ar": "سَتَهْدِى",
+                    "future_en": "she will guide"
+                  },
+                  {
+                    "pronoun_ar": "أَنْتَ",
+                    "pronoun_en": "You (m.)",
+                    "past_ar": "هَدَيْتَ",
+                    "past_en": "You guided",
+                    "present_ar": "تَهْدِى",
+                    "present_en": "You guide",
+                    "future_ar": "سَتَهْدِى",
+                    "future_en": "You will guide"
+                  },
+                  {
+                    "pronoun_ar": "أَنَا",
+                    "pronoun_en": "I",
+                    "past_ar": "هَدَيْتُ",
+                    "past_en": "I guided",
+                    "present_ar": "أَهْدِى",
+                    "present_en": "I guide",
+                    "future_ar": "سَأَهْدِى",
+                    "future_en": "I will guide"
+                  },
+                  {
+                    "pronoun_ar": "نَحْنُ",
+                    "pronoun_en": "We",
+                    "past_ar": "هَدَيْنَا",
+                    "past_en": "we guided",
+                    "present_ar": "نَهْدِى",
+                    "present_en": "we guide",
+                    "future_ar": "سَنَهْدِى",
+                    "future_en": "we will guide"
+                  }
+                ],
+                "passive": [
+                  {
+                    "label_en": "Past Passive",
+                    "ar": "هُدِىَ",
+                    "en": "he was guided"
+                  },
+                  {
+                    "label_en": "Present Passive",
+                    "ar": "يُهْدَىٰ",
+                    "en": "he is guided"
+                  }
+                ],
+                "imperative": [
+                  {
+                    "pronoun_ar": "أَنْتَ",
+                    "pronoun_en": "Prayer (You)",
+                    "ar": "ٱهْدِنَا",
+                    "en": "Guide us!",
+                    "in_ayah": true
+                  },
+                  {
+                    "pronoun_ar": "أَنْتُمْ",
+                    "pronoun_en": "You all",
+                    "ar": "ٱهْدُوا",
+                    "en": "Guide! (pl.)"
+                  },
+                  {
+                    "pronoun_ar": "لَا تَهْدِ",
+                    "pronoun_en": "Negative",
+                    "ar": "لَا تَهْدِ",
+                    "en": "Do not guide"
+                  }
+                ]
+              }
+            }
+          },
+          "ending_note": {
+            "badge": "Kasra on دِ (Dropped ى)",
+            "title": "Why Kasra on دِ Without ي? — Defective Prayer Verb",
+            "trigger_ar": "هَدَىٰ",
+            "trigger_en": "base root ending in ى",
+            "target_ar": "ٱهْدِنَا",
+            "target_en": "final ى dropped before نَا",
+            "reason": "When a weak-final verb (يَهْدِى) is put in the imperative/duʿāʾ form (ٱهْدِ), it is built on dropping the weak final letter ى, leaving the kasra on دِ visible right before نَا ('us')."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "ٱهْدِ",
+              "en": "Guide (You)",
+              "tone": "verb"
+            },
+            "op": "+",
+            "b": {
+              "ar": "نَا",
+              "en": "us (object)",
+              "tone": "ism"
+            },
+            "result": "Please keep guiding & keeping us firm",
+            "note": "asks for both clarity AND steadfastness to the end"
+          },
+          "irab": {
+            "en": "ihdi: imperative verb used for humble prayer (duʿāʾ), built on deleting the weak final letter (حذف حرف العلة); nā: attached pronoun in the Nasab position as first direct object."
+          },
+          "insight": {
+            "title_en": "Already on the path, still asking to be guided",
+            "en": "Grammarians note ٱهْدِنَا ٱلصِّرَٰطَ has no 'ilā (to)' between verb and path — making the request fuller: show us the path, keep us on it, deepen our grasp of it, and guide us all the way home."
+          }
+        },
+        {
+          "position": 2,
+          "text_uthmani": "ٱلصِّرَٰطَ",
+          "translation": "the path",
+          "primary_category": "ism",
+          "role_en": "Direct Object of ٱهْدِنَا (Mafʿūl Bihi · Nasab)",
+          "segments": [
+            {
+              "text": "ٱل",
+              "category": "harf",
+              "tag": "DET",
+              "role": "prefix",
+              "pos_name_ar": "أل التعريف",
+              "pos_name_en": "Definite article",
+              "desc_en": "Sun-letter Alif-Lām: the ONE known true path"
+            },
+            {
+              "text": "صِّرَٰطَ",
+              "category": "ism",
+              "tag": "N",
+              "role": "stem",
+              "pos_name_ar": "مفعول به ثانٍ منصوب",
+              "pos_name_en": "Noun (Nasab — Direct Object)",
+              "desc_en": "Clear, wide highway leading straight to the destination"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "ص",
+              "ر",
+              "ط"
+            ],
+            "root_meaning": "a broad, clear, well-trodden highway with no detours",
+            "word_type_en": "Noun (Nasab Object)",
+            "wazn": "فِعَال",
+            "noun": {
+              "number_en": "Singular",
+              "gender_en": "Masculine",
+              "definiteness_en": "Definite (al-)",
+              "case_en": "Accusative (Nasab — direct object)"
+            }
+          },
+          "ending_note": {
+            "badge": "Fatḥa · Nasab (نَصْب)",
+            "title": "Why Fatḥa? — Direct Object of ٱهْدِنَا (Nasab)",
+            "trigger_ar": "ٱهْدِنَا",
+            "trigger_en": "prayer verb 'Guide us'",
+            "target_ar": "ٱلصِّرَٰطَ",
+            "target_en": "fatḥa on طَ",
+            "reason": "Takes visible fatḥa on طَ because it is the direct object (in Nasab · نَصْب) telling Allah WHAT we ask Him to guide us to: 'the straight path'."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "ٱهْدِنَا",
+              "en": "Guide us to",
+              "tone": "verb"
+            },
+            "op": "+",
+            "b": {
+              "ar": "ٱلصِّرَٰطَ",
+              "en": "the path (Nasab)",
+              "tone": "ism"
+            },
+            "result": "Singular path — truth is one, not many",
+            "note": "Al-Ṣirāṭ is always singular in the Qurʾān"
+          },
+          "irab": {
+            "en": "Second direct object (mafʿūl bihi thānī) of ٱهْدِنَا, accusative (Nasab · نَصْب), marked by visible fatḥa on طَ."
+          },
+          "insight": {
+            "title_en": "Why singular ٱلصِّرَٰطَ?",
+            "en": "Misguidance splits into scattered paths, whereas Allah's path is singular (ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ) — wide enough for everyone, straight enough never to confuse."
+          }
+        },
+        {
+          "position": 3,
+          "text_uthmani": "ٱلْمُسْتَقِيمَ",
+          "translation": "the straight",
+          "primary_category": "ism",
+          "role_en": "Adjective describing ٱلصِّرَٰطَ (Naʿt · Nasab)",
+          "segments": [
+            {
+              "text": "ٱلْ",
+              "category": "harf",
+              "tag": "DET",
+              "role": "prefix",
+              "pos_name_ar": "أل التعريف",
+              "pos_name_en": "Definite article",
+              "desc_en": "Moon-letter lām matching ٱلصِّرَٰطَ"
+            },
+            {
+              "text": "مُسْتَقِيمَ",
+              "category": "ism",
+              "tag": "ADJ",
+              "role": "stem",
+              "pos_name_ar": "نعت منصوب (اسم فاعل)",
+              "pos_name_en": "Form X Adjective (Nasab)",
+              "desc_en": "Upright, balanced, leading straight with zero crookedness"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "ق",
+              "و",
+              "م"
+            ],
+            "root_meaning": "to stand upright, establish, stay true and balanced",
+            "word_type_en": "Form X Active Participle / Adjective (مُسْتَفْعِل)",
+            "wazn": "مُسْتَفْعِل (مُسْتَقِيم)",
+            "transformation": {
+              "type_en": "Form X hollow-root shift (و → ي)",
+              "en": "From root ق-و-م, the Form X participle pattern would be مُسْتَقْوِم; the weak middle و yields its vowel to ق and stretches into ي: مُسْتَقِيم.",
+              "steps": [
+                {
+                  "label": "Before",
+                  "parts": [
+                    {
+                      "t": "مُسْتَقْ",
+                      "s": "normal"
+                    },
+                    {
+                      "t": "وِ",
+                      "s": "dropped"
+                    },
+                    {
+                      "t": "مَ",
+                      "s": "normal"
+                    }
+                  ]
+                },
+                {
+                  "label": "After",
+                  "parts": [
+                    {
+                      "t": "مُسْتَقِ",
+                      "s": "normal"
+                    },
+                    {
+                      "t": "ي",
+                      "s": "result"
+                    },
+                    {
+                      "t": "مَ",
+                      "s": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            "noun": {
+              "number_en": "Singular",
+              "gender_en": "Masculine",
+              "definiteness_en": "Definite (al-)",
+              "case_en": "Accusative (Nasab — follows ٱلصِّرَٰطَ)"
+            }
+          },
+          "ending_note": {
+            "badge": "Fatḥa · Nasab (نَصْب)",
+            "title": "Why Fatḥa? — Adjective Copying ٱلصِّرَٰطَ (Nasab)",
+            "trigger_ar": "ٱلصِّرَٰطَ",
+            "trigger_en": "noun in Nasab",
+            "target_ar": "ٱلْمُسْتَقِيمَ",
+            "target_en": "fatḥa on مَ",
+            "reason": "Copies the accusative case (Nasab · نَصْب) of ٱلصِّرَٰطَ because it is its adjective (naʿt), taking a matching visible fatḥa on مَ."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "ٱلصِّرَٰطَ",
+              "en": "the path",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "ٱلْمُسْتَقِيمَ",
+              "en": "the straight (Nasab)",
+              "tone": "ism"
+            },
+            "result": "The straight, upright path",
+            "note": "shortest distance between a servant and Allah"
+          },
+          "irab": {
+            "en": "Adjective (naʿt) of ٱلصِّرَٰطَ, matching it in accusative case (Nasab · نَصْب), marked by visible fatḥa on مَ."
+          },
+          "insight": {
+            "title_en": "Standing straight through life",
+            "en": "ٱلْمُسْتَقِيمَ comes from ق-و-م ('to stand firm / upright') in Form X — a path that makes whoever walks it upright, balanced, and resolute."
+          }
+        }
+      ]
+    },
+    "7": {
+      "verse_key": "1:7",
+      "verse_number": 7,
+      "structure_en": "Apposition clarifying al-ṣirāṭa (ṣirāṭa alladhīna, Nasab + Jar Iḍāfa) + relative clause (anʿamta ʿalayhim) + qualifying exception in Jar (ghayri l-maghḍūbi ʿalayhim wa-lā ḍ-ḍāllīn).",
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "صِرَٰطَ",
+          "translation": "The path of",
+          "primary_category": "ism",
+          "role_en": "Clarifying substitute (Badal · Nasab) + Muḍāf",
+          "segments": [
+            {
+              "text": "صِرَٰطَ",
+              "category": "ism",
+              "tag": "N",
+              "role": "stem",
+              "pos_name_ar": "بدل منصوب / مضاف",
+              "pos_name_en": "Noun (Nasab — Badal & Muḍāf)",
+              "desc_en": "Repeats and defines WHICH path: the path of those blessed"
+            }
+          ],
+          "idafa": {
+            "type": "mudaf",
+            "pair_id": "1:7-1-2",
+            "label_en": "Muḍāf (of…)",
+            "mudaf_ar": "صِرَٰطَ",
+            "mudaf_en": "The path of",
+            "mudaf_ilayhi_ar": "ٱلَّذِينَ",
+            "mudaf_ilayhi_en": "those upon whom You bestowed favor",
+            "explanation_en": "صِرَٰطَ drops ٱل and tanwīn because it connects directly to ٱلَّذِينَ ('the path of those who…')."
+          },
+          "sarf": {
+            "root": [
+              "ص",
+              "ر",
+              "ط"
+            ],
+            "root_meaning": "a clear highway, way of life",
+            "word_type_en": "Clarifying Noun (Badal + Muḍāf)",
+            "wazn": "فِعَال",
+            "noun": {
+              "number_en": "Singular",
+              "gender_en": "Masculine",
+              "definiteness_en": "Definite (Muḍāf to ٱلَّذِينَ)",
+              "case_en": "Accusative (Nasab — Badal of ٱلصِّرَٰطَ)"
+            }
+          },
+          "ending_note": {
+            "badge": "Fatḥa · Nasab (نَصْب)",
+            "title": "Why Fatḥa? — Clarifies ٱلصِّرَٰطَ (Badal · Nasab)",
+            "trigger_ar": "ٱلصِّرَٰطَ",
+            "trigger_en": "object in Nasab (Ayah 6)",
+            "target_ar": "صِرَٰطَ",
+            "target_en": "single fatḥa on طَ",
+            "reason": "Repeats ٱلصِّرَٰطَ from Ayah 6 as a clarifying substitute (badal), so it takes the same accusative case (Nasab · نَصْب) with fatḥa on طَ. Only one fatḥa (not ـًا) because it is Muḍāf to ٱلَّذِينَ."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "صِرَٰطَ",
+              "en": "The path of (Nasab)",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "ٱلَّذِينَ",
+              "en": "those whom… (Jar)",
+              "tone": "ism"
+            },
+            "result": "Walking the proven path of the righteous",
+            "note": "we ask for real role models, not abstract theory"
+          },
+          "irab": {
+            "en": "Clarifying substitute (badal muṭābiq) for ٱلصِّرَٰطَ in Ayah 6, accusative (Nasab · نَصْب) marked by single fatḥa on طَ, and Muḍāf to ٱلَّذِينَ."
+          },
+          "insight": {
+            "title_en": "Guidance has human companions",
+            "en": "Saying 'the path of those upon whom You bestowed favor' teaches us we don't have to invent righteousness alone — prophets, truthful ones, martyrs, and righteous servants already walked it."
+          }
+        },
+        {
+          "position": 2,
+          "text_uthmani": "ٱلَّذِينَ",
+          "translation": "those whom",
+          "primary_category": "ism",
+          "role_en": "Relative Pronoun (Muḍāf Ilayhi · Jar Slot)",
+          "case_en": "Genitive slot (Jar — Muḍāf Ilayhi)",
+          "segments": [
+            {
+              "text": "ٱلَّذِينَ",
+              "category": "ism",
+              "tag": "REL",
+              "role": "stem",
+              "pos_name_ar": "اسم موصول (محل جر)",
+              "pos_name_en": "Relative pronoun (Jar slot)",
+              "desc_en": "Refers to a plural group; acts as Muḍāf Ilayhi after صِرَٰطَ"
+            }
+          ],
+          "idafa": {
+            "type": "mudaf_ilayhi",
+            "pair_id": "1:7-1-2",
+            "label_en": "Muḍāf Ilayhi",
+            "mudaf_ar": "صِرَٰطَ",
+            "mudaf_en": "The path of",
+            "mudaf_ilayhi_ar": "ٱلَّذِينَ",
+            "mudaf_ilayhi_en": "those upon whom You favored",
+            "explanation_en": "Relative pronouns are fixed in spelling, yet ٱلَّذِينَ sits in the Jar (genitive) slot as Muḍāf Ilayhi."
+          },
+          "sarf": null,
+          "sarf_note_en": "Built-in (mabnī) relative pronoun — keeps fatḥa on نَ in every case, while sitting here in the Jar position as Muḍāf Ilayhi.",
+          "ending_note": {
+            "badge": "Fixed Fatḥa · Jar Slot (جَرّ)",
+            "title": "Why Fixed Fatḥa Despite Being Muḍāf Ilayhi (Jar)?",
+            "trigger_ar": "صِرَٰطَ",
+            "trigger_en": "Muḍāf ('path of…')",
+            "target_ar": "ٱلَّذِينَ",
+            "target_en": "Jar slot, fixed on نَ",
+            "reason": "Stands in the Jar (genitive) position as Muḍāf Ilayhi after صِرَٰطَ ('path of those…'), yet ٱلَّذِينَ is built (mabnī) on fatḥa so its final نَ never changes into kasra."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "صِرَٰطَ",
+              "en": "the path of",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "ٱلَّذِينَ",
+              "en": "those whom (Jar slot)",
+              "tone": "ism"
+            },
+            "result": "Those defined by Allah's favor",
+            "note": "opened and defined immediately by أَنْعَمْتَ عَلَيْهِمْ"
+          },
+          "irab": {
+            "en": "Relative pronoun built on fatḥa (mabnī ʿalā al-fatḥ), occupying the genitive (Jar · جَرّ) position as Muḍāf Ilayhi after صِرَٰطَ."
+          },
+          "insight": {
+            "title_en": "Who are 'those'?",
+            "en": "Allah defines them elsewhere (4:69): the prophets, the steadfastly truthful (ṣiddīqīn), the martyrs, and the righteous."
+          }
+        },
+        {
+          "position": 3,
+          "text_uthmani": "أَنْعَمْتَ",
+          "translation": "You have bestowed favor",
+          "primary_category": "fil",
+          "role_en": "Form IV Past Active Verb + You (تَ)",
+          "segments": [
+            {
+              "text": "أَنْعَمْ",
+              "category": "fil",
+              "tag": "V",
+              "role": "stem",
+              "pos_name_ar": "فعل ماضٍ (أفعل)",
+              "pos_name_en": "Form IV Past Verb",
+              "desc_en": "Showed abundant grace, blessing, and inner peace"
+            },
+            {
+              "text": "تَ",
+              "category": "fil",
+              "tag": "PRON",
+              "role": "suffix",
+              "pos_name_ar": "تاء الفاعل",
+              "pos_name_en": "You",
+              "is_subject_ending": true,
+              "desc_en": "Attached 2nd-person subject pronoun: 'You (Allah)'"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "ن",
+              "ع",
+              "م"
+            ],
+            "root_meaning": "blessing, ease, grace, comfort, generous favor",
+            "word_type_en": "Form IV Past Active Verb (أَفْعَلَ — causative generous blessing)",
+            "wazn": "أَفْعَلْتَ",
+            "verb": {
+              "form": "IV",
+              "pattern": "أَفْعَلَ / يُفْعِلُ",
+              "meaning_of_form_en": "Form IV (أَـ) — Giving / showering generous blessing onto someone",
+              "tense_en": "Past (Perfect)",
+              "person_en": "2nd person masculine singular (You)",
+              "voice_en": "Active",
+              "conjugation": [
+                {
+                  "label_en": "He (Perfect)",
+                  "ar": "أَنْعَمَ"
+                },
+                {
+                  "label_en": "He (Imperfect)",
+                  "ar": "يُنْعِمُ"
+                },
+                {
+                  "label_en": "You (In Ayah)",
+                  "ar": "أَنْعَمْتَ"
+                },
+                {
+                  "label_en": "Command",
+                  "ar": "أَنْعِمْ"
+                },
+                {
+                  "label_en": "Grace (Noun)",
+                  "ar": "إِنْعَام"
+                }
+              ],
+              "conjugation_table": {
+                "verb_lemma_ar": "أَنْعَمَ",
+                "verb_lemma_en": "to bestow favor & grace (Form IV)",
+                "form": "Form IV (أَفْعَلَ / يُفْعِلُ)",
+                "rows": [
+                  {
+                    "pronoun_ar": "هُوَ",
+                    "pronoun_en": "He",
+                    "past_ar": "أَنْعَمَ",
+                    "past_en": "He bestowed favor",
+                    "present_ar": "يُنْعِمُ",
+                    "present_en": "He bestows favor",
+                    "future_ar": "سَيُنْعِمُ",
+                    "future_en": "He will bestow favor"
+                  },
+                  {
+                    "pronoun_ar": "أَنْتَ",
+                    "pronoun_en": "You (m.)",
+                    "past_ar": "أَنْعَمْتَ",
+                    "past_en": "You bestowed favor",
+                    "present_ar": "تُنْعِمُ",
+                    "present_en": "You bestow favor",
+                    "future_ar": "سَتُنْعِمُ",
+                    "future_en": "You will bestow favor",
+                    "in_ayah": true
+                  },
+                  {
+                    "pronoun_ar": "هُمْ",
+                    "pronoun_en": "They (m.)",
+                    "past_ar": "أَنْعَمُوا",
+                    "past_en": "they bestowed favor",
+                    "present_ar": "يُنْعِمُونَ",
+                    "present_en": "they bestow favor",
+                    "future_ar": "سَيُنْعِمُونَ",
+                    "future_en": "they will bestow favor"
+                  },
+                  {
+                    "pronoun_ar": "أَنَا",
+                    "pronoun_en": "I",
+                    "past_ar": "أَنْعَمْتُ",
+                    "past_en": "I bestowed favor",
+                    "present_ar": "أُنْعِمُ",
+                    "present_en": "I bestow favor",
+                    "future_ar": "سَأُنْعِمُ",
+                    "future_en": "I will bestow favor"
+                  },
+                  {
+                    "pronoun_ar": "نَحْنُ",
+                    "pronoun_en": "We",
+                    "past_ar": "أَنْعَمْنَا",
+                    "past_en": "we bestowed favor",
+                    "present_ar": "نُنْعِمُ",
+                    "present_en": "we bestow favor",
+                    "future_ar": "سَنُنْعِمُ",
+                    "future_en": "we will bestow favor"
+                  }
+                ],
+                "passive": [
+                  {
+                    "label_en": "Past Passive",
+                    "ar": "أُنْعِمَ",
+                    "en": "favor was bestowed"
+                  },
+                  {
+                    "label_en": "Present Passive",
+                    "ar": "يُنْعَمُ",
+                    "en": "favor is bestowed"
+                  }
+                ],
+                "imperative": [
+                  {
+                    "pronoun_ar": "أَنْتَ",
+                    "pronoun_en": "You (sg.)",
+                    "ar": "أَنْعِمْ",
+                    "en": "Bestow favor!"
+                  },
+                  {
+                    "pronoun_ar": "أَنْتُمْ",
+                    "pronoun_en": "You all",
+                    "ar": "أَنْعِمُوا",
+                    "en": "Bestow favor!"
+                  },
+                  {
+                    "pronoun_ar": "لَا تُنْعِمْ",
+                    "pronoun_en": "Negative",
+                    "ar": "لَا تُنْعِمْ",
+                    "en": "Do not withhold favor"
+                  }
+                ]
+              }
+            }
+          },
+          "ending_note": {
+            "badge": "Sukūn + Fatḥa ( مْتَ )",
+            "title": "Why Sukūn on مْ? — Attached 'You' Pronoun (تَ)",
+            "trigger_ar": "تَ",
+            "trigger_en": "subject pronoun 'You'",
+            "target_ar": "أَنْعَمْتَ",
+            "target_en": "sukūn on مْ before تَ",
+            "reason": "Past verbs lock onto sukūn on their final root letter (مْ) whenever an attached subject pronoun like تَ ('You') joins the end (أَنْعَمَ → أَنْعَمْتَ)."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "أَنْعَمْتَ",
+              "en": "You blessed",
+              "tone": "verb"
+            },
+            "op": "+",
+            "b": {
+              "ar": "عَلَيْهِمْ",
+              "en": "upon them",
+              "tone": "harf"
+            },
+            "result": "Goodness credited directly to Allah: 'You favored'",
+            "note": "contrast with passive ٱلْمَغْضُوبِ (anger not attributed directly)"
+          },
+          "irab": {
+            "en": "anʿam-: past active verb built on sukūn due to attached tāʾ; -ta: subject pronoun ('You') in the Rafa position. The clause defines ٱلَّذِينَ."
+          },
+          "insight": {
+            "title_en": "Qurʾānic courtesy in grammar",
+            "en": "Notice the grammar teaches manners with Allah: blessing is attributed directly to Him in the active voice (أَنْعَمْتَ — 'You bestowed favor'), whereas anger is worded passively (ٱلْمَغْضُوبِ — 'those who earned anger') without naming Him as the doer!"
+          }
+        },
+        {
+          "position": 4,
+          "text_uthmani": "عَلَيْهِمْ",
+          "translation": "upon them",
+          "primary_category": "harf",
+          "role_en": "Preposition عَلَىٰ + Pronoun هِمْ",
+          "segments": [
+            {
+              "text": "عَلَيْ",
+              "category": "harf",
+              "tag": "P",
+              "role": "prefix",
+              "pos_name_ar": "حرف جر (على)",
+              "pos_name_en": "Preposition (upon)",
+              "desc_en": "عَلَىٰ turns its final ى into يْ when joined to a pronoun"
+            },
+            {
+              "text": "هِمْ",
+              "category": "ism",
+              "tag": "PRON",
+              "role": "suffix",
+              "pos_name_ar": "ضمير متصل (محل جر)",
+              "pos_name_en": "Pronoun: them (Jar slot)",
+              "desc_en": "Shifts from هُمْ to هِمْ after يْ for smoother sound"
+            }
+          ],
+          "sarf": null,
+          "sarf_note_en": "Fixed preposition عَلَىٰ (becomes عَلَيْـ before pronouns) + attached pronoun هِمْ (Jar slot after preposition).",
+          "ending_note": {
+            "badge": "Preposition + Pronoun",
+            "title": "Why عَلَيْهِمْ Instead of عَلَىهُمْ? — Smooth Linking",
+            "trigger_ar": "عَلَىٰ + هُمْ",
+            "trigger_en": "preposition + 'them'",
+            "target_ar": "عَلَيْهِمْ",
+            "target_en": "ى → يْ & هُمْ → هِمْ",
+            "reason": "When عَلَىٰ joins هُمْ, its final alif restores its underlying يْ (عَلَيْـ), and هُمْ softens to kasra (هِمْ) to match the يْ sound. هِمْ sits in the Jar slot after عَلَىٰ."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "عَلَيْ",
+              "en": "upon / over",
+              "tone": "harf"
+            },
+            "op": "+",
+            "b": {
+              "ar": "هِمْ",
+              "en": "them (Jar slot)",
+              "tone": "ism"
+            },
+            "result": "Upon those righteous people",
+            "note": "completes the meaning of أَنْعَمْتَ"
+          },
+          "irab": {
+            "en": "ʿalay-: fixed preposition; -him: attached plural pronoun sitting in the genitive (Jar · جَرّ) position governed by عَلَىٰ."
+          },
+          "insight": {
+            "title_en": "Grace showered from above",
+            "en": "The preposition عَلَىٰ ('upon / over') pictures Allah's guidance and favor descending and enveloping those servants completely."
+          }
+        },
+        {
+          "position": 5,
+          "text_uthmani": "غَيْرِ",
+          "translation": "not (of)",
+          "primary_category": "ism",
+          "role_en": "Qualifying Noun describing ٱلَّذِينَ (Jar) + Muḍāf",
+          "segments": [
+            {
+              "text": "غَيْرِ",
+              "category": "ism",
+              "tag": "N",
+              "role": "stem",
+              "pos_name_ar": "نعت مجرور / مضاف",
+              "pos_name_en": "Noun (Jar — other than)",
+              "desc_en": "Adjective/badal qualifying ٱلَّذِينَ in Jar; Muḍāf to ٱلْمَغْضُوبِ"
+            }
+          ],
+          "idafa": {
+            "type": "mudaf",
+            "pair_id": "1:7-5-6",
+            "label_en": "Muḍāf (of…)",
+            "mudaf_ar": "غَيْرِ",
+            "mudaf_en": "other than / not",
+            "mudaf_ilayhi_ar": "ٱلْمَغْضُوبِ",
+            "mudaf_ilayhi_en": "those who earned anger",
+            "explanation_en": "غَيْرِ is always a Muḍāf in Arabic — it carries meaning only when paired with the noun after it."
+          },
+          "sarf": {
+            "root": [
+              "غ",
+              "ي",
+              "ر"
+            ],
+            "root_meaning": "different, other than, apart from",
+            "word_type_en": "Noun always used as Muḍāf (hollow middle ي)",
+            "wazn": "فَعْل",
+            "noun": {
+              "number_en": "Singular",
+              "gender_en": "Masculine",
+              "definiteness_en": "Definite by context (qualifies definite ٱلَّذِينَ / Muḍāf to ٱلْمَغْضُوبِ)",
+              "definiteness_reason_en": "Linked (Muḍāf) to ٱلْمَغْضُوبِ and qualifies ٱلَّذِينَ",
+              "case_en": "Genitive (Jar — follows ٱلَّذِينَ)"
+            }
+          },
+          "ending_note": {
+            "badge": "Kasra · Jar (جَرّ)",
+            "title": "Why Kasra? — Matches ٱلَّذِينَ's Jar Slot + Muḍāf",
+            "trigger_ar": "ٱلَّذِينَ",
+            "trigger_en": "in Jar slot (Muḍāf Ilayhi)",
+            "target_ar": "غَيْرِ",
+            "target_en": "single kasra on رِ",
+            "reason": "Copies the Jar (genitive) slot of ٱلَّذِينَ because it describes/distinguishes who they are ('not those who earned anger'). Shows one kasra (not ـٍ) because غَيْرِ is Muḍāf."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "غَيْرِ",
+              "en": "not / other than (Jar)",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "ٱلْمَغْضُوبِ",
+              "en": "those who earned anger",
+              "tone": "ism"
+            },
+            "result": "Keep us away from the path of willful disobedience",
+            "note": "غَيْرِ excludes those who knew truth yet rejected it"
+          },
+          "irab": {
+            "en": "Adjective (naʿt) or substitute (badal) qualifying ٱلَّذِينَ in the Jar position, marked by single kasra on رِ, and Muḍāf to ٱلْمَغْضُوبِ."
+          },
+          "insight": {
+            "title_en": "Why clarify what the path is NOT?",
+            "en": "A good guide warns you about the cliffs along the road too: two traps await travellers — knowing truth and refusing it (ٱلْمَغْضُوبِ عَلَيْهِمْ), or acting blindly without truth (ٱلضَّآلِّينَ)."
+          }
+        },
+        {
+          "position": 6,
+          "text_uthmani": "ٱلْمَغْضُوبِ",
+          "translation": "those who earned [Your] anger",
+          "primary_category": "ism",
+          "role_en": "Passive Participle (Muḍāf Ilayhi · Jar)",
+          "segments": [
+            {
+              "text": "ٱلْ",
+              "category": "harf",
+              "tag": "DET",
+              "role": "prefix",
+              "pos_name_ar": "أل الموصولة",
+              "pos_name_en": "Definite article",
+              "desc_en": "Acts like 'those who…' before a participle"
+            },
+            {
+              "text": "مَغْضُوبِ",
+              "category": "ism",
+              "tag": "ADJ",
+              "role": "stem",
+              "pos_name_ar": "اسم مفعول مجرور",
+              "pos_name_en": "Passive participle (Jar)",
+              "desc_en": "Those upon whom anger has fallen; Muḍāf Ilayhi after غَيْرِ"
+            }
+          ],
+          "idafa": {
+            "type": "mudaf_ilayhi",
+            "pair_id": "1:7-5-6",
+            "label_en": "Muḍāf Ilayhi",
+            "mudaf_ar": "غَيْرِ",
+            "mudaf_en": "not / other than",
+            "mudaf_ilayhi_ar": "ٱلْمَغْضُوبِ",
+            "mudaf_ilayhi_en": "those who earned anger",
+            "explanation_en": "Follows غَيْرِ as Muḍāf Ilayhi, locking it into Jar (kasra)."
+          },
+          "sarf": {
+            "root": [
+              "غ",
+              "ض",
+              "ب"
+            ],
+            "root_meaning": "wrath, severe displeasure, anger",
+            "word_type_en": "Form I Passive Participle (Ism Mafʿūl — مَفْعُول)",
+            "wazn": "مَفْعُول",
+            "noun": {
+              "number_en": "Singular form (applied to a whole group via ٱلْ)",
+              "gender_en": "Masculine",
+              "definiteness_en": "Definite (al-)",
+              "case_en": "Genitive (Jar — Muḍāf Ilayhi)"
+            }
+          },
+          "ending_note": {
+            "badge": "Kasra · Jar (جَرّ)",
+            "title": "Why Kasra? — Muḍāf Ilayhi After غَيْرِ",
+            "trigger_ar": "غَيْرِ",
+            "trigger_en": "Muḍāf ('other than…')",
+            "target_ar": "ٱلْمَغْضُوبِ",
+            "target_en": "kasra on بِ",
+            "reason": "Takes kasra on بِ (Jar · جَرّ) because it is Muḍāf Ilayhi completing غَيْرِ ٱلْمَغْضُوبِ."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "غَيْرِ",
+              "en": "not those",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "ٱلْمَغْضُوبِ",
+              "en": "who earned anger (Jar)",
+              "tone": "ism"
+            },
+            "result": "Those who knew the truth yet resisted it",
+            "note": "passive form (مَفْعُول): anger falls upon them"
+          },
+          "irab": {
+            "en": "Passive participle (ism mafʿūl) acting as Muḍāf Ilayhi after غَيْرِ, genitive (Jar · جَرّ) marked by visible kasra on بِ."
+          },
+          "insight": {
+            "title_en": "Knowing vs. doing",
+            "en": "Notice a passive participle (مَغْضُوبِ) always needs a preposition/deputy subject right after it — hence عَلَيْهِمْ comes immediately next."
+          }
+        },
+        {
+          "position": 7,
+          "text_uthmani": "عَلَيْهِمْ",
+          "translation": "upon them",
+          "primary_category": "harf",
+          "role_en": "Preposition عَلَىٰ + Pronoun هِمْ (Deputy Subject of ٱلْمَغْضُوبِ)",
+          "segments": [
+            {
+              "text": "عَلَيْ",
+              "category": "harf",
+              "tag": "P",
+              "role": "prefix",
+              "pos_name_ar": "حرف جر (على)",
+              "pos_name_en": "Preposition (upon)",
+              "desc_en": "Links the passive participle ٱلْمَغْضُوبِ to who received anger"
+            },
+            {
+              "text": "هِمْ",
+              "category": "ism",
+              "tag": "PRON",
+              "role": "suffix",
+              "pos_name_ar": "ضمير متصل (محل جر)",
+              "pos_name_en": "Pronoun: them (Jar slot)",
+              "desc_en": "Together عَلَيْهِمْ fills the deputy subject (nāʾib fāʿil) role"
+            }
+          ],
+          "sarf": null,
+          "sarf_note_en": "Fixed preposition عَلَىٰ + attached pronoun هِمْ completing the passive participle ٱلْمَغْضُوبِ.",
+          "ending_note": {
+            "badge": "Preposition + Pronoun",
+            "title": "Why عَلَيْهِمْ Follows ٱلْمَغْضُوبِ?",
+            "trigger_ar": "ٱلْمَغْضُوبِ",
+            "trigger_en": "passive participle",
+            "target_ar": "عَلَيْهِمْ",
+            "target_en": "هِمْ in Jar slot",
+            "reason": "غَضِبَ takes 'upon' (عَلَىٰ), so the passive participle ٱلْمَغْضُوبِ needs عَلَيْهِمْ to name who anger fell upon. هِمْ stays in the Jar slot after عَلَىٰ."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "ٱلْمَغْضُوبِ",
+              "en": "angered",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "عَلَيْهِمْ",
+              "en": "upon them",
+              "tone": "harf"
+            },
+            "result": "Those upon whom anger fell",
+            "note": "prepositional phrase acting as deputy subject (nāʾib fāʿil)"
+          },
+          "irab": {
+            "en": "ʿalay-: preposition. -him: attached pronoun in Jar slot; the prepositional phrase attaches to ٱلْمَغْضُوبِ as its deputy subject (nāʾib fāʿil)."
+          },
+          "insight": {
+            "title_en": "Even anger is worded gently",
+            "en": "First 'You blessed upon them' (عَلَيْهِمْ — grace resting upon them); then 'angered upon them' — echoing the exact phrase to warn us how easy it is to fall from grace to heedlessness."
+          }
+        },
+        {
+          "position": 8,
+          "text_uthmani": "وَلَا",
+          "translation": "and not of",
+          "primary_category": "harf",
+          "role_en": "Conjunction وَ + Emphatic Negation لَا",
+          "segments": [
+            {
+              "text": "وَ",
+              "category": "harf",
+              "tag": "CONJ",
+              "role": "prefix",
+              "pos_name_ar": "واو العطف",
+              "pos_name_en": "Conjunction (And / Nor)",
+              "desc_en": "Coordinates ٱلضَّآلِّينَ with ٱلْمَغْضُوبِ in Jar"
+            },
+            {
+              "text": "لَا",
+              "category": "harf",
+              "tag": "NEG",
+              "role": "stem",
+              "pos_name_ar": "لا لتأكيد النفي",
+              "pos_name_en": "Reinforcing negation (nor)",
+              "desc_en": "Reinforces غَيْرِ so both negative paths stay clearly separated"
+            }
+          ],
+          "sarf": null,
+          "sarf_note_en": "Fixed conjunction وَ ('and') + fixed negation لَا ('nor'), never inflecting.",
+          "ending_note": {
+            "badge": "Fixed Particles",
+            "title": "Why لَا After غَيْرِ ('Not … Nor')?",
+            "trigger_ar": "غَيْرِ",
+            "trigger_en": "already means 'not'",
+            "target_ar": "وَلَا",
+            "target_en": "reinforces exclusion",
+            "reason": "Since غَيْرِ already denies the first group, وَ ('and') passes Jar forward to ٱلضَّآلِّينَ, while لَا reinforces the negation cleanly ('nor those astray') so both groups are distinct."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "غَيْرِ ٱلْمَغْضُوبِ",
+              "en": "not those who earned anger",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "وَلَا ٱلضَّآلِّينَ",
+              "en": "nor those who go astray",
+              "tone": "ism"
+            },
+            "result": "Excludes BOTH crooked roads",
+            "note": "لَا emphasizes the second exclusion"
+          },
+          "irab": {
+            "en": "wa-: coordinating conjunction linking ٱلضَّآلِّينَ to ٱلْمَغْضُوبِ in Jar; lā: extra particle reinforcing negation after غَيْرِ (lā zāʾida li-taʾkīd al-nafy)."
+          },
+          "insight": {
+            "title_en": "Knowledge without action vs. action without knowledge",
+            "en": "Early scholars summarized Ayah 7 memorably: avoid corruption of intent (knowing truth yet acting against it) AND avoid corruption of knowledge (straying sincerely without true guidance)."
+          }
+        },
+        {
+          "position": 9,
+          "text_uthmani": "ٱلضَّآلِّينَ",
+          "translation": "those who go astray",
+          "primary_category": "ism",
+          "role_en": "Active Participle Plural (Coordinated in Jar · ـِينَ)",
+          "segments": [
+            {
+              "text": "ٱل",
+              "category": "harf",
+              "tag": "DET",
+              "role": "prefix",
+              "pos_name_ar": "أل الموصولة",
+              "pos_name_en": "Definite article",
+              "desc_en": "Sun-letter Alif-Lām ('those who…')"
+            },
+            {
+              "text": "ضَّآلِّينَ",
+              "category": "ism",
+              "tag": "ADJ",
+              "role": "stem",
+              "pos_name_ar": "اسم فاعل معطوف مجرور",
+              "pos_name_en": "Plural Active Participle (Jar — ـِينَ)",
+              "desc_en": "Those wandering off the road; coordinated to ٱلْمَغْضُوبِ in Jar"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "ض",
+              "ل",
+              "ل"
+            ],
+            "root_meaning": "to lose the road, stray off course, wander without a map",
+            "word_type_en": "Geminate Active Participle Plural (فَاعِل + ـِينَ)",
+            "wazn": "فَاعِّلِينَ (ضَآلِّينَ)",
+            "transformation": {
+              "type_en": "Merged identical letters (lāms)",
+              "en": "Two ل letters from ض-ل-ل merge under a shadda (لِّ), stretching the vowel before it (آ) into a 6-beat maddah: ٱلضَّآلِّينَ.",
+              "steps": [
+                {
+                  "label": "Before",
+                  "parts": [
+                    {
+                      "t": "ضَا",
+                      "s": "normal"
+                    },
+                    {
+                      "t": "لِ",
+                      "s": "dropped"
+                    },
+                    {
+                      "t": "لِينَ",
+                      "s": "changed"
+                    }
+                  ]
+                },
+                {
+                  "label": "After",
+                  "parts": [
+                    {
+                      "t": "ضَّآ",
+                      "s": "normal"
+                    },
+                    {
+                      "t": "لِّ",
+                      "s": "result"
+                    },
+                    {
+                      "t": "ينَ",
+                      "s": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            "noun": {
+              "singular_ar": "ضَآلّ",
+              "singular_en": "one who loses the way",
+              "number_en": "Plural (sound masculine ending ـِينَ)",
+              "gender_en": "Masculine",
+              "definiteness_en": "Definite (al-)",
+              "case_en": "Genitive (Jar — marked by ـِينَ)"
+            }
+          },
+          "ending_note": {
+            "badge": "ـِينَ Marks Jar (جَرّ)",
+            "title": "Why ـِينَ? — Coordinated to ٱلْمَغْضُوبِ in Jar",
+            "trigger_ar": "وَ + ٱلْمَغْضُوبِ",
+            "trigger_en": "coordinated in Jar",
+            "target_ar": "ٱلضَّآلِّينَ",
+            "target_en": "ـِينَ marks Jar",
+            "reason": "The conjunction وَ copies the Jar case from ٱلْمَغْضُوبِ onto ٱلضَّآلِّينَ. Sound masculine plurals mark Jar with ـِينَ instead of kasra (while the final نَ always stays on fatḥa)."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "وَ",
+              "en": "and (not)",
+              "tone": "harf"
+            },
+            "op": "+",
+            "b": {
+              "ar": "ٱلضَّآلِّينَ",
+              "en": "those astray (Jar ـِينَ)",
+              "tone": "ism"
+            },
+            "result": "Protects us from wandering blindly off the straight road",
+            "note": "mirrors ٱلْعَـٰلَمِينَ in rhyme and sound masculine plural Jar"
+          },
+          "irab": {
+            "en": "Coordinated noun (maʿṭūf) linked to ٱلْمَغْضُوبِ in Jar (جَرّ), marked by the yāʾ (ـِينَ) of the sound masculine plural."
+          },
+          "insight": {
+            "title_en": "Symmetry sealing Al-Fātiḥah",
+            "en": "Al-Fātiḥah begins with ٱلْعَـٰلَمِينَ (ـِينَ in Jar) and closes with ٱلضَّآلِّينَ (ـِينَ in Jar) — bringing every prayer back full circle to 'Āmīn'!"
+          }
+        }
+      ]
+    }
+  }
+}

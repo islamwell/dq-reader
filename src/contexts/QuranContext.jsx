@@ -59,7 +59,7 @@ const LANGUAGE_CONFIG = {
 };
 
 const DEFAULT_LANGUAGE = 'Urdu';
-const GRAMMAR_SURAHS = new Set([32, 100, 103]);
+const GRAMMAR_SURAHS = new Set([1, 32, 100, 103]);
 
 const ARABIC_DIACRITICS_REGEX = /[\u0610-\u061A\u064B-\u065F\u06D6-\u06ED]/g;
 const ARABIC_LETTER_REGEX = /[\u0600-\u06FF]/;

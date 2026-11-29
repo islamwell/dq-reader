@@ -1,5 +1,6 @@
 import React, { memo, useMemo, useState } from 'react';
 import GrammarWord from './GrammarWord';
+import { CLEAN_INLINE_GRAMMAR_SURAHS } from './sarfStyles';
 import { useQuranData } from '../../contexts/QuranContext';
 
 const AyahGrammarText = ({
@@ -23,7 +24,7 @@ const AyahGrammarText = ({
   const surahGrammar = grammarData?.[surahNumber];
   const isEnhanced = Boolean(surahGrammar?.enhanced);
   const supportsInterlinearCards = Boolean(
-    isEnhanced && Number(surahNumber) !== 103 && Number(surahNumber) !== 100
+    isEnhanced && !CLEAN_INLINE_GRAMMAR_SURAHS.has(Number(surahNumber))
   );
   const colorPalette = surahGrammar?.color_palette || 'default';
   const ayahGrammar = surahGrammar?.ayahs?.[String(ayahNumber)];
