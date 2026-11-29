@@ -159,6 +159,15 @@
             },
             "result": "By the passing of time",
             "note": "swears by time itself as witness"
+          },
+          "ending_note": {
+            "badge": "Kasra ( ـِ )",
+            "title": "Why Kasra? — Oath Preposition (Jārr wa-Majrūr)",
+            "trigger_ar": "وَ",
+            "trigger_en": "oath 'By…' (ḥarf jarr)",
+            "target_ar": "ٱلْعَصْرِ",
+            "target_en": "kasra on رِ",
+            "reason": "The oath letter وَ ('By…') acts as a preposition (ḥarf jarr), pulling ٱلْعَصْرِ into the genitive case (majrūr) with a kasra on the final رِ."
           }
         }
       ]
@@ -220,6 +229,15 @@
             },
             "result": "Indeed, mankind…",
             "note": "strong certainty answering the oath"
+          },
+          "ending_note": {
+            "badge": "Causes Fatḥa ( ـَ )",
+            "title": "Fixed on Fatḥa · Gives Fatḥa to Its Subject",
+            "trigger_ar": "إِنَّ",
+            "trigger_en": "emphasis particle",
+            "target_ar": "ٱلْإِنسَـٰنَ",
+            "target_en": "fatḥa on subject",
+            "reason": "إِنَّ is a fixed particle always built on fatḥa (نَّ), and it pushes the subject noun after it (ٱلْإِنسَـٰنَ) into the accusative case with fatḥa."
           }
         },
         {
@@ -370,6 +388,15 @@
             },
             "result": "Every human being",
             "note": "covers all of humanity as a species"
+          },
+          "ending_note": {
+            "badge": "Fatḥa ( ـَ )",
+            "title": "Why Fatḥa? — Subject of إِنَّ (Ism Inna)",
+            "trigger_ar": "إِنَّ",
+            "trigger_en": "'Indeed' before it",
+            "target_ar": "ٱلْإِنسَـٰنَ",
+            "target_en": "fatḥa on نَ",
+            "reason": "Because it comes after إِنَّ ('Indeed'), which puts its subject noun (ism inna) into the accusative case (manṣūb) marked by fatḥa on the final نَ."
           }
         },
         {
@@ -433,6 +460,15 @@
             },
             "result": "is surely inside loss",
             "note": "emphatic lām + deep immersion (fī)"
+          },
+          "ending_note": {
+            "badge": "Causes Kasra ( ـٍ )",
+            "title": "Fixed Preposition · Gives Kasra to What Follows",
+            "trigger_ar": "فِى",
+            "trigger_en": "preposition 'in'",
+            "target_ar": "خُسْرٍ",
+            "target_en": "kasra on خُسْرٍ",
+            "reason": "لَـ is built on fatḥa and فِى is built on sukūn. Because فِى is a preposition (ḥarf jarr), it pulls the noun after it (خُسْرٍ) into kasra."
           }
         },
         {
@@ -560,6 +596,15 @@
             },
             "result": "immersed in vast loss",
             "note": "indefinite tanwīn magnifies the loss"
+          },
+          "ending_note": {
+            "badge": "Double Kasra ( ـٍ )",
+            "title": "Why Kasra? — After Preposition فِى (Jārr wa-Majrūr)",
+            "trigger_ar": "فِى",
+            "trigger_en": "preposition 'in'",
+            "target_ar": "خُسْرٍ",
+            "target_en": "double kasra (ـٍ)",
+            "reason": "Takes kasra because of the preposition فِى ('in') right before it (jārr wa-majrūr — not muḍāf ilayhi, since فِى is a particle rather than a noun). The kasra is doubled (tanwīn ـٍ) because خُسْرٍ is indefinite ('in loss')."
           }
         }
       ]
@@ -619,6 +664,15 @@
             },
             "result": "Except those who…",
             "note": "lifts the faithful out of universal loss"
+          },
+          "ending_note": {
+            "badge": "Fixed Ending ( ـَا )",
+            "title": "Fixed Particle · Introduces the Exception",
+            "trigger_ar": "إِلَّا",
+            "trigger_en": "exceptive particle",
+            "target_ar": "ٱلَّذِينَ",
+            "target_en": "excepted group",
+            "reason": "إِلَّا is a fixed particle whose ending never changes; it places the noun phrase after it (ٱلَّذِينَ) into the excepted (mustathnā / accusative) role."
           }
         },
         {
@@ -670,6 +724,15 @@
             },
             "result": "Those defined by 4 qualities",
             "note": "faith, deeds, truth & patience"
+          },
+          "ending_note": {
+            "badge": "Fixed Fatḥa ( ـَ )",
+            "title": "Why Fatḥa? — Fixed Relative Pronoun (Mabnī)",
+            "trigger_ar": "إِلَّا",
+            "trigger_en": "exception particle",
+            "target_ar": "ٱلَّذِينَ",
+            "target_en": "always ends in نَ",
+            "reason": "Stands in the accusative (naṣb) position because of إِلَّا ('except'), but its final fatḥa on نَ is a built-in fixed vowel (mabnī ʿalā al-fatḥ) that never changes."
           }
         },
         {
@@ -1020,6 +1083,15 @@
             },
             "result": "those who have faith",
             "note": "1st rescue quality: heartfelt trust"
+          },
+          "ending_note": {
+            "badge": "Ḍamma ( ـُ )",
+            "title": "Why Ḍamma on نُ? — Attached Plural 'They' (وا۟)",
+            "trigger_ar": "وا۟",
+            "trigger_en": "plural 'they' suffix",
+            "target_ar": "ءَامَنُوا۟",
+            "target_en": "ḍamma on نُ",
+            "reason": "A past verb normally ends in fatḥa (ءَامَنَ), but when the plural subject وا۟ ('they') attaches, the letter before it (نُ) takes ḍamma to match the wāw sound."
           }
         },
         {
@@ -1325,6 +1397,15 @@
             },
             "result": "and do righteous deeds",
             "note": "2nd rescue quality: steady good action"
+          },
+          "ending_note": {
+            "badge": "Ḍamma ( ـُ )",
+            "title": "Why Ḍamma on لُ? — Attached Plural 'They' (وا۟)",
+            "trigger_ar": "وا۟",
+            "trigger_en": "plural 'they' suffix",
+            "target_ar": "عَمِلُوا۟",
+            "target_en": "ḍamma on لُ",
+            "reason": "Past verb built on ḍamma on لُ because of the attached plural وا۟ ('they'). As an action verb ('they did'), it also makes ٱلصَّـٰلِحَـٰتِ its direct object."
           }
         },
         {
@@ -1483,6 +1564,15 @@
             },
             "result": "do all kinds of good",
             "note": "direct object receiving the action"
+          },
+          "ending_note": {
+            "badge": "Kasra for Object ( ـِ )",
+            "title": "Why Kasra Instead of Fatḥa? — Feminine Plural Object",
+            "trigger_ar": "عَمِلُوا۟",
+            "trigger_en": "verb 'they did'",
+            "target_ar": "ٱلصَّـٰلِحَـٰتِ",
+            "target_en": "kasra on تِ",
+            "reason": "Direct object (mafʿūl bihi) of عَمِلُوا۟ ('they did'). Direct objects normally take fatḥa, but sound feminine plurals ending in ـَات never take fatḥa — they use kasra (ـِ) for the object case too!"
           }
         },
         {
@@ -1856,6 +1946,15 @@
             },
             "result": "urge one another to truth",
             "note": "3rd quality: mutual two-way counsel"
+          },
+          "ending_note": {
+            "badge": "Fatḥa before وْا۟",
+            "title": "Why Fatḥa on صَ Instead of Ḍamma? — Dropped Weak Letter",
+            "trigger_ar": "ى ← ∅",
+            "trigger_en": "dropped 3rd root letter",
+            "target_ar": "تَوَاصَوْا۟",
+            "target_en": "fatḥa kept on صَ",
+            "reason": "Unlike ءَامَنُوا۟ and عَمِلُوا۟ (which take ḍamma before وا۟), تَوَاصَوْا۟ keeps a fatḥa on صَ before وْا۟ to signal that a weak root letter (ى / ا) was dropped right after صَ (tawāṣayū → tawāṣaw)."
           }
         },
         {
@@ -2032,6 +2131,15 @@
             },
             "result": "encourage one another to truth",
             "note": "firm truth in belief & rights owed"
+          },
+          "ending_note": {
+            "badge": "Kasra ( ـِ )",
+            "title": "Why Kasra? — Attached Preposition بِـ (Jārr wa-Majrūr)",
+            "trigger_ar": "بِـ",
+            "trigger_en": "preposition 'with / to'",
+            "target_ar": "ٱلْحَقِّ",
+            "target_en": "kasra on قِّ",
+            "reason": "The attached prefix بِـ ('with / to') is a preposition (ḥarf jarr), so it pulls ٱلْحَقِّ into the genitive case (majrūr) with a kasra on the final قِّ."
           }
         },
         {
@@ -2405,6 +2513,15 @@
             },
             "result": "urge one another to patience",
             "note": "4th quality: standing firm together"
+          },
+          "ending_note": {
+            "badge": "Fatḥa before وْا۟",
+            "title": "Why Fatḥa on صَ Instead of Ḍamma? — Dropped Weak Letter",
+            "trigger_ar": "ى ← ∅",
+            "trigger_en": "dropped 3rd root letter",
+            "target_ar": "تَوَاصَوْا۟",
+            "target_en": "fatḥa kept on صَ",
+            "reason": "Keeps a fatḥa on صَ before the plural وْا۟ ('they') to show that the 3rd root letter (ى / ا) was dropped before the suffix (tawāṣayū → tawāṣaw)."
           }
         },
         {
@@ -2547,6 +2664,15 @@
             },
             "result": "encourage one another to patience",
             "note": "steadfastness when holding to truth"
+          },
+          "ending_note": {
+            "badge": "Kasra ( ـِ )",
+            "title": "Why Kasra? — Attached Preposition بِـ (Jārr wa-Majrūr)",
+            "trigger_ar": "بِـ",
+            "trigger_en": "preposition 'with / to'",
+            "target_ar": "ٱلصَّبْرِ",
+            "target_en": "kasra on رِ",
+            "reason": "The attached prefix بِـ ('with / to') is a preposition (ḥarf jarr), pulling ٱلصَّبْرِ into the genitive case (majrūr) with a kasra on the final رِ."
           }
         }
       ]

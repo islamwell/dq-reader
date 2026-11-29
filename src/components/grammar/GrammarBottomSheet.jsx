@@ -1050,6 +1050,99 @@ export const buildFeatureGroups = (word, palette, dark) => {
 };
 
 /* ------------------------------------------------------------------
+   ENDING REASON CARD — Explains why a word carries kasra, fatḥa, or ḍamma
+   (e.g. preposition فِى / بِـ / وَ or subject of إِنَّ) in plain English.
+------------------------------------------------------------------- */
+const EndingReasonCard = ({ word, palette, dark, cardBg, reduce }) => {
+  const note = word?.ending_note;
+  if (!note) return null;
+
+  const accentColor = getToneColor('link', dark, palette);
+  const triggerColor = getToneColor('harf', dark, palette);
+  const targetColor = getToneColor(
+    word?.primary_category === 'fil' ? 'verb' : word?.primary_category === 'harf' ? 'harf' : 'ism',
+    dark,
+    palette
+  );
+
+  return (
+    <motion.div
+      data-testid="ending-reason-card"
+      initial={reduce ? false : { opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={reduce ? { duration: 0.01 } : { delay: 0.18, duration: 0.32 }}
+      className={`rounded-[20px] p-3.5 border ${cardBg}`}
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+        <h4
+          className="flex items-center gap-2 text-[11px] font-bold tracking-[0.14em] uppercase"
+          style={{ color: accentColor }}
+        >
+          <GrammarVisualIcon name="target" className="w-[18px] h-[18px] shrink-0" />
+          <span>{note.title || 'Why This Ending?'}</span>
+        </h4>
+
+        {note.badge && (
+          <span
+            className="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border"
+            style={{
+              color: accentColor,
+              borderColor: `${accentColor}45`,
+              backgroundColor: `${accentColor}14`
+            }}
+          >
+            {note.badge}
+          </span>
+        )}
+      </div>
+
+      {note.trigger_ar && note.target_ar && (
+        <div
+          dir="rtl"
+          className={`mb-2.5 px-3 py-2 rounded-2xl flex items-center justify-center gap-2.5 flex-wrap border ${
+            dark ? 'bg-black/25 border-white/10' : 'bg-white/80 border-slate-200/80'
+          }`}
+        >
+          <div className="text-center px-2">
+            <b
+              className="block quran-text-pak !text-xl !leading-[1.55] [text-shadow:none]"
+              style={{ color: triggerColor }}
+            >
+              {note.trigger_ar}
+            </b>
+            {note.trigger_en && (
+              <span dir="ltr" className="block text-[11px] font-semibold opacity-75">
+                {note.trigger_en}
+              </span>
+            )}
+          </div>
+
+          <span dir="ltr" className="text-sm font-bold opacity-50 select-none" aria-hidden="true">
+            →
+          </span>
+
+          <div className="text-center px-2">
+            <b
+              className="block quran-text-pak !text-xl !leading-[1.55] [text-shadow:none]"
+              style={{ color: targetColor }}
+            >
+              {note.target_ar}
+            </b>
+            {note.target_en && (
+              <span dir="ltr" className="block text-[11px] font-semibold opacity-75">
+                {note.target_en}
+              </span>
+            )}
+          </div>
+        </div>
+      )}
+
+      <p className="text-xs sm:text-[13px] leading-relaxed opacity-90">{note.reason}</p>
+    </motion.div>
+  );
+};
+
+/* ------------------------------------------------------------------
    BOTTOM DUO ROW — "In this verse" equation + "Root" popping tiles
 ------------------------------------------------------------------- */
 const VisualDuoRow = ({ word, palette, dark, cardBg, reduce }) => {
@@ -1319,6 +1412,9 @@ const FactsPanel = ({ word, theme, palette, cardBg, dark, reduce, onOpenAyah }) 
           </div>
         ))}
       </div>
+
+      {/* Ending Reason Card (kasra / fatḥa / ḍamma trigger & explanation) */}
+      <EndingReasonCard word={word} palette={palette} dark={dark} cardBg={cardBg} reduce={reduce} />
 
       {/* Bottom Duo Cards: "In this verse" + "Root" */}
       <VisualDuoRow word={word} palette={palette} dark={dark} cardBg={cardBg} reduce={reduce} />

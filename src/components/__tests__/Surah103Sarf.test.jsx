@@ -455,6 +455,63 @@ describe('Surah 103 Enhanced Sarf Data & UI', () => {
       expect(screen.queryByText(/no morphological pattern/i)).not.toBeInTheDocument();
     });
 
+    it('includes ending_note across all 14 Surah 103 words and renders EndingReasonCard explaining kasra/fatha triggers', () => {
+      expect(allWords103).toHaveLength(14);
+      for (const word of allWords103) {
+        expect(word.ending_note).toBeDefined();
+        expect(word.ending_note.badge).toBeTruthy();
+        expect(word.ending_note.title).toBeTruthy();
+        expect(word.ending_note.trigger_ar).toBeTruthy();
+        expect(word.ending_note.target_ar).toBeTruthy();
+        expect(word.ending_note.reason).toBeTruthy();
+      }
+
+      // Check خُسْرٍ (2:4): double kasra caused by preposition فِى (jārr wa-majrūr)
+      const khusr = { ...surah103.ayahs['2'].words[3], ayahNumber: 2, surahNumber: 103, color_palette: 'surah_103' };
+      const { rerender } = render(
+        <GrammarBottomSheet
+          word={khusr}
+          theme="light"
+          onClose={vi.fn()}
+          onNavigateWord={vi.fn()}
+          hasPreviousWord={true}
+          hasNextWord={true}
+        />
+      );
+      const endingCard = screen.getByTestId('ending-reason-card');
+      expect(endingCard).toHaveTextContent(/Double Kasra/i);
+      expect(endingCard).toHaveTextContent(/preposition فِى/i);
+      expect(endingCard).toHaveTextContent(/not muḍāf ilayhi/i);
+
+      // Check ٱلْإِنسَـٰنَ (2:2): fatḥa because it is the subject of إِنَّ
+      const insan = { ...surah103.ayahs['2'].words[1], ayahNumber: 2, surahNumber: 103, color_palette: 'surah_103' };
+      rerender(
+        <GrammarBottomSheet
+          word={insan}
+          theme="light"
+          onClose={vi.fn()}
+          onNavigateWord={vi.fn()}
+          hasPreviousWord={true}
+          hasNextWord={true}
+        />
+      );
+      expect(screen.getByTestId('ending-reason-card')).toHaveTextContent(/Subject of إِنَّ/i);
+
+      // Check ٱلصَّـٰلِحَـٰتِ (3:5): kasra instead of fatḥa for sound feminine plural direct object
+      const salihat = { ...surah103.ayahs['3'].words[4], ayahNumber: 3, surahNumber: 103, color_palette: 'surah_103' };
+      rerender(
+        <GrammarBottomSheet
+          word={salihat}
+          theme="light"
+          onClose={vi.fn()}
+          onNavigateWord={vi.fn()}
+          hasPreviousWord={true}
+          hasNextWord={true}
+        />
+      );
+      expect(screen.getByTestId('ending-reason-card')).toHaveTextContent(/Feminine Plural Object/i);
+    });
+
     it('renders animated Before -> Dropped -> After Arabic letter transformation in Sound Tip for وَتَوَاصَوْا۟', () => {
       const tawasaw = surah103.ayahs['3'].words[5];
       render(
