@@ -2,9 +2,11 @@ import React, { useState } from 'react';
 import * as FiIcons from 'react-icons/fi';
 import SafeIcon from '../../common/SafeIcon';
 import {
+  getSpecificityReason,
   isDarkSurface,
   parseQuranRef
 } from './sarfStyles';
+import MixedArabicText from './MixedArabicText';
 import VerbConjugationModal from './VerbConjugationModal';
 
 const {
@@ -39,9 +41,9 @@ const SectionHeading = ({ icon, title, subtitle, theme, accentClass = '' }) => {
     <div className="flex items-center justify-between gap-2 mb-2.5">
       <h4 className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider opacity-85">
         <SafeIcon icon={icon} className={`text-sm shrink-0 ${iconTone}`} aria-hidden="true" />
-        <span>{title}</span>
+        <span><MixedArabicText text={title} /></span>
       </h4>
-      {subtitle && <span className="text-[11px] opacity-65">{subtitle}</span>}
+      {subtitle && <span className="text-[11px] opacity-65"><MixedArabicText text={subtitle} /></span>}
     </div>
   );
 };
@@ -51,8 +53,12 @@ const QuickFactCard = ({ icon, label, valueArabic, valueEn, theme, cardBg, accen
   const dark = isDarkSurface(theme);
   const badgePalette = {
     amber: dark ? 'bg-amber-500/20 text-amber-300' : 'bg-amber-100 text-amber-700',
+    orange: dark ? 'bg-orange-500/20 text-orange-300' : 'bg-orange-100 text-orange-700',
     emerald: dark ? 'bg-emerald-500/20 text-emerald-300' : 'bg-emerald-100 text-emerald-700',
+    teal: dark ? 'bg-teal-500/20 text-teal-300' : 'bg-teal-100 text-teal-700',
+    cyan: dark ? 'bg-cyan-500/20 text-cyan-300' : 'bg-cyan-100 text-cyan-700',
     blue: dark ? 'bg-blue-500/20 text-blue-300' : 'bg-blue-100 text-blue-700',
+    indigo: dark ? 'bg-indigo-500/20 text-indigo-300' : 'bg-indigo-100 text-indigo-700',
     rose: dark ? 'bg-rose-500/20 text-rose-300' : 'bg-rose-100 text-rose-700',
     violet: dark ? 'bg-violet-500/20 text-violet-300' : 'bg-violet-100 text-violet-700'
   }[accent] || (dark ? 'bg-white/10 text-slate-200' : 'bg-slate-200 text-slate-700');
@@ -66,13 +72,19 @@ const QuickFactCard = ({ icon, label, valueArabic, valueEn, theme, cardBg, accen
         <SafeIcon icon={icon} className="text-sm" />
       </span>
       <div className="min-w-0 flex-1">
-        <div className="text-[10px] font-bold uppercase tracking-wider opacity-65">{label}</div>
+        <div className="text-[10px] font-bold uppercase tracking-wider opacity-65">
+          <MixedArabicText text={label} />
+        </div>
         {valueArabic && (
           <p dir="rtl" className="quran-text-pak !text-xl !leading-[1.5] [text-shadow:none] !text-inherit font-bold text-right">
             {valueArabic}
           </p>
         )}
-        {valueEn && <p className="text-xs font-medium opacity-90 leading-snug mt-0.5">{valueEn}</p>}
+        {valueEn && (
+          <p className="text-xs font-medium opacity-90 leading-snug mt-0.5">
+            <MixedArabicText text={valueEn} />
+          </p>
+        )}
       </div>
     </div>
   );
@@ -105,7 +117,7 @@ export const IdafaCard = ({ idafa, theme }) => {
           <SafeIcon icon={FiLink} className="text-sm" />
         </span>
         <span className="text-xs font-bold uppercase tracking-wider">
-          Possessive Pair (Iḍāfa) · {idafa.label_en}
+          <MixedArabicText text={`Possessive Pair (Iḍāfa) · ${idafa.label_en}`} />
         </span>
       </div>
 
@@ -133,7 +145,7 @@ export const IdafaCard = ({ idafa, theme }) => {
             {idafa.mudaf_ar}
           </div>
           <p dir="ltr" className="text-xs opacity-85 text-left mt-0.5 leading-snug">
-            {idafa.mudaf_en}
+            <MixedArabicText text={idafa.mudaf_en} />
           </p>
         </div>
 
@@ -159,14 +171,14 @@ export const IdafaCard = ({ idafa, theme }) => {
             {idafa.mudaf_ilayhi_ar}
           </div>
           <p dir="ltr" className="text-xs opacity-85 text-left mt-0.5 leading-snug">
-            {idafa.mudaf_ilayhi_en}
+            <MixedArabicText text={idafa.mudaf_ilayhi_en} />
           </p>
         </div>
       </div>
 
       {idafa.explanation_en && (
         <p className="text-xs opacity-90 leading-relaxed">
-          {idafa.explanation_en}
+          <MixedArabicText text={idafa.explanation_en} />
         </p>
       )}
     </div>
@@ -220,9 +232,13 @@ export const RootSummaryCard = ({ sarf, theme, cardBg }) => {
         </div>
 
         <div className="text-center sm:text-left flex-1 min-w-0">
-          <p className="text-sm font-semibold leading-snug">{sarf.root_meaning}</p>
+          <p className="text-sm font-semibold leading-snug">
+            <MixedArabicText text={sarf.root_meaning} />
+          </p>
           {sarf.word_type_en && (
-            <p className="text-xs opacity-75 mt-1 leading-snug">{sarf.word_type_en}</p>
+            <p className="text-xs opacity-75 mt-1 leading-snug">
+              <MixedArabicText text={sarf.word_type_en} />
+            </p>
           )}
         </div>
       </div>
@@ -267,7 +283,9 @@ export const MorphologyTab = ({ word, theme, cardBg, onOpenAyah, hideConjugation
           <div>
             <p className="text-sm font-bold">Fixed Word — Never Changes Form</p>
             {word.sarf_note_en && (
-              <p className="text-xs opacity-85 mt-0.5 leading-relaxed">{word.sarf_note_en}</p>
+              <p className="text-xs opacity-85 mt-0.5 leading-relaxed">
+                <MixedArabicText text={word.sarf_note_en} />
+              </p>
             )}
           </div>
         </div>
@@ -285,7 +303,7 @@ export const MorphologyTab = ({ word, theme, cardBg, onOpenAyah, hideConjugation
                 valueEn={sarf.noun.singular_en}
                 theme={theme}
                 cardBg={cardBg}
-                accent="rose"
+                accent="orange"
               />
             )}
             {sarf.verb && (
@@ -296,7 +314,7 @@ export const MorphologyTab = ({ word, theme, cardBg, onOpenAyah, hideConjugation
                   valueEn={sarf.verb.tense_en}
                   theme={theme}
                   cardBg={cardBg}
-                  accent="emerald"
+                  accent="amber"
                 />
                 <QuickFactCard
                   icon={FiUsers}
@@ -338,10 +356,15 @@ export const MorphologyTab = ({ word, theme, cardBg, onOpenAyah, hideConjugation
                 <QuickFactCard
                   icon={FiCheckCircle}
                   label="Specificity & Ending"
-                  valueEn={`${sarf.noun.definiteness_en} · ${sarf.noun.case_en}`}
+                  valueEn={(() => {
+                    const specReason = getSpecificityReason(word, sarf.noun, word.segments);
+                    return specReason
+                      ? `${sarf.noun.definiteness_en} (${specReason}) · ${sarf.noun.case_en}`
+                      : `${sarf.noun.definiteness_en} · ${sarf.noun.case_en}`;
+                  })()}
                   theme={theme}
                   cardBg={cardBg}
-                  accent="blue"
+                  accent="teal"
                 />
               </>
             )}
@@ -461,7 +484,7 @@ export const MorphologyTab = ({ word, theme, cardBg, onOpenAyah, hideConjugation
               </span>
               <div className="min-w-0 flex-1 space-y-2">
                 <div className="text-[11px] font-bold uppercase tracking-wider opacity-80">
-                  Sound Tip · {sarf.transformation.type_en || 'Pronunciation'}
+                  Sound Tip · <MixedArabicText text={sarf.transformation.type_en || 'Pronunciation'} />
                 </div>
 
                 {/* Animated Arabic Before -> After visual letter flow */}
@@ -534,7 +557,9 @@ export const MorphologyTab = ({ word, theme, cardBg, onOpenAyah, hideConjugation
                   </div>
                 )}
 
-                <p className="text-xs opacity-90 leading-relaxed">{sarf.transformation.en}</p>
+                <p className="text-xs opacity-90 leading-relaxed">
+                  <MixedArabicText text={sarf.transformation.en} />
+                </p>
               </div>
             </div>
           )}
@@ -553,7 +578,9 @@ export const MorphologyTab = ({ word, theme, cardBg, onOpenAyah, hideConjugation
                 <div className="text-[11px] font-bold uppercase tracking-wider opacity-80">
                   Good to Know
                 </div>
-                <p className="text-xs opacity-90 mt-1 leading-relaxed">{sarf.scholarly_note_en}</p>
+                <p className="text-xs opacity-90 mt-1 leading-relaxed">
+                  <MixedArabicText text={sarf.scholarly_note_en} />
+                </p>
               </div>
             </div>
           )}
@@ -651,7 +678,9 @@ export const SyntaxTab = ({ word, theme, cardBg }) => {
             <div className="text-[11px] font-bold uppercase tracking-wider opacity-80">
               How It Works (Grammar)
             </div>
-            <p className="text-sm opacity-90 mt-1 leading-relaxed">{word.irab.en}</p>
+            <p className="text-sm opacity-90 mt-1 leading-relaxed">
+              <MixedArabicText text={word.irab.en} />
+            </p>
           </div>
         </div>
       )}
@@ -670,7 +699,7 @@ export const SyntaxTab = ({ word, theme, cardBg }) => {
               Ayah {word.ayahNumber} Flow
             </div>
             <p className="text-xs sm:text-sm opacity-90 mt-1 leading-relaxed">
-              {word.ayahStructure.en}
+              <MixedArabicText text={word.ayahStructure.en} />
             </p>
           </div>
         </div>
@@ -695,8 +724,12 @@ export const InsightTab = ({ word, theme, cardBg }) => {
         <SafeIcon icon={FiSun} className="text-lg" />
       </span>
       <div className="min-w-0">
-        <p className="text-base font-bold mb-2">{word.insight.title_en}</p>
-        <p className="text-sm sm:text-base leading-relaxed opacity-95">{word.insight.en}</p>
+        <p className="text-base font-bold mb-2">
+          <MixedArabicText text={word.insight.title_en} />
+        </p>
+        <p className="text-sm sm:text-base leading-relaxed opacity-95">
+          <MixedArabicText text={word.insight.en} />
+        </p>
       </div>
     </div>
   );

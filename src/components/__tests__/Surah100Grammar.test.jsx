@@ -400,6 +400,87 @@ describe('Surah 100 (Al-ʿĀdiyāt) Clean Grammar UX, Color Guide in ? Modal, Co
       expect(getAyahWordClass({ isActive: false, hasActive: true })).toContain('opacity-40');
     });
 
+    it('removes One of them tile, uses 3 + · Singular is قَبْر in Plural, gives unique Specific reasons, unique icon colors, and doubles inline Arabic size', () => {
+      // 1) Plural noun with broken plural singular (قَبْر): ٱلْقُبُورِ (9:7)
+      const qubur = { ...surah100.ayahs['9'].words[6], ayahNumber: 9, surahNumber: 100, color_palette: 'surah_100' };
+      const { rerender } = render(
+        <GrammarBottomSheet
+          word={qubur}
+          theme="light"
+          onClose={vi.fn()}
+          onNavigateWord={vi.fn()}
+          hasPreviousWord={true}
+          hasNextWord={true}
+        />
+      );
+
+      // Feature tile group no longer has "One of them / قَبْر · a grave"
+      const featureGroups = screen.getByTestId('visual-feature-groups');
+      expect(featureGroups).not.toHaveTextContent('One of them');
+      expect(featureGroups).not.toHaveTextContent('three or more');
+      expect(featureGroups).toHaveTextContent('3 + · Singular is');
+      expect(featureGroups).toHaveTextContent('قَبْر');
+      expect(featureGroups).toHaveTextContent(/Because of Alif-Lām/i);
+
+      // Unique icon colors across all rendered feature tiles on the same word
+      const tiles = screen.getAllByTestId('visual-feature-tile');
+      const tileColors = tiles.map((el) => el.style.getPropertyValue('--c'));
+      expect(new Set(tileColors).size).toBe(tileColors.length);
+
+      // Specificity & Plural tiles embed Arabic words at 2em double size inside English text
+      const mixedArabicNodes = document.querySelectorAll('[data-mixed-arabic="true"]');
+      expect(mixedArabicNodes.length).toBeGreaterThanOrEqual(2);
+      for (const node of mixedArabicNodes) {
+        expect(node.className).toContain('!text-[2em]');
+        expect(node.className).toContain('quran-text-pak');
+      }
+
+      // 2) Noun specific via Iḍāfa (no Alif-Lām): لِحُبِّ (8:2)
+      const lihubbi = { ...surah100.ayahs['8'].words[1], ayahNumber: 8, surahNumber: 100, color_palette: 'surah_100' };
+      rerender(
+        <GrammarBottomSheet
+          word={lihubbi}
+          theme="light"
+          onClose={vi.fn()}
+          onNavigateWord={vi.fn()}
+          hasPreviousWord={true}
+          hasNextWord={true}
+        />
+      );
+      expect(screen.getByTestId('visual-feature-groups')).toHaveTextContent(/Linked \(Muḍāf\) to ٱلْخَيْرِ/i);
+
+      // 3) Indefinite noun: خُسْرٍ vs Specific tile must use distinct icon colors
+      const khusrIn100 = { ...surah100.ayahs['1'].words[1], ayahNumber: 1, surahNumber: 100, color_palette: 'surah_100' }; // ضَبْحًا (General)
+      rerender(
+        <GrammarBottomSheet
+          word={khusrIn100}
+          theme="light"
+          onClose={vi.fn()}
+          onNavigateWord={vi.fn()}
+          hasPreviousWord={true}
+          hasNextWord={true}
+        />
+      );
+      const generalTileColor = screen.getAllByTestId('visual-feature-tile')[0].style.getPropertyValue('--c');
+      expect(generalTileColor).not.toBe(tileColors[0]);
+
+      // 4) EndingReasonCard with inline Arabic between English words (11:5 لَّخَبِيرٌۢ)
+      const lakhabir = { ...surah100.ayahs['11'].words[4], ayahNumber: 11, surahNumber: 100, color_palette: 'surah_100' };
+      rerender(
+        <GrammarBottomSheet
+          word={lakhabir}
+          theme="light"
+          onClose={vi.fn()}
+          onNavigateWord={vi.fn()}
+          hasPreviousWord={true}
+          hasNextWord={true}
+        />
+      );
+      const endingMixed = screen.getByTestId('ending-reason-card').querySelectorAll('[data-mixed-arabic="true"]');
+      expect(endingMixed.length).toBeGreaterThanOrEqual(2);
+      expect(Array.from(endingMixed).some((n) => n.textContent.includes('إِنَّ رَبَّهُم'))).toBe(true);
+    });
+
     it('preserves Arabic cursive joining on لَّخَبِيرٌۢ by keeping uniform font-bold and inline pulse CSS', () => {
       render(
         <AyahGrammarText

@@ -7,8 +7,10 @@ import {
   getCategoryMeta,
   getCategoryBadgeClass,
   getCategoryTextClass,
+  getSpecificityReason,
   isDarkSurface
 } from './sarfStyles';
+import MixedArabicText from './MixedArabicText';
 import { MorphologyTab, SyntaxTab, InsightTab } from './SarfDetails';
 import VerbConjugationModal from './VerbConjugationModal';
 
@@ -111,7 +113,7 @@ const LEGEND = [
   { label: 'Small word', dot: 'bg-emerald-500', dot100: 'bg-blue-600', dot103: 'bg-yellow-500' }
 ];
 
-// High-contrast accessible hex colors [lightSurface, darkSurface]
+// High-contrast accessible hex colors [lightSurface, darkSurface] — unique color per icon role
 const TONE_HEX = {
   verb: ['#047857', '#34d399'],
   ism: ['#dc2626', '#f87171'],
@@ -120,20 +122,35 @@ const TONE_HEX = {
   harfDefault: ['#059669', '#34d399'],
   past: ['#d97706', '#fbbf24'],
   present: ['#059669', '#34d399'],
-  future: ['#0891b2', '#22d3ee'],
-  link: ['#db2777', '#f472b6'],
+  future: ['#7c3aed', '#c084fc'],
+  command: ['#0891b2', '#22d3ee'],
+  formMeaning: ['#c026d3', '#e879f9'],
   act: ['#16a34a', '#4ade80'],
-  passive: ['#7c3aed', '#c084fc'],
+  passive: ['#6d28d9', '#a78bfa'],
+  first: ['#0d9488', '#2dd4bf'],
+  second: ['#0369a1', '#38bdf8'],
   third: ['#9333ea', '#c084fc'],
   masc: ['#2563eb', '#60a5fa'],
   fem: ['#db2777', '#f472b6'],
-  plur: ['#ea580c', '#fb923c'],
   sing: ['#0284c7', '#38bdf8'],
+  dual: ['#4338ca', '#818cf8'],
+  plur: ['#ea580c', '#fb923c'],
   def: ['#0d9488', '#2dd4bf'],
-  role: ['#4f46e5', '#818cf8'],
+  indef: ['#65a30d', '#a3e635'],
+  caseGen: ['#4f46e5', '#818cf8'],
+  caseAcc: ['#e11d48', '#fb7185'],
+  caseNom: ['#15803d', '#4ade80'],
+  idafa: ['#ca8a04', '#facc15'],
+  verseRole: ['#9333ea', '#c084fc'],
+  fixed: ['#4338ca', '#818cf8'],
   emphasis: ['#dc2626', '#f87171'],
+  link: ['#be185d', '#f472b6'],
+  segAlt: ['#d97706', '#fbbf24'],
+  segExtra: ['#65a30d', '#a3e635'],
+  ending: ['#7c3aed', '#a78bfa'],
   habit: ['#0891b2', '#22d3ee'],
-  root: ['#b45309', '#fbbf24']
+  root: ['#b45309', '#fbbf24'],
+  role: ['#4f46e5', '#818cf8']
 };
 
 const getToneColor = (tone, dark, palette = 'surah_103') => {
@@ -759,7 +776,7 @@ export const buildFeatureGroups = (word, palette, dark) => {
         icon: 'command',
         title: 'Command',
         subtitle: 'telling someone to do it',
-        color: getToneColor('future', dark, palette)
+        color: getToneColor('command', dark, palette)
       });
     } else if (has(tenseRaw, 'present', 'imperfect') && !has(tenseRaw, 'past', 'perfect')) {
       verbTiles.push({
@@ -773,10 +790,10 @@ export const buildFeatureGroups = (word, palette, dark) => {
     } else if (has(tenseRaw, 'past', 'perfect') && has(tenseRaw, 'future')) {
       verbTiles.push({
         key: 'tense',
-        icon: 'past',
+        icon: 'future',
         title: 'Certain future',
         subtitle: 'spoken as already guaranteed',
-        color: getToneColor('past', dark, palette),
+        color: getToneColor('future', dark, palette),
         timeline: 'future'
       });
     } else {
@@ -807,7 +824,7 @@ export const buildFeatureGroups = (word, palette, dark) => {
       icon: 'link',
       title: formTitle,
       subtitle: formSub,
-      color: getToneColor('link', dark, palette)
+      color: getToneColor('formMeaning', dark, palette)
     });
 
     const isPassive = has(v.voice_en || word.voice, 'passive', 'majhul');
@@ -834,7 +851,7 @@ export const buildFeatureGroups = (word, palette, dark) => {
         : is2nd
           ? 'the one addressed (you)'
           : 'spoken about, not present',
-      color: getToneColor('third', dark, palette)
+      color: getToneColor(is1st ? 'first' : is2nd ? 'second' : 'third', dark, palette)
     });
 
     const isFem = /\bfem|\bshe\b/.test(personRaw);
@@ -855,8 +872,8 @@ export const buildFeatureGroups = (word, palette, dark) => {
       key: 'number',
       icon: isDual ? 'dual' : isPlur ? 'plur' : 'sing',
       title: isDual ? 'Dual' : isPlur ? 'Plural' : 'Singular',
-      subtitle: isDual ? 'exactly two' : isPlur ? 'three or more' : 'just one',
-      color: getToneColor(isPlur ? 'plur' : 'sing', dark, palette)
+      subtitle: isDual ? 'exactly two' : isPlur ? '3 +' : 'just one',
+      color: getToneColor(isDual ? 'dual' : isPlur ? 'plur' : 'sing', dark, palette)
     });
 
     return [
@@ -879,12 +896,13 @@ export const buildFeatureGroups = (word, palette, dark) => {
 
     const nounTiles = [];
     const isIndef = /\bindef|\bnakira/.test(s(n.definiteness_en));
+    const specificityReason = !isIndef ? getSpecificityReason(word, n, segments) : '';
     nounTiles.push({
       key: 'def',
       icon: isIndef ? 'indef' : 'def',
       title: isIndef ? 'General' : 'Specific',
-      subtitle: isIndef ? 'open & vast (tanwīn)' : 'particular one (“the”)',
-      color: getToneColor('def', dark, palette)
+      subtitle: isIndef ? 'open & vast (tanwīn)' : specificityReason,
+      color: getToneColor(isIndef ? 'indef' : 'def', dark, palette)
     });
 
     const caseLow = s(n.case_en);
@@ -894,7 +912,7 @@ export const buildFeatureGroups = (word, palette, dark) => {
         icon: 'link',
         title: 'Linked',
         subtitle: 'follows “by”, “in”, or “to”',
-        color: getToneColor('role', dark, palette)
+        color: getToneColor('caseGen', dark, palette)
       });
     } else if (/acc|nasb|object/.test(caseLow)) {
       nounTiles.push({
@@ -902,7 +920,7 @@ export const buildFeatureGroups = (word, palette, dark) => {
         icon: 'target',
         title: 'Target',
         subtitle: 'receives the action or focus',
-        color: getToneColor('link', dark, palette)
+        color: getToneColor('caseAcc', dark, palette)
       });
     } else {
       nounTiles.push({
@@ -910,7 +928,7 @@ export const buildFeatureGroups = (word, palette, dark) => {
         icon: 'verb',
         title: 'Main part',
         subtitle: 'subject or main statement',
-        color: getToneColor('act', dark, palette)
+        color: getToneColor('caseNom', dark, palette)
       });
     }
 
@@ -921,14 +939,6 @@ export const buildFeatureGroups = (word, palette, dark) => {
         title: 'Oath stress',
         subtitle: 'opens a solemn oath (“By…”)',
         color: getToneColor('emphasis', dark, palette)
-      });
-    } else if (n.singular_ar) {
-      nounTiles.push({
-        key: 'singular',
-        icon: 'sing',
-        title: 'One of them',
-        subtitle: `${n.singular_ar} · ${n.singular_en || 'singular'}`,
-        color: getToneColor('past', dark, palette)
       });
     }
 
@@ -948,8 +958,14 @@ export const buildFeatureGroups = (word, palette, dark) => {
       key: 'number',
       icon: isDual ? 'dual' : isPlur ? 'plur' : 'sing',
       title: isDual ? 'Dual' : isPlur ? 'Plural' : 'Singular',
-      subtitle: isDual ? 'exactly two' : isPlur ? 'three or more' : 'one single noun',
-      color: getToneColor(isPlur ? 'plur' : 'sing', dark, palette)
+      subtitle: isDual
+        ? 'exactly two'
+        : isPlur
+          ? n.singular_ar
+            ? `3 + · Singular is ${n.singular_ar}`
+            : '3 +'
+          : 'one single noun',
+      color: getToneColor(isDual ? 'dual' : isPlur ? 'plur' : 'sing', dark, palette)
     });
 
     if (word.idafa) {
@@ -958,7 +974,7 @@ export const buildFeatureGroups = (word, palette, dark) => {
         icon: 'link',
         title: word.idafa.label_en,
         subtitle: `${word.idafa.mudaf_ar} + ${word.idafa.mudaf_ilayhi_ar}`,
-        color: getToneColor('past', dark, palette)
+        color: getToneColor('idafa', dark, palette)
       });
     } else if (word.role_en) {
       formTiles.push({
@@ -966,7 +982,7 @@ export const buildFeatureGroups = (word, palette, dark) => {
         icon: 'verse',
         title: 'Verse role',
         subtitle: word.role_en,
-        color: getToneColor('habit', dark, palette)
+        color: getToneColor('verseRole', dark, palette)
       });
     }
 
@@ -986,7 +1002,7 @@ export const buildFeatureGroups = (word, palette, dark) => {
       icon: 'anchor',
       title: 'Fixed word',
       subtitle: 'Never changes form · no 3-letter root',
-      color: getToneColor('role', dark, palette)
+      color: getToneColor('fixed', dark, palette)
     }
   ];
 
@@ -1023,12 +1039,13 @@ export const buildFeatureGroups = (word, palette, dark) => {
     });
   }
 
+  const segColorKeys = ['habit', 'segAlt', 'segExtra'];
   const rightTiles = segments.map((seg, idx) => ({
     key: `seg-desc-${idx}`,
     icon: seg.emphasis ? 'emphasis' : seg.tag === 'REL' ? 'plur' : 'particle',
     title: seg.pos_name_en || (seg.category === 'harf' ? 'Particle' : 'Word'),
     subtitle: seg.desc_en || word.sarf_note_en || 'shapes meaning in this verse',
-    color: getToneColor(idx === 0 ? 'habit' : 'past', dark, palette)
+    color: getToneColor(segColorKeys[idx % segColorKeys.length], dark, palette)
   }));
 
   return [
@@ -1057,7 +1074,7 @@ const EndingReasonCard = ({ word, palette, dark, cardBg, reduce }) => {
   const note = word?.ending_note;
   if (!note) return null;
 
-  const accentColor = getToneColor('link', dark, palette);
+  const accentColor = getToneColor('ending', dark, palette);
   const triggerColor = getToneColor('harf', dark, palette);
   const targetColor = getToneColor(
     word?.primary_category === 'fil' ? 'verb' : word?.primary_category === 'harf' ? 'harf' : 'ism',
@@ -1079,7 +1096,7 @@ const EndingReasonCard = ({ word, palette, dark, cardBg, reduce }) => {
           style={{ color: accentColor }}
         >
           <GrammarVisualIcon name="target" className="w-[18px] h-[18px] shrink-0" />
-          <span>{note.title || 'Why This Ending?'}</span>
+          <span><MixedArabicText text={note.title || 'Why This Ending?'} /></span>
         </h4>
 
         {note.badge && (
@@ -1091,7 +1108,7 @@ const EndingReasonCard = ({ word, palette, dark, cardBg, reduce }) => {
               backgroundColor: `${accentColor}14`
             }}
           >
-            {note.badge}
+            <MixedArabicText text={note.badge} />
           </span>
         )}
       </div>
@@ -1112,7 +1129,7 @@ const EndingReasonCard = ({ word, palette, dark, cardBg, reduce }) => {
             </b>
             {note.trigger_en && (
               <span dir="ltr" className="block text-[11px] font-semibold opacity-75">
-                {note.trigger_en}
+                <MixedArabicText text={note.trigger_en} />
               </span>
             )}
           </div>
@@ -1130,14 +1147,16 @@ const EndingReasonCard = ({ word, palette, dark, cardBg, reduce }) => {
             </b>
             {note.target_en && (
               <span dir="ltr" className="block text-[11px] font-semibold opacity-75">
-                {note.target_en}
+                <MixedArabicText text={note.target_en} />
               </span>
             )}
           </div>
         </div>
       )}
 
-      <p className="text-xs sm:text-[13px] leading-relaxed opacity-90">{note.reason}</p>
+      <p className="text-xs sm:text-[13px] leading-relaxed opacity-90">
+        <MixedArabicText text={note.reason} />
+      </p>
     </motion.div>
   );
 };
@@ -1227,7 +1246,7 @@ const VisualDuoRow = ({ word, palette, dark, cardBg, reduce }) => {
                   {verseEq.a.ar}
                 </b>
                 <span dir="ltr" className="block text-[11px] font-bold opacity-85">
-                  {verseEq.a.en}
+                  <MixedArabicText text={verseEq.a.en} />
                 </span>
               </div>
 
@@ -1246,7 +1265,7 @@ const VisualDuoRow = ({ word, palette, dark, cardBg, reduce }) => {
                   {verseEq.b.ar}
                 </b>
                 <span dir="ltr" className="block text-[11px] font-bold opacity-85">
-                  {verseEq.b.en}
+                  <MixedArabicText text={verseEq.b.en} />
                 </span>
               </div>
             </div>
@@ -1264,11 +1283,11 @@ const VisualDuoRow = ({ word, palette, dark, cardBg, reduce }) => {
               />
               <div className="min-w-0 text-left">
                 <div className="text-sm font-extrabold leading-tight">
-                  {verseEq.result}
+                  <MixedArabicText text={verseEq.result} />
                 </div>
                 {verseEq.note && (
                   <small className="block text-[11px] opacity-75 leading-snug mt-0.5">
-                    {verseEq.note}
+                    <MixedArabicText text={verseEq.note} />
                   </small>
                 )}
               </div>
@@ -1277,10 +1296,12 @@ const VisualDuoRow = ({ word, palette, dark, cardBg, reduce }) => {
         ) : (
           <div className="space-y-2">
             {word?.role_en && (
-              <p className="text-sm font-bold leading-snug">{word.role_en}</p>
+              <p className="text-sm font-bold leading-snug">
+                <MixedArabicText text={word.role_en} />
+              </p>
             )}
             <p className="text-xs opacity-80 leading-relaxed">
-              {word?.irab?.en || word?.ayahStructure?.en || 'Tap the In this verse tab for full sentence flow.'}
+              <MixedArabicText text={word?.irab?.en || word?.ayahStructure?.en || 'Tap the In this verse tab for full sentence flow.'} />
             </p>
           </div>
         )}
@@ -1326,7 +1347,7 @@ const VisualDuoRow = ({ word, palette, dark, cardBg, reduce }) => {
               })}
             </div>
             <p className="text-center mt-2.5 text-xs sm:text-[13px] font-bold leading-snug opacity-90">
-              {word.sarf.root_meaning}
+              <MixedArabicText text={word.sarf.root_meaning} />
             </p>
           </div>
         </motion.div>
@@ -1397,10 +1418,10 @@ const FactsPanel = ({ word, theme, palette, cardBg, dark, reduce, onOpenAyah }) 
                       className="block text-[15px] font-extrabold tracking-tight leading-tight"
                       style={{ color: tile.color }}
                     >
-                      {tile.title}
+                      <MixedArabicText text={tile.title} />
                     </b>
                     <span className="block text-xs opacity-75 leading-snug mt-0.5">
-                      {tile.subtitle}
+                      <MixedArabicText text={tile.subtitle} />
                     </span>
                   </div>
                   {tile.timeline && (
@@ -1814,7 +1835,7 @@ const Sheet = ({
                               {segMeta.en}
                             </span>
                             <p className="text-xs font-medium opacity-90 mt-1">
-                              {seg.pos_name_en || seg.pos_name_ar}
+                              <MixedArabicText text={seg.pos_name_en || seg.pos_name_ar} />
                             </p>
                             {seg.case && (
                               <p className="text-[11px] opacity-75 font-mono">{seg.case}</p>
@@ -1848,7 +1869,7 @@ const Sheet = ({
                         </span>
                         {word.root_meaning && (
                           <span className="text-xs opacity-80 mt-1 block leading-snug">
-                            {word.root_meaning}
+                            <MixedArabicText text={word.root_meaning} />
                           </span>
                         )}
                       </div>
@@ -1885,7 +1906,7 @@ const Sheet = ({
                     </span>
                     {word.irab ? (
                       <span className={`text-sm font-bold block mt-1 ${dark ? 'text-sky-300' : 'text-blue-700'}`}>
-                        {word.irab}
+                        <MixedArabicText text={word.irab} />
                       </span>
                     ) : (
                       <span className="text-xs opacity-60 italic">Fixed (unchanging)</span>

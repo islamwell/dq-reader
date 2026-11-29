@@ -117,7 +117,10 @@ describe('Arabic Grammar Color-Coding and Morphology', () => {
       expect(screen.getByText('ن ز ل')).toBeInTheDocument();
       expect(screen.getByText('to send down, reveal, descend')).toBeInTheDocument();
       expect(screen.getByText('Form II')).toBeInTheDocument();
-      expect(screen.getByText('مرفوع (Nominative)')).toBeInTheDocument();
+      const irabText = screen.getByText('مرفوع');
+      expect(irabText).toBeInTheDocument();
+      expect(irabText.className).toContain('!text-[2em]');
+      expect(irabText.parentElement).toHaveTextContent('مرفوع (Nominative)');
     });
 
     it('calls onClose when close button is clicked', () => {

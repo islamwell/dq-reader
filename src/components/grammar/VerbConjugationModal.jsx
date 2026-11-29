@@ -2,6 +2,7 @@ import React, { useEffect, useId, useRef } from 'react';
 import * as FiIcons from 'react-icons/fi';
 import SafeIcon from '../../common/SafeIcon';
 import { isDarkSurface } from './sarfStyles';
+import MixedArabicText from './MixedArabicText';
 
 const { FiX, FiLayers, FiCommand, FiShield } = FiIcons;
 
@@ -238,7 +239,7 @@ const VerbConjugationModal = ({ isOpen, onClose, word, theme = 'light', onOpenAy
                 {tableData.verb_lemma_ar}
               </span>
               <span className="text-sm sm:text-base font-medium opacity-85">
-                {tableData.verb_lemma_en}
+                <MixedArabicText text={tableData.verb_lemma_en} />
               </span>
             </h2>
           </div>
@@ -364,7 +365,7 @@ const VerbConjugationModal = ({ isOpen, onClose, word, theme = 'light', onOpenAy
                       >
                         {row.past_ar}
                       </div>
-                      <div className="text-[11px] opacity-85">{row.past_en}</div>
+                      <div className="text-[11px] opacity-85"><MixedArabicText text={row.past_en} /></div>
                     </td>
 
                     {/* Present Cell */}
@@ -377,7 +378,7 @@ const VerbConjugationModal = ({ isOpen, onClose, word, theme = 'light', onOpenAy
                       >
                         {row.present_ar}
                       </div>
-                      <div className="text-[11px] opacity-85">{row.present_en}</div>
+                      <div className="text-[11px] opacity-85"><MixedArabicText text={row.present_en} /></div>
                     </td>
 
                     {/* Future Cell */}
@@ -390,7 +391,7 @@ const VerbConjugationModal = ({ isOpen, onClose, word, theme = 'light', onOpenAy
                       >
                         {row.future_ar}
                       </div>
-                      <div className="text-[11px] opacity-85">{row.future_en}</div>
+                      <div className="text-[11px] opacity-85"><MixedArabicText text={row.future_en} /></div>
                     </td>
                   </tr>
                 );

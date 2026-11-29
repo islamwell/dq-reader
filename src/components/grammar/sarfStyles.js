@@ -346,3 +346,46 @@ export const parseQuranRef = (ref) => {
   if (surahNumber < 1 || surahNumber > 114 || ayahNumber < 1) return null;
   return { surahNumber, ayahNumber };
 };
+
+/**
+ * Returns the plain-English reason why a definite ("Specific") noun is definite
+ * in Arabic (e.g. prefixed Alif-Lām ٱلْ or possessive link Iḍāfa with another noun/pronoun).
+ */
+export const getSpecificityReason = (word, nounData, segments = []) => {
+  const n = nounData || word?.sarf?.noun;
+  if (!n) return '';
+  if (n.definiteness_reason_en) return n.definiteness_reason_en;
+
+  const defRaw = String(n.definiteness_en ?? '').toLowerCase();
+  if (/\bindef|\bnakira/.test(defRaw)) return '';
+
+  const segList = Array.isArray(segments) && segments.length ? segments : word?.segments || [];
+  const detSeg = segList.find(
+    (seg) => seg.tag === 'DET' || String(seg.pos_name_en || '').toLowerCase().includes('definite article')
+  );
+  if (detSeg) {
+    const detMeta = `${detSeg.pos_name_en || ''} ${detSeg.desc_en || ''} ${defRaw}`.toLowerCase();
+    const articleText = detSeg.text || 'ٱلْ';
+    if (/species|all mankind|whole/.test(detMeta)) {
+      return `Because of Alif-Lām (${articleText}) — covers the whole group`;
+    }
+    return `Because of Alif-Lām (${articleText} = “the”)`;
+  }
+
+  if (word?.idafa) {
+    if (word.idafa.mudaf_ilayhi_ar) {
+      return `Linked (Muḍāf) to ${word.idafa.mudaf_ilayhi_ar} — makes it specific`;
+    }
+    return 'Linked in a possessive pair (Iḍāfa) with a definite word';
+  }
+
+  if (/proper|name of/.test(defRaw) || segList.some((seg) => seg.tag === 'PN')) {
+    return 'Proper name — specific by itself';
+  }
+
+  if (segList.some((seg) => seg.tag === 'PRON' || seg.role === 'suffix')) {
+    return 'Attached pronoun suffix makes it specific';
+  }
+
+  return 'Particular known word (“the”)';
+};
