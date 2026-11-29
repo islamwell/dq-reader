@@ -399,5 +399,27 @@ describe('Surah 100 (Al-ʿĀdiyāt) Clean Grammar UX, Color Guide in ? Modal, Co
       expect(getAyahWordClass({ isActive: true, hasActive: true })).toContain('[text-shadow:0_0_22px_currentColor]');
       expect(getAyahWordClass({ isActive: false, hasActive: true })).toContain('opacity-40');
     });
+
+    it('preserves Arabic cursive joining on لَّخَبِيرٌۢ by keeping uniform font-bold and inline pulse CSS', () => {
+      render(
+        <AyahGrammarText
+          words={[surah100.ayahs['11'].words[4]]}
+          surahNumber={100}
+          ayahNumber={11}
+        />
+      );
+
+      const segs = document.querySelectorAll('.grammar-seg');
+      expect(segs).toHaveLength(2);
+      expect(segs[0]).toHaveTextContent('لَّ');
+      expect(segs[1]).toHaveTextContent('خَبِيرٌۢ');
+      expect(segs[0].className).toContain('font-bold');
+      expect(segs[1].className).toContain('font-bold');
+
+      const appCss = fs.readFileSync(path.resolve(process.cwd(), 'src/App.css'), 'utf-8');
+      const pulseBlock = appCss.match(/\.harf-emphasis-pulse\s*\{[^}]*\}/)?.[0] || '';
+      expect(pulseBlock).toContain('display: inline');
+      expect(pulseBlock).not.toContain('inline-block');
+    });
   });
 });

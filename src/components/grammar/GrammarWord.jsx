@@ -70,11 +70,11 @@ export const getGrammarSegmentClass = (
 
     switch (category) {
       case 'fil':
-        return isDark ? 'text-emerald-400 font-semibold' : 'text-emerald-700 font-semibold';
+        return isDark ? 'text-emerald-400 font-bold' : 'text-emerald-700 font-bold';
       case 'ism':
-        return isDark ? 'text-red-400 font-semibold' : 'text-red-600 font-semibold';
+        return isDark ? 'text-red-400 font-bold' : 'text-red-600 font-bold';
       case 'harf':
-        return isDark ? 'text-yellow-300 font-semibold' : 'text-yellow-600 font-semibold';
+        return isDark ? 'text-yellow-300 font-bold' : 'text-yellow-600 font-bold';
       default:
         return '';
     }
@@ -98,19 +98,19 @@ export const getGrammarSegmentClass = (
   switch (category) {
     case 'fil':
       return isDark
-        ? 'text-amber-300 font-semibold'
-        : 'text-amber-700 font-semibold';
+        ? 'text-amber-300 font-bold'
+        : 'text-amber-700 font-bold';
     case 'ism':
       return isDark
-        ? 'text-sky-300 font-semibold'
-        : 'text-blue-700 font-semibold';
+        ? 'text-sky-300 font-bold'
+        : 'text-blue-700 font-bold';
     case 'harf':
       if (isGreen) {
-        return 'text-teal-700 font-semibold';
+        return 'text-teal-700 font-bold';
       }
       return isDark
-        ? 'text-emerald-300 font-semibold'
-        : 'text-emerald-700 font-semibold';
+        ? 'text-emerald-300 font-bold'
+        : 'text-emerald-700 font-bold';
     default:
       return '';
   }
