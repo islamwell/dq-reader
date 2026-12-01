@@ -136,6 +136,35 @@ describe('Surah Al-Fatiha (Surah 1) grammar data & clean inline UX', () => {
     expect(mockContextState.setSelectedGrammarWord).toHaveBeenCalledTimes(1);
   });
 
+  it('renders bracket underlines and mudaf dots for Surah 1 idafa, with nesting in 1:4, keeping words clickable', () => {
+    const { container, rerender } = render(
+      <AyahGrammarText words={surah1.ayahs['1'].words} surahNumber={1} ayahNumber={1} />
+    );
+    expect(screen.getAllByTestId('idafa-bracket')).toHaveLength(1);
+    expect(screen.getAllByTestId('idafa-mudaf-dot')).toHaveLength(1);
+    expect(container.querySelectorAll('[data-arabic-word="true"]')).toHaveLength(4);
+
+    rerender(
+      <AyahGrammarText words={surah1.ayahs['4'].words} surahNumber={1} ayahNumber={4} />
+    );
+    const groups = screen.getAllByTestId('idafa-bracket-group');
+    expect(groups).toHaveLength(2);
+    expect(screen.getAllByTestId('idafa-mudaf-dot')).toHaveLength(2);
+    // Outer bracket spans all three words, inner nested inside it
+    expect(groups[0].querySelectorAll('[data-arabic-word="true"]')).toHaveLength(3);
+    expect(groups[0].contains(groups[1])).toBe(true);
+    expect(groups[1].querySelectorAll('[data-arabic-word="true"]')).toHaveLength(2);
+    expect(screen.getAllByTestId('idafa-bracket')[0].style.pointerEvents || 'none').toBe('none');
+
+    fireEvent.click(container.querySelectorAll('[data-arabic-word="true"]')[0]);
+    expect(mockContextState.setSelectedGrammarWord).toHaveBeenCalled();
+  });
+
+  it('does not render idafa brackets for Surah 100', () => {
+    render(<AyahGrammarText words={surah100.ayahs['8'].words} surahNumber={100} ayahNumber={8} />);
+    expect(screen.queryByTestId('idafa-bracket')).not.toBeInTheDocument();
+  });
+
   it('renders Surah 1 GrammarToggle without interlinear-toggle and shows Red/Green/Yellow dots', () => {
     const { container } = render(<GrammarToggle surahNumber={1} />);
     expect(screen.queryByTestId('interlinear-toggle')).not.toBeInTheDocument();
