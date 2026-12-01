@@ -1,10 +1,179 @@
-import React, { memo, useMemo, useState } from 'react';
+import React, { memo, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import GrammarWord from './GrammarWord';
 import { CLEAN_INLINE_GRAMMAR_SURAHS } from './sarfStyles';
 import { useQuranData } from '../../contexts/QuranContext';
 
-// Surahs that show bracket-underline idafa markers on the main page
+// Surahs that show continuous wavy-mudaf idafa brackets on the main page
 const IDAFA_BRACKET_SURAHS = new Set([1]);
+
+/**
+ * Builds one continuous SVG path:
+ * - curves smoothly up at both ends
+ * - straight line under the muḍāf ilayh
+ * - smooth curvy/wavy line under the muḍāf word above it
+ */
+const buildIdafaBracketPath = (width, mudafLeft, mudafRight) => {
+  const w = Math.max(24, width);
+  const y = 8;
+  const yTop = 2;
+  const r = Math.min(7, w * 0.12);
+  const leftEnd = 1;
+  const rightEnd = w - 1;
+  const leftBase = leftEnd + r;
+  const rightBase = rightEnd - r;
+
+  const waveStart = Math.max(leftBase, Math.min(rightBase, mudafLeft));
+  const waveEnd = Math.max(waveStart, Math.min(rightBase, mudafRight));
+  const waveSpan = waveEnd - waveStart;
+
+  const parts = [
+    `M ${leftEnd.toFixed(1)},${yTop}`,
+    `Q ${leftEnd.toFixed(1)},${y} ${leftBase.toFixed(1)},${y}`
+  ];
+
+  if (waveSpan >= 8) {
+    if (waveStart > leftBase + 0.5) {
+      parts.push(`L ${waveStart.toFixed(1)},${y}`);
+    }
+    const halfWaves = Math.max(2, Math.round(waveSpan / 7));
+    const step = waveSpan / halfWaves;
+    const amp = 2.6;
+    const x1 = waveStart + step;
+    parts.push(
+      `Q ${(waveStart + step / 2).toFixed(1)},${(y - amp).toFixed(1)} ${x1.toFixed(1)},${y}`
+    );
+    for (let k = 2; k <= halfWaves; k += 1) {
+      const xk = waveStart + k * step;
+      parts.push(`T ${xk.toFixed(1)},${y}`);
+    }
+    if (rightBase > waveEnd + 0.5) {
+      parts.push(`L ${rightBase.toFixed(1)},${y}`);
+    }
+  } else {
+    parts.push(`L ${rightBase.toFixed(1)},${y}`);
+  }
+
+  parts.push(`Q ${rightEnd.toFixed(1)},${y} ${rightEnd.toFixed(1)},${yTop}`);
+  return parts.join(' ');
+};
+
+const IdafaBracketGroup = ({
+  groupKey,
+  mudafPosition,
+  depth,
+  hovered,
+  isDark,
+  onHover,
+  children
+}) => {
+  const groupRef = useRef(null);
+  const [geom, setGeom] = useState({ width: 200, mudafLeft: 112, mudafRight: 199 });
+
+  useLayoutEffect(() => {
+    const el = groupRef.current;
+    if (!el) return undefined;
+
+    const measure = () => {
+      const groupRect = el.getBoundingClientRect();
+      if (!groupRect || groupRect.width <= 0) return;
+      const mudafEl = el.querySelector(`[data-word-pos="${mudafPosition}"]`);
+      const mudafRect = mudafEl?.getBoundingClientRect();
+      const width = groupRect.width;
+      const mudafLeft =
+        mudafRect && mudafRect.width > 0
+          ? Math.max(0, mudafRect.left - groupRect.left)
+          : width * 0.55;
+      const mudafRight =
+        mudafRect && mudafRect.width > 0
+          ? Math.min(width, mudafRect.right - groupRect.left)
+          : width;
+
+      setGeom((prev) =>
+        Math.abs(prev.width - width) < 0.5 &&
+        Math.abs(prev.mudafLeft - mudafLeft) < 0.5 &&
+        Math.abs(prev.mudafRight - mudafRight) < 0.5
+          ? prev
+          : { width, mudafLeft, mudafRight }
+      );
+    };
+
+    measure();
+    let cancelled = false;
+    if (typeof document !== 'undefined' && document.fonts?.ready) {
+      document.fonts.ready.then(() => {
+        if (!cancelled) measure();
+      });
+    }
+
+    let observer;
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(measure);
+      observer.observe(el);
+    }
+
+    return () => {
+      cancelled = true;
+      observer?.disconnect();
+    };
+  }, [mudafPosition]);
+
+  const strokeColor = hovered
+    ? isDark
+      ? '#e2e8f0'
+      : '#444444'
+    : isDark
+      ? '#94a3b8'
+      : '#9a9a9a';
+
+  const pathD = useMemo(
+    () => buildIdafaBracketPath(geom.width, geom.mudafLeft, geom.mudafRight),
+    [geom.width, geom.mudafLeft, geom.mudafRight]
+  );
+
+  return (
+    <span
+      ref={groupRef}
+      role="group"
+      aria-label="Muḍāf and muḍāf ilayh"
+      data-testid="idafa-bracket-group"
+      className="relative inline-flex flex-wrap items-center"
+      onMouseOver={(e) => {
+        e.stopPropagation();
+        onHover(groupKey);
+      }}
+      onMouseLeave={() => onHover(null)}
+    >
+      {children}
+      <svg
+        aria-hidden="true"
+        data-testid="idafa-bracket"
+        data-depth={depth}
+        viewBox={`0 0 ${geom.width.toFixed(1)} 14`}
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute overflow-visible"
+        style={{
+          left: 0,
+          right: 0,
+          width: '100%',
+          height: '14px',
+          bottom: `${-(0.42 + depth * 0.3)}em`,
+          pointerEvents: 'none'
+        }}
+      >
+        <path
+          data-testid="idafa-bracket-path"
+          d={pathD}
+          fill="none"
+          stroke={strokeColor}
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          style={{ transition: 'stroke 0.25s ease' }}
+        />
+      </svg>
+    </span>
+  );
+};
 
 const AyahGrammarText = ({
   words = [],
@@ -33,6 +202,7 @@ const AyahGrammarText = ({
   const colorPalette = surahGrammar?.color_palette || 'default';
   const ayahGrammar = surahGrammar?.ayahs?.[String(ayahNumber)];
   const interlinear = supportsInterlinearCards && showInterlinear;
+  const isDark = theme === 'dark';
 
   // Enhanced surahs navigate word-by-word across the whole surah
   const surahWordList = useMemo(() => {
@@ -65,7 +235,7 @@ const AyahGrammarText = ({
       const s = indexByPos.get(Number(m[1]));
       const e = indexByPos.get(Number(m[2]));
       if (s === undefined || e === undefined) return;
-      seen.set(id, { key: id, start: s, end: e });
+      seen.set(id, { key: id, start: s, end: e, mudafPosition: Number(m[1]) });
     });
     const groups = [...seen.values()];
     groups.forEach((g) => {
@@ -122,32 +292,19 @@ const AyahGrammarText = ({
         onHoverIdafaPair={setHoveredIdafaPair}
       />
     );
-    if (!showBrackets || word.idafa?.type !== 'mudaf') return el;
+    if (!showBrackets) return el;
     return (
       <span
-        key={`mudaf-${word.position}`}
-        data-testid="idafa-mudaf-dot"
-        className="relative inline-flex"
+        key={`word-pos-${word.position}`}
+        data-word-pos={word.position}
+        className="inline-flex"
       >
         {el}
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute"
-          style={{
-            left: '50%',
-            bottom: '-0.04em',
-            width: '0.16em',
-            height: '0.16em',
-            marginLeft: '-0.08em',
-            borderRadius: '50%',
-            background: '#9a9a9a'
-          }}
-        />
       </span>
     );
   };
 
-  // Render words[from..to] (indices), wrapping idafa groups in brackets.
+  // Render words[from..to] (indices), wrapping idafa groups in continuous wavy-mudaf brackets.
   const renderRange = (from, to, groups) => {
     const nodes = [];
     let maxDepth = -1;
@@ -165,37 +322,18 @@ const AyahGrammarText = ({
         );
         const depth = inner.depth + 1;
         maxDepth = Math.max(maxDepth, depth);
-        const hovered = hoveredBracket === g.key;
         nodes.push(
-          <span
+          <IdafaBracketGroup
             key={`idafa-${g.key}`}
-            role="group"
-            aria-label="Muḍāf and muḍāf ilayh"
-            data-testid="idafa-bracket-group"
-            className="relative inline-flex flex-wrap items-center"
-            onMouseOver={(e) => {
-              e.stopPropagation();
-              setHoveredBracket(g.key);
-            }}
-            onMouseLeave={() => setHoveredBracket(null)}
+            groupKey={g.key}
+            mudafPosition={g.mudafPosition}
+            depth={depth}
+            hovered={hoveredBracket === g.key}
+            isDark={isDark}
+            onHover={setHoveredBracket}
           >
             {inner.nodes}
-            <span
-              aria-hidden="true"
-              data-testid="idafa-bracket"
-              className="pointer-events-none absolute"
-              style={{
-                left: 0,
-                right: 0,
-                bottom: `${-(0.14 + depth * 0.22 - 0.22)}em`,
-                height: '0.14em',
-                border: `1.5px solid ${hovered ? '#444' : '#9a9a9a'}`,
-                borderTop: 'none',
-                borderRadius: '0 0 8px 8px',
-                transition: 'border-color .25s'
-              }}
-            />
-          </span>
+          </IdafaBracketGroup>
         );
         i = g.end + 1;
       } else {
@@ -214,8 +352,8 @@ const AyahGrammarText = ({
     <div
       dir="rtl"
       className={`relative z-10 quran-text-pak text-right leading-loose flex flex-wrap items-center justify-start ${
-        interlinear ? 'gap-x-1.5 gap-y-3 items-start' : 'gap-y-2'
-      } ${showBrackets ? 'pb-3' : ''} ${className}`}
+        interlinear ? 'gap-x-1.5 gap-y-3 items-start' : showBrackets ? 'gap-y-4 pb-5' : 'gap-y-2'
+      } ${className}`}
     >
       {bracketTree ? bracketTree.nodes : words.map(renderWord)}
     </div>

@@ -507,7 +507,7 @@ const getOffsetRelativeTo = (el, ancestor) => {
    HERO BRACKET DIAGRAM — Animated SVG curved lines connecting each
    morpheme segment directly to its floating icon chip underneath.
 ------------------------------------------------------------------- */
-const WordBracketDiagram = ({ word, theme, palette, dark }) => {
+const WordBracketDiagram = ({ word, theme, palette, dark, onCopyWord }) => {
   const boxRef = useRef(null);
   const segRefs = useRef([]);
   const chipRefs = useRef([]);
@@ -673,10 +673,15 @@ const WordBracketDiagram = ({ word, theme, palette, dark }) => {
       style={layout ? { minHeight: `${layout.height}px` } : undefined}
       className="relative text-center select-none"
     >
-      {/* Large Arabic Word — no spaces between spans so cursive joining stays authentic */}
-      <div
+      {/* Large Arabic Word — clickable/tappable to copy; no spaces between spans so cursive joining stays authentic */}
+      <button
+        type="button"
         dir="rtl"
-        className="quran-text-pak !text-5xl sm:!text-6xl !leading-[1.65] [text-shadow:none] !text-inherit inline-block"
+        data-testid="grammar-hero-word"
+        onClick={onCopyWord}
+        title="Tap to copy"
+        aria-label={`Copy ${word.text_uthmani} to clipboard`}
+        className="quran-text-pak !text-5xl sm:!text-6xl !leading-[1.65] [text-shadow:none] !text-inherit inline-block appearance-none bg-transparent border-0 p-0 cursor-pointer rounded-xl transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400"
       >
         {segments.map((seg, i) => (
           <span
@@ -685,7 +690,7 @@ const WordBracketDiagram = ({ word, theme, palette, dark }) => {
             className={getCategoryTextClass(seg.category, theme, seg, palette)}
           >{seg.text}</span>
         ))}
-      </div>
+      </button>
 
       {/* Animated SVG curved bracket connectors */}
       {layout?.paths?.length > 0 && (
@@ -1555,6 +1560,53 @@ const Sheet = ({
   const controls = useDragControls();
   const reduce = useReducedMotion();
   const [motionPaused, setMotionPaused] = useState(false);
+  const [copiedWord, setCopiedWord] = useState(false);
+  const copyTimerRef = useRef(null);
+
+  useEffect(() => {
+    setCopiedWord(false);
+    return () => {
+      if (copyTimerRef.current) {
+        clearTimeout(copyTimerRef.current);
+        copyTimerRef.current = null;
+      }
+    };
+  }, [word?.text_uthmani, word?.surahNumber, word?.ayahNumber, word?.position]);
+
+  const handleCopyWord = useCallback(async () => {
+    const text = word?.text_uthmani;
+    if (!text) return;
+    let ok = false;
+    try {
+      if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      }
+    } catch {
+      ok = false;
+    }
+    if (!ok && typeof document !== 'undefined') {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        ok = true;
+      } catch {
+        ok = false;
+      }
+    }
+    if (ok) {
+      setCopiedWord(true);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => setCopiedWord(false), 1800);
+    }
+  }, [word?.text_uthmani]);
 
   const isEnhanced = hasEnhancedData(word);
   const palette =
@@ -1718,22 +1770,46 @@ const Sheet = ({
               data-testid="grammar-hero-stage"
               className={`relative rounded-[22px] border text-center px-3 sm:px-5 pt-2 pb-4 mb-4 ${cardBg}`}
             >
+              {copiedWord && (
+                <span
+                  data-testid="grammar-word-copied"
+                  role="status"
+                  className={`absolute top-2.5 right-3 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold shadow-xs ${
+                    dark
+                      ? 'bg-emerald-900/90 text-emerald-200 border border-emerald-500/40'
+                      : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                  }`}
+                >
+                  <SafeIcon icon={Fi('FiCheck')} className="text-xs" aria-hidden="true" />
+                  <span>Copied</span>
+                </span>
+              )}
+
               {isEnhanced ? (
                 <WordBracketDiagram
                   word={word}
                   theme={theme}
                   palette={palette}
                   dark={dark}
+                  onCopyWord={handleCopyWord}
                 />
               ) : (
-                <div className="quran-text-pak !text-4xl sm:!text-5xl !leading-[1.7] [text-shadow:none] !text-inherit">
+                <button
+                  type="button"
+                  dir="rtl"
+                  data-testid="grammar-hero-word"
+                  onClick={handleCopyWord}
+                  title="Tap to copy"
+                  aria-label={`Copy ${word.text_uthmani} to clipboard`}
+                  className="quran-text-pak !text-4xl sm:!text-5xl !leading-[1.7] [text-shadow:none] !text-inherit inline-block appearance-none bg-transparent border-0 p-0 cursor-pointer rounded-xl transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400"
+                >
                   {segments.map((seg, i) => (
                     <span
                       key={i}
                       className={getCategoryTextClass(seg.category, theme, seg, palette)}
                     >{seg.text}</span>
                   ))}
-                </div>
+                </button>
               )}
 
               <p className="mt-2 text-xl sm:text-2xl font-extrabold tracking-tight">

@@ -1,6 +1,6 @@
 import React from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import fs from 'node:fs';
 import path from 'node:path';
 import AyahGrammarText from '../grammar/AyahGrammarText';
@@ -136,28 +136,60 @@ describe('Surah Al-Fatiha (Surah 1) grammar data & clean inline UX', () => {
     expect(mockContextState.setSelectedGrammarWord).toHaveBeenCalledTimes(1);
   });
 
-  it('renders bracket underlines and mudaf dots for Surah 1 idafa, with nesting in 1:4, keeping words clickable', () => {
+  it('renders continuous wavy-mudaf brackets without gray dots or "click for grammar" tooltips, positioned below vowels', () => {
     const { container, rerender } = render(
       <AyahGrammarText words={surah1.ayahs['1'].words} surahNumber={1} ayahNumber={1} />
     );
     expect(screen.getAllByTestId('idafa-bracket')).toHaveLength(1);
-    expect(screen.getAllByTestId('idafa-mudaf-dot')).toHaveLength(1);
-    expect(container.querySelectorAll('[data-arabic-word="true"]')).toHaveLength(4);
+    expect(screen.queryByTestId('idafa-mudaf-dot')).not.toBeInTheDocument();
+
+    const path1 = screen.getByTestId('idafa-bracket-path');
+    expect(path1.getAttribute('d')).toContain('Q ');
+    expect(path1.getAttribute('d')).toContain('T ');
+
+    const wordEls = container.querySelectorAll('[data-arabic-word="true"]');
+    expect(wordEls).toHaveLength(4);
+    wordEls.forEach((el) => {
+      expect((el.getAttribute('title') || '').toLowerCase()).not.toContain('click for grammar');
+    });
 
     rerender(
       <AyahGrammarText words={surah1.ayahs['4'].words} surahNumber={1} ayahNumber={4} />
     );
     const groups = screen.getAllByTestId('idafa-bracket-group');
     expect(groups).toHaveLength(2);
-    expect(screen.getAllByTestId('idafa-mudaf-dot')).toHaveLength(2);
+    expect(screen.queryByTestId('idafa-mudaf-dot')).not.toBeInTheDocument();
     // Outer bracket spans all three words, inner nested inside it
     expect(groups[0].querySelectorAll('[data-arabic-word="true"]')).toHaveLength(3);
     expect(groups[0].contains(groups[1])).toBe(true);
     expect(groups[1].querySelectorAll('[data-arabic-word="true"]')).toHaveLength(2);
-    expect(screen.getAllByTestId('idafa-bracket')[0].style.pointerEvents || 'none').toBe('none');
+
+    const brackets = screen.getAllByTestId('idafa-bracket');
+    expect(brackets[0].style.pointerEvents).toBe('none');
+    expect(brackets[0].style.bottom).toBe('-0.42em');
+    expect(brackets[1].style.bottom).toBe('-0.72em');
 
     fireEvent.click(container.querySelectorAll('[data-arabic-word="true"]')[0]);
     expect(mockContextState.setSelectedGrammarWord).toHaveBeenCalled();
+  });
+
+  it('copies the main Arabic word to clipboard when clicked/tapped inside GrammarBottomSheet', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText },
+      configurable: true
+    });
+
+    const word = getSurahWords(surah1)[0]; // بِسْمِ
+    render(<GrammarBottomSheet word={word} onClose={vi.fn()} />);
+
+    const heroWordBtn = screen.getByTestId('grammar-hero-word');
+    fireEvent.click(heroWordBtn);
+
+    expect(writeText).toHaveBeenCalledWith(word.text_uthmani);
+    await waitFor(() => {
+      expect(screen.getByTestId('grammar-word-copied')).toHaveTextContent('Copied');
+    });
   });
 
   it('does not render idafa brackets for Surah 100', () => {

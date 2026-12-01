@@ -233,7 +233,7 @@ const GrammarWord = ({
         className={`inline-block cursor-pointer px-0.5 rounded transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${
           darkCard ? 'hover:bg-slate-700/50' : 'hover:bg-slate-200/40'
         }`}
-        title={word.translation ? `${word.translation} (Click for grammar)` : 'Click for grammar'}
+        title={word.translation || undefined}
       >
         {word.text_uthmani}
       </span>
@@ -289,7 +289,7 @@ const GrammarWord = ({
         data-active-word={isSelected ? 'true' : undefined}
         data-idafa-pair={idafa?.pair_id || undefined}
         className={`grammar-word-card group inline-flex flex-col items-center cursor-pointer select-none rounded-2xl px-2.5 pt-1 pb-2 transition-all duration-300 ease-out border [text-shadow:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${cardBorderState} ${cardDimState}`}
-        title={word.translation ? `${word.translation} • Click for grammar details` : 'Click for grammar'}
+        title={word.translation || undefined}
       >
         {/* Clean English badges for Iḍāfa, Passive Voice, or Emphasis */}
         {(idafa || word.voice === 'passive' || (isSurah100 && hasEmphasisSegment)) && (
@@ -412,7 +412,7 @@ const GrammarWord = ({
               ? 'hover:bg-slate-800/70 hover:shadow-xs'
               : 'hover:bg-slate-200/60 hover:shadow-xs'
       }`}
-      title={word.translation ? `${word.translation} • Click for grammar` : 'Click for grammar'}
+      title={word.translation || undefined}
     >
       <SegmentedText
         segments={segments}
