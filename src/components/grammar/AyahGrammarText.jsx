@@ -4,7 +4,7 @@ import { CLEAN_INLINE_GRAMMAR_SURAHS } from './sarfStyles';
 import { useQuranData } from '../../contexts/QuranContext';
 
 // Surahs that show continuous wavy-mudaf idafa brackets on the main page
-const IDAFA_BRACKET_SURAHS = new Set([1]);
+const IDAFA_BRACKET_SURAHS = new Set([1, 99, 100, 101, 103]);
 
 /**
  * Builds one continuous SVG path:
@@ -221,22 +221,40 @@ const AyahGrammarText = ({
   const showBrackets =
     IDAFA_BRACKET_SURAHS.has(Number(surahNumber)) && !interlinear;
 
-  // Build idafa spans (word indices) from pair_id "v:ayah-start-end".
-  // A span whose last word starts another idafa is extended through it.
+  // Build idafa spans (word indices) from pair_id "v:ayah-start-end" or shared named pair_id.
+  // Excludes single-word 'compound' idafas; chained mudaf->mudaf ilayhi extends outer span.
   const idafaGroups = useMemo(() => {
     if (!showBrackets) return [];
     const indexByPos = new Map(words.map((w, i) => [w.position, i]));
     const seen = new Map();
-    words.forEach((w) => {
-      const id = w.idafa?.pair_id;
-      if (!id || seen.has(id)) return;
+    const namedBuckets = new Map();
+
+    words.forEach((w, idx) => {
+      if (!w.idafa || w.idafa.type === 'compound') return;
+      const id = w.idafa.pair_id;
+      if (!id) return;
       const m = /-(\d+)-(\d+)$/.exec(id);
-      if (!m) return;
-      const s = indexByPos.get(Number(m[1]));
-      const e = indexByPos.get(Number(m[2]));
-      if (s === undefined || e === undefined) return;
-      seen.set(id, { key: id, start: s, end: e, mudafPosition: Number(m[1]) });
+      if (m) {
+        if (seen.has(id)) return;
+        const s = indexByPos.get(Number(m[1]));
+        const e = indexByPos.get(Number(m[2]));
+        if (s === undefined || e === undefined || s === e) return;
+        seen.set(id, { key: id, start: s, end: e, mudafPosition: Number(m[1]) });
+      } else {
+        if (!namedBuckets.has(id)) namedBuckets.set(id, []);
+        namedBuckets.get(id).push({ idx, word: w });
+      }
     });
+
+    namedBuckets.forEach((items, id) => {
+      if (items.length < 2) return;
+      const indices = items.map((x) => x.idx);
+      const start = Math.min(...indices);
+      const end = Math.max(...indices);
+      const mudafItem = items.find((x) => x.word.idafa?.type === 'mudaf') || items[0];
+      seen.set(id, { key: id, start, end, mudafPosition: mudafItem.word.position });
+    });
+
     const groups = [...seen.values()];
     groups.forEach((g) => {
       const next = groups.find((x) => x !== g && x.start === g.end);

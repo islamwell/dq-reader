@@ -7,7 +7,7 @@ const HAS_NON_ARABIC_TEXT_REGEX = /[A-Za-z\u00C0-\u024F\u1E00-\u1EFF0-9]/;
 
 /**
  * Renders mixed English + Arabic text so any Arabic words/letters embedded between
- * English words appear at double size (2em) in the Quran font while keeping
+ * English words appear at 1.6em in the Quran font while keeping
  * continuous RTL cursive shaping and clean line flow.
  */
 const MixedArabicText = ({ text }) => {
@@ -33,7 +33,7 @@ const MixedArabicText = ({ text }) => {
               key={idx}
               dir="rtl"
               data-mixed-arabic="true"
-              className="quran-text-pak inline !text-[2em] !leading-[1.3] !tracking-normal normal-case [text-shadow:none] !text-inherit align-middle mx-0.5"
+              className="quran-text-pak inline !text-[1.6em] !leading-[1.3] !tracking-normal normal-case [text-shadow:none] !text-inherit align-middle mx-0.5"
             >
               {part}
             </bdi>

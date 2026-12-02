@@ -107,7 +107,9 @@
               "definiteness_ar": "معرفة بأل",
               "definiteness_en": "Definite (al-)",
               "case_ar": "مجرور",
-              "case_en": "Genitive"
+              "case_en": "Genitive",
+              "plural_ar": "عُصُور / أَعْصُر",
+              "plural_en": "ages / eras"
             },
             "family": [
               {
@@ -168,6 +170,14 @@
             "target_ar": "ٱلْعَصْرِ",
             "target_en": "kasra on رِ",
             "reason": "The oath letter وَ ('By…') acts as a preposition (ḥarf jarr), pulling ٱلْعَصْرِ into the genitive case (majrūr) with a kasra on the final رِ."
+          },
+          "synonym": {
+            "ar": "وَٱلدَّهْرِ / وَٱلزَّمَانِ",
+            "en": "by time / passing era"
+          },
+          "opposite": {
+            "ar": "ٱلْأَبَدُ / ٱللَّازَمَنُ",
+            "en": "timelessness"
           }
         }
       ]
@@ -238,6 +248,14 @@
             "target_ar": "ٱلْإِنسَـٰنَ",
             "target_en": "fatḥa on subject",
             "reason": "إِنَّ is a fixed particle always built on fatḥa (نَّ), and it pushes the subject noun after it (ٱلْإِنسَـٰنَ) into the accusative case with fatḥa."
+          },
+          "synonym": {
+            "ar": "حَقًّا / لَا رَيْبَ",
+            "en": "truly / without doubt"
+          },
+          "opposite": {
+            "ar": "كَلَّا",
+            "en": "by no means"
           }
         },
         {
@@ -335,7 +353,9 @@
               "definiteness_ar": "معرفة بأل",
               "definiteness_en": "Definite (al-)",
               "case_ar": "منصوب",
-              "case_en": "Accusative"
+              "case_en": "Accusative",
+              "plural_ar": "أُنَاس / نَاس",
+              "plural_en": "people / humans"
             },
             "scholarly_note_ar": "اختُلف في أصله: من «أنس» على وزن «فِعْلَان»، وقيل من «نسي» على وزن «إِفْعَان».",
             "scholarly_note_en": "Scholars differ: from ʾ-n-s (familiarity) on fiʿlān, or from n-s-y (forgetfulness) on ifʿān — man is both the sociable one and the forgetful one.",
@@ -397,6 +417,14 @@
             "target_ar": "ٱلْإِنسَـٰنَ",
             "target_en": "fatḥa on نَ",
             "reason": "Because it comes after إِنَّ ('Indeed'), which puts its subject noun (ism inna) into the accusative case (manṣūb) marked by fatḥa on the final نَ."
+          },
+          "synonym": {
+            "ar": "ٱلْبَشَرَ / بَنِي آدَمَ",
+            "en": "humankind / mortals"
+          },
+          "opposite": {
+            "ar": "ٱلْمَلَائِكَةَ",
+            "en": "angels (non-human)"
           }
         },
         {
@@ -469,6 +497,14 @@
             "target_ar": "خُسْرٍ",
             "target_en": "kasra on خُسْرٍ",
             "reason": "لَـ is built on fatḥa and فِى is built on sukūn. Because فِى is a preposition (ḥarf jarr), it pulls the noun after it (خُسْرٍ) into kasra."
+          },
+          "synonym": {
+            "ar": "لَدَاخِلَ",
+            "en": "surely within"
+          },
+          "opposite": {
+            "ar": "لَخَارِجَ",
+            "en": "surely outside"
           }
         },
         {
@@ -540,7 +576,9 @@
               "definiteness_ar": "نكرة (تنوين)",
               "definiteness_en": "Indefinite (tanwīn)",
               "case_ar": "مجرور",
-              "case_en": "Genitive"
+              "case_en": "Genitive",
+              "plural_ar": "خَسَائِر",
+              "plural_en": "losses"
             },
             "family": [
               {
@@ -605,6 +643,14 @@
             "target_ar": "خُسْرٍ",
             "target_en": "double kasra (ـٍ)",
             "reason": "Takes kasra because of the preposition فِى ('in') right before it (jārr wa-majrūr — not muḍāf ilayhi, since فِى is a particle rather than a noun). The kasra is doubled (tanwīn ـٍ) because خُسْرٍ is indefinite ('in loss')."
+          },
+          "synonym": {
+            "ar": "خَسَارَةٍ / هَلَاكٍ",
+            "en": "loss / ruin"
+          },
+          "opposite": {
+            "ar": "رِبْحٍ / فَلَاحٍ",
+            "en": "gain / success"
           }
         }
       ]
@@ -673,6 +719,14 @@
             "target_ar": "ٱلَّذِينَ",
             "target_en": "excepted group",
             "reason": "إِلَّا is a fixed particle whose ending never changes; it places the noun phrase after it (ٱلَّذِينَ) into the excepted (mustathnā / accusative) role."
+          },
+          "synonym": {
+            "ar": "سِوَىٰ / غَيْرَ",
+            "en": "except / excluding"
+          },
+          "opposite": {
+            "ar": "جَمِيعًا / بِمَنْ فِيهِمْ",
+            "en": "all without exception"
           }
         },
         {
@@ -733,6 +787,14 @@
             "target_ar": "ٱلَّذِينَ",
             "target_en": "always ends in نَ",
             "reason": "Stands in the accusative (naṣb) position because of إِلَّا ('except'), but its final fatḥa on نَ is a built-in fixed vowel (mabnī ʿalā al-fatḥ) that never changes."
+          },
+          "synonym": {
+            "ar": "مَنْ",
+            "en": "those who"
+          },
+          "opposite": {
+            "ar": "غَيْرُهُمْ",
+            "en": "others besides them"
           }
         },
         {
@@ -1092,6 +1154,14 @@
             "target_ar": "ءَامَنُوا۟",
             "target_en": "ḍamma on نُ",
             "reason": "A past verb normally ends in fatḥa (ءَامَنَ), but when the plural subject وا۟ ('they') attaches, the letter before it (نُ) takes ḍamma to match the wāw sound."
+          },
+          "synonym": {
+            "ar": "صَدَّقُوا / أَيْقَنُوا",
+            "en": "believed / had conviction"
+          },
+          "opposite": {
+            "ar": "كَفَرُوا / كَذَّبُوا",
+            "en": "disbelieved / rejected"
           }
         },
         {
@@ -1406,6 +1476,14 @@
             "target_ar": "عَمِلُوا۟",
             "target_en": "ḍamma on لُ",
             "reason": "Past verb built on ḍamma on لُ because of the attached plural وا۟ ('they'). As an action verb ('they did'), it also makes ٱلصَّـٰلِحَـٰتِ its direct object."
+          },
+          "synonym": {
+            "ar": "وَفَعَلُوا / وَأَدَّوْا",
+            "en": "and performed / practiced"
+          },
+          "opposite": {
+            "ar": "وَتَرَكُوا / وَقَعَدُوا",
+            "en": "and neglected / refrained"
           }
         },
         {
@@ -1573,6 +1651,14 @@
             "target_ar": "ٱلصَّـٰلِحَـٰتِ",
             "target_en": "kasra on تِ",
             "reason": "Direct object (mafʿūl bihi) of عَمِلُوا۟ ('they did'). Direct objects normally take fatḥa, but sound feminine plurals ending in ـَات never take fatḥa — they use kasra (ـِ) for the object case too!"
+          },
+          "synonym": {
+            "ar": "ٱلْحَسَنَاتِ / ٱلْخَيْرَاتِ",
+            "en": "good, upright deeds"
+          },
+          "opposite": {
+            "ar": "ٱلسَّيِّئَاتِ / ٱلْمَفَاسِدِ",
+            "en": "evil, corrupt deeds"
           }
         },
         {
@@ -1955,6 +2041,14 @@
             "target_ar": "تَوَاصَوْا۟",
             "target_en": "fatḥa kept on صَ",
             "reason": "Unlike ءَامَنُوا۟ and عَمِلُوا۟ (which take ḍamma before وا۟), تَوَاصَوْا۟ keeps a fatḥa on صَ before وْا۟ to signal that a weak root letter (ى / ا) was dropped right after صَ (tawāṣayū → tawāṣaw)."
+          },
+          "synonym": {
+            "ar": "وَتَنَاصَحُوا / وَأَوْصَىٰ بَعْضُهُمْ بَعْضًا",
+            "en": "and counseled one another"
+          },
+          "opposite": {
+            "ar": "وَتَخَاذَلُوا / وَتَنَاهَوْا عَنِ ٱلْخَيْرِ",
+            "en": "and forsook each other"
           }
         },
         {
@@ -2042,7 +2136,9 @@
               "definiteness_ar": "معرفة بأل",
               "definiteness_en": "Definite (al-)",
               "case_ar": "مجرور",
-              "case_en": "Genitive"
+              "case_en": "Genitive",
+              "plural_ar": "حُقُوق",
+              "plural_en": "truths / rights"
             },
             "transformation": {
               "type_ar": "إدغام",
@@ -2140,6 +2236,14 @@
             "target_ar": "ٱلْحَقِّ",
             "target_en": "kasra on قِّ",
             "reason": "The attached prefix بِـ ('with / to') is a preposition (ḥarf jarr), so it pulls ٱلْحَقِّ into the genitive case (majrūr) with a kasra on the final قِّ."
+          },
+          "synonym": {
+            "ar": "بِٱلصِّدْقِ / بِٱلْهُدَىٰ",
+            "en": "to truth / right guidance"
+          },
+          "opposite": {
+            "ar": "بِٱلْبَاطِلِ / بِٱلضَّلَالِ",
+            "en": "to falsehood / misguidance"
           }
         },
         {
@@ -2522,6 +2626,14 @@
             "target_ar": "تَوَاصَوْا۟",
             "target_en": "fatḥa kept on صَ",
             "reason": "Keeps a fatḥa on صَ before the plural وْا۟ ('they') to show that the 3rd root letter (ى / ا) was dropped before the suffix (tawāṣayū → tawāṣaw)."
+          },
+          "synonym": {
+            "ar": "وَتَنَاصَحُوا / وَتَثَابَتُوا",
+            "en": "and encouraged steadiness"
+          },
+          "opposite": {
+            "ar": "وَتَخَاذَلُوا",
+            "en": "and lost resolve together"
           }
         },
         {
@@ -2613,7 +2725,8 @@
               "definiteness_ar": "معرفة بأل",
               "definiteness_en": "Definite (al-)",
               "case_ar": "مجرور",
-              "case_en": "Genitive"
+              "case_en": "Genitive",
+              "plural_note": "Abstract verbal noun — patience / steadfastness"
             },
             "family": [
               {
@@ -2673,6 +2786,14 @@
             "target_ar": "ٱلصَّبْرِ",
             "target_en": "kasra on رِ",
             "reason": "The attached prefix بِـ ('with / to') is a preposition (ḥarf jarr), pulling ٱلصَّبْرِ into the genitive case (majrūr) with a kasra on the final رِ."
+          },
+          "synonym": {
+            "ar": "بِٱلثَّبَاتِ / بِٱلتَّحَمُّلِ",
+            "en": "to steadfast endurance"
+          },
+          "opposite": {
+            "ar": "بِٱلْجَزَعِ / بِٱلْهَلَعِ",
+            "en": "to panic / impatience"
           }
         }
       ]

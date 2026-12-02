@@ -18,7 +18,7 @@ const DARK_SURFACE_THEMES = ['dark'];
 export const isDarkSurface = (theme) => DARK_SURFACE_THEMES.includes(theme);
 
 // Surahs that display clean flowing colored text on the main reading page (no interlinear cards or underlines)
-export const CLEAN_INLINE_GRAMMAR_SURAHS = new Set([1, 100, 103]);
+export const CLEAN_INLINE_GRAMMAR_SURAHS = new Set([1, 99, 100, 101, 103]);
 
 export const CATEGORY_LABELS = {
   fil: {

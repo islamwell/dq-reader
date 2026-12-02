@@ -104,7 +104,9 @@
               "number_en": "Singular",
               "gender_en": "Masculine",
               "definiteness_en": "Definite (Muḍāf)",
-              "case_en": "Genitive (Jar)"
+              "case_en": "Genitive (Jar)",
+              "plural_ar": "أَسْمَاء",
+              "plural_en": "names"
             },
             "family": [
               {
@@ -210,7 +212,8 @@
               "gender_en": "Masculine",
               "definiteness_en": "Definite (Proper Name)",
               "definiteness_reason_en": "Unique divine proper name — intrinsically specific",
-              "case_en": "Genitive (Jar — Muḍāf Ilayhi)"
+              "case_en": "Genitive (Jar — Muḍāf Ilayhi)",
+              "plural_note": "Unique — Allah is One with no plural"
             },
             "family": [
               {
@@ -307,14 +310,15 @@
               "ح",
               "م"
             ],
-            "root_meaning": "mercy, tender compassion, nurturing warmth (like a womb)",
+            "root_meaning": "mercy, compassion, tenderness — closely linked to the womb (رَحِم), which nurtures and shelters life",
             "word_type_en": "Intensive attribute on فَعْلَان (exclusive to Allah)",
             "wazn": "فَعْلَان",
             "noun": {
               "number_en": "Singular",
               "gender_en": "Masculine",
               "definiteness_en": "Definite (al-)",
-              "case_en": "Genitive (Jar — follows ٱللَّهِ)"
+              "case_en": "Genitive (Jar — follows ٱللَّهِ)",
+              "plural_note": "Exclusive Divine Name — no plural"
             },
             "family": [
               {
@@ -411,14 +415,16 @@
               "ح",
               "م"
             ],
-            "root_meaning": "mercy, compassion, loving care",
+            "root_meaning": "mercy, compassion, tenderness — closely linked to the womb (رَحِم), which nurtures and shelters life",
             "word_type_en": "Permanent attribute on فَعِيل (ever-constant)",
             "wazn": "فَعِيل",
             "noun": {
               "number_en": "Singular",
               "gender_en": "Masculine",
               "definiteness_en": "Definite (al-)",
-              "case_en": "Genitive (Jar — follows ٱللَّهِ)"
+              "case_en": "Genitive (Jar — follows ٱللَّهِ)",
+              "plural_ar": "رُحَمَاء",
+              "plural_en": "merciful ones"
             },
             "family": [
               {
@@ -530,7 +536,9 @@
               "gender_en": "Masculine",
               "definiteness_en": "Definite (al- — all praise)",
               "definiteness_reason_en": "Alif-Lām (ٱلْ) covers every kind of praise (all-inclusive)",
-              "case_en": "Nominative (Rafa — Mubtadaʾ)"
+              "case_en": "Nominative (Rafa — Mubtadaʾ)",
+              "plural_ar": "مَحَامِد",
+              "plural_en": "praises"
             },
             "family": [
               {
@@ -671,7 +679,8 @@
               "gender_en": "Masculine",
               "definiteness_en": "Definite (Proper Name)",
               "definiteness_reason_en": "Unique divine proper name — intrinsically specific",
-              "case_en": "Genitive (Jar — after لِـ)"
+              "case_en": "Genitive (Jar — after لِـ)",
+              "plural_note": "Unique — Allah is One with no plural"
             },
             "family": [
               {
@@ -812,7 +821,9 @@
               "number_en": "Singular",
               "gender_en": "Masculine",
               "definiteness_en": "Definite (Muḍāf to ٱلْعَـٰلَمِينَ)",
-              "case_en": "Genitive (Jar — follows لِلَّهِ)"
+              "case_en": "Genitive (Jar — follows لِلَّهِ)",
+              "plural_ar": "أَرْبَاب",
+              "plural_en": "lords"
             },
             "family": [
               {
@@ -1032,14 +1043,15 @@
               "ح",
               "م"
             ],
-            "root_meaning": "mercy, compassion, tender care",
+            "root_meaning": "mercy, compassion, tenderness — closely linked to the womb (رَحِم), which nurtures and shelters life",
             "word_type_en": "Intensive attribute (فَعْلَان)",
             "wazn": "فَعْلَان",
             "noun": {
               "number_en": "Singular",
               "gender_en": "Masculine",
               "definiteness_en": "Definite (al-)",
-              "case_en": "Genitive (Jar — follows لِلَّهِ)"
+              "case_en": "Genitive (Jar — follows لِلَّهِ)",
+              "plural_note": "Exclusive Divine Name — no plural"
             },
             "family": [
               {
@@ -1136,14 +1148,16 @@
               "ح",
               "م"
             ],
-            "root_meaning": "mercy, compassion, tender care",
+            "root_meaning": "mercy, compassion, tenderness — closely linked to the womb (رَحِم), which nurtures and shelters life",
             "word_type_en": "Permanent attribute (فَعِيل)",
             "wazn": "فَعِيل",
             "noun": {
               "number_en": "Singular",
               "gender_en": "Masculine",
               "definiteness_en": "Definite (al-)",
-              "case_en": "Genitive (Jar — follows لِلَّهِ)"
+              "case_en": "Genitive (Jar — follows لِلَّهِ)",
+              "plural_ar": "رُحَمَاء",
+              "plural_en": "merciful ones"
             },
             "family": [
               {
@@ -1256,7 +1270,9 @@
               "gender_en": "Masculine",
               "definiteness_en": "Definite (standing attribute of ٱللَّهِ / Muḍāf)",
               "definiteness_reason_en": "Linked (Muḍāf) to يَوْمِ ٱلدِّينِ and describes ٱللَّهِ",
-              "case_en": "Genitive (Jar — follows لِلَّهِ)"
+              "case_en": "Genitive (Jar — follows لِلَّهِ)",
+              "plural_ar": "مُلَّاك / مَالِكُون",
+              "plural_en": "owners / sovereigns"
             },
             "family": [
               {
@@ -1361,7 +1377,9 @@
               "number_en": "Singular",
               "gender_en": "Masculine",
               "definiteness_en": "Definite (Muḍāf to ٱلدِّينِ)",
-              "case_en": "Genitive (Jar — Muḍāf Ilayhi)"
+              "case_en": "Genitive (Jar — Muḍāf Ilayhi)",
+              "plural_ar": "أَيَّام",
+              "plural_en": "days"
             },
             "family": [
               {
@@ -1475,7 +1493,9 @@
               "number_en": "Singular",
               "gender_en": "Masculine",
               "definiteness_en": "Definite (al-)",
-              "case_en": "Genitive (Jar — Muḍāf Ilayhi)"
+              "case_en": "Genitive (Jar — Muḍāf Ilayhi)",
+              "plural_ar": "أَدْيَان",
+              "plural_en": "religions / ways"
             },
             "family": [
               {
@@ -2490,7 +2510,9 @@
               "number_en": "Singular",
               "gender_en": "Masculine",
               "definiteness_en": "Definite (al-)",
-              "case_en": "Accusative (Nasab — direct object)"
+              "case_en": "Accusative (Nasab — direct object)",
+              "plural_ar": "صُرُط",
+              "plural_en": "paths"
             },
             "family": [
               {
@@ -2634,7 +2656,9 @@
               "number_en": "Singular",
               "gender_en": "Masculine",
               "definiteness_en": "Definite (al-)",
-              "case_en": "Accusative (Nasab — follows ٱلصِّرَٰطَ)"
+              "case_en": "Accusative (Nasab — follows ٱلصِّرَٰطَ)",
+              "plural_ar": "مُسْتَقِيمُون",
+              "plural_en": "straight / upright ones"
             },
             "family": [
               {
@@ -2746,7 +2770,9 @@
               "number_en": "Singular",
               "gender_en": "Masculine",
               "definiteness_en": "Definite (Muḍāf to ٱلَّذِينَ)",
-              "case_en": "Accusative (Nasab — Badal of ٱلصِّرَٰطَ)"
+              "case_en": "Accusative (Nasab — Badal of ٱلصِّرَٰطَ)",
+              "plural_ar": "صُرُط",
+              "plural_en": "paths"
             },
             "family": [
               {
@@ -3209,7 +3235,9 @@
               "gender_en": "Masculine",
               "definiteness_en": "Definite by context (qualifies definite ٱلَّذِينَ / Muḍāf to ٱلْمَغْضُوبِ)",
               "definiteness_reason_en": "Linked (Muḍāf) to ٱلْمَغْضُوبِ and qualifies ٱلَّذِينَ",
-              "case_en": "Genitive (Jar — follows ٱلَّذِينَ)"
+              "case_en": "Genitive (Jar — follows ٱلَّذِينَ)",
+              "plural_ar": "أَغْيَار",
+              "plural_en": "others"
             },
             "family": [
               {
@@ -3323,7 +3351,9 @@
               "number_en": "Singular form (applied to a whole group via ٱلْ)",
               "gender_en": "Masculine",
               "definiteness_en": "Definite (al-)",
-              "case_en": "Genitive (Jar — Muḍāf Ilayhi)"
+              "case_en": "Genitive (Jar — Muḍāf Ilayhi)",
+              "plural_ar": "مَغْضُوبُون",
+              "plural_en": "those met with anger"
             },
             "family": [
               {

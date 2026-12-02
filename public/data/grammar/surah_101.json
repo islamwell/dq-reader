@@ -1,0 +1,3720 @@
+{
+  "surah_number": 101,
+  "surah_name": "Al-Qāriʿah",
+  "surah_name_ar": "القارعة",
+  "total_verses": 11,
+  "version": 2,
+  "enhanced": true,
+  "color_palette": "surah_103",
+  "sources": [
+    "Quranic Arabic Corpus (corpus.quran.com) — morphology v0.4",
+    "Classic Sunni Iʿrāb & Ṣarf (Al-Qāriʿah)"
+  ],
+  "ayahs": {
+    "1": {
+      "verse_key": "101:1",
+      "verse_number": 1,
+      "structure_en": "Sudden one-word exclamation: ٱلْقَارِعَةُ (\"The Striking Calamity!\").",
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "ٱلْقَارِعَةُ",
+          "translation": "The Striking Calamity",
+          "primary_category": "ism",
+          "role_en": "Subject (mubtadaʾ) opening in awe (Rafa)",
+          "segments": [
+            {
+              "text": "ٱلْقَارِعَةُ",
+              "category": "ism",
+              "tag": "N",
+              "role": "stem",
+              "pos_name_ar": "اسم فاعل مرفوع",
+              "pos_name_en": "Active Participle Noun (Rafa)",
+              "desc_en": "Specific with ٱلْـ; feminine active participle (\"that which strikes hearts\")"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "ق",
+              "ر",
+              "ع"
+            ],
+            "root_meaning": "to strike hard, knock loudly, shock hearts with sudden terror",
+            "word_type_en": "Feminine active participle noun",
+            "wazn": "فَاعِلَة",
+            "family": [
+              {
+                "ar": "كَذَّبَتْ ثَمُودُ وَعَادٌۢ بِٱلْقَارِعَةِ",
+                "en": "Thamūd & ʿĀd denied the Striking Calamity",
+                "ref": "69:4"
+              },
+              {
+                "ar": "تُصِيبُهُم بِمَا صَنَعُوا۟ قَارِعَةٌ",
+                "en": "a calamity strikes them for what they did",
+                "ref": "13:31"
+              }
+            ],
+            "noun": {
+              "number_en": "Singular",
+              "gender_en": "Feminine",
+              "definiteness_en": "Specific",
+              "case_en": "Nominative (Rafa)",
+              "plural_ar": "قَوَارِع",
+              "plural_en": "striking calamities"
+            }
+          },
+          "ending_note": {
+            "badge": "Single ḍamma (ـةُ)",
+            "title": "Rafa (nominative) as opening subject",
+            "trigger_ar": "مُبْتَدَأ",
+            "trigger_en": "Starts a nominal declaration",
+            "target_ar": "ٱلْقَارِعَةُ",
+            "target_en": "Single ḍamma (ـةُ)",
+            "reason": "Opening subject nouns begin in Rafa (single ḍamma here because ٱلْـ makes it specific)."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "ٱلْقَارِعَةُ",
+              "en": "The Striking Calamity",
+              "tone": "ism"
+            },
+            "op": "!",
+            "b": {
+              "ar": "!",
+              "en": "Sudden announcement",
+              "tone": "ism"
+            },
+            "result": "The Striking Calamity",
+            "note": "Single-word opening announcement setting the awe of the entire surah."
+          },
+          "irab": {
+            "ar": "مبتدأ مرفوع بالضمة، وخبره محذوف أو الجملة التالية تفسيره",
+            "en": "Opening subject (mubtadaʾ) in Rafa (ḍamma), explained by verse 2."
+          },
+          "insight": {
+            "title_en": "The Knocking / Striking Hour",
+            "en": "قَرْع is the sharp knock that rattles a door or heart — repeated 3 times in verses 1–3 for drumbeat impact."
+          },
+          "synonym": {
+            "ar": "ٱلصَّاخَّةُ / ٱلطَّامَّةُ / ٱلسَّاعَةُ",
+            "en": "the Deafening Blast / the Hour"
+          },
+          "opposite": {
+            "ar": "ٱلطُّمَأْنِينَةُ / ٱلسَّكِينَةُ",
+            "en": "serenity / peace"
+          }
+        }
+      ]
+    },
+    "2": {
+      "verse_key": "101:2",
+      "verse_number": 2,
+      "structure_en": "Startled nominal question: مَا (\"What is…?\") + ٱلْقَارِعَةُ (\"the Striking Calamity?\").",
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "مَا",
+          "translation": "What is",
+          "primary_category": "ism",
+          "role_en": "Interrogative noun (\"What…?\") — mubtadaʾ in Rafa slot",
+          "segments": [
+            {
+              "text": "مَا",
+              "category": "ism",
+              "tag": "INTG",
+              "role": "stem",
+              "pos_name_ar": "اسم استفهام مبتدأ",
+              "pos_name_en": "Question Noun (What?)",
+              "desc_en": "Fixed question noun asking in awe about the nature of the Calamity"
+            }
+          ],
+          "sarf_note_en": "Fixed interrogative noun (ism mabnī) — occupies the Rafa subject slot before ٱلْقَارِعَةُ.",
+          "ending_note": {
+            "badge": "Fixed long alif (ـَا)",
+            "title": "Fixed question noun in Rafa slot",
+            "trigger_ar": "مُبْتَدَأ مَبْنِيّ",
+            "trigger_en": "Question subject",
+            "target_ar": "مَا",
+            "target_en": "Fixed long alif (ـَا)",
+            "reason": "مَا stays fixed with long alif and sits in the Rafa (mubtadaʾ) slot answered by ٱلْقَارِعَةُ."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "مَا",
+              "en": "What is",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "ٱلْقَارِعَةُ",
+              "en": "The Striking Calamity",
+              "tone": "ism"
+            },
+            "result": "What is The Striking Calamity",
+            "note": "Turns the announcement of v.1 into an urgent question: \"What IS the Striking Calamity?\""
+          },
+          "irab": {
+            "ar": "اسم استفهام مبني في محل رفع مبتدأ",
+            "en": "Fixed interrogative noun in the Rafa (mubtadaʾ) slot."
+          },
+          "insight": {
+            "title_en": "Awe-inspiring question",
+            "en": "Qur’anic questions with مَا build suspense so the listener leans in for the answer."
+          },
+          "synonym": {
+            "ar": "أَىُّ هَوْلٍ",
+            "en": "what dread thing?"
+          },
+          "opposite": {
+            "ar": "شَىْءٌ مَعْرُوفٌ",
+            "en": "something ordinary"
+          }
+        },
+        {
+          "position": 2,
+          "text_uthmani": "ٱلْقَارِعَةُ",
+          "translation": "The Striking Calamity",
+          "primary_category": "ism",
+          "role_en": "Predicate (khabar) answering مَا (Rafa)",
+          "segments": [
+            {
+              "text": "ٱلْقَارِعَةُ",
+              "category": "ism",
+              "tag": "N",
+              "role": "stem",
+              "pos_name_ar": "اسم فاعل مرفوع",
+              "pos_name_en": "Active Participle Noun (Rafa)",
+              "desc_en": "Specific with ٱلْـ; feminine active participle (\"that which strikes hearts\")"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "ق",
+              "ر",
+              "ع"
+            ],
+            "root_meaning": "to strike hard, knock loudly, shock hearts with sudden terror",
+            "word_type_en": "Feminine active participle noun",
+            "wazn": "فَاعِلَة",
+            "family": [
+              {
+                "ar": "كَذَّبَتْ ثَمُودُ وَعَادٌۢ بِٱلْقَارِعَةِ",
+                "en": "Thamūd & ʿĀd denied the Striking Calamity",
+                "ref": "69:4"
+              },
+              {
+                "ar": "تُصِيبُهُم بِمَا صَنَعُوا۟ قَارِعَةٌ",
+                "en": "a calamity strikes them for what they did",
+                "ref": "13:31"
+              }
+            ],
+            "noun": {
+              "number_en": "Singular",
+              "gender_en": "Feminine",
+              "definiteness_en": "Specific",
+              "case_en": "Nominative (Rafa)",
+              "plural_ar": "قَوَارِع",
+              "plural_en": "striking calamities"
+            }
+          },
+          "ending_note": {
+            "badge": "Single ḍamma (ـةُ)",
+            "title": "Rafa (nominative) as predicate of مَا",
+            "trigger_ar": "مَا (مُبْتَدَأ)",
+            "trigger_en": "Completes question مَا",
+            "target_ar": "ٱلْقَارِعَةُ",
+            "target_en": "Single ḍamma (ـةُ)",
+            "reason": "Carries ḍamma because it is the predicate (khabar) answering the subject مَا."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "مَا",
+              "en": "What is",
+              "tone": "ism"
+            },
+            "op": "→",
+            "b": {
+              "ar": "ٱلْقَارِعَةُ",
+              "en": "The Striking Calamity",
+              "tone": "ism"
+            },
+            "result": "What is The Striking Calamity",
+            "note": "Predicate (khabar) answering the startled question مَا (\"What IS The Striking Calamity?\")."
+          },
+          "irab": {
+            "ar": "خبر المبتدأ (مَا) مرفوع وعلامة رفعه الضمة الظاهرة",
+            "en": "Predicate (khabar of مَا) in Rafa (nominative) marked by ḍamma."
+          },
+          "insight": {
+            "title_en": "The Knocking / Striking Hour",
+            "en": "قَرْع is the sharp knock that rattles a door or heart — repeated 3 times in verses 1–3 for drumbeat impact."
+          },
+          "synonym": {
+            "ar": "ٱلصَّاخَّةُ / ٱلطَّامَّةُ / ٱلسَّاعَةُ",
+            "en": "the Deafening Blast / the Hour"
+          },
+          "opposite": {
+            "ar": "ٱلطُّمَأْنِينَةُ / ٱلسَّكِينَةُ",
+            "en": "serenity / peace"
+          }
+        }
+      ]
+    },
+    "3": {
+      "verse_key": "101:3",
+      "verse_number": 3,
+      "structure_en": "Escalating rhetorical question: وَمَآ (\"And what…?\") + أَدْرَىٰكَ (\"can make you realize\") + مَا ٱلْقَارِعَةُ (\"what the Striking Calamity is?\").",
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "وَمَآ",
+          "translation": "And what",
+          "primary_category": "ism",
+          "role_en": "Conjunction وَ + interrogative noun مَآ (\"And what…?\")",
+          "segments": [
+            {
+              "text": "وَ",
+              "category": "harf",
+              "tag": "CONJ",
+              "role": "prefix",
+              "pos_name_ar": "حرف عطف",
+              "pos_name_en": "And (Conjunction)",
+              "desc_en": "Intensifies the question from v.2"
+            },
+            {
+              "text": "مَآ",
+              "category": "ism",
+              "tag": "INTG",
+              "role": "stem",
+              "pos_name_ar": "اسم استفهام مبتدأ",
+              "pos_name_en": "Question Noun (What?)",
+              "desc_en": "Subject of أَدْرَىٰكَ; madda signals smooth flow before hamza"
+            }
+          ],
+          "sarf_note_en": "Fixed interrogative noun (ism mabnī) joined with وَ — sits in the Rafa mubtadaʾ slot.",
+          "ending_note": {
+            "badge": "Fixed long alif (ـآ)",
+            "title": "Fixed question noun in Rafa slot",
+            "trigger_ar": "مُبْتَدَأ مَبْنِيّ",
+            "trigger_en": "Subject before أَدْرَىٰكَ",
+            "target_ar": "وَمَآ",
+            "target_en": "Fixed long alif (ـآ)",
+            "reason": "مَآ stays unchanging in the Rafa subject slot; the stretch mark (ٓ) marks smooth elongation into أَدْرَىٰكَ."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "وَمَآ",
+              "en": "And what",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "أَدْرَىٰكَ",
+              "en": "can make you know",
+              "tone": "verb"
+            },
+            "result": "And what can make you know",
+            "note": "Opens the Qur’an’s famous awe-formula: وَمَآ أَدْرَىٰكَ مَا…"
+          },
+          "irab": {
+            "ar": "الواو عاطفة، ومَا اسم استفهام مبني في محل رفع مبتدأ",
+            "en": "Conjunction وَ + fixed question noun مَا in the Rafa (mubtadaʾ) slot."
+          },
+          "insight": {
+            "title_en": "Beyond human imagining",
+            "en": "Asking \"what could make you grasp it?\" tells you ordinary experience cannot picture it."
+          },
+          "synonym": {
+            "ar": "وَأَىُّ شَىْءٍ",
+            "en": "and what thing?"
+          },
+          "opposite": {
+            "ar": "وَقَدْ عَلِمْتَ",
+            "en": "and you already knew"
+          }
+        },
+        {
+          "position": 2,
+          "text_uthmani": "أَدْرَىٰكَ",
+          "translation": "can make you know",
+          "primary_category": "fil",
+          "role_en": "Form IV past verb + pronoun كَ (\"made you realize\")",
+          "segments": [
+            {
+              "text": "أَدْرَىٰ",
+              "category": "fil",
+              "tag": "V",
+              "role": "stem",
+              "pos_name_ar": "فعل ماضٍ",
+              "pos_name_en": "Past Verb (Form IV)",
+              "desc_en": "\"Made realize\"; final ي changed to long ىٰ"
+            },
+            {
+              "text": "كَ",
+              "category": "ism",
+              "tag": "PRON",
+              "role": "suffix",
+              "pos_name_ar": "ضمير متصل مفعول به",
+              "pos_name_en": "Attached Pronoun (\"you\")",
+              "desc_en": "First object in Naṣb slot (\"you\")"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "د",
+              "ر",
+              "ي"
+            ],
+            "root_meaning": "to perceive, know after deep realization — Form IV: make someone grasp",
+            "word_type_en": "Form IV defective past verb + pronoun كَ (\"you\")",
+            "wazn": "أَفْعَلَ",
+            "family": [
+              {
+                "ar": "وَمَآ أَدْرَىٰكَ مَا لَيْلَةُ ٱلْقَدْرِ",
+                "en": "and what can make you know the Night of Decree?",
+                "ref": "97:2"
+              },
+              {
+                "ar": "وَمَآ أَدْرَىٰكَ مَا يَوْمُ ٱلدِّينِ",
+                "en": "what can make you know the Day of Recompense?",
+                "ref": "82:17"
+              },
+              {
+                "ar": "وَمَآ أَدْرَىٰكَ مَا ٱلْحُطَمَةُ",
+                "en": "what can make you know the Crusher?",
+                "ref": "104:5"
+              },
+              {
+                "ar": "وَمَآ أَدْرَىٰكَ مَا ٱلطَّارِقُ",
+                "en": "what can make you know the Nightcomer?",
+                "ref": "86:2"
+              }
+            ],
+            "verb": {
+              "form": "IV (أَفْعَلَ)",
+              "pattern": "أَفْعَلَ / يُفْعِلُ",
+              "meaning_of_form_en": "Causative (\"make you know / convey the gravity to you\")",
+              "tense_en": "Past (rhetorical awe)",
+              "person_en": "3rd person masculine singular (\"what made you know?\")",
+              "voice_en": "Active",
+              "conjugation": [
+                {
+                  "ar": "دَرَىٰ",
+                  "label_en": "He knew"
+                },
+                {
+                  "ar": "أَدْرَىٰ",
+                  "label_en": "He informed"
+                },
+                {
+                  "ar": "يُدْرِى",
+                  "label_en": "He informs"
+                },
+                {
+                  "ar": "أَدْرِ",
+                  "label_en": "Inform!"
+                },
+                {
+                  "ar": "دِرَايَة",
+                  "label_en": "Realization"
+                }
+              ],
+              "conjugation_table": {
+                "verb_lemma_ar": "أَدْرَىٰ",
+                "verb_lemma_en": "to make know",
+                "form": "Form IV (Defective)",
+                "rows": [
+                  {
+                    "p": "3m.s. (he)",
+                    "past": "أَدْرَىٰ",
+                    "present": "يُدْرِى",
+                    "en": "he made know"
+                  },
+                  {
+                    "p": "3f.s. (she)",
+                    "past": "أَدْرَتْ",
+                    "present": "تُدْرِى",
+                    "en": "she made know"
+                  },
+                  {
+                    "p": "3m.p. (they)",
+                    "past": "أَدْرَوْا",
+                    "present": "يُدْرُونَ",
+                    "en": "they made know"
+                  },
+                  {
+                    "p": "2m.s. (you)",
+                    "past": "أَدْرَيْتَ",
+                    "present": "تُدْرِى",
+                    "en": "you made know"
+                  },
+                  {
+                    "p": "1p. (we)",
+                    "past": "أَدْرَيْنَا",
+                    "present": "نُدْرِى",
+                    "en": "we made know"
+                  }
+                ],
+                "passive": [
+                  {
+                    "label_en": "Past Passive",
+                    "ar": "أُدْرِىَ",
+                    "en": "was made known"
+                  },
+                  {
+                    "label_en": "Present Passive",
+                    "ar": "يُدْرَىٰ",
+                    "en": "is made known"
+                  }
+                ],
+                "imperative": [
+                  {
+                    "p": "2m.s. (you sg.)",
+                    "ar": "أَدْرِ"
+                  },
+                  {
+                    "p": "2m.p. (you pl.)",
+                    "ar": "أَدْرُوا"
+                  },
+                  {
+                    "p": "2f.p. (you f.pl.)",
+                    "ar": "أَدْرِينَ"
+                  }
+                ]
+              }
+            }
+          },
+          "ending_note": {
+            "badge": "Implied fatḥa on ىٰ before كَ",
+            "title": "Defective past verb with object pronoun كَ",
+            "trigger_ar": "فِعْل مَاضٍ مُعْتَلّ",
+            "trigger_en": "Takes first object كَ",
+            "target_ar": "أَدْرَىٰكَ",
+            "target_en": "Implied fatḥa on ىٰ before كَ",
+            "reason": "Past verb أَدْرَىٰ takes implied fatḥa on long ىٰ; attached كَ is the first object in Naṣb."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "أَدْرَىٰكَ",
+              "en": "can make you know",
+              "tone": "verb"
+            },
+            "op": "+",
+            "b": {
+              "ar": "مَا",
+              "en": "what is",
+              "tone": "ism"
+            },
+            "result": "can make you know what is",
+            "note": "Connects the questioning subject مَآ to the indirect question مَا ٱلْقَارِعَةُ."
+          },
+          "irab": {
+            "ar": "أدرى فعل ماضٍ مبني على الفتح المقدر، والكاف مفعول به أول، والجملة خبر مَا الأولى",
+            "en": "Past verb (implied fatḥa) + كَ first object in Naṣb; phrase is predicate of first مَا."
+          },
+          "insight": {
+            "title_en": "Signature phrase of Surah 101 & 104",
+            "en": "Every Qur’anic occurrence of مَآ أَدْرَىٰكَ heralds something unseen whose full reality only revelation can disclose."
+          },
+          "synonym": {
+            "ar": "أَعْلَمَكَ / عَرَّفَكَ",
+            "en": "informed you / made you grasp"
+          },
+          "opposite": {
+            "ar": "أَنْسَاكَ / حَجَبَ عَنْكَ",
+            "en": "made you forget / hid from you"
+          }
+        },
+        {
+          "position": 3,
+          "text_uthmani": "مَا",
+          "translation": "what is",
+          "primary_category": "ism",
+          "role_en": "Second question noun (mubtadaʾ of embedded question)",
+          "segments": [
+            {
+              "text": "مَا",
+              "category": "ism",
+              "tag": "INTG",
+              "role": "stem",
+              "pos_name_ar": "اسم استفهام مبتدأ",
+              "pos_name_en": "Question Noun (What is?)",
+              "desc_en": "Starts the embedded clause مَا ٱلْقَارِعَةُ as second object of أَدْرَىٰكَ"
+            }
+          ],
+          "sarf_note_en": "Fixed interrogative noun (ism mabnī) — occupies the Rafa mubtadaʾ slot of the embedded question.",
+          "ending_note": {
+            "badge": "Fixed alif (ـَا)",
+            "title": "Fixed question noun in Rafa slot",
+            "trigger_ar": "مُبْتَدَأ مَبْنِيّ",
+            "trigger_en": "Starts مَا ٱلْقَارِعَةُ",
+            "target_ar": "مَا",
+            "target_en": "Fixed alif (ـَا)",
+            "reason": "مَا stays unchanging; together with ٱلْقَارِعَةُ it supplies what أَدْرَىٰكَ asks about."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "مَا",
+              "en": "what is",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "ٱلْقَارِعَةُ",
+              "en": "The Striking Calamity",
+              "tone": "ism"
+            },
+            "result": "what is The Striking Calamity",
+            "note": "Embeds \"what the Calamity is\" inside أَدْرَىٰكَ."
+          },
+          "irab": {
+            "ar": "اسم استفهام مبني في محل رفع مبتدأ (والجملة في محل نصب مفعول به ثانٍ)",
+            "en": "Fixed question noun in Rafa; together with ٱلْقَارِعَةُ serves as second object clause of أَدْرَىٰكَ."
+          },
+          "insight": {
+            "title_en": "Triple crescendo",
+            "en": "Three verses in a row end with the exact word ٱلْقَارِعَةُ, building unbearable tension."
+          },
+          "synonym": {
+            "ar": "حَقِيقَةُ / كُنْهُ",
+            "en": "the true nature of"
+          },
+          "opposite": {
+            "ar": "ظَاهِرُ",
+            "en": "mere outward hint"
+          }
+        },
+        {
+          "position": 4,
+          "text_uthmani": "ٱلْقَارِعَةُ",
+          "translation": "The Striking Calamity",
+          "primary_category": "ism",
+          "role_en": "Predicate (khabar) completing the embedded question (Rafa)",
+          "segments": [
+            {
+              "text": "ٱلْقَارِعَةُ",
+              "category": "ism",
+              "tag": "N",
+              "role": "stem",
+              "pos_name_ar": "اسم فاعل مرفوع",
+              "pos_name_en": "Active Participle Noun (Rafa)",
+              "desc_en": "Specific with ٱلْـ; feminine active participle (\"that which strikes hearts\")"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "ق",
+              "ر",
+              "ع"
+            ],
+            "root_meaning": "to strike hard, knock loudly, shock hearts with sudden terror",
+            "word_type_en": "Feminine active participle noun",
+            "wazn": "فَاعِلَة",
+            "family": [
+              {
+                "ar": "كَذَّبَتْ ثَمُودُ وَعَادٌۢ بِٱلْقَارِعَةِ",
+                "en": "Thamūd & ʿĀd denied the Striking Calamity",
+                "ref": "69:4"
+              },
+              {
+                "ar": "تُصِيبُهُم بِمَا صَنَعُوا۟ قَارِعَةٌ",
+                "en": "a calamity strikes them for what they did",
+                "ref": "13:31"
+              }
+            ],
+            "noun": {
+              "number_en": "Singular",
+              "gender_en": "Feminine",
+              "definiteness_en": "Specific",
+              "case_en": "Nominative (Rafa)",
+              "plural_ar": "قَوَارِع",
+              "plural_en": "striking calamities"
+            }
+          },
+          "ending_note": {
+            "badge": "Single ḍamma (ـةُ)",
+            "title": "Rafa (nominative) as predicate of second مَا",
+            "trigger_ar": "مَا (مُبْتَدَأ)",
+            "trigger_en": "Completes second مَا",
+            "target_ar": "ٱلْقَارِعَةُ",
+            "target_en": "Single ḍamma (ـةُ)",
+            "reason": "Takes ḍamma as the predicate completing مَا ٱلْقَارِعَةُ."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "مَا",
+              "en": "what is",
+              "tone": "ism"
+            },
+            "op": "→",
+            "b": {
+              "ar": "ٱلْقَارِعَةُ",
+              "en": "The Striking Calamity",
+              "tone": "ism"
+            },
+            "result": "what is The Striking Calamity",
+            "note": "Completes the second stunned question وَمَآ أَدْرَىٰكَ مَا ٱلْقَارِعَةُ."
+          },
+          "irab": {
+            "ar": "خبر المبتدأ (مَا) مرفوع وعلامة رفعه الضمة الظاهرة",
+            "en": "Predicate (khabar of مَا) in Rafa (nominative) marked by ḍamma."
+          },
+          "insight": {
+            "title_en": "The Knocking / Striking Hour",
+            "en": "قَرْع is the sharp knock that rattles a door or heart — repeated 3 times in verses 1–3 for drumbeat impact."
+          },
+          "synonym": {
+            "ar": "ٱلصَّاخَّةُ / ٱلطَّامَّةُ / ٱلسَّاعَةُ",
+            "en": "the Deafening Blast / the Hour"
+          },
+          "opposite": {
+            "ar": "ٱلطُّمَأْنِينَةُ / ٱلسَّكِينَةُ",
+            "en": "serenity / peace"
+          }
+        }
+      ]
+    },
+    "4": {
+      "verse_key": "101:4",
+      "verse_number": 4,
+      "structure_en": "Simile of humanity: يَوْمَ (\"On the Day when…\") + يَكُونُ ٱلنَّاسُ (\"people will be\") + كَٱلْفَرَاشِ ٱلْمَبْثُوثِ (\"like scattered moths\").",
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "يَوْمَ",
+          "translation": "[It is the] Day",
+          "primary_category": "ism",
+          "role_en": "Time adverb (\"On the Day when…\") (Naṣb)",
+          "segments": [
+            {
+              "text": "يَوْمَ",
+              "category": "ism",
+              "tag": "T",
+              "role": "stem",
+              "pos_name_ar": "ظرف زمان منصوب",
+              "pos_name_en": "Time Noun (Naṣb)",
+              "desc_en": "Specifies the moment the Calamity strikes; takes fatḥa"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "ي",
+              "و",
+              "م"
+            ],
+            "root_meaning": "day, momentous time period",
+            "word_type_en": "Time noun (ism zamān)",
+            "wazn": "فَعْل",
+            "family": [
+              {
+                "ar": "مَـٰلِكِ يَوْمِ ٱلدِّينِ",
+                "en": "Master of the Day of Recompense",
+                "ref": "1:4"
+              },
+              {
+                "ar": "وَٱلْأَمْرُ يَوْمَئِذٍ لِّلَّهِ",
+                "en": "the command that Day is for Allah",
+                "ref": "82:19"
+              },
+              {
+                "ar": "يَوْمَ يَكُونُ ٱلنَّاسُ",
+                "en": "the Day people will be...",
+                "ref": "101:4"
+              },
+              {
+                "ar": "يَوْمَ ٱلْقِيَـٰمَةِ",
+                "en": "the Day of Resurrection",
+                "ref": "3:185"
+              }
+            ],
+            "noun": {
+              "number_en": "Singular",
+              "gender_en": "Masculine",
+              "definiteness_en": "Specific (defined by clause يَكُونُ...)",
+              "case_en": "Accusative (Naṣb — Time Adverb)",
+              "plural_ar": "أَيَّام",
+              "plural_en": "days"
+            }
+          },
+          "ending_note": {
+            "badge": "Single fatḥa (ـمَ)",
+            "title": "Naṣb (accusative) as time adverb",
+            "trigger_ar": "ظَرْف زَمَان",
+            "trigger_en": "Answers \"when does it strike?\"",
+            "target_ar": "يَوْمَ",
+            "target_en": "Single fatḥa (ـمَ)",
+            "reason": "Time adverbs answering \"when?\" take fatḥa (يَوْمَ) and omit tanwīn because the following clause defines them."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "يَوْمَ",
+              "en": "[It is the] Day",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "يَكُونُ",
+              "en": "will be",
+              "tone": "verb"
+            },
+            "result": "[It is the] Day will be",
+            "note": "Begins answering verses 1–3 by describing what the Calamity looks like in reality."
+          },
+          "irab": {
+            "ar": "ظرف زمان منصوب بالفتحة متعلق بمضمون القارعة",
+            "en": "Time adverb in Naṣb (fatḥa) pointing to when the Calamity unfolds."
+          },
+          "insight": {
+            "title_en": "Word-level painting",
+            "en": "Instead of an abstract definition, the Qur’an paints the Day through two vivid scenes: people (v.4) and mountains (v.5)."
+          },
+          "synonym": {
+            "ar": "حِينَ / وَقْتَ",
+            "en": "on the day / at the time"
+          },
+          "opposite": {
+            "ar": "لَيْلَ",
+            "en": "night"
+          }
+        },
+        {
+          "position": 2,
+          "text_uthmani": "يَكُونُ",
+          "translation": "will be",
+          "primary_category": "fil",
+          "role_en": "Incomplete present verb (\"will become\") governing subject + predicate",
+          "segments": [
+            {
+              "text": "يَكُونُ",
+              "category": "fil",
+              "tag": "V",
+              "role": "stem",
+              "pos_name_ar": "فعل مضارع ناقص مرفوع",
+              "pos_name_en": "Present Linking Verb (\"will become\")",
+              "desc_en": "Places subject ٱلنَّاسُ in Rafa and state كَٱلْفَرَاشِ in Naṣb slot"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "ك",
+              "و",
+              "ن"
+            ],
+            "root_meaning": "to come into being, turn into, become",
+            "word_type_en": "Incomplete hollow verb (kāna family — takes Rafa subject + predicate)",
+            "wazn": "يَفْعُلُ",
+            "family": [
+              {
+                "ar": "كُن فَيَكُونُ",
+                "en": "\"Be,\" and it is",
+                "ref": "2:117"
+              },
+              {
+                "ar": "كُن فَيَكُونُ",
+                "en": "says to it \"Be,\" and it becomes",
+                "ref": "36:82"
+              },
+              {
+                "ar": "كُن فَيَكُونُ",
+                "en": "decrees a matter: \"Be,\" and it is",
+                "ref": "3:47"
+              }
+            ],
+            "verb": {
+              "form": "I (كَانَ)",
+              "pattern": "فَعَلَ / يَفْعُلُ",
+              "meaning_of_form_en": "Links subject (ism kāna in Rafa) to what it becomes",
+              "tense_en": "Present (vivid future)",
+              "person_en": "3rd person masculine singular (\"mankind\")",
+              "voice_en": "Active",
+              "conjugation": [
+                {
+                  "ar": "كَانَ",
+                  "label_en": "He/It was"
+                },
+                {
+                  "ar": "يَكُونُ",
+                  "label_en": "He/It becomes"
+                },
+                {
+                  "ar": "تَكُونُ",
+                  "label_en": "She/They (f.) become"
+                },
+                {
+                  "ar": "كُنْ",
+                  "label_en": "Be!"
+                },
+                {
+                  "ar": "كَوْن",
+                  "label_en": "Being"
+                }
+              ],
+              "conjugation_table": {
+                "verb_lemma_ar": "كَانَ",
+                "verb_lemma_en": "to be / become",
+                "form": "Form I (Hollow)",
+                "rows": [
+                  {
+                    "p": "3m.s. (he)",
+                    "past": "كَانَ",
+                    "present": "يَكُونُ",
+                    "en": "he is / becomes"
+                  },
+                  {
+                    "p": "3f.s. (she)",
+                    "past": "كَانَتْ",
+                    "present": "تَكُونُ",
+                    "en": "she is / becomes"
+                  },
+                  {
+                    "p": "3m.p. (they)",
+                    "past": "كَانُوا",
+                    "present": "يَكُونُونَ",
+                    "en": "they are / become"
+                  },
+                  {
+                    "p": "2m.s. (you)",
+                    "past": "كُنتَ",
+                    "present": "تَكُونُ",
+                    "en": "you are / become"
+                  },
+                  {
+                    "p": "1p. (we)",
+                    "past": "كُنَّا",
+                    "present": "نَكُونُ",
+                    "en": "we are / become"
+                  }
+                ],
+                "passive": [
+                  {
+                    "label_en": "Past Impersonal",
+                    "ar": "كِينَ",
+                    "en": "it existed"
+                  },
+                  {
+                    "label_en": "Present Impersonal",
+                    "ar": "يُكَانُ",
+                    "en": "comes to be"
+                  }
+                ],
+                "imperative": [
+                  {
+                    "p": "2m.s. (you sg.)",
+                    "ar": "كُنْ"
+                  },
+                  {
+                    "p": "2m.p. (you pl.)",
+                    "ar": "كُونُوا"
+                  },
+                  {
+                    "p": "2f.p. (you f.pl.)",
+                    "ar": "كُنَّ"
+                  }
+                ]
+              }
+            }
+          },
+          "ending_note": {
+            "badge": "Single ḍamma (ـنُ)",
+            "title": "Rafa present verb",
+            "trigger_ar": "فِعْل مُضَارِع",
+            "trigger_en": "Unaltered present verb",
+            "target_ar": "يَكُونُ",
+            "target_en": "Single ḍamma (ـنُ)",
+            "reason": "Takes ḍamma because no Naṣb or Jazm particle precedes it."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "يَكُونُ",
+              "en": "will be",
+              "tone": "verb"
+            },
+            "op": "+",
+            "b": {
+              "ar": "ٱلنَّاسُ",
+              "en": "the mankind",
+              "tone": "ism"
+            },
+            "result": "will be the mankind",
+            "note": "Links ٱلنَّاسُ (mankind) to their transformed condition كَٱلْفَرَاشِ ٱلْمَبْثُوثِ (\"like scattered moths\")."
+          },
+          "irab": {
+            "ar": "فعل مضارع ناقص مرفوع بالضمة يرفع الاسم وينصب الخبر",
+            "en": "Incomplete present verb in Rafa; assigns Rafa to ٱلنَّاسُ and Naṣb to its predicate phrase."
+          },
+          "insight": {
+            "title_en": "Same root as كَانُوا",
+            "en": "Just like past كَانَ, present يَكُونُ links a subject to its condition — here depicting transformation (\"will become\")."
+          },
+          "synonym": {
+            "ar": "يَصِيرُ / يُصْبِحُ",
+            "en": "becomes / turns into"
+          },
+          "opposite": {
+            "ar": "يَزُولُ / يَنْتَفِى",
+            "en": "ceases to be"
+          }
+        },
+        {
+          "position": 3,
+          "text_uthmani": "ٱلنَّاسُ",
+          "translation": "the mankind",
+          "primary_category": "ism",
+          "role_en": "Subject of يَكُونُ (ism yakūn) in Rafa",
+          "segments": [
+            {
+              "text": "ٱلنَّاسُ",
+              "category": "ism",
+              "tag": "N",
+              "role": "stem",
+              "pos_name_ar": "اسم يكون مرفوع",
+              "pos_name_en": "Collective Noun (Rafa — Subject of يَكُونُ)",
+              "desc_en": "Specific collective noun (\"humanity\"); carries ḍamma"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "ن",
+              "و",
+              "س"
+            ],
+            "root_meaning": "all mankind / humanity",
+            "word_type_en": "Collective human plural noun (specific with ٱلْـ)",
+            "wazn": "فَعْل",
+            "family": [
+              {
+                "ar": "بِرَبِّ ٱلنَّاسِ",
+                "en": "Lord of mankind",
+                "ref": "114:1"
+              },
+              {
+                "ar": "يَكُونُ ٱلنَّاسُ",
+                "en": "mankind will become",
+                "ref": "101:4"
+              },
+              {
+                "ar": "يَـٰٓأَيُّهَا ٱلنَّاسُ",
+                "en": "O mankind!",
+                "ref": "2:21"
+              },
+              {
+                "ar": "يَـٰٓأَيُّهَا ٱلنَّاسُ إِنَّا خَلَقْنَـٰكُم",
+                "en": "O mankind, indeed We created you",
+                "ref": "49:13"
+              }
+            ],
+            "noun": {
+              "number_en": "Plural (collective)",
+              "gender_en": "Masculine",
+              "definiteness_en": "Specific",
+              "case_en": "Nominative (Rafa — Subject of يَكُونُ)",
+              "singular_ar": "إِنسَان",
+              "singular_en": "a human being"
+            }
+          },
+          "ending_note": {
+            "badge": "Single ḍamma (ـسُ)",
+            "title": "Rafa (nominative) as subject of يَكُونُ",
+            "trigger_ar": "يَكُونُ",
+            "trigger_en": "Subject of يَكُونُ",
+            "target_ar": "ٱلنَّاسُ",
+            "target_en": "Single ḍamma (ـسُ)",
+            "reason": "يَكُونُ keeps its subject in Rafa (ḍamma) while shifting its predicate to Naṣb."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "ٱلنَّاسُ",
+              "en": "the mankind",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "كَٱلْفَرَاشِ",
+              "en": "like moths",
+              "tone": "ism"
+            },
+            "result": "the mankind like moths",
+            "note": "Subject undergoing the terrifying transformation (\"people become like moths\")."
+          },
+          "irab": {
+            "ar": "اسم يَكُونُ مرفوع وعلامة رفعه الضمة الظاهرة",
+            "en": "Subject of يَكُونُ in Rafa marked by ḍamma."
+          },
+          "insight": {
+            "title_en": "Helpless multitudes",
+            "en": "Proud crowns and armies are leveled into ٱلنَّاسُ — one bewildered human throng."
+          },
+          "synonym": {
+            "ar": "ٱلْبَشَرُ / ٱلْخَلْقُ",
+            "en": "people / all mortals"
+          },
+          "opposite": {
+            "ar": "ٱلْمَلَائِكَةُ",
+            "en": "angels"
+          }
+        },
+        {
+          "position": 4,
+          "text_uthmani": "كَٱلْفَرَاشِ",
+          "translation": "like moths",
+          "primary_category": "ism",
+          "role_en": "Preposition كَ (\"like\") + noun ٱلْفَرَاشِ (\"moths\") in Jar",
+          "segments": [
+            {
+              "text": "كَ",
+              "category": "harf",
+              "tag": "P",
+              "role": "prefix",
+              "pos_name_ar": "حرف تشبيه وجر",
+              "pos_name_en": "Simile Preposition (Like)",
+              "desc_en": "Compares people to moths and pulls ٱلْفَرَاشِ into Jar (kasra)"
+            },
+            {
+              "text": "ٱلْفَرَاشِ",
+              "category": "ism",
+              "tag": "N",
+              "role": "stem",
+              "pos_name_ar": "اسم مجرور بالكاف",
+              "pos_name_en": "Collective Noun (Jar after كَ)",
+              "desc_en": "Moths fluttering around a fire; specific with ٱلْـ"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "ف",
+              "ر",
+              "ش"
+            ],
+            "root_meaning": "fluttering moths/insects that swarm uncontrollably toward light or fire",
+            "word_type_en": "Collective plural noun (ism jamʿ)",
+            "wazn": "فَعَال",
+            "family": [
+              {
+                "ar": "ٱلْأَرْضَ فِرَٰشًا",
+                "en": "the earth as a spread carpet",
+                "ref": "2:22"
+              },
+              {
+                "ar": "وَٱلْأَرْضَ فَرَشْنَـٰهَا",
+                "en": "and the earth We spread it out",
+                "ref": "51:48"
+              },
+              {
+                "ar": "فُرُشٍ مَّرْفُوعَةٍ",
+                "en": "elevated furnishings/couches",
+                "ref": "56:34"
+              }
+            ],
+            "noun": {
+              "number_en": "Plural (collective)",
+              "gender_en": "Masculine",
+              "definiteness_en": "Specific",
+              "case_en": "Genitive (Jar — after كَ)",
+              "singular_ar": "فَرَاشَة",
+              "singular_en": "a single moth"
+            }
+          },
+          "ending_note": {
+            "badge": "Single kasra (ـشِ)",
+            "title": "Jar (genitive) caused by كَ (\"like\")",
+            "trigger_ar": "كَ (حَرْفُ جَرّ)",
+            "trigger_en": "Simile preposition كَ",
+            "target_ar": "كَٱلْفَرَاشِ",
+            "target_en": "Single kasra (ـشِ)",
+            "reason": "Preposition كَ pulls the noun right after it into Jar (single kasra because ٱلْـ is present)."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "كَٱلْفَرَاشِ",
+              "en": "like moths",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "ٱلْمَبْثُوثِ",
+              "en": "dispersed",
+              "tone": "ism"
+            },
+            "result": "like moths dispersed",
+            "note": "Supplies the visual comparison for يَكُونُ ٱلنَّاسُ (\"people become LIKE moths\")."
+          },
+          "irab": {
+            "ar": "الكاف حرف جر، والْفَرَاشِ اسم مجرور بالكسرة؛ وشبه الجملة في محل نصب خبر يكون",
+            "en": "كَ + ٱلْفَرَاشِ in Jar (kasra); whole phrase fills the Naṣb predicate slot of يَكُونُ."
+          },
+          "insight": {
+            "title_en": "Why moths?",
+            "en": "Moths dart blindly without rank or leader — capturing total confusion on the Day of Rising."
+          },
+          "synonym": {
+            "ar": "كَٱلْجَرَادِ ٱلْمُنتَشِرِ",
+            "en": "like scattered locusts"
+          },
+          "opposite": {
+            "ar": "كَٱلْبُنْيَانِ ٱلْمَرْصُوصِ",
+            "en": "like a solid ordered structure"
+          }
+        },
+        {
+          "position": 5,
+          "text_uthmani": "ٱلْمَبْثُوثِ",
+          "translation": "dispersed",
+          "primary_category": "ism",
+          "role_en": "Adjective (naʿt) describing ٱلْفَرَاشِ in Jar",
+          "segments": [
+            {
+              "text": "ٱلْمَبْثُوثِ",
+              "category": "ism",
+              "tag": "ADJ",
+              "role": "stem",
+              "pos_name_ar": "نعت مجرور",
+              "pos_name_en": "Passive Participle Adjective (Jar)",
+              "desc_en": "Matches ٱلْفَرَاشِ in ٱلْـ, singular agreement, and Jar (kasra)"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "ب",
+              "ث",
+              "ث"
+            ],
+            "root_meaning": "to scatter, disperse in every direction",
+            "word_type_en": "Passive participle adjective (ism mafʿūl)",
+            "wazn": "مَفْعُول",
+            "family": [
+              {
+                "ar": "وَبَثَّ فِيهَا مِن كُلِّ دَآبَّةٍ",
+                "en": "and dispersed in it every creature",
+                "ref": "2:164"
+              },
+              {
+                "ar": "وَبَثَّ مِنْهُمَا رِجَالًا كَثِيرًا",
+                "en": "and dispersed from both many men",
+                "ref": "4:1"
+              },
+              {
+                "ar": "إِنَّمَآ أَشْكُوا۟ بَثِّى",
+                "en": "I complain of my grief",
+                "ref": "12:86"
+              },
+              {
+                "ar": "وَمَا بَثَّ فِيهِمَا",
+                "en": "what He dispersed throughout both",
+                "ref": "42:29"
+              }
+            ],
+            "noun": {
+              "number_en": "Singular (modifies collective ٱلْفَرَاشِ)",
+              "gender_en": "Masculine",
+              "definiteness_en": "Specific",
+              "case_en": "Genitive (Jar — Adjective matching ٱلْفَرَاشِ)",
+              "plural_ar": "مَبْثُوثُون",
+              "plural_en": "dispersed ones"
+            }
+          },
+          "ending_note": {
+            "badge": "Single kasra (ـثِ)",
+            "title": "Jar matching the noun it describes",
+            "trigger_ar": "ٱلْفَرَاشِ (مَنْعُوت)",
+            "trigger_en": "Agrees with ٱلْفَرَاشِ in Jar",
+            "target_ar": "ٱلْمَبْثُوثِ",
+            "target_en": "Single kasra (ـثِ)",
+            "reason": "Adjectives mirror their noun in case, gender, and ٱلْـ — since ٱلْفَرَاشِ is in Jar, ٱلْمَبْثُوثِ takes kasra."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "كَٱلْفَرَاشِ",
+              "en": "like moths",
+              "tone": "ism"
+            },
+            "op": "→",
+            "b": {
+              "ar": "ٱلْمَبْثُوثِ",
+              "en": "dispersed",
+              "tone": "ism"
+            },
+            "result": "like moths dispersed",
+            "note": "Completes the simile of v.4 (\"like moths scattered everywhere\")."
+          },
+          "irab": {
+            "ar": "نعت مجرور وعلامة جره الكسرة الظاهرة",
+            "en": "Adjective (naʿt) in Jar matching ٱلْفَرَاشِ, marked by kasra."
+          },
+          "insight": {
+            "title_en": "Everywhere at once",
+            "en": "بَثَّ means scattering densely in all directions without order."
+          },
+          "synonym": {
+            "ar": "ٱلْمُنتَشِرِ / ٱلْمُتَفَرِّقِ",
+            "en": "spread far / scattered"
+          },
+          "opposite": {
+            "ar": "ٱلْمُجْتَمِعِ / ٱلْمُنَظَّمِ",
+            "en": "gathered / orderly"
+          }
+        }
+      ]
+    },
+    "5": {
+      "verse_key": "101:5",
+      "verse_number": 5,
+      "structure_en": "Second simile: وَتَكُونُ ٱلْجِبَالُ (\"and the mountains will be\") + كَٱلْعِهْنِ ٱلْمَنفُوشِ (\"like fluffed wool\").",
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "وَتَكُونُ",
+          "translation": "And will be",
+          "primary_category": "fil",
+          "role_en": "Conjunction وَ + incomplete present verb (\"and they become\")",
+          "segments": [
+            {
+              "text": "وَ",
+              "category": "harf",
+              "tag": "CONJ",
+              "role": "prefix",
+              "pos_name_ar": "حرف عطف",
+              "pos_name_en": "And (Conjunction)",
+              "desc_en": "Links mountains’ collapse directly to mankind’s terror"
+            },
+            {
+              "text": "تَكُونُ",
+              "category": "fil",
+              "tag": "V",
+              "role": "stem",
+              "pos_name_ar": "فعل مضارع ناقص مرفوع",
+              "pos_name_en": "Feminine Present Linking Verb",
+              "desc_en": "Feminine singular matching broken plural ٱلْجِبَالُ"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "ك",
+              "و",
+              "ن"
+            ],
+            "root_meaning": "to come into being, turn into, become",
+            "word_type_en": "Incomplete hollow verb (kāna family — takes Rafa subject + predicate)",
+            "wazn": "يَفْعُلُ",
+            "family": [
+              {
+                "ar": "كُن فَيَكُونُ",
+                "en": "\"Be,\" and it is",
+                "ref": "2:117"
+              },
+              {
+                "ar": "كُن فَيَكُونُ",
+                "en": "says to it \"Be,\" and it becomes",
+                "ref": "36:82"
+              },
+              {
+                "ar": "كُن فَيَكُونُ",
+                "en": "decrees a matter: \"Be,\" and it is",
+                "ref": "3:47"
+              }
+            ],
+            "verb": {
+              "form": "I (كَانَ)",
+              "pattern": "فَعَلَ / يَفْعُلُ",
+              "meaning_of_form_en": "Links subject (ism kāna in Rafa) to what it becomes",
+              "tense_en": "Present (vivid future)",
+              "person_en": "3rd person feminine singular (\"the mountains\")",
+              "voice_en": "Active",
+              "conjugation": [
+                {
+                  "ar": "كَانَ",
+                  "label_en": "He/It was"
+                },
+                {
+                  "ar": "يَكُونُ",
+                  "label_en": "He/It becomes"
+                },
+                {
+                  "ar": "تَكُونُ",
+                  "label_en": "She/They (f.) become"
+                },
+                {
+                  "ar": "كُنْ",
+                  "label_en": "Be!"
+                },
+                {
+                  "ar": "كَوْن",
+                  "label_en": "Being"
+                }
+              ],
+              "conjugation_table": {
+                "verb_lemma_ar": "كَانَ",
+                "verb_lemma_en": "to be / become",
+                "form": "Form I (Hollow)",
+                "rows": [
+                  {
+                    "p": "3m.s. (he)",
+                    "past": "كَانَ",
+                    "present": "يَكُونُ",
+                    "en": "he is / becomes"
+                  },
+                  {
+                    "p": "3f.s. (she)",
+                    "past": "كَانَتْ",
+                    "present": "تَكُونُ",
+                    "en": "she is / becomes"
+                  },
+                  {
+                    "p": "3m.p. (they)",
+                    "past": "كَانُوا",
+                    "present": "يَكُونُونَ",
+                    "en": "they are / become"
+                  },
+                  {
+                    "p": "2m.s. (you)",
+                    "past": "كُنتَ",
+                    "present": "تَكُونُ",
+                    "en": "you are / become"
+                  },
+                  {
+                    "p": "1p. (we)",
+                    "past": "كُنَّا",
+                    "present": "نَكُونُ",
+                    "en": "we are / become"
+                  }
+                ],
+                "passive": [
+                  {
+                    "label_en": "Past Impersonal",
+                    "ar": "كِينَ",
+                    "en": "it existed"
+                  },
+                  {
+                    "label_en": "Present Impersonal",
+                    "ar": "يُكَانُ",
+                    "en": "comes to be"
+                  }
+                ],
+                "imperative": [
+                  {
+                    "p": "2m.s. (you sg.)",
+                    "ar": "كُنْ"
+                  },
+                  {
+                    "p": "2m.p. (you pl.)",
+                    "ar": "كُونُوا"
+                  },
+                  {
+                    "p": "2f.p. (you f.pl.)",
+                    "ar": "كُنَّ"
+                  }
+                ]
+              }
+            }
+          },
+          "ending_note": {
+            "badge": "Single ḍamma (ـنُ)",
+            "title": "Rafa present verb",
+            "trigger_ar": "فِعْل مُضَارِع",
+            "trigger_en": "Default present ending",
+            "target_ar": "وَتَكُونُ",
+            "target_en": "Single ḍamma (ـنُ)",
+            "reason": "Carries ḍamma as an unaltered present verb; feminine تَ matches broken plural ٱلْجِبَالُ."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "وَتَكُونُ",
+              "en": "And will be",
+              "tone": "verb"
+            },
+            "op": "+",
+            "b": {
+              "ar": "ٱلْجِبَالُ",
+              "en": "the mountains",
+              "tone": "ism"
+            },
+            "result": "And will be the mountains",
+            "note": "Introduces the second apocalyptic transformation: solid mountains unravelling like weightless wool."
+          },
+          "irab": {
+            "ar": "الواو عاطفة، تَكُونُ فعل مضارع ناقص مرفوع بالضمة",
+            "en": "Conjunction وَ + incomplete linking verb in Rafa (ḍamma)."
+          },
+          "insight": {
+            "title_en": "Why feminine تَكُونُ?",
+            "en": "In Arabic grammar, non-human broken plurals like ٱلْجِبَالُ (\"mountains\") take a feminine singular verb."
+          },
+          "synonym": {
+            "ar": "وَتَصِيرُ / وَتُصْبِحُ",
+            "en": "and become / turn into"
+          },
+          "opposite": {
+            "ar": "وَتَبْقَىٰ / وَتَثْبُتُ",
+            "en": "and stay fixed / firm"
+          }
+        },
+        {
+          "position": 2,
+          "text_uthmani": "ٱلْجِبَالُ",
+          "translation": "the mountains",
+          "primary_category": "ism",
+          "role_en": "Subject of تَكُونُ (Rafa)",
+          "segments": [
+            {
+              "text": "ٱلْجِبَالُ",
+              "category": "ism",
+              "tag": "N",
+              "role": "stem",
+              "pos_name_ar": "اسم تكون مرفوع",
+              "pos_name_en": "Broken Plural Subject (Rafa)",
+              "desc_en": "Specific broken plural of جَبَل; carries ḍamma"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "ج",
+              "ب",
+              "ل"
+            ],
+            "root_meaning": "mountain, massive towering rock anchored in earth",
+            "word_type_en": "Broken plural noun (plural of جَبَل)",
+            "wazn": "فِعَال",
+            "family": [
+              {
+                "ar": "وَٱلْجِبَالَ أَوْتَادًا",
+                "en": "and the mountains as pegs",
+                "ref": "78:7"
+              },
+              {
+                "ar": "عَلَىٰ جَبَلٍ",
+                "en": "upon a mountain",
+                "ref": "59:21"
+              },
+              {
+                "ar": "وَلَن تَبْلُغَ ٱلْجِبَالَ طُولًا",
+                "en": "never reach the mountains in height",
+                "ref": "17:37"
+              },
+              {
+                "ar": "وَإِلَى ٱلْجِبَالِ كَيْفَ نُصِبَتْ",
+                "en": "and at the mountains, how raised",
+                "ref": "88:19"
+              }
+            ],
+            "noun": {
+              "number_en": "Plural (broken plural)",
+              "gender_en": "Feminine (grammatical broken plural)",
+              "definiteness_en": "Specific",
+              "case_en": "Nominative (Rafa — Subject of تَكُونُ)",
+              "singular_ar": "جَبَل",
+              "singular_en": "a mountain"
+            }
+          },
+          "ending_note": {
+            "badge": "Single ḍamma (ـلُ)",
+            "title": "Rafa (nominative) as subject of تَكُونُ",
+            "trigger_ar": "تَكُونُ",
+            "trigger_en": "Subject of تَكُونُ",
+            "target_ar": "ٱلْجِبَالُ",
+            "target_en": "Single ḍamma (ـلُ)",
+            "reason": "Takes ḍamma as the subject (ism takūn) of وَتَكُونُ."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "ٱلْجِبَالُ",
+              "en": "the mountains",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "كَٱلْعِهْنِ",
+              "en": "like wool",
+              "tone": "ism"
+            },
+            "result": "the mountains like wool",
+            "note": "Contrasts humanity’s fragility (v.4) with the earth’s heaviest pillars turning weightless (v.5)."
+          },
+          "irab": {
+            "ar": "اسم تَكُونُ مرفوع وعلامة رفعه الضمة الظاهرة",
+            "en": "Subject of تَكُونُ in Rafa marked by ḍamma."
+          },
+          "insight": {
+            "title_en": "Solid turns airy",
+            "en": "What seemed the most immovable feature of Earth dissolves into carded wool."
+          },
+          "synonym": {
+            "ar": "ٱلرَّوَاسِى / ٱلْأَعْلَامُ",
+            "en": "firmly set mountains / peaks"
+          },
+          "opposite": {
+            "ar": "ٱلسُّهُولُ / ٱلْقِيعَانُ",
+            "en": "flat plains / basins"
+          }
+        },
+        {
+          "position": 3,
+          "text_uthmani": "كَٱلْعِهْنِ",
+          "translation": "like wool",
+          "primary_category": "ism",
+          "role_en": "Preposition كَ (\"like\") + noun ٱلْعِهْنِ (\"dyed wool\") in Jar",
+          "segments": [
+            {
+              "text": "كَ",
+              "category": "harf",
+              "tag": "P",
+              "role": "prefix",
+              "pos_name_ar": "حرف تشبيه وجر",
+              "pos_name_en": "Simile Preposition (Like)",
+              "desc_en": "Pulls ٱلْعِهْنِ into Jar (kasra)"
+            },
+            {
+              "text": "ٱلْعِهْنِ",
+              "category": "ism",
+              "tag": "N",
+              "role": "stem",
+              "pos_name_ar": "اسم مجرور بالكاف",
+              "pos_name_en": "Noun (Jar after كَ)",
+              "desc_en": "Dyed wool of various colors; specific with ٱلْـ"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "ع",
+              "ه",
+              "ن"
+            ],
+            "root_meaning": "soft wool, especially colored/dyed wool strands",
+            "word_type_en": "Mass noun (specific with ٱلْـ)",
+            "wazn": "فِعْل",
+            "family": [
+              {
+                "ar": "وَتَكُونُ ٱلْجِبَالُ كَٱلْعِهْنِ",
+                "en": "and the mountains become like wool",
+                "ref": "70:9"
+              }
+            ],
+            "noun": {
+              "number_en": "Singular (mass noun)",
+              "gender_en": "Masculine",
+              "definiteness_en": "Specific",
+              "case_en": "Genitive (Jar — after كَ)",
+              "plural_ar": "عُهُون",
+              "plural_en": "tufts / kinds of wool"
+            }
+          },
+          "ending_note": {
+            "badge": "Single kasra (ـنِ)",
+            "title": "Jar (genitive) caused by كَ",
+            "trigger_ar": "كَ (حَرْفُ جَرّ)",
+            "trigger_en": "Preposition كَ (\"like\")",
+            "target_ar": "كَٱلْعِهْنِ",
+            "target_en": "Single kasra (ـنِ)",
+            "reason": "Takes kasra because simile preposition كَ puts the noun right after it into Jar."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "كَٱلْعِهْنِ",
+              "en": "like wool",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "ٱلْمَنفُوشِ",
+              "en": "carded / fluffed up",
+              "tone": "ism"
+            },
+            "result": "like wool carded / fluffed up",
+            "note": "Predicate phrase completing وَتَكُونُ ٱلْجِبَالُ (\"the mountains become LIKE wool\")."
+          },
+          "irab": {
+            "ar": "الكاف حرف جر، والْعِهْنِ اسم مجرور بالكسرة؛ وشبه الجملة في محل نصب خبر تكون",
+            "en": "كَ + ٱلْعِهْنِ in Jar; prepositional phrase fills the Naṣb predicate slot of تَكُونُ."
+          },
+          "insight": {
+            "title_en": "Why \"dyed\" wool?",
+            "en": "Classical lexicons note عِهْن means colored wool — matching the multi-hued strata of shattered mountains!"
+          },
+          "synonym": {
+            "ar": "كَٱلصُّوفِ ٱلْمُلَوَّنِ",
+            "en": "like dyed wool"
+          },
+          "opposite": {
+            "ar": "كَٱلصَّخْرِ ٱلصَّلْبِ",
+            "en": "like solid rock"
+          }
+        },
+        {
+          "position": 4,
+          "text_uthmani": "ٱلْمَنفُوشِ",
+          "translation": "carded / fluffed up",
+          "primary_category": "ism",
+          "role_en": "Adjective (naʿt) describing ٱلْعِهْنِ in Jar",
+          "segments": [
+            {
+              "text": "ٱلْمَنفُوشِ",
+              "category": "ism",
+              "tag": "ADJ",
+              "role": "stem",
+              "pos_name_ar": "نعت مجرور",
+              "pos_name_en": "Passive Participle Adjective (Jar)",
+              "desc_en": "Fluffed/carded apart; matches ٱلْعِهْنِ in ٱلْـ and Jar (kasra)"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "ن",
+              "ف",
+              "ش"
+            ],
+            "root_meaning": "teased/carded apart into loose weightless fluff",
+            "word_type_en": "Passive participle adjective (ism mafʿūl)",
+            "wazn": "مَفْعُول",
+            "family": [
+              {
+                "ar": "إِذْ نَفَشَتْ فِيهِ غَنَمُ ٱلْقَوْمِ",
+                "en": "when the people’s sheep strayed at night into it",
+                "ref": "21:78"
+              }
+            ],
+            "noun": {
+              "number_en": "Singular (matches ٱلْعِهْنِ)",
+              "gender_en": "Masculine",
+              "definiteness_en": "Specific",
+              "case_en": "Genitive (Jar — Adjective matching ٱلْعِهْنِ)",
+              "plural_ar": "مَنفُوشُون / مَنفُوشَات",
+              "plural_en": "fluffed ones"
+            }
+          },
+          "ending_note": {
+            "badge": "Single kasra (ـشِ)",
+            "title": "Jar matching ٱلْعِهْنِ",
+            "trigger_ar": "ٱلْعِهْنِ (مَنْعُوت)",
+            "trigger_en": "Agrees with ٱلْعِهْنِ",
+            "target_ar": "ٱلْمَنفُوشِ",
+            "target_en": "Single kasra (ـشِ)",
+            "reason": "Adjectives match their noun’s case — since ٱلْعِهْنِ sits in Jar after كَ, ٱلْمَنفُوشِ carries kasra."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "كَٱلْعِهْنِ",
+              "en": "like wool",
+              "tone": "ism"
+            },
+            "op": "→",
+            "b": {
+              "ar": "ٱلْمَنفُوشِ",
+              "en": "carded / fluffed up",
+              "tone": "ism"
+            },
+            "result": "like wool carded / fluffed up",
+            "note": "Completes v.5, rhyming musically with ٱلْمَبْثُوثِ of v.4."
+          },
+          "irab": {
+            "ar": "نعت مجرور وعلامة جره الكسرة الظاهرة",
+            "en": "Adjective in Jar matching ٱلْعِهْنِ, marked by kasra."
+          },
+          "insight": {
+            "title_en": "Acoustic pair with v.4",
+            "en": "Compare ٱلْمَبْثُوثِ (v.4) and ٱلْمَنفُوشِ (v.5): scattered moths above, fluffed wool mountains around."
+          },
+          "synonym": {
+            "ar": "ٱلْمَنْدُوفِ / ٱلْمُفَرَّقِ",
+            "en": "carded / teased loose"
+          },
+          "opposite": {
+            "ar": "ٱلْمَغْزُولِ / ٱلْمُلْتَمِّ",
+            "en": "tightly spun / compact"
+          }
+        }
+      ]
+    },
+    "6": {
+      "verse_key": "101:6",
+      "verse_number": 6,
+      "structure_en": "First outcome group: فَأَمَّا (\"Then as for\") + مَن (\"he whose\") + ثَقُلَتْ مَوَٰزِينُهُۥ (\"scales are heavy\").",
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "فَأَمَّا",
+          "translation": "Then as for",
+          "primary_category": "harf",
+          "role_en": "Connector فَ + particle of division/detail أَمَّا (\"As for…\")",
+          "segments": [
+            {
+              "text": "فَ",
+              "category": "harf",
+              "tag": "CONJ",
+              "role": "prefix",
+              "pos_name_ar": "حرف تفصيل",
+              "pos_name_en": "Connector (Then)",
+              "desc_en": "Transitions from cosmic upheaval to personal judgment"
+            },
+            {
+              "text": "أَمَّا",
+              "category": "harf",
+              "tag": "COND",
+              "role": "stem",
+              "pos_name_ar": "حرف شرط وتفصيل",
+              "pos_name_en": "Division Particle (\"As for…\")",
+              "desc_en": "Splits humanity into two clear cases; requires فَ in the answer (v.7)"
+            }
+          ],
+          "sarf_note_en": "Fixed conditional/division particle (harf sharṭ wa-tafṣīl) — always stays أَمَّا and pairs with فَـ in the next verse.",
+          "ending_note": {
+            "badge": "Fixed long alif (ـمَّا)",
+            "title": "Fixed division particle",
+            "trigger_ar": "حَرْف تَفْصِيل",
+            "trigger_en": "Pairs with فَـ in v.7",
+            "target_ar": "فَأَمَّا",
+            "target_en": "Fixed long alif (ـمَّا)",
+            "reason": "Particles never inflect; أَمَّا introduces Group 1 and triggers the answering فَـ on فَهُوَ in v.7."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "فَأَمَّا",
+              "en": "Then as for",
+              "tone": "harf"
+            },
+            "op": "→",
+            "b": {
+              "ar": "مَن",
+              "en": "him [whose]",
+              "tone": "ism"
+            },
+            "result": "Then as for him [whose]",
+            "note": "Opens the happy side of the balance before the warning of v.8–9."
+          },
+          "irab": {
+            "ar": "الفاء استئنافية، وأَمَّا حرف شرط وتفصيل مبني على السكون",
+            "en": "Connector فَ + fixed conditional/division particle أَمَّا."
+          },
+          "insight": {
+            "title_en": "Balanced division",
+            "en": "فَأَمَّا (v.6) and وَأَمَّا (v.8) divide all people cleanly into heavy scales vs light scales."
+          },
+          "synonym": {
+            "ar": "فَأَيُّمَا / بِالنِّسْبَةِ لِـ",
+            "en": "then as for / regarding"
+          },
+          "opposite": {
+            "ar": "بِخِلَافِ / عَدَا",
+            "en": "contrary to / unlike"
+          }
+        },
+        {
+          "position": 2,
+          "text_uthmani": "مَن",
+          "translation": "him [whose]",
+          "primary_category": "ism",
+          "role_en": "Relative noun (\"the one who\") — mubtadaʾ in Rafa slot",
+          "segments": [
+            {
+              "text": "مَن",
+              "category": "ism",
+              "tag": "REL",
+              "role": "stem",
+              "pos_name_ar": "اسم موصول مبتدأ",
+              "pos_name_en": "Relative Noun (\"Whoever\")",
+              "desc_en": "Fixed pronoun standing as subject (mubtadaʾ) in Rafa slot"
+            }
+          ],
+          "sarf_note_en": "Fixed relative noun (ism mawṣūl mabnī) — occupies the Rafa mubtadaʾ slot described by ثَقُلَتْ مَوَٰزِينُهُۥ.",
+          "ending_note": {
+            "badge": "Fixed sukūn (ـنْ)",
+            "title": "Fixed relative noun in Rafa slot",
+            "trigger_ar": "مُبْتَدَأ مَبْنِيّ",
+            "trigger_en": "Subject after أَمَّا",
+            "target_ar": "مَن",
+            "target_en": "Fixed sukūn (ـنْ)",
+            "reason": "مَن never inflects; here it fills the Rafa subject slot answered in v.7 by فَهُوَ فِى عِيشَةٍ رَّاضِيَةٍ."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "مَن",
+              "en": "him [whose]",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "ثَقُلَتْ",
+              "en": "are heavy",
+              "tone": "verb"
+            },
+            "result": "him [whose] are heavy",
+            "note": "Identifies the person whose scales weigh heavy."
+          },
+          "irab": {
+            "ar": "اسم موصول مبني على السكون في محل رفع مبتدأ",
+            "en": "Fixed relative noun in the Rafa (mubtadaʾ) slot."
+          },
+          "insight": {
+            "title_en": "Personal and open",
+            "en": "Every single person listening sees themselves inside مَن (\"the one whose…\")."
+          },
+          "synonym": {
+            "ar": "ٱلَّذِى / مَنْ",
+            "en": "he who"
+          },
+          "opposite": {
+            "ar": "لَا أَحَدَ",
+            "en": "no one"
+          }
+        },
+        {
+          "position": 3,
+          "text_uthmani": "ثَقُلَتْ",
+          "translation": "are heavy",
+          "primary_category": "fil",
+          "role_en": "Form I past verb (\"became heavy\")",
+          "segments": [
+            {
+              "text": "ثَقُلَتْ",
+              "category": "fil",
+              "tag": "V",
+              "role": "stem",
+              "pos_name_ar": "فعل ماضٍ",
+              "pos_name_en": "Past Verb (Stative)",
+              "desc_en": "3rd feminine singular stative verb (\"weighed heavy\") matching مَوَٰزِينُ"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "ث",
+              "ق",
+              "ل"
+            ],
+            "root_meaning": "to carry real weight, be heavy and substantial on the scale",
+            "word_type_en": "Form I stative past verb (pattern فَعُلَ for permanent quality)",
+            "wazn": "فَعُلَتْ",
+            "family": [
+              {
+                "ar": "فَمَن ثَقُلَتْ مَوَٰزِينُهُۥ",
+                "en": "whoever’s scales are heavy",
+                "ref": "7:8"
+              },
+              {
+                "ar": "فَأُو۟لَـٰٓئِكَ هُمُ ٱلْمُفْلِحُونَ",
+                "en": "those are the successful (on heavy scales)",
+                "ref": "23:102"
+              },
+              {
+                "ar": "قَوْلًا ثَقِيلًا",
+                "en": "a weighty word",
+                "ref": "73:5"
+              }
+            ],
+            "verb": {
+              "form": "I (فَعُلَ)",
+              "pattern": "فَعُلَ / يَفْعُلُ",
+              "meaning_of_form_en": "Denotes an inherent quality — genuinely heavy with good deeds",
+              "tense_en": "Past (certain outcome)",
+              "person_en": "3rd person feminine singular (the scales)",
+              "voice_en": "Active",
+              "conjugation": [
+                {
+                  "ar": "ثَقُلَ",
+                  "label_en": "It (m.) was heavy"
+                },
+                {
+                  "ar": "ثَقُلَتْ",
+                  "label_en": "It (f.) was heavy"
+                },
+                {
+                  "ar": "يَثْقُلُ",
+                  "label_en": "It becomes heavy"
+                },
+                {
+                  "ar": "ثَقُلْ",
+                  "label_en": "Be heavy!"
+                },
+                {
+                  "ar": "ثِقَل",
+                  "label_en": "Heaviness"
+                }
+              ],
+              "conjugation_table": {
+                "verb_lemma_ar": "ثَقُلَ",
+                "verb_lemma_en": "to be heavy",
+                "form": "Form I",
+                "rows": [
+                  {
+                    "p": "3m.s. (he)",
+                    "past": "ثَقُلَ",
+                    "present": "يَثْقُلُ",
+                    "en": "he be heavy"
+                  },
+                  {
+                    "p": "3f.s. (she/it f.)",
+                    "past": "ثَقُلَتْ",
+                    "present": "تَثْقُلُ",
+                    "en": "she / it (f.) be heavy"
+                  },
+                  {
+                    "p": "3m.p. (they)",
+                    "past": "ثَقُلَُوا",
+                    "present": "يَثْقُلُُونَ",
+                    "en": "they be heavy"
+                  },
+                  {
+                    "p": "2m.s. (you)",
+                    "past": "ثَقُلْتَ",
+                    "present": "تَثْقُلُ",
+                    "en": "you be heavy"
+                  },
+                  {
+                    "p": "1p. (we)",
+                    "past": "ثَقُلْنَا",
+                    "present": "نَثْقُلُ",
+                    "en": "we be heavy"
+                  }
+                ],
+                "passive": [
+                  {
+                    "label_en": "Past Passive",
+                    "ar": "ثُقِلَ",
+                    "en": "it was be heavy"
+                  },
+                  {
+                    "label_en": "Present Passive",
+                    "ar": "يُثْقَلُ",
+                    "en": "it is be heavy"
+                  }
+                ],
+                "imperative": [
+                  {
+                    "p": "2m.s. (you sg.)",
+                    "ar": "ٱثْقُلْ"
+                  },
+                  {
+                    "p": "2m.p. (you pl.)",
+                    "ar": "ٱثْقُلُوا"
+                  },
+                  {
+                    "p": "2f.p. (you f.pl.)",
+                    "ar": "ٱثْقُلْنَ"
+                  }
+                ]
+              }
+            }
+          },
+          "ending_note": {
+            "badge": "Fixed fatḥa + feminine تْ",
+            "title": "Past stative verb",
+            "trigger_ar": "فِعْل مَاضٍ",
+            "trigger_en": "Feminine verb before مَوَٰزِينُهُۥ",
+            "target_ar": "ثَقُلَتْ",
+            "target_en": "Fixed fatḥa + feminine تْ",
+            "reason": "Past verb stays fixed on fatḥa (لَ); quiet تْ signals feminine agreement with plural مَوَٰزِينُ."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "ثَقُلَتْ",
+              "en": "are heavy",
+              "tone": "verb"
+            },
+            "op": "+",
+            "b": {
+              "ar": "مَوَٰزِينُهُۥ",
+              "en": "his scales",
+              "tone": "ism"
+            },
+            "result": "are heavy his scales",
+            "note": "Starts the defining clause describing مَن (\"whose scales grew heavy\")."
+          },
+          "irab": {
+            "ar": "فعل ماضٍ مبني على الفتح والتاء للتأنيث",
+            "en": "Past verb built on fatḥa + feminine marker تْ."
+          },
+          "insight": {
+            "title_en": "فَعُلَ weight pattern",
+            "en": "Middle ḍamma (ثَقُلَ) expresses intrinsic solidity — true substance when weighed before Allah."
+          },
+          "synonym": {
+            "ar": "رَجَحَتْ / وَزَنَتْ",
+            "en": "tipped down / carried weight"
+          },
+          "opposite": {
+            "ar": "خَفَّتْ / طَاشَتْ",
+            "en": "weighed light / lacked weight"
+          }
+        },
+        {
+          "position": 4,
+          "text_uthmani": "مَوَٰزِينُهُۥ",
+          "translation": "his scales",
+          "primary_category": "ism",
+          "role_en": "Subject (fāʿil) + attached pronoun هُۥ (\"his\") (Rafa)",
+          "segments": [
+            {
+              "text": "مَوَٰزِينُ",
+              "category": "ism",
+              "tag": "N",
+              "role": "stem",
+              "pos_name_ar": "فاعل مرفوع",
+              "pos_name_en": "Broken Plural Subject (Rafa)",
+              "desc_en": "Doer of the verb; carries single ḍamma without tanwīn (diptote/Muḍāf)"
+            },
+            {
+              "text": "هُۥ",
+              "category": "ism",
+              "tag": "PRON",
+              "role": "suffix",
+              "pos_name_ar": "ضمير متصل مضاف إليه",
+              "pos_name_en": "Attached Pronoun (\"his\")",
+              "desc_en": "3rd masculine singular pronoun in Jar slot as Muḍāf Ilayhi"
+            }
+          ],
+          "idafa": {
+            "type": "compound",
+            "pair_id": "101:mwz",
+            "label_en": "Noun + Attached Pronoun (Muḍāf)",
+            "mudaf_ar": "مَوَٰزِينُ",
+            "mudaf_en": "scales of",
+            "mudaf_ilayhi_ar": "هُۥ",
+            "mudaf_ilayhi_en": "him"
+          },
+          "sarf": {
+            "root": [
+              "و",
+              "ز",
+              "ن"
+            ],
+            "root_meaning": "to weigh fairly, measure on a balance/scale",
+            "word_type_en": "Broken plural noun (plural of مِيزَان)",
+            "wazn": "مَفَاعِيل",
+            "family": [
+              {
+                "ar": "وَٱلْوَزْنُ يَوْمَئِذٍ ٱلْحَقُّ",
+                "en": "the weighing that Day is the truth",
+                "ref": "7:8"
+              },
+              {
+                "ar": "وَنَضَعُ ٱلْمَوَٰزِينَ ٱلْقِسْطَ",
+                "en": "We place the scales of justice",
+                "ref": "21:47"
+              },
+              {
+                "ar": "وَوَضَعَ ٱلْمِيزَانَ",
+                "en": "and He set the balance/scale",
+                "ref": "55:7"
+              },
+              {
+                "ar": "وَزِنُوا۟ بِٱلْقِسْطَاسِ ٱلْمُسْتَقِيمِ",
+                "en": "and weigh with the just balance",
+                "ref": "17:35"
+              }
+            ],
+            "noun": {
+              "number_en": "Plural (broken plural)",
+              "gender_en": "Feminine (grammatical broken plural)",
+              "definiteness_en": "Specific (attached to هُۥ)",
+              "case_en": "Nominative (Rafa — Subject)",
+              "singular_ar": "مِيزَان",
+              "singular_en": "a balance / scale"
+            }
+          },
+          "ending_note": {
+            "badge": "Single ḍamma (ـنُ) before هُۥ",
+            "title": "Rafa (nominative) as subject of the verb",
+            "trigger_ar": "فِعْل (ثَقُلَتْ / خَفَّتْ)",
+            "trigger_en": "Subject whose scales weigh heavy/light",
+            "target_ar": "مَوَٰزِينُهُۥ",
+            "target_en": "Single ḍamma (ـنُ) before هُۥ",
+            "reason": "Takes ḍamma because the scales themselves are the grammatical subject; feminine plural triggers feminine ـَتْ."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "ثَقُلَتْ",
+              "en": "are heavy",
+              "tone": "verb"
+            },
+            "op": "→",
+            "b": {
+              "ar": "مَوَٰزِينُهُۥ",
+              "en": "his scales",
+              "tone": "ism"
+            },
+            "result": "are heavy his scales",
+            "note": "Grammatical subject of the verb right before it, paired with هُۥ (\"his scales\")."
+          },
+          "irab": {
+            "ar": "فاعل مرفوع بالضمة وهو مضاف، وهاء الغائب مضاف إليه",
+            "en": "Subject in Rafa (ḍamma) as Muḍāf; pronoun هُۥ is in Jar as Muḍāf Ilayhi."
+          },
+          "insight": {
+            "title_en": "Plural scales, one life",
+            "en": "Using plural مَوَٰزِين shows every category of deed has its own precision balance."
+          },
+          "synonym": {
+            "ar": "قِسْطَاسُهُ / أَعْمَالُهُ ٱلْمَوْزُونَةُ",
+            "en": "his balance / weighed deeds"
+          },
+          "opposite": {
+            "ar": "ٱلْمَحْرُومُ مِنَ ٱلْوَزْنِ",
+            "en": "unweighed / voided"
+          }
+        }
+      ]
+    },
+    "7": {
+      "verse_key": "101:7",
+      "verse_number": 7,
+      "structure_en": "Outcome answer: فَهُوَ (\"then he is\") + prepositional predicate فِى عِيشَةٍ رَّاضِيَةٍ (\"in a pleasant, contented life\").",
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "فَهُوَ",
+          "translation": "Then he",
+          "primary_category": "ism",
+          "role_en": "Answer فَ (\"then\") + detached pronoun هُوَ (\"he\") (Rafa slot)",
+          "segments": [
+            {
+              "text": "فَ",
+              "category": "harf",
+              "tag": "RSLT",
+              "role": "prefix",
+              "pos_name_ar": "فاء جواب أما",
+              "pos_name_en": "Result Particle (\"then\")",
+              "desc_en": "Required answer marker paired with أَمَّا in v.6"
+            },
+            {
+              "text": "هُوَ",
+              "category": "ism",
+              "tag": "PRON",
+              "role": "stem",
+              "pos_name_ar": "ضمير منفصل مبتدأ",
+              "pos_name_en": "Pronoun (\"he\") — Rafa Slot",
+              "desc_en": "Fixed subject pronoun (\"then HE will be...\")"
+            }
+          ],
+          "sarf_note_en": "Detached 3rd-person singular pronoun (ḍamīr munfaṣil mabnī) joined to result فَـ; occupies the Rafa mubtadaʾ slot.",
+          "ending_note": {
+            "badge": "Fixed pronoun هُوَ",
+            "title": "Pronoun in Rafa subject slot",
+            "trigger_ar": "جَوَابُ أَمَّا",
+            "trigger_en": "Answered by فِى عِيشَةٍ",
+            "target_ar": "فَهُوَ",
+            "target_en": "Fixed pronoun هُوَ",
+            "reason": "Pronoun هُوَ always ends with fatḥa and occupies the Rafa mubtadaʾ slot, completing أَمَّا."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "فَهُوَ",
+              "en": "Then he",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "فِى",
+              "en": "[will be] in",
+              "tone": "harf"
+            },
+            "result": "Then he [will be] in",
+            "note": "Delivers the joyful outcome of v.6."
+          },
+          "irab": {
+            "ar": "الفاء رابطة لجواب أما، وهُوَ ضمير منفصل مبني في محل رفع مبتدأ",
+            "en": "Answer فَ + detached pronoun هُوَ in the Rafa (mubtadaʾ) slot."
+          },
+          "insight": {
+            "title_en": "Paired with فَـ",
+            "en": "In Arabic grammar, أَمَّا MUST be answered by a فَـ — here on فَهُوَ."
+          },
+          "synonym": {
+            "ar": "فَإِنَّهُ",
+            "en": "then indeed he"
+          },
+          "opposite": {
+            "ar": "فَلَيْسَ هُوَ",
+            "en": "then he is not"
+          }
+        },
+        {
+          "position": 2,
+          "text_uthmani": "فِى",
+          "translation": "[will be] in",
+          "primary_category": "harf",
+          "role_en": "Preposition (\"in / immersed inside\") causing Jar on عِيشَةٍ",
+          "segments": [
+            {
+              "text": "فِى",
+              "category": "harf",
+              "tag": "P",
+              "role": "stem",
+              "pos_name_ar": "حرف جر",
+              "pos_name_en": "Preposition (In)",
+              "desc_en": "Pulls the noun after it into Jar (kasra)"
+            }
+          ],
+          "sarf_note_en": "Fixed preposition (harf jarr) — pulls عِيشَةٍ into Jar (double kasra).",
+          "ending_note": {
+            "badge": "Fixed long vowel ـِى",
+            "title": "Preposition pulling عِيشَةٍ into Jar",
+            "trigger_ar": "حَرْف جَرّ",
+            "trigger_en": "Always triggers Jar",
+            "target_ar": "فِى",
+            "target_en": "Fixed long vowel ـِى",
+            "reason": "فِى never changes; it pulls the noun right after it into Jar (double kasra on عِيشَةٍ)."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "فِى",
+              "en": "[will be] in",
+              "tone": "harf"
+            },
+            "op": "→",
+            "b": {
+              "ar": "عِيشَةٍ",
+              "en": "a life",
+              "tone": "ism"
+            },
+            "result": "[will be] in a life",
+            "note": "Immerses the believer completely INSIDE a blissful life."
+          },
+          "irab": {
+            "ar": "حرف جر مبني على السكون",
+            "en": "Fixed preposition governing Jar."
+          },
+          "insight": {
+            "title_en": "\"In\" a life",
+            "en": "فِى shows complete envelopment — surrounded on every side by contentment."
+          },
+          "synonym": {
+            "ar": "دَاخِلَ / مُنَعَّمًا بِـ",
+            "en": "within / surrounded by"
+          },
+          "opposite": {
+            "ar": "خَارِجَ / مَحْرُومًا مِنْ",
+            "en": "outside / deprived of"
+          }
+        },
+        {
+          "position": 3,
+          "text_uthmani": "عِيشَةٍ",
+          "translation": "a life",
+          "primary_category": "ism",
+          "role_en": "Noun of life/living in Jar after فِى",
+          "segments": [
+            {
+              "text": "عِيشَةٍ",
+              "category": "ism",
+              "tag": "N",
+              "role": "stem",
+              "pos_name_ar": "اسم مجرور بفِي",
+              "pos_name_en": "Noun (Jar after فِى)",
+              "desc_en": "General feminine noun (\"a kind of life\"); double kasra from فِى"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "ع",
+              "ي",
+              "ش"
+            ],
+            "root_meaning": "life, quality and state of living",
+            "word_type_en": "Noun of manner/quality (ism hayʾah)",
+            "wazn": "فِعْلَة",
+            "family": [
+              {
+                "ar": "فَهُوَ فِى عِيشَةٍ رَّاضِيَةٍ",
+                "en": "he is in a pleasant life",
+                "ref": "69:21"
+              },
+              {
+                "ar": "فِيهَا مَعَـٰيِشَ",
+                "en": "made livelihoods in it",
+                "ref": "7:10"
+              },
+              {
+                "ar": "مَعِيشَةً ضَنكًا",
+                "en": "a depressed/hard life",
+                "ref": "20:124"
+              },
+              {
+                "ar": "ٱلنَّهَارَ مَعَاشًا",
+                "en": "the day for livelihood",
+                "ref": "78:11"
+              }
+            ],
+            "noun": {
+              "number_en": "Singular",
+              "gender_en": "Feminine",
+              "definiteness_en": "General",
+              "case_en": "Genitive (Jar — after فِى)",
+              "plural_ar": "عِيشَات / مَعَايِش",
+              "plural_en": "ways of living / lives"
+            }
+          },
+          "ending_note": {
+            "badge": "Double kasra tanwīn (ـةٍ)",
+            "title": "Jar (genitive) caused by فِى",
+            "trigger_ar": "فِى",
+            "trigger_en": "Directly follows preposition فِى",
+            "target_ar": "عِيشَةٍ",
+            "target_en": "Double kasra tanwīn (ـةٍ)",
+            "reason": "فِى pulls عِيشَةٍ into Jar; because it has no ٱلْـ, it ends with double kasra (ـٍ)."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "عِيشَةٍ",
+              "en": "a life",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "رَّاضِيَةٍ",
+              "en": "pleasant",
+              "tone": "ism"
+            },
+            "result": "a life pleasant",
+            "note": "Head noun of the predicate phrase فِى عِيشَةٍ رَّاضِيَةٍ."
+          },
+          "irab": {
+            "ar": "اسم مجرور بفِي وعلامة جره الكسرة الظاهرة؛ وشبه الجملة خبر هُوَ",
+            "en": "Noun in Jar (double kasra) after فِى; phrase serves as predicate of هُوَ."
+          },
+          "insight": {
+            "title_en": "Mode of living (فِعْلَة)",
+            "en": "The pattern فِعْلَة (like جِلْسَة, عِيشَة) highlights the serene manner and flavor of that eternal life."
+          },
+          "synonym": {
+            "ar": "حَيَاةٍ / مَعِيشَةٍ",
+            "en": "a life / living state"
+          },
+          "opposite": {
+            "ar": "شَقَاءٍ / عَذَابٍ",
+            "en": "misery / torment"
+          }
+        },
+        {
+          "position": 4,
+          "text_uthmani": "رَّاضِيَةٍ",
+          "translation": "pleasant",
+          "primary_category": "ism",
+          "role_en": "Adjective (naʿt) describing عِيشَةٍ in Jar",
+          "segments": [
+            {
+              "text": "رَّاضِيَةٍ",
+              "category": "ism",
+              "tag": "ADJ",
+              "role": "stem",
+              "pos_name_ar": "نعت مجرور",
+              "pos_name_en": "Active Participle Adjective (Jar)",
+              "desc_en": "\"Well-pleased / deeply satisfying\"; matches عِيشَةٍ in double kasra"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "ر",
+              "ض",
+              "و"
+            ],
+            "root_meaning": "contentment, glad pleasure, joyful satisfaction",
+            "word_type_en": "Feminine active participle adjective (ism fāʿil)",
+            "wazn": "فَاعِلَة",
+            "family": [
+              {
+                "ar": "رَاضِيَةً مَّرْضِيَّةً",
+                "en": "well-pleased and pleasing to Him",
+                "ref": "89:28"
+              },
+              {
+                "ar": "عِيشَةٍ رَّاضِيَةٍ",
+                "en": "a pleasing/contented life",
+                "ref": "69:21"
+              },
+              {
+                "ar": "رَّضِىَ ٱللَّهُ عَنْهُمْ",
+                "en": "Allah is pleased with them",
+                "ref": "98:8"
+              },
+              {
+                "ar": "رَّضِىَ ٱللَّهُ عَنْهُمْ وَرَضُوا۟ عَنْهُ",
+                "en": "Allah pleased with them and they with Him",
+                "ref": "5:119"
+              }
+            ],
+            "noun": {
+              "number_en": "Singular",
+              "gender_en": "Feminine",
+              "definiteness_en": "General",
+              "case_en": "Genitive (Jar — Adjective matching عِيشَةٍ)",
+              "plural_ar": "رَاضِيَات",
+              "plural_en": "contented / pleasing ones"
+            }
+          },
+          "ending_note": {
+            "badge": "Double kasra tanwīn (ـةٍ)",
+            "title": "Jar matching عِيشَةٍ",
+            "trigger_ar": "عِيشَةٍ (مَنْعُوت)",
+            "trigger_en": "Adjective of عِيشَةٍ",
+            "target_ar": "رَّاضِيَةٍ",
+            "target_en": "Double kasra tanwīn (ـةٍ)",
+            "reason": "Matches عِيشَةٍ in femininity, indefiniteness, and Jar (double kasra); shadda merges tanwīn ـٍ with ر."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "عِيشَةٍ",
+              "en": "a life",
+              "tone": "ism"
+            },
+            "op": "→",
+            "b": {
+              "ar": "رَّاضِيَةٍ",
+              "en": "pleasant",
+              "tone": "ism"
+            },
+            "result": "a life pleasant",
+            "note": "Describes the life in Paradise as inherently gratifying (\"pleased and pleasing\")."
+          },
+          "irab": {
+            "ar": "نعت مجرور وعلامة جره الكسرة الظاهرة",
+            "en": "Adjective (naʿt) in Jar marked by double kasra."
+          },
+          "insight": {
+            "title_en": "Life itself is \"pleased\"",
+            "en": "Using the active participle رَّاضِيَةً personifies that life as warmly satisfying to its dweller."
+          },
+          "synonym": {
+            "ar": "مَرْضِيَّةٍ / هَنِيئَةٍ",
+            "en": "pleasing / serene and joyful"
+          },
+          "opposite": {
+            "ar": "سَاخِطَةٍ / بَائِسَةٍ",
+            "en": "displeasing / wretched"
+          }
+        }
+      ]
+    },
+    "8": {
+      "verse_key": "101:8",
+      "verse_number": 8,
+      "structure_en": "Second outcome group: وَأَمَّا (\"And as for\") + مَنْ (\"him whose\") + خَفَّتْ مَوَٰزِينُهُۥ (\"scales are light\").",
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "وَأَمَّا",
+          "translation": "But as for",
+          "primary_category": "harf",
+          "role_en": "Conjunction وَ + division particle أَمَّا (\"And as for…\")",
+          "segments": [
+            {
+              "text": "وَ",
+              "category": "harf",
+              "tag": "CONJ",
+              "role": "prefix",
+              "pos_name_ar": "حرف عطف",
+              "pos_name_en": "And / But (Conjunction)",
+              "desc_en": "Contrasts Group 2 with Group 1 in v.6"
+            },
+            {
+              "text": "أَمَّا",
+              "category": "harf",
+              "tag": "COND",
+              "role": "stem",
+              "pos_name_ar": "حرف شرط وتفصيل",
+              "pos_name_en": "Division Particle (\"As for…\")",
+              "desc_en": "Requires فَـ in its answer on فَأُمُّهُۥ in v.9"
+            }
+          ],
+          "sarf_note_en": "Fixed division particle paired with وَ — stays unchanging and governs the contrast answered in v.9.",
+          "ending_note": {
+            "badge": "Fixed long alif (ـمَّا)",
+            "title": "Fixed contrast particle",
+            "trigger_ar": "حَرْف تَفْصِيل",
+            "trigger_en": "Answered by فَـ in v.9",
+            "target_ar": "وَأَمَّا",
+            "target_en": "Fixed long alif (ـمَّا)",
+            "reason": "Never inflects; pairs with فَـ in فَأُمُّهُۥ هَاوِيَةٌ to state the outcome for light scales."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "وَأَمَّا",
+              "en": "But as for",
+              "tone": "harf"
+            },
+            "op": "→",
+            "b": {
+              "ar": "مَنْ",
+              "en": "him [whose]",
+              "tone": "ism"
+            },
+            "result": "But as for him [whose]",
+            "note": "Opens the second half of the Qur’anic dichotomy."
+          },
+          "irab": {
+            "ar": "الواو عاطفة، وأَمَّا حرف شرط وتفصيل مبني على السكون",
+            "en": "Conjunction وَ + fixed division particle أَمَّا."
+          },
+          "insight": {
+            "title_en": "Exact structural parallel",
+            "en": "Notice v.6 & 8 match structure identically — throwing the sharp contrast of results into clear relief."
+          },
+          "synonym": {
+            "ar": "وَبِالنِّسْبَةِ لِمَنْ",
+            "en": "and regarding the one who"
+          },
+          "opposite": {
+            "ar": "بِخِلَافِ",
+            "en": "unlike"
+          }
+        },
+        {
+          "position": 2,
+          "text_uthmani": "مَنْ",
+          "translation": "him [whose]",
+          "primary_category": "ism",
+          "role_en": "Relative noun (\"the one who\") — mubtadaʾ in Rafa slot",
+          "segments": [
+            {
+              "text": "مَنْ",
+              "category": "ism",
+              "tag": "REL",
+              "role": "stem",
+              "pos_name_ar": "اسم موصول مبتدأ",
+              "pos_name_en": "Relative Noun (\"Whoever\")",
+              "desc_en": "Fixed pronoun occupying the Rafa mubtadaʾ slot"
+            }
+          ],
+          "sarf_note_en": "Fixed relative noun (ism mawṣūl mabnī) — occupies the Rafa subject slot.",
+          "ending_note": {
+            "badge": "Fixed sukūn (ـنْ)",
+            "title": "Fixed relative noun in Rafa slot",
+            "trigger_ar": "مُبْتَدَأ مَبْنِيّ",
+            "trigger_en": "Subject after وَأَمَّا",
+            "target_ar": "مَنْ",
+            "target_en": "Fixed sukūn (ـنْ)",
+            "reason": "مَن remains invariable with sukūn and sits in the Rafa mubtadaʾ slot."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "مَنْ",
+              "en": "him [whose]",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "خَفَّتْ",
+              "en": "are light",
+              "tone": "verb"
+            },
+            "result": "him [whose] are light",
+            "note": "Subject whose outcome is declared in verse 9."
+          },
+          "irab": {
+            "ar": "اسم موصول مبني على السكون في محل رفع مبتدأ",
+            "en": "Fixed relative noun in the Rafa (mubtadaʾ) slot."
+          },
+          "insight": {
+            "title_en": "Open warning",
+            "en": "Again uses general مَن — status or excuses count nothing if the balance is light."
+          },
+          "synonym": {
+            "ar": "ٱلَّذِى",
+            "en": "the one who"
+          },
+          "opposite": {
+            "ar": "لَا أَحَدَ",
+            "en": "no one"
+          }
+        },
+        {
+          "position": 3,
+          "text_uthmani": "خَفَّتْ",
+          "translation": "are light",
+          "primary_category": "fil",
+          "role_en": "Form I geminate past verb (\"became light\")",
+          "segments": [
+            {
+              "text": "خَفَّتْ",
+              "category": "fil",
+              "tag": "V",
+              "role": "stem",
+              "pos_name_ar": "فعل ماضٍ",
+              "pos_name_en": "Past Verb (Geminate Root)",
+              "desc_en": "Doubled root خ-ف-ف; 3rd feminine singular (\"weighed light\")"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "خ",
+              "ف",
+              "ف"
+            ],
+            "root_meaning": "to be light in weight, trivial, lacking substance",
+            "word_type_en": "Form I geminate past verb (2nd & 3rd letters merged with shadda)",
+            "wazn": "فَعَلَتْ",
+            "family": [
+              {
+                "ar": "وَمَنْ خَفَّتْ مَوَٰزِينُهُۥ",
+                "en": "and whoever’s scales are light",
+                "ref": "7:9"
+              },
+              {
+                "ar": "خَفَّتْ مَوَٰزِينُهُۥ",
+                "en": "his scales became light",
+                "ref": "23:103"
+              },
+              {
+                "ar": "أَن يُخَفِّفَ عَنكُمْ",
+                "en": "to lighten your burden",
+                "ref": "4:28"
+              },
+              {
+                "ar": "ٱلْـَٔـٰنَ خَفَّفَ ٱللَّهُ عَنكُمْ",
+                "en": "now Allah has lightened for you",
+                "ref": "8:66"
+              }
+            ],
+            "verb": {
+              "form": "I (فَعَلَ)",
+              "pattern": "فَعَّ / يَفِفُّ",
+              "meaning_of_form_en": "Base doubled Form I verb of being light/deficient",
+              "tense_en": "Past (certain outcome)",
+              "person_en": "3rd person feminine singular (his scales)",
+              "voice_en": "Active",
+              "conjugation": [
+                {
+                  "ar": "خَفَّ",
+                  "label_en": "It (m.) was light"
+                },
+                {
+                  "ar": "خَفَّتْ",
+                  "label_en": "It (f.) was light"
+                },
+                {
+                  "ar": "يَخِفُّ",
+                  "label_en": "It becomes light"
+                },
+                {
+                  "ar": "خِفَّ",
+                  "label_en": "Be light!"
+                },
+                {
+                  "ar": "خِفَّة",
+                  "label_en": "Lightness"
+                }
+              ],
+              "conjugation_table": {
+                "verb_lemma_ar": "خَفَّ",
+                "verb_lemma_en": "to be light",
+                "form": "Form I (Geminate)",
+                "rows": [
+                  {
+                    "p": "3m.s. (he)",
+                    "past": "خَفَّ",
+                    "present": "يَخِفُّ",
+                    "en": "he/it was light"
+                  },
+                  {
+                    "p": "3f.s. (she)",
+                    "past": "خَفَّتْ",
+                    "present": "تَخِفُّ",
+                    "en": "she/it was light"
+                  },
+                  {
+                    "p": "3m.p. (they)",
+                    "past": "خَفُّوا",
+                    "present": "يَخِفُّونَ",
+                    "en": "they were light"
+                  },
+                  {
+                    "p": "2m.s. (you)",
+                    "past": "خَفَفْتَ",
+                    "present": "تَخِفُّ",
+                    "en": "you were light"
+                  },
+                  {
+                    "p": "1p. (we)",
+                    "past": "خَفَفْنَا",
+                    "present": "نَخِفُّ",
+                    "en": "we were light"
+                  }
+                ],
+                "passive": [
+                  {
+                    "label_en": "Past Impersonal",
+                    "ar": "خُفَّ",
+                    "en": "lightened"
+                  },
+                  {
+                    "label_en": "Present Impersonal",
+                    "ar": "يُخَفُّ",
+                    "en": "is lightened"
+                  }
+                ],
+                "imperative": [
+                  {
+                    "p": "2m.s. (you sg.)",
+                    "ar": "خِفَّ"
+                  },
+                  {
+                    "p": "2m.p. (you pl.)",
+                    "ar": "خِفُّوا"
+                  },
+                  {
+                    "p": "2f.p. (you f.pl.)",
+                    "ar": "ٱخْفِفْنَ"
+                  }
+                ]
+              }
+            }
+          },
+          "ending_note": {
+            "badge": "Fatḥa + feminine تْ",
+            "title": "Geminate past verb",
+            "trigger_ar": "فِعْل مَاضٍ مُضَعَّف",
+            "trigger_en": "Feminine verb before مَوَٰزِينُهُۥ",
+            "target_ar": "خَفَّتْ",
+            "target_en": "Fatḥa + feminine تْ",
+            "reason": "Doubled فّ carries fatḥa of the past tense, with feminine تْ matching broken plural مَوَٰزِينُ."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "خَفَّتْ",
+              "en": "are light",
+              "tone": "verb"
+            },
+            "op": "+",
+            "b": {
+              "ar": "مَوَٰزِينُهُۥ",
+              "en": "his scales",
+              "tone": "ism"
+            },
+            "result": "are light his scales",
+            "note": "Directly contrasts ثَقُلَتْ (\"were heavy\") of verse 6."
+          },
+          "irab": {
+            "ar": "فعل ماضٍ مبني على الفتح والتاء للتأنيث",
+            "en": "Past verb built on fatḥa + feminine marker تْ."
+          },
+          "insight": {
+            "title_en": "Sound fits lightness",
+            "en": "Short brisk خَفَّتْ sounds light and fleeting right beside weighty ثَقُلَتْ."
+          },
+          "synonym": {
+            "ar": "طَاشَتْ / قَلَّتْ",
+            "en": "flew up light / were scant"
+          },
+          "opposite": {
+            "ar": "ثَقُلَتْ / رَجَحَتْ",
+            "en": "were heavy / tipped down"
+          }
+        },
+        {
+          "position": 4,
+          "text_uthmani": "مَوَٰزِينُهُۥ",
+          "translation": "his scales",
+          "primary_category": "ism",
+          "role_en": "Subject (fāʿil) + attached pronoun هُۥ (\"his\") (Rafa)",
+          "segments": [
+            {
+              "text": "مَوَٰزِينُ",
+              "category": "ism",
+              "tag": "N",
+              "role": "stem",
+              "pos_name_ar": "فاعل مرفوع",
+              "pos_name_en": "Broken Plural Subject (Rafa)",
+              "desc_en": "Doer of the verb; carries single ḍamma without tanwīn (diptote/Muḍāf)"
+            },
+            {
+              "text": "هُۥ",
+              "category": "ism",
+              "tag": "PRON",
+              "role": "suffix",
+              "pos_name_ar": "ضمير متصل مضاف إليه",
+              "pos_name_en": "Attached Pronoun (\"his\")",
+              "desc_en": "3rd masculine singular pronoun in Jar slot as Muḍāf Ilayhi"
+            }
+          ],
+          "idafa": {
+            "type": "compound",
+            "pair_id": "101:mwz",
+            "label_en": "Noun + Attached Pronoun (Muḍāf)",
+            "mudaf_ar": "مَوَٰزِينُ",
+            "mudaf_en": "scales of",
+            "mudaf_ilayhi_ar": "هُۥ",
+            "mudaf_ilayhi_en": "him"
+          },
+          "sarf": {
+            "root": [
+              "و",
+              "ز",
+              "ن"
+            ],
+            "root_meaning": "to weigh fairly, measure on a balance/scale",
+            "word_type_en": "Broken plural noun (plural of مِيزَان)",
+            "wazn": "مَفَاعِيل",
+            "family": [
+              {
+                "ar": "وَٱلْوَزْنُ يَوْمَئِذٍ ٱلْحَقُّ",
+                "en": "the weighing that Day is the truth",
+                "ref": "7:8"
+              },
+              {
+                "ar": "وَنَضَعُ ٱلْمَوَٰزِينَ ٱلْقِسْطَ",
+                "en": "We place the scales of justice",
+                "ref": "21:47"
+              },
+              {
+                "ar": "وَوَضَعَ ٱلْمِيزَانَ",
+                "en": "and He set the balance/scale",
+                "ref": "55:7"
+              },
+              {
+                "ar": "وَزِنُوا۟ بِٱلْقِسْطَاسِ ٱلْمُسْتَقِيمِ",
+                "en": "and weigh with the just balance",
+                "ref": "17:35"
+              }
+            ],
+            "noun": {
+              "number_en": "Plural (broken plural)",
+              "gender_en": "Feminine (grammatical broken plural)",
+              "definiteness_en": "Specific (attached to هُۥ)",
+              "case_en": "Nominative (Rafa — Subject)",
+              "singular_ar": "مِيزَان",
+              "singular_en": "a balance / scale"
+            }
+          },
+          "ending_note": {
+            "badge": "Single ḍamma (ـنُ) before هُۥ",
+            "title": "Rafa (nominative) as subject of the verb",
+            "trigger_ar": "فِعْل (ثَقُلَتْ / خَفَّتْ)",
+            "trigger_en": "Subject whose scales weigh heavy/light",
+            "target_ar": "مَوَٰزِينُهُۥ",
+            "target_en": "Single ḍamma (ـنُ) before هُۥ",
+            "reason": "Takes ḍamma because the scales themselves are the grammatical subject; feminine plural triggers feminine ـَتْ."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "خَفَّتْ",
+              "en": "are light",
+              "tone": "verb"
+            },
+            "op": "→",
+            "b": {
+              "ar": "مَوَٰزِينُهُۥ",
+              "en": "his scales",
+              "tone": "ism"
+            },
+            "result": "are light his scales",
+            "note": "Grammatical subject of the verb right before it, paired with هُۥ (\"his scales\")."
+          },
+          "irab": {
+            "ar": "فاعل مرفوع بالضمة وهو مضاف، وهاء الغائب مضاف إليه",
+            "en": "Subject in Rafa (ḍamma) as Muḍāf; pronoun هُۥ is in Jar as Muḍāf Ilayhi."
+          },
+          "insight": {
+            "title_en": "Plural scales, one life",
+            "en": "Using plural مَوَٰزِين shows every category of deed has its own precision balance."
+          },
+          "synonym": {
+            "ar": "قِسْطَاسُهُ / أَعْمَالُهُ ٱلْمَوْزُونَةُ",
+            "en": "his balance / weighed deeds"
+          },
+          "opposite": {
+            "ar": "ٱلْمَحْرُومُ مِنَ ٱلْوَزْنِ",
+            "en": "unweighed / voided"
+          }
+        }
+      ]
+    },
+    "9": {
+      "verse_key": "101:9",
+      "verse_number": 9,
+      "structure_en": "Chilling outcome answer: فَأُمُّهُۥ (\"then his refuge/mother is\") + هَاوِيَةٌ (\"the Pit / Abyss\").",
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "فَأُمُّهُۥ",
+          "translation": "His refuge [will be]",
+          "primary_category": "ism",
+          "role_en": "Answer فَ + noun أُمُّ (\"mother / abode\") in Rafa + pronoun هُۥ (\"his\")",
+          "segments": [
+            {
+              "text": "فَ",
+              "category": "harf",
+              "tag": "RSLT",
+              "role": "prefix",
+              "pos_name_ar": "فاء جواب أما",
+              "pos_name_en": "Result Particle (\"then\")",
+              "desc_en": "Answers وَأَمَّا of v.8"
+            },
+            {
+              "text": "أُمُّ",
+              "category": "ism",
+              "tag": "N",
+              "role": "stem",
+              "pos_name_ar": "مبتدأ مرفوع مضاف",
+              "pos_name_en": "Noun (Rafa — Subject)",
+              "desc_en": "Literally \"mother/shelter\" (ironic refuge); carries ḍamma"
+            },
+            {
+              "text": "هُۥ",
+              "category": "ism",
+              "tag": "PRON",
+              "role": "suffix",
+              "pos_name_ar": "ضمير متصل مضاف إليه",
+              "pos_name_en": "Attached Pronoun (\"his\")",
+              "desc_en": "3rd masculine singular pronoun in Jar slot as Muḍāf Ilayhi"
+            }
+          ],
+          "idafa": {
+            "type": "compound",
+            "pair_id": "101:9:umm-hu",
+            "label_en": "Noun + Attached Pronoun (Muḍāf)",
+            "mudaf_ar": "أُمُّ",
+            "mudaf_en": "mother / refuge of",
+            "mudaf_ilayhi_ar": "هُۥ",
+            "mudaf_ilayhi_en": "him"
+          },
+          "sarf": {
+            "root": [
+              "أ",
+              "م",
+              "م"
+            ],
+            "root_meaning": "mother, source, shelter or home one falls back to",
+            "word_type_en": "Geminate root noun (mubtadaʾ)",
+            "wazn": "فُعْل",
+            "family": [
+              {
+                "ar": "هُنَّ أُمُّ ٱلْكِتَـٰبِ",
+                "en": "they are the foundation (mother) of the Book",
+                "ref": "3:7"
+              },
+              {
+                "ar": "فِىٓ أُمِّ ٱلْكِتَـٰبِ",
+                "en": "in the Mother of the Book",
+                "ref": "43:4"
+              },
+              {
+                "ar": "إِلَىٰٓ أُمِّ مُوسَىٰٓ",
+                "en": "to the mother of Moses",
+                "ref": "28:7"
+              },
+              {
+                "ar": "وَأُمِّهِۦ وَأَبِيهِ",
+                "en": "from his mother and father",
+                "ref": "80:35"
+              }
+            ],
+            "noun": {
+              "number_en": "Singular",
+              "gender_en": "Feminine",
+              "definiteness_en": "Specific (attached to هُۥ)",
+              "case_en": "Nominative (Rafa — Subject / Mubtadaʾ)",
+              "plural_ar": "أُمَّهَات",
+              "plural_en": "mothers / abodes"
+            }
+          },
+          "ending_note": {
+            "badge": "Single ḍamma (ـمُّ) before هُۥ",
+            "title": "Rafa (nominative) as mubtadaʾ",
+            "trigger_ar": "فَأُمُّهُۥ هَاوِيَةٌ",
+            "trigger_en": "Starts the outcome sentence",
+            "target_ar": "فَأُمُّهُۥ",
+            "target_en": "Single ḍamma (ـمُّ) before هُۥ",
+            "reason": "Carries ḍamma as the subject (mubtadaʾ) of the result sentence answering أَمَّا, dropping tanwīn as Muḍāf to هُۥ."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "فَأُمُّهُۥ",
+              "en": "His refuge [will be]",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "هَاوِيَةٌ",
+              "en": "[the] Abyss",
+              "tone": "ism"
+            },
+            "result": "His refuge [will be] [the] Abyss",
+            "note": "Subject paired with هَاوِيَةٌ (\"the Abyss is his shelter/home\")."
+          },
+          "irab": {
+            "ar": "الفاء رابطة لجواب أما، وأُمُّ مبتدأ مرفوع بالضمة وهو مضاف، والهاء مضاف إليه",
+            "en": "Result فَ + subject أُمُّ in Rafa (ḍamma) as Muḍāf; pronoun هُۥ is in Jar as Muḍāf Ilayhi."
+          },
+          "insight": {
+            "title_en": "Why \"mother\" (أُمّ)?",
+            "en": "Just as a frightened child runs to its mother’s embrace, the condemned person’s only \"shelter\" becomes a bottomless Abyss."
+          },
+          "synonym": {
+            "ar": "مَأْوَاهُ / مَصِيرُهُ",
+            "en": "his shelter / final abode"
+          },
+          "opposite": {
+            "ar": "غُرَفُ ٱلْجَنَّةِ",
+            "en": "sheltered chambers of Paradise"
+          }
+        },
+        {
+          "position": 2,
+          "text_uthmani": "هَاوِيَةٌ",
+          "translation": "[the] Abyss",
+          "primary_category": "ism",
+          "role_en": "Predicate (khabar) of أُمُّهُۥ in Rafa",
+          "segments": [
+            {
+              "text": "هَاوِيَةٌ",
+              "category": "ism",
+              "tag": "N",
+              "role": "stem",
+              "pos_name_ar": "خبر مرفوع",
+              "pos_name_en": "Active Participle Noun (Rafa — Khabar)",
+              "desc_en": "A plunging bottomless pit; indefinite double ḍamma as predicate"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "ه",
+              "و",
+              "ي"
+            ],
+            "root_meaning": "to plunge headlong down from a height into an abyss",
+            "word_type_en": "Feminine active participle noun (predicate)",
+            "wazn": "فَاعِلَة",
+            "family": [
+              {
+                "ar": "وَٱلنَّجْمِ إِذَا هَوَىٰ",
+                "en": "by the star when it plunges/falls",
+                "ref": "53:1"
+              },
+              {
+                "ar": "وَمَن يَحْلِلْ عَلَيْهِ غَضَبِى فَقَدْ هَوَىٰ",
+                "en": "upon whom My anger settles has plunged to ruin",
+                "ref": "20:81"
+              },
+              {
+                "ar": "وَأَفْـِٔدَتُهُمْ هَوَآءٌ",
+                "en": "and their hearts are a void",
+                "ref": "14:43"
+              }
+            ],
+            "noun": {
+              "number_en": "Singular",
+              "gender_en": "Feminine",
+              "definiteness_en": "General",
+              "case_en": "Nominative (Rafa — Predicate)",
+              "plural_ar": "هَوَاوٍ / هَاوِيَات",
+              "plural_en": "deep abysses / chasms"
+            }
+          },
+          "ending_note": {
+            "badge": "Double ḍamma tanwīn (ـةٌ)",
+            "title": "Rafa (nominative) as predicate",
+            "trigger_ar": "أُمُّهُۥ",
+            "trigger_en": "Completes أُمُّهُۥ (mubtadaʾ)",
+            "target_ar": "هَاوِيَةٌ",
+            "target_en": "Double ḍamma tanwīn (ـةٌ)",
+            "reason": "Indefinite predicate nouns take double ḍamma (ـٌ) in Rafa to complete the nominal statement."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "فَأُمُّهُۥ",
+              "en": "His refuge [will be]",
+              "tone": "ism"
+            },
+            "op": "→",
+            "b": {
+              "ar": "هَاوِيَةٌ",
+              "en": "[the] Abyss",
+              "tone": "ism"
+            },
+            "result": "His refuge [will be] [the] Abyss",
+            "note": "Declares what his abode is: Hāwiyah (\"a plunging Abyss\")."
+          },
+          "irab": {
+            "ar": "خبر المبتدأ (أُمُّ) مرفوع وعلامة رفعه الضمة الظاهرة",
+            "en": "Predicate (khabar) in Rafa (nominative) marked by double ḍamma."
+          },
+          "insight": {
+            "title_en": "Named by its drop",
+            "en": "هُوِيّ is falling downward — a chasm whose bottom is reached only by plunging headlong."
+          },
+          "synonym": {
+            "ar": "سَقَرُ / جَهَنَّمُ / حُفْرَةٌ عَمِيقَةٌ",
+            "en": "Hellfire / bottomless chasm"
+          },
+          "opposite": {
+            "ar": "فِرْدَوْسُ / رَوْضَةٌ",
+            "en": "lofty Paradise / garden"
+          }
+        }
+      ]
+    },
+    "10": {
+      "verse_key": "101:10",
+      "verse_number": 10,
+      "structure_en": "Closing awe question: وَمَآ أَدْرَىٰكَ (\"And what can make you know\") + مَا هِيَهْ (\"what she/it is?\").",
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "وَمَآ",
+          "translation": "And what",
+          "primary_category": "ism",
+          "role_en": "Conjunction وَ + interrogative noun مَآ (\"And what…?\")",
+          "segments": [
+            {
+              "text": "وَ",
+              "category": "harf",
+              "tag": "CONJ",
+              "role": "prefix",
+              "pos_name_ar": "حرف عطف",
+              "pos_name_en": "And (Conjunction)",
+              "desc_en": "Mirrors v.3 at the surah’s closing"
+            },
+            {
+              "text": "مَآ",
+              "category": "ism",
+              "tag": "INTG",
+              "role": "stem",
+              "pos_name_ar": "اسم استفهام مبتدأ",
+              "pos_name_en": "Question Noun (What?)",
+              "desc_en": "Subject of أَدْرَىٰكَ asking in awe about Hāwiyah"
+            }
+          ],
+          "sarf_note_en": "Fixed interrogative noun (ism mabnī) joined with وَ — occupies the Rafa mubtadaʾ slot.",
+          "ending_note": {
+            "badge": "Fixed long alif (ـآ)",
+            "title": "Fixed question noun in Rafa slot",
+            "trigger_ar": "مُبْتَدَأ مَبْنِيّ",
+            "trigger_en": "Question subject",
+            "target_ar": "وَمَآ",
+            "target_en": "Fixed long alif (ـآ)",
+            "reason": "مَآ remains fixed and serves as subject before أَدْرَىٰكَ."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "وَمَآ",
+              "en": "And what",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "أَدْرَىٰكَ",
+              "en": "can make you know",
+              "tone": "verb"
+            },
+            "result": "And what can make you know",
+            "note": "Recalls the exact phrase of v.3 to ask about Hāwiyah."
+          },
+          "irab": {
+            "ar": "الواو عاطفة، ومَا اسم استفهام مبني في محل رفع مبتدأ",
+            "en": "Conjunction وَ + fixed question noun مَا in Rafa (mubtadaʾ)."
+          },
+          "insight": {
+            "title_en": "Bookended questions",
+            "en": "v.3 asked وَمَآ أَدْرَىٰكَ مَا ٱلْقَارِعَةُ; v.10 asks وَمَآ أَدْرَىٰكَ مَا هِيَهْ — framing the whole surah."
+          },
+          "synonym": {
+            "ar": "وَأَىُّ شَىْءٍ",
+            "en": "and what thing?"
+          },
+          "opposite": {
+            "ar": "وَقَدْ عَرَفْتَ",
+            "en": "and you already knew"
+          }
+        },
+        {
+          "position": 2,
+          "text_uthmani": "أَدْرَىٰكَ",
+          "translation": "can make you know",
+          "primary_category": "fil",
+          "role_en": "Form IV past verb + pronoun كَ (\"can make you realize\")",
+          "segments": [
+            {
+              "text": "أَدْرَىٰ",
+              "category": "fil",
+              "tag": "V",
+              "role": "stem",
+              "pos_name_ar": "فعل ماضٍ",
+              "pos_name_en": "Past Verb (Form IV)",
+              "desc_en": "Causative past verb (\"informed / made grasp\")"
+            },
+            {
+              "text": "كَ",
+              "category": "ism",
+              "tag": "PRON",
+              "role": "suffix",
+              "pos_name_ar": "ضمير متصل مفعول به",
+              "pos_name_en": "Attached Pronoun (\"you\")",
+              "desc_en": "First object in Naṣb slot"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "د",
+              "ر",
+              "ي"
+            ],
+            "root_meaning": "to perceive, know after deep realization — Form IV: make someone grasp",
+            "word_type_en": "Form IV defective past verb + pronoun كَ (\"you\")",
+            "wazn": "أَفْعَلَ",
+            "family": [
+              {
+                "ar": "وَمَآ أَدْرَىٰكَ مَا لَيْلَةُ ٱلْقَدْرِ",
+                "en": "and what can make you know the Night of Decree?",
+                "ref": "97:2"
+              },
+              {
+                "ar": "وَمَآ أَدْرَىٰكَ مَا يَوْمُ ٱلدِّينِ",
+                "en": "what can make you know the Day of Recompense?",
+                "ref": "82:17"
+              },
+              {
+                "ar": "وَمَآ أَدْرَىٰكَ مَا ٱلْحُطَمَةُ",
+                "en": "what can make you know the Crusher?",
+                "ref": "104:5"
+              },
+              {
+                "ar": "وَمَآ أَدْرَىٰكَ مَا ٱلطَّارِقُ",
+                "en": "what can make you know the Nightcomer?",
+                "ref": "86:2"
+              }
+            ],
+            "verb": {
+              "form": "IV (أَفْعَلَ)",
+              "pattern": "أَفْعَلَ / يُفْعِلُ",
+              "meaning_of_form_en": "Causative (\"make you know / convey the gravity to you\")",
+              "tense_en": "Past (rhetorical awe)",
+              "person_en": "3rd person masculine singular (\"what made you know?\")",
+              "voice_en": "Active",
+              "conjugation": [
+                {
+                  "ar": "دَرَىٰ",
+                  "label_en": "He knew"
+                },
+                {
+                  "ar": "أَدْرَىٰ",
+                  "label_en": "He informed"
+                },
+                {
+                  "ar": "يُدْرِى",
+                  "label_en": "He informs"
+                },
+                {
+                  "ar": "أَدْرِ",
+                  "label_en": "Inform!"
+                },
+                {
+                  "ar": "دِرَايَة",
+                  "label_en": "Realization"
+                }
+              ],
+              "conjugation_table": {
+                "verb_lemma_ar": "أَدْرَىٰ",
+                "verb_lemma_en": "to make know",
+                "form": "Form IV (Defective)",
+                "rows": [
+                  {
+                    "p": "3m.s. (he)",
+                    "past": "أَدْرَىٰ",
+                    "present": "يُدْرِى",
+                    "en": "he made know"
+                  },
+                  {
+                    "p": "3f.s. (she)",
+                    "past": "أَدْرَتْ",
+                    "present": "تُدْرِى",
+                    "en": "she made know"
+                  },
+                  {
+                    "p": "3m.p. (they)",
+                    "past": "أَدْرَوْا",
+                    "present": "يُدْرُونَ",
+                    "en": "they made know"
+                  },
+                  {
+                    "p": "2m.s. (you)",
+                    "past": "أَدْرَيْتَ",
+                    "present": "تُدْرِى",
+                    "en": "you made know"
+                  },
+                  {
+                    "p": "1p. (we)",
+                    "past": "أَدْرَيْنَا",
+                    "present": "نُدْرِى",
+                    "en": "we made know"
+                  }
+                ],
+                "passive": [
+                  {
+                    "label_en": "Past Passive",
+                    "ar": "أُدْرِىَ",
+                    "en": "was made known"
+                  },
+                  {
+                    "label_en": "Present Passive",
+                    "ar": "يُدْرَىٰ",
+                    "en": "is made known"
+                  }
+                ],
+                "imperative": [
+                  {
+                    "p": "2m.s. (you sg.)",
+                    "ar": "أَدْرِ"
+                  },
+                  {
+                    "p": "2m.p. (you pl.)",
+                    "ar": "أَدْرُوا"
+                  },
+                  {
+                    "p": "2f.p. (you f.pl.)",
+                    "ar": "أَدْرِينَ"
+                  }
+                ]
+              }
+            }
+          },
+          "ending_note": {
+            "badge": "Implied fatḥa on ىٰ",
+            "title": "Defective past verb with كَ",
+            "trigger_ar": "فِعْل مَاضٍ مُعْتَلّ",
+            "trigger_en": "Past verb + pronoun كَ",
+            "target_ar": "أَدْرَىٰكَ",
+            "target_en": "Implied fatḥa on ىٰ",
+            "reason": "Past verb أَدْرَىٰ carries implied fatḥa on final ىٰ; كَ fills the first object slot in Naṣb."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "أَدْرَىٰكَ",
+              "en": "can make you know",
+              "tone": "verb"
+            },
+            "op": "+",
+            "b": {
+              "ar": "مَا",
+              "en": "what",
+              "tone": "ism"
+            },
+            "result": "can make you know what",
+            "note": "Introduces the final question answered dramatically in verse 11."
+          },
+          "irab": {
+            "ar": "فعل ماضٍ مبني على الفتح المقدر، والكاف مفعول به أول",
+            "en": "Past verb (implied fatḥa) + كَ first object in Naṣb."
+          },
+          "insight": {
+            "title_en": "Unlike v.3, this one gets a direct answer",
+            "en": "While v.3 described the Calamity’s effects (v.4–5), v.10 leads straight into a razor-sharp two-word definition (v.11)."
+          },
+          "synonym": {
+            "ar": "أَعْلَمَكَ / أَنْبَأَكَ",
+            "en": "informed you / told you"
+          },
+          "opposite": {
+            "ar": "أَخْفَىٰ عَنْكَ",
+            "en": "kept hidden from you"
+          }
+        },
+        {
+          "position": 3,
+          "text_uthmani": "مَا",
+          "translation": "what",
+          "primary_category": "ism",
+          "role_en": "Second interrogative noun (mubtadaʾ of embedded question)",
+          "segments": [
+            {
+              "text": "مَا",
+              "category": "ism",
+              "tag": "INTG",
+              "role": "stem",
+              "pos_name_ar": "اسم استفهام مبتدأ",
+              "pos_name_en": "Question Noun (What?)",
+              "desc_en": "Starts the embedded clause مَا هِيَهْ"
+            }
+          ],
+          "sarf_note_en": "Fixed interrogative noun (ism mabnī) — sits in the Rafa mubtadaʾ slot of مَا هِيَهْ.",
+          "ending_note": {
+            "badge": "Fixed alif (ـَا)",
+            "title": "Fixed question noun in Rafa slot",
+            "trigger_ar": "مُبْتَدَأ مَبْنِيّ",
+            "trigger_en": "Starts مَا هِيَهْ",
+            "target_ar": "مَا",
+            "target_en": "Fixed alif (ـَا)",
+            "reason": "Fixed with alif; forms the subject of the embedded question asking \"what is it?\""
+          },
+          "in_verse": {
+            "a": {
+              "ar": "مَا",
+              "en": "what",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "هِيَهْ",
+              "en": "it is",
+              "tone": "ism"
+            },
+            "result": "what it is",
+            "note": "Pairs with هِيَهْ to point back to Hāwiyah."
+          },
+          "irab": {
+            "ar": "اسم استفهام مبني في محل رفع مبتدأ",
+            "en": "Fixed question noun in Rafa (mubtadaʾ) slot."
+          },
+          "insight": {
+            "title_en": "Suspense before the last breath",
+            "en": "Three tiny words مَا هِيَهْ create a silent pause right before نَارٌ حَامِيَةٌۢ."
+          },
+          "synonym": {
+            "ar": "مَا صِفَتُهَا",
+            "en": "what is its nature?"
+          },
+          "opposite": {
+            "ar": "هِيَ مَعْلُومَةٌ",
+            "en": "it is known"
+          }
+        },
+        {
+          "position": 4,
+          "text_uthmani": "هِيَهْ",
+          "translation": "it is",
+          "primary_category": "ism",
+          "role_en": "Pronoun هِىَ (\"she/Hāwiyah\") + pause letter هْ (Rafa predicate)",
+          "segments": [
+            {
+              "text": "هِيَهْ",
+              "category": "ism",
+              "tag": "PRON",
+              "role": "stem",
+              "pos_name_ar": "ضمير منفصل + هاء السكت",
+              "pos_name_en": "Pronoun (\"she/it\") + Pause هْ",
+              "desc_en": "3rd feminine pronoun هِىَ referring to Hāwiyah, sealed by rare pause هْ"
+            }
+          ],
+          "sarf_note_en": "Detached feminine pronoun هِىَ plus silent hāʾ al-sakt (هْ of pause) — occupies the Rafa khabar slot of second مَا.",
+          "ending_note": {
+            "badge": "Silent pause هْ (hāʾ al-sakt)",
+            "title": "Hāʾ al-sakt seals the final fatḥa of هِىَ",
+            "trigger_ar": "هَاءُ ٱلسَّكْتِ",
+            "trigger_en": "Preserves the vowel at pause",
+            "target_ar": "هِيَهْ",
+            "target_en": "Silent pause هْ (hāʾ al-sakt)",
+            "reason": "The pronoun is هِىَ (in Rafa predicate slot); silent هْ is added purely so the short fatḥa on يَ isn’t lost when pausing."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "مَا",
+              "en": "what",
+              "tone": "ism"
+            },
+            "op": "→",
+            "b": {
+              "ar": "هِيَهْ",
+              "en": "it is",
+              "tone": "ism"
+            },
+            "result": "what it is",
+            "note": "Refers back to هَاوِيَةٌ and sets up verse 11’s sudden verdict."
+          },
+          "irab": {
+            "ar": "ضمير منفصل مبني على الفتح في محل رفع خبر مَا الثانية، والهاء للسكت لا محل لها",
+            "en": "Pronoun هِىَ in Rafa predicate slot; final silent هْ is a phonetic pause consonant."
+          },
+          "insight": {
+            "title_en": "Why the silent هْ at the end?",
+            "en": "Without هْ, pausing on هِىَ would drop the fatḥa; hāʾ al-sakt (cf. مَالِيَهْ in 69:28) sounds like a sharp gasp before verse 11."
+          },
+          "synonym": {
+            "ar": "تِلْكَ ٱلْهَاوِيَةُ",
+            "en": "that very Abyss"
+          },
+          "opposite": {
+            "ar": "غَيْرُهَا",
+            "en": "other than it"
+          }
+        }
+      ]
+    },
+    "11": {
+      "verse_key": "101:11",
+      "verse_number": 11,
+      "structure_en": "Stark two-word answer: [هِيَ implied] نَارٌ (\"a Fire\") + حَامِيَةٌۢ (\"intensely hot / blazing\").",
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "نَارٌ",
+          "translation": "[It is] a Fire",
+          "primary_category": "ism",
+          "role_en": "Predicate of implied \"it is\" (khabar) in Rafa",
+          "segments": [
+            {
+              "text": "نَارٌ",
+              "category": "ism",
+              "tag": "N",
+              "role": "stem",
+              "pos_name_ar": "خبر مرفوع",
+              "pos_name_en": "Noun (Rafa — Predicate)",
+              "desc_en": "Indefinite predicate noun (\"a Fire\"); double ḍamma answers v.10"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "ن",
+              "و",
+              "ر"
+            ],
+            "root_meaning": "fire, blazing flame (related to light/heat)",
+            "word_type_en": "Hollow-root feminine noun (muʾannath samāʿī)",
+            "wazn": "فَعْل",
+            "family": [
+              {
+                "ar": "فَٱتَّقُوا۟ ٱلنَّارَ",
+                "en": "fear the Fire",
+                "ref": "2:24"
+              },
+              {
+                "ar": "نَارُ ٱللَّهِ ٱلْمُوقَدَةُ",
+                "en": "the kindled Fire of Allah",
+                "ref": "104:6"
+              },
+              {
+                "ar": "يَـٰنَارُ كُونِى بَرْدًا",
+                "en": "O fire, be coolness",
+                "ref": "21:69"
+              },
+              {
+                "ar": "ٱلنَّارَ ٱلَّتِىٓ أُعِدَّتْ لِلْكَـٰفِرِينَ",
+                "en": "the Fire prepared for disbelievers",
+                "ref": "3:131"
+              }
+            ],
+            "noun": {
+              "number_en": "Singular",
+              "gender_en": "Feminine (by usage)",
+              "definiteness_en": "General",
+              "case_en": "Nominative (Rafa — Predicate)",
+              "plural_ar": "نِيرَان",
+              "plural_en": "fires"
+            }
+          },
+          "ending_note": {
+            "badge": "Double ḍamma tanwīn (ـرٌ)",
+            "title": "Rafa (nominative) as predicate",
+            "trigger_ar": "خَبَر لِمُبْتَدَأ مَحْذُوف",
+            "trigger_en": "Predicate of implied \"It is…\"",
+            "target_ar": "نَارٌ",
+            "target_en": "Double ḍamma tanwīn (ـرٌ)",
+            "reason": "Takes double ḍamma in Rafa as the indefinite predicate answering \"What is it?\" → \"[It is] a Fire\"."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "نَارٌ",
+              "en": "[It is] a Fire",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "حَامِيَةٌۢ",
+              "en": "intensely hot",
+              "tone": "ism"
+            },
+            "result": "[It is] a Fire intensely hot",
+            "note": "Delivers the blunt, unadorned answer to وَمَآ أَدْرَىٰكَ مَا هِيَهْ."
+          },
+          "irab": {
+            "ar": "خبر لمبتدأ محذوف تقديره (هي) مرفوع وعلامة رفعه الضمة الظاهرة",
+            "en": "Predicate in Rafa (double ḍamma) for implied subject هِىَ (\"It is a Fire\")."
+          },
+          "insight": {
+            "title_en": "Indefinite for terror",
+            "en": "Leaving نَارٌ indefinite (\"a Fire beyond description\") intensifies its dread more than \"the fire\"."
+          },
+          "synonym": {
+            "ar": "لَهَبٌ / جَحِيمٌ",
+            "en": "blazing flame / hellfire"
+          },
+          "opposite": {
+            "ar": "جَنَّةٌ / بَرْدٌ وَسَلَامٌ",
+            "en": "garden / coolness and peace"
+          }
+        },
+        {
+          "position": 2,
+          "text_uthmani": "حَامِيَةٌۢ",
+          "translation": "intensely hot",
+          "primary_category": "ism",
+          "role_en": "Adjective (naʿt) describing نَارٌ in Rafa",
+          "segments": [
+            {
+              "text": "حَامِيَةٌۢ",
+              "category": "ism",
+              "tag": "ADJ",
+              "role": "stem",
+              "pos_name_ar": "نعت مرفوع",
+              "pos_name_en": "Active Participle Adjective (Rafa)",
+              "desc_en": "Heated to the extreme; matches feminine نَارٌ with double ḍamma"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "ح",
+              "م",
+              "ي"
+            ],
+            "root_meaning": "intense glowing heat, fiercely blazing temperature",
+            "word_type_en": "Feminine active participle adjective (ism fāʿil)",
+            "wazn": "فَاعِلَة",
+            "family": [
+              {
+                "ar": "يَوْمَ يُحْمَىٰ عَلَيْهَا فِى نَارِ جَهَنَّمَ",
+                "en": "the Day it will be heated in Hellfire",
+                "ref": "9:35"
+              },
+              {
+                "ar": "تَصْلَىٰ نَارًا حَامِيَةً",
+                "en": "entering an intensely blazing Fire",
+                "ref": "88:4"
+              }
+            ],
+            "noun": {
+              "number_en": "Singular",
+              "gender_en": "Feminine",
+              "definiteness_en": "General",
+              "case_en": "Nominative (Rafa — Adjective matching نَارٌ)",
+              "plural_ar": "حَامِيَات",
+              "plural_en": "blazing / intensely hot ones"
+            }
+          },
+          "ending_note": {
+            "badge": "Double ḍamma tanwīn (ـةٌۢ)",
+            "title": "Rafa matching نَارٌ (small مۢ marks iqlāb in continuous reading)",
+            "trigger_ar": "نَارٌ (مَنْعُوت)",
+            "trigger_en": "Agrees with feminine نَارٌ",
+            "target_ar": "حَامِيَةٌۢ",
+            "target_en": "Double ḍamma tanwīn (ـةٌۢ)",
+            "reason": "Adjectives mirror their noun — feminine نَارٌ takes feminine حَامِيَةٌ in Rafa (double ḍamma); tiny مۢ aids tajwīd before ب."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "نَارٌ",
+              "en": "[It is] a Fire",
+              "tone": "ism"
+            },
+            "op": "→",
+            "b": {
+              "ar": "حَامِيَةٌۢ",
+              "en": "intensely hot",
+              "tone": "ism"
+            },
+            "result": "[It is] a Fire intensely hot",
+            "note": "Final word of Surah Al-Qāriʿah, sealing the contrast with عِيشَةٍ رَّاضِيَةٍ."
+          },
+          "irab": {
+            "ar": "نعت مرفوع وعلامة رفعه الضمة الظاهرة",
+            "en": "Adjective (naʿt) in Rafa matching نَارٌ, marked by double ḍamma."
+          },
+          "insight": {
+            "title_en": "Why small مۢ on ةٌۢ?",
+            "en": "In the Uthmani script, small مۢ marks iqlāb if you read straight into Surah 102’s opening (بِسْمِ)."
+          },
+          "synonym": {
+            "ar": "مُوقَدَةٌ / مُحْرِقَةٌ / شَدِيدَةُ ٱلْحَرِّ",
+            "en": "kindled / scorching / fiercely hot"
+          },
+          "opposite": {
+            "ar": "بَارِدَةٌ / مُنْطَفِئَةٌ",
+            "en": "cool / extinguished"
+          }
+        }
+      ]
+    }
+  }
+}

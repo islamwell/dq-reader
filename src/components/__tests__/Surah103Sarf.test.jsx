@@ -449,10 +449,11 @@ describe('Surah 103 Enhanced Sarf Data & UI', () => {
       expect(screen.getByText('Removes what follows from the ruling before it')).toBeInTheDocument();
       expect(screen.getByTestId('visual-duo-row')).toHaveTextContent('Except those who…');
 
-      // Redundant duplicate cards & filler tiles are gone
+      // Redundant duplicate cards & filler tiles are gone; Root card carries Synonym & Opposite for fixed words
       expect(screen.queryByText('Particle of exception')).not.toBeInTheDocument();
       expect(screen.queryByText('shapes the clause around it')).not.toBeInTheDocument();
-      expect(screen.queryByTestId('visual-root-card')).not.toBeInTheDocument();
+      expect(screen.getByTestId('visual-root-card')).toHaveTextContent('Fixed word — no 3-letter root');
+      expect(screen.getByTestId('root-synonym-opposite')).toHaveTextContent(illa.synonym.ar);
       expect(screen.queryByTestId('sarf-note')).not.toBeInTheDocument();
       expect(screen.queryByText(/Fixed Word — Never Changes Form/i)).not.toBeInTheDocument();
       expect(screen.queryByText(/no morphological pattern/i)).not.toBeInTheDocument();

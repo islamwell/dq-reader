@@ -211,8 +211,15 @@ describe('Surah Al-Fatiha (Surah 1) grammar data & clean inline UX', () => {
     });
   });
 
-  it('does not render idafa brackets for Surah 100', () => {
-    render(<AyahGrammarText words={surah100.ayahs['8'].words} surahNumber={100} ayahNumber={8} />);
+  it('renders continuous wavy-mudaf brackets on Surah 100 Ayah 8 (لِحُبِّ ٱلْخَيْرِ) and omits brackets on Surah 32', () => {
+    const { rerender } = render(
+      <AyahGrammarText words={surah100.ayahs['8'].words} surahNumber={100} ayahNumber={8} />
+    );
+    expect(screen.getAllByTestId('idafa-bracket')).toHaveLength(1);
+
+    rerender(
+      <AyahGrammarText words={surah100.ayahs['8'].words} surahNumber={32} ayahNumber={8} />
+    );
     expect(screen.queryByTestId('idafa-bracket')).not.toBeInTheDocument();
   });
 
@@ -347,5 +354,42 @@ describe('Surah 1 Root synonyms/opposites, Same Root in Qur\'an, and duplicate c
     expect(rootCard).toContainElement(lexBlock);
     expect(lexBlock).toHaveTextContent(iyyaka.synonym.ar);
     expect(lexBlock).toHaveTextContent(iyyaka.opposite.ar);
+  });
+
+  it('removes bottom Small word legend, includes womb in 1:3 الرَّحْمَـٰنِ root, and shows plural form instead of "one single noun"', () => {
+    const alRahman = getSurahWords(surah1).find((w) => w.ayahNumber === 1 && w.position === 3);
+    const { rerender } = render(<GrammarBottomSheet word={alRahman} onClose={vi.fn()} />);
+
+    expect(screen.queryByText('Small word')).not.toBeInTheDocument();
+    expect(screen.getByTestId('visual-root-card')).toHaveTextContent(/womb/i);
+    expect(screen.queryByText('one single noun')).not.toBeInTheDocument();
+
+    const yawmi = getSurahWords(surah1).find((w) => w.ayahNumber === 4 && w.position === 2);
+    rerender(<GrammarBottomSheet word={yawmi} onClose={vi.fn()} />);
+    expect(screen.queryByText('one single noun')).not.toBeInTheDocument();
+    const formCol = screen.getByTestId('feature-group-form-col');
+    expect(formCol).toHaveTextContent('Singular');
+    expect(formCol).toHaveTextContent('Plural is أَيَّام (days)');
+
+    const mixedNodes = document.querySelectorAll('[data-mixed-arabic="true"]');
+    expect(mixedNodes.length).toBeGreaterThan(0);
+    for (const node of mixedNodes) {
+      expect(node.className).toContain('!text-[1.6em]');
+    }
+  });
+
+  it('ensures Surahs 1, 100, and 103 provide plurals on all singular nouns and synonyms/opposites on all words', () => {
+    for (const surah of [surah1, surah100, surah103]) {
+      const words = getSurahWords(surah);
+      for (const word of words) {
+        expect(word.synonym?.ar).toBeTruthy();
+        expect(word.synonym?.en).toBeTruthy();
+        expect(word.opposite?.ar).toBeTruthy();
+        expect(word.opposite?.en).toBeTruthy();
+        if (word.sarf?.noun && !/\bplur|\bdual\b/i.test(word.sarf.noun.number_en || '')) {
+          expect(word.sarf.noun.plural_ar || word.sarf.noun.plural_note).toBeTruthy();
+        }
+      }
+    }
   });
 });

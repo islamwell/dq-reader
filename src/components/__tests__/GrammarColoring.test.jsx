@@ -119,7 +119,7 @@ describe('Arabic Grammar Color-Coding and Morphology', () => {
       expect(screen.getByText('Form II')).toBeInTheDocument();
       const irabText = screen.getByText('مرفوع');
       expect(irabText).toBeInTheDocument();
-      expect(irabText.className).toContain('!text-[2em]');
+      expect(irabText.className).toContain('!text-[1.6em]');
       expect(irabText.parentElement).toHaveTextContent('مرفوع (Nominative)');
     });
 

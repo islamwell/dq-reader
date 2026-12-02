@@ -427,11 +427,11 @@ describe('Surah 100 (Al-ʿĀdiyāt) Clean Grammar UX, Color Guide in ? Modal, Co
       const tileColors = tiles.map((el) => el.style.getPropertyValue('--c'));
       expect(new Set(tileColors).size).toBe(tileColors.length);
 
-      // Specificity & Plural tiles embed Arabic words at 2em double size inside English text
+      // Specificity & Plural tiles embed Arabic words at 1.6em size inside English text
       const mixedArabicNodes = document.querySelectorAll('[data-mixed-arabic="true"]');
       expect(mixedArabicNodes.length).toBeGreaterThanOrEqual(2);
       for (const node of mixedArabicNodes) {
-        expect(node.className).toContain('!text-[2em]');
+        expect(node.className).toContain('!text-[1.6em]');
         expect(node.className).toContain('quran-text-pak');
       }
 

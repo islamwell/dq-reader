@@ -108,12 +108,6 @@ const FRAME_GRADIENT_COLORS = {
   default: ['#4f46e5', '#0d9488', '#f59e0b', '#db2777']
 };
 
-const LEGEND = [
-  { label: 'Name', dot: 'bg-blue-500', dot100: 'bg-red-600', dot103: 'bg-red-600' },
-  { label: 'Action', dot: 'bg-amber-500', dot100: 'bg-emerald-600', dot103: 'bg-emerald-600' },
-  { label: 'Small word', dot: 'bg-emerald-500', dot100: 'bg-blue-600', dot103: 'bg-yellow-500' }
-];
-
 // High-contrast accessible hex colors [lightSurface, darkSurface] — unique color per icon role
 const TONE_HEX = {
   verb: ['#047857', '#34d399'],
@@ -982,7 +976,11 @@ export const buildFeatureGroups = (word, palette, dark) => {
           ? n.singular_ar
             ? `3 + · Singular is ${n.singular_ar}`
             : '3 +'
-          : 'one single noun',
+          : n.plural_ar
+            ? n.plural_en
+              ? `Plural is ${n.plural_ar} (${n.plural_en})`
+              : `Plural is ${n.plural_ar}`
+            : n.plural_note || 'singular form',
       color: getToneColor(isDual ? 'dual' : isPlur ? 'plur' : 'sing', dark, palette)
     });
 
@@ -1203,7 +1201,7 @@ const VisualDuoRow = ({ word, palette, dark, cardBg, reduce }) => {
 
   // Build "In this verse" equation data (curated in_verse -> idafa -> generic word role)
   const verseEq = useMemo(() => {
-    if (word?.in_verse) {
+    if (word?.in_verse?.a && word?.in_verse?.b) {
       return {
         a: {
           ar: word.in_verse.a.ar,
@@ -1697,7 +1695,7 @@ const Sheet = ({
   const palette =
     word.color_palette === 'surah_100'
       ? 'surah_100'
-      : word.color_palette === 'surah_103' || Number(word.surahNumber) === 103 || Number(word.surahNumber) === 1
+      : word.color_palette === 'surah_103' || [1, 99, 101, 103].includes(Number(word.surahNumber))
         ? 'surah_103'
         : 'default';
   const dark = isDarkSurface(theme);
@@ -2121,25 +2119,8 @@ const Sheet = ({
             )}
           </motion.div>
 
-          {/* Footer: Color Legend + Motion Pause Control + Shortcuts */}
-          <div className="relative flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-current/15 text-[11px] opacity-85">
-            <div className="flex items-center gap-3">
-              {LEGEND.map((l) => (
-                <span key={l.label} className="flex items-center gap-1">
-                  <span
-                    className={`w-2 h-2 rounded-full ${
-                      palette === 'surah_100'
-                        ? l.dot100
-                        : palette === 'surah_103'
-                          ? l.dot103
-                          : l.dot
-                    }`}
-                  />
-                  {l.label}
-                </span>
-              ))}
-            </div>
-
+          {/* Footer: Motion Pause Control + Shortcuts */}
+          <div className="relative flex flex-wrap items-center justify-end gap-2 pt-3 border-t border-current/15 text-[11px] opacity-85">
             <div className="flex items-center gap-2">
               {!reduce && (
                 <button

@@ -1,0 +1,4484 @@
+{
+  "surah_number": 99,
+  "surah_name": "Az-Zalzalah",
+  "surah_name_ar": "الزلزلة",
+  "total_verses": 8,
+  "version": 2,
+  "enhanced": true,
+  "color_palette": "surah_103",
+  "sources": [
+    "Quranic Arabic Corpus (corpus.quran.com) — morphology v0.4",
+    "Classic Sunni Iʿrāb & Ṣarf (Az-Zalzalah)"
+  ],
+  "ayahs": {
+    "1": {
+      "verse_key": "99:1",
+      "verse_number": 1,
+      "structure_en": "Conditional time clause: إِذَا (\"when\") + passive past verb زُلْزِلَتِ + feminine subject ٱلْأَرْضُ (\"the earth\") + cognate object زِلْزَالَهَا (\"its tremendous quake\").",
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "إِذَا",
+          "translation": "When",
+          "primary_category": "ism",
+          "role_en": "Conditional adverb of future time (when…)",
+          "segments": [
+            {
+              "text": "إِذَا",
+              "category": "ism",
+              "tag": "T",
+              "role": "stem",
+              "pos_name_ar": "ظرف زمان شرطي",
+              "pos_name_en": "Time Noun (When)",
+              "desc_en": "Future conditional time noun governing the verb after it"
+            }
+          ],
+          "sarf_note_en": "Fixed time noun (ism mabnī) — never changes its ending; occupies the Naṣb (accusative) time-adverb slot.",
+          "ending_note": {
+            "badge": "Fixed alif ending (ـَا)",
+            "title": "Unchanging time noun in Naṣb slot",
+            "trigger_ar": "ظَرْف مَبْنِيّ",
+            "trigger_en": "Fixed adverb of time",
+            "target_ar": "إِذَا",
+            "target_en": "Fixed alif ending (ـَا)",
+            "reason": "إِذَا stays fixed with long alif (ـَا) at the end and stands in the Naṣb (accusative) slot for time."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "إِذَا",
+              "en": "When",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "زُلْزِلَتِ",
+              "en": "is shaken",
+              "tone": "verb"
+            },
+            "result": "When is shaken",
+            "note": "Opens the conditional scene for زُلْزِلَتِ ٱلْأَرْضُ (\"when the earth is shaken\"), waiting for its answer in verse 4."
+          },
+          "irab": {
+            "ar": "ظرف لما يستقبل من الزمن مبني على السكون في محل نصب مفعول فيه",
+            "en": "Fixed time adverb in the Naṣb (accusative) slot, carrying a conditional meaning."
+          },
+          "insight": {
+            "title_en": "Future certainty expressed in past tense",
+            "en": "Using إِذَا with a past verb portrays the Last Day as already settled and inevitable."
+          },
+          "synonym": {
+            "ar": "حِينَ / وَقْتَمَا",
+            "en": "when / at the time"
+          },
+          "opposite": {
+            "ar": "قَبْلَ ذٰلِكَ",
+            "en": "before that time"
+          }
+        },
+        {
+          "position": 2,
+          "text_uthmani": "زُلْزِلَتِ",
+          "translation": "is shaken",
+          "primary_category": "fil",
+          "role_en": "Past passive verb (she / it f. was violently shaken)",
+          "segments": [
+            {
+              "text": "زُلْزِلَتِ",
+              "category": "fil",
+              "tag": "V",
+              "role": "stem",
+              "pos_name_ar": "فعل ماضٍ مبني للمجهول",
+              "pos_name_en": "Past Passive Verb",
+              "desc_en": "3rd feminine singular passive verb of 4-letter root ز-ل-ز-ل"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "ز",
+              "ل",
+              "ز",
+              "ل"
+            ],
+            "root_meaning": "violent, repeated shaking back and forth (4-letter doubled root reflecting tremor)",
+            "word_type_en": "4-letter reduplicated verb (past passive)",
+            "wazn": "فُعْلِلَ",
+            "family": [
+              {
+                "ar": "زَلْزَلَةَ ٱلسَّاعَةِ",
+                "en": "the quaking of the Hour",
+                "ref": "22:1"
+              },
+              {
+                "ar": "وَزُلْزِلُوا۟ زِلْزَالًا شَدِيدًا",
+                "en": "and they were shaken with a severe shaking",
+                "ref": "33:11"
+              },
+              {
+                "ar": "وَزُلْزِلُوا۟ حَتَّىٰ يَقُولَ",
+                "en": "and were shaken until the Messenger says",
+                "ref": "2:214"
+              }
+            ],
+            "verb": {
+              "form": "Quadriliteral Form I",
+              "pattern": "فُعْلِلَ / يُفَعْلِلُ",
+              "meaning_of_form_en": "Intensive, repeated motion echoed in the repeated two syllables زل-زل",
+              "tense_en": "Past (used for assured future)",
+              "person_en": "3rd person feminine singular (the earth)",
+              "voice_en": "Passive",
+              "conjugation": [
+                {
+                  "ar": "زُلْزِلَ",
+                  "label_en": "He/It was shaken"
+                },
+                {
+                  "ar": "زُلْزِلَتْ",
+                  "label_en": "She was shaken"
+                },
+                {
+                  "ar": "زَلْزَلَ",
+                  "label_en": "He shook"
+                },
+                {
+                  "ar": "يُزَلْزِلُ",
+                  "label_en": "He shakes"
+                },
+                {
+                  "ar": "زِلْزَال",
+                  "label_en": "Tremendous shaking"
+                }
+              ],
+              "conjugation_table": {
+                "verb_lemma_ar": "زَلْزَلَ",
+                "verb_lemma_en": "to shake violently",
+                "form": "Quadriliteral I",
+                "rows": [
+                  {
+                    "p": "3m.s. (he/it)",
+                    "past": "زَلْزَلَ",
+                    "present": "يُزَلْزِلُ",
+                    "en": "he shook violently"
+                  },
+                  {
+                    "p": "3f.s. (she/it)",
+                    "past": "زَلْزَلَتْ",
+                    "present": "تُزَلْزِلُ",
+                    "en": "she shook violently"
+                  },
+                  {
+                    "p": "3m.p. (they)",
+                    "past": "زَلْزَلُوا",
+                    "present": "يُزَلْزِلُونَ",
+                    "en": "they shook violently"
+                  },
+                  {
+                    "p": "2m.s. (you)",
+                    "past": "زَلْزَلْتَ",
+                    "present": "تُزَلْزِلُ",
+                    "en": "you shook violently"
+                  },
+                  {
+                    "p": "1p. (we)",
+                    "past": "زَلْزَلْنَا",
+                    "present": "نُزَلْزِلُ",
+                    "en": "we shook violently"
+                  }
+                ],
+                "passive": [
+                  {
+                    "label_en": "Past Passive",
+                    "ar": "زُلْزِلَتْ",
+                    "en": "it (f.) was shaken"
+                  },
+                  {
+                    "label_en": "Present Passive",
+                    "ar": "تُزَلْزَلُ",
+                    "en": "it (f.) is shaken"
+                  }
+                ],
+                "imperative": [
+                  {
+                    "p": "2m.s. (you sg.)",
+                    "ar": "زَلْزِلْ"
+                  },
+                  {
+                    "p": "2m.p. (you pl.)",
+                    "ar": "زَلْزِلُوا"
+                  },
+                  {
+                    "p": "2f.p. (you f.pl.)",
+                    "ar": "زَلْزِلْنَ"
+                  }
+                ]
+              }
+            }
+          },
+          "ending_note": {
+            "badge": "Temporary kasra (ـتِ)",
+            "title": "Feminine ending gets kasra to meet silent alif",
+            "trigger_ar": "ٱلْتِقَاءُ السَّاكِنَيْنِ",
+            "trigger_en": "Meeting of two sukūns",
+            "target_ar": "زُلْزِلَتِ",
+            "target_en": "Temporary kasra (ـتِ)",
+            "reason": "Originally زُلْزِلَتْ with sukūn on تْ; kasra is added on تِ for smooth joining to ٱلْأَرْضُ."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "زُلْزِلَتِ",
+              "en": "is shaken",
+              "tone": "verb"
+            },
+            "op": "+",
+            "b": {
+              "ar": "ٱلْأَرْضُ",
+              "en": "the earth",
+              "tone": "ism"
+            },
+            "result": "is shaken the earth",
+            "note": "Passive voice omits the shaker so attention falls wholly on the terrified shaking of ٱلْأَرْضُ."
+          },
+          "irab": {
+            "ar": "فعل ماضٍ مبني للمجهول مبني على الفتح والتاء للتأنيث حُرِّكت بالكسر لالتقاء الساكنين",
+            "en": "Past passive verb; feminine ت receives kasra to link smoothly to ٱلْأَرْضُ."
+          },
+          "insight": {
+            "title_en": "Sound mimics meaning",
+            "en": "The doubled consonants ز-ل-ز-ل echo the back-and-forth shuddering of a great earthquake."
+          },
+          "synonym": {
+            "ar": "رُجَّتِ / هُزَّتِ",
+            "en": "was violently rocked / jolted"
+          },
+          "opposite": {
+            "ar": "سَكَنَتِ / ٱسْتَقَرَّتِ",
+            "en": "stayed still / settled calmly"
+          }
+        },
+        {
+          "position": 3,
+          "text_uthmani": "ٱلْأَرْضُ",
+          "translation": "the earth",
+          "primary_category": "ism",
+          "role_en": "Deputy subject of passive verb (Rafa)",
+          "segments": [
+            {
+              "text": "ٱلْأَرْضُ",
+              "category": "ism",
+              "tag": "N",
+              "role": "stem",
+              "pos_name_ar": "نائب فاعل مرفوع",
+              "pos_name_en": "Noun (Rafa — Deputy Subject)",
+              "desc_en": "Specific with ٱلْـ; carries ḍamma as deputy subject of زُلْزِلَتِ"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "أ",
+              "ر",
+              "ض"
+            ],
+            "root_meaning": "earth, ground, low firm surface beneath our feet",
+            "word_type_en": "Feminine noun by usage (muʾannath samāʿī)",
+            "wazn": "فَعْل",
+            "family": [
+              {
+                "ar": "ٱلْأَرْضَ فِرَٰشًا",
+                "en": "the earth a spread-out bed",
+                "ref": "2:22"
+              },
+              {
+                "ar": "وَٱلْأَرْضَ وَضَعَهَا لِلْأَنَامِ",
+                "en": "and He laid the earth for all beings",
+                "ref": "55:10"
+              },
+              {
+                "ar": "وَإِذَا ٱلْأَرْضُ مُدَّتْ",
+                "en": "and when the earth is stretched flat",
+                "ref": "84:3"
+              },
+              {
+                "ar": "ٱلْأَرْضَ بِسَاطًا",
+                "en": "the earth as a wide expanse",
+                "ref": "71:19"
+              }
+            ],
+            "noun": {
+              "number_en": "Singular",
+              "gender_en": "Feminine (by usage)",
+              "definiteness_en": "Specific",
+              "case_en": "Nominative (Rafa — Deputy Subject)",
+              "plural_ar": "أَرَاضٍ / أَرَضُون",
+              "plural_en": "earths / lands"
+            }
+          },
+          "ending_note": {
+            "badge": "Single ḍamma (ـُ)",
+            "title": "Rafa (nominative) as deputy subject",
+            "trigger_ar": "زُلْزِلَتِ",
+            "trigger_en": "After passive verb",
+            "target_ar": "ٱلْأَرْضُ",
+            "target_en": "Single ḍamma (ـُ)",
+            "reason": "Takes ḍamma because it stands in the subject slot (nāʾib fāʿil) after the passive verb زُلْزِلَتِ."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "ٱلْأَرْضُ",
+              "en": "the earth",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "زِلْزَالَهَا",
+              "en": "with its [final] earthquake",
+              "tone": "ism"
+            },
+            "result": "the earth with its [final] earthquake",
+            "note": "Serves as the feminine deputy subject (nāʾib fāʿil) of زُلْزِلَتِ."
+          },
+          "irab": {
+            "ar": "نائب فاعل مرفوع وعلامة رفعه الضمة الظاهرة",
+            "en": "Deputy subject in Rafa (nominative), marked with visible ḍamma."
+          },
+          "insight": {
+            "title_en": "Feminine grammar without ت",
+            "en": "Although ٱلْأَرْضُ has no feminine ة, Arabic treats earth as feminine — hence زُلْزِلَتِ."
+          },
+          "synonym": {
+            "ar": "ٱلدُّنْيَا / ٱلْيَابِسَةُ",
+            "en": "earth / dry land"
+          },
+          "opposite": {
+            "ar": "ٱلسَّمَاءُ",
+            "en": "the sky / heaven"
+          }
+        },
+        {
+          "position": 4,
+          "text_uthmani": "زِلْزَالَهَا",
+          "translation": "with its [final] earthquake",
+          "primary_category": "ism",
+          "role_en": "Cognate object (mafʿūl muṭlaq) + pronoun \"its\"",
+          "segments": [
+            {
+              "text": "زِلْزَالَ",
+              "category": "ism",
+              "tag": "N",
+              "role": "stem",
+              "pos_name_ar": "مفعول مطلق منصوب",
+              "pos_name_en": "Cognate Object Noun (Naṣb)",
+              "desc_en": "Verbal noun of shaking; fatḥa as cognate object; Muḍāf to هَا"
+            },
+            {
+              "text": "هَا",
+              "category": "ism",
+              "tag": "PRON",
+              "role": "suffix",
+              "pos_name_ar": "ضمير متصل في محل جر مضاف إليه",
+              "pos_name_en": "Attached Pronoun (\"its\")",
+              "desc_en": "3rd feminine singular pronoun referring to the earth (Jar as Muḍāf Ilayhi)"
+            }
+          ],
+          "idafa": {
+            "type": "compound",
+            "pair_id": "99:1:zilzal-ha",
+            "label_en": "Noun + Attached Pronoun (Muḍāf)",
+            "mudaf_ar": "زِلْزَالَ",
+            "mudaf_en": "shaking / quake of",
+            "mudaf_ilayhi_ar": "هَا",
+            "mudaf_ilayhi_en": "it (the earth)"
+          },
+          "sarf": {
+            "root": [
+              "ز",
+              "ل",
+              "ز",
+              "ل"
+            ],
+            "root_meaning": "the full, destined shaking proper to the earth itself",
+            "word_type_en": "4-letter verbal noun (maṣdar)",
+            "wazn": "فِعْلَال",
+            "family": [
+              {
+                "ar": "زَلْزَلَةَ ٱلسَّاعَةِ",
+                "en": "the quaking of the Hour",
+                "ref": "22:1"
+              },
+              {
+                "ar": "وَزُلْزِلُوا۟ زِلْزَالًا شَدِيدًا",
+                "en": "and they were shaken with a severe shaking",
+                "ref": "33:11"
+              },
+              {
+                "ar": "وَزُلْزِلُوا۟ حَتَّىٰ يَقُولَ",
+                "en": "and were shaken until the Messenger says",
+                "ref": "2:214"
+              }
+            ],
+            "noun": {
+              "number_en": "Singular",
+              "gender_en": "Masculine",
+              "definiteness_en": "Specific (attached to هَا)",
+              "case_en": "Accusative (Naṣb — Cognate Object)",
+              "plural_ar": "زَلَازِل",
+              "plural_en": "earthquakes / convulsions"
+            }
+          },
+          "ending_note": {
+            "badge": "Fatḥa on لَ before هَا",
+            "title": "Naṣb as cognate object (mafʿūl muṭlaq)",
+            "trigger_ar": "زُلْزِلَتِ",
+            "trigger_en": "Echoes the main verb",
+            "target_ar": "زِلْزَالَهَا",
+            "target_en": "Fatḥa on لَ before هَا",
+            "reason": "Takes fatḥa (زِلْزَالَ) as an emphatic cognate object reinforcing زُلْزِلَتِ, and omits tanwīn as Muḍāf to هَا."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "ٱلْأَرْضُ",
+              "en": "the earth",
+              "tone": "ism"
+            },
+            "op": "→",
+            "b": {
+              "ar": "زِلْزَالَهَا",
+              "en": "with its [final] earthquake",
+              "tone": "ism"
+            },
+            "result": "the earth with its [final] earthquake",
+            "note": "Intensifies زُلْزِلَتِ ٱلْأَرْضُ (\"the earth is shaken with ITS appointed quake\")."
+          },
+          "irab": {
+            "ar": "مفعول مطلق منصوب بالفتحة وهو مضاف، وهاء الغائبة ضمير متصل في محل جر مضاف إليه",
+            "en": "Cognate object in Naṣb (fatḥa) as Muḍāf; هَا is fixed in Jar as Muḍāf Ilayhi."
+          },
+          "insight": {
+            "title_en": "\"Its\" earthquake",
+            "en": "Adding هَا marks this not as any tremor, but the single supreme quake appointed specifically for the earth."
+          },
+          "synonym": {
+            "ar": "رَجَّتَهَا / هَزَّتَهَا",
+            "en": "its mighty tremor / jolt"
+          },
+          "opposite": {
+            "ar": "سُكُونَهَا / طُمَأْنِينَتَهَا",
+            "en": "its stillness / calm"
+          }
+        }
+      ]
+    },
+    "2": {
+      "verse_key": "99:2",
+      "verse_number": 2,
+      "structure_en": "Coordinated verb وَأَخْرَجَتِ (\"and brings out\") + subject ٱلْأَرْضُ + object phrase أَثْقَالَهَا (\"its heavy burdens\").",
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "وَأَخْرَجَتِ",
+          "translation": "And discharges",
+          "primary_category": "fil",
+          "role_en": "Conjunction وَ + Form IV past verb (\"she brought forth\")",
+          "segments": [
+            {
+              "text": "وَ",
+              "category": "harf",
+              "tag": "CONJ",
+              "role": "prefix",
+              "pos_name_ar": "حرف عطف",
+              "pos_name_en": "And (Conjunction)",
+              "desc_en": "Links this second upheaval to the quake of verse 1"
+            },
+            {
+              "text": "أَخْرَجَتِ",
+              "category": "fil",
+              "tag": "V",
+              "role": "stem",
+              "pos_name_ar": "فعل ماضٍ",
+              "pos_name_en": "Past Verb (Form IV)",
+              "desc_en": "3rd feminine singular active verb (\"pushed / discharged out\")"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "خ",
+              "ر",
+              "ج"
+            ],
+            "root_meaning": "to come out, emerge, bring something forth from inside",
+            "word_type_en": "Form IV transitive past verb (she/it discharged)",
+            "wazn": "أَفْعَلَ",
+            "family": [
+              {
+                "ar": "يُخْرِجُ ٱلْحَىَّ مِنَ ٱلْمَيِّتِ",
+                "en": "He brings the living out of the dead",
+                "ref": "6:95"
+              },
+              {
+                "ar": "كَذَٰلِكَ تُخْرَجُونَ",
+                "en": "thus you will be brought forth",
+                "ref": "30:19"
+              },
+              {
+                "ar": "لِّنُخْرِجَ بِهِۦ حَبًّا",
+                "en": "that We may bring forth grain thereby",
+                "ref": "78:15"
+              }
+            ],
+            "verb": {
+              "form": "IV (أَفْعَلَ)",
+              "pattern": "أَفْعَلَ / يُفْعِلُ",
+              "meaning_of_form_en": "Causative — makes what was hidden inside come out",
+              "tense_en": "Past (for certain future)",
+              "person_en": "3rd person feminine singular (the earth)",
+              "voice_en": "Active",
+              "conjugation": [
+                {
+                  "ar": "أَخْرَجَ",
+                  "label_en": "He brought out"
+                },
+                {
+                  "ar": "أَخْرَجَتْ",
+                  "label_en": "She brought out"
+                },
+                {
+                  "ar": "يُخْرِجُ",
+                  "label_en": "He brings out"
+                },
+                {
+                  "ar": "أَخْرِجْ",
+                  "label_en": "Bring out!"
+                },
+                {
+                  "ar": "إِخْرَاج",
+                  "label_en": "Bringing forth"
+                }
+              ],
+              "conjugation_table": {
+                "verb_lemma_ar": "أَخْرَجَ",
+                "verb_lemma_en": "to bring forth",
+                "form": "Form IV",
+                "rows": [
+                  {
+                    "p": "3m.s. (he)",
+                    "past": "أَخْرَجَ",
+                    "present": "يُخْرِجُ",
+                    "en": "he brought out"
+                  },
+                  {
+                    "p": "3f.s. (she/it)",
+                    "past": "أَخْرَجَتْ",
+                    "present": "تُخْرِجُ",
+                    "en": "she brought out"
+                  },
+                  {
+                    "p": "3m.p. (they)",
+                    "past": "أَخْرَجُوا",
+                    "present": "يُخْرِجُونَ",
+                    "en": "they brought out"
+                  },
+                  {
+                    "p": "2m.s. (you)",
+                    "past": "أَخْرَجْتَ",
+                    "present": "تُخْرِجُ",
+                    "en": "you brought out"
+                  },
+                  {
+                    "p": "1p. (we)",
+                    "past": "أَخْرَجْنَا",
+                    "present": "نُخْرِجُ",
+                    "en": "we brought out"
+                  }
+                ],
+                "passive": [
+                  {
+                    "label_en": "Past Passive",
+                    "ar": "أُخْرِجَ",
+                    "en": "it was brought out"
+                  },
+                  {
+                    "label_en": "Present Passive",
+                    "ar": "يُخْرَجُ",
+                    "en": "it is brought out"
+                  }
+                ],
+                "imperative": [
+                  {
+                    "p": "2m.s. (you sg.)",
+                    "ar": "أَخْرِجْ"
+                  },
+                  {
+                    "p": "2m.p. (you pl.)",
+                    "ar": "أَخْرِجُوا"
+                  },
+                  {
+                    "p": "2f.p. (you f.pl.)",
+                    "ar": "أَخْرِجْنَ"
+                  }
+                ]
+              }
+            }
+          },
+          "ending_note": {
+            "badge": "Temporary kasra (ـتِ)",
+            "title": "Kasra added on feminine ت to bridge to ٱلْأَرْضُ",
+            "trigger_ar": "ٱلْتِقَاءُ السَّاكِنَيْنِ",
+            "trigger_en": "Two consecutive sukūns",
+            "target_ar": "وَأَخْرَجَتِ",
+            "target_en": "Temporary kasra (ـتِ)",
+            "reason": "Feminine ending تْ receives temporary kasra (تِ) so speech connects smoothly to ٱلْأَرْضُ."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "وَأَخْرَجَتِ",
+              "en": "And discharges",
+              "tone": "verb"
+            },
+            "op": "+",
+            "b": {
+              "ar": "ٱلْأَرْضُ",
+              "en": "the earth",
+              "tone": "ism"
+            },
+            "result": "And discharges the earth",
+            "note": "Active verb whose doer is ٱلْأَرْضُ: the earth actively casts out everything buried within her."
+          },
+          "irab": {
+            "ar": "الواو حرف عطف، أَخْرَجَتِ فعل ماضٍ مبني على الفتح والتاء للتأنيث حُرِّكت بالكسر لالتقاء الساكنين",
+            "en": "Conjunction وَ + active past verb; feminine ت takes kasra before ٱلْأَرْضُ."
+          },
+          "insight": {
+            "title_en": "From passive victim to active witness",
+            "en": "In v.1 the earth is shaken (passive); here in v.2 she actively expels her burdens (أَخْرَجَتِ)."
+          },
+          "synonym": {
+            "ar": "وَأَلْقَتْ / وَأَظْهَرَتْ",
+            "en": "and cast out / revealed"
+          },
+          "opposite": {
+            "ar": "وَكَتَمَتْ / وَأَمْسَكَتْ",
+            "en": "and concealed / held inside"
+          }
+        },
+        {
+          "position": 2,
+          "text_uthmani": "ٱلْأَرْضُ",
+          "translation": "the earth",
+          "primary_category": "ism",
+          "role_en": "Subject (fāʿil) doing the action (Rafa)",
+          "segments": [
+            {
+              "text": "ٱلْأَرْضُ",
+              "category": "ism",
+              "tag": "N",
+              "role": "stem",
+              "pos_name_ar": "فاعل مرفوع",
+              "pos_name_en": "Noun (Rafa — Subject)",
+              "desc_en": "Doer of وَأَخْرَجَتِ in the nominative case (ḍamma)"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "أ",
+              "ر",
+              "ض"
+            ],
+            "root_meaning": "the earth / terrestrial globe",
+            "word_type_en": "Feminine noun by usage (specific with ٱلْـ)",
+            "wazn": "فَعْل",
+            "family": [
+              {
+                "ar": "ٱلْأَرْضَ فِرَٰشًا",
+                "en": "the earth a spread-out bed",
+                "ref": "2:22"
+              },
+              {
+                "ar": "وَٱلْأَرْضَ وَضَعَهَا لِلْأَنَامِ",
+                "en": "and He laid the earth for all beings",
+                "ref": "55:10"
+              },
+              {
+                "ar": "وَإِذَا ٱلْأَرْضُ مُدَّتْ",
+                "en": "and when the earth is stretched flat",
+                "ref": "84:3"
+              },
+              {
+                "ar": "ٱلْأَرْضَ بِسَاطًا",
+                "en": "the earth as a wide expanse",
+                "ref": "71:19"
+              }
+            ],
+            "noun": {
+              "number_en": "Singular",
+              "gender_en": "Feminine",
+              "definiteness_en": "Specific",
+              "case_en": "Nominative (Rafa — Subject)",
+              "plural_ar": "أَرَاضٍ / أَرَضُون",
+              "plural_en": "earths / lands"
+            }
+          },
+          "ending_note": {
+            "badge": "Single ḍamma (ـُ)",
+            "title": "Rafa (nominative) as the doer of أَخْرَجَتِ",
+            "trigger_ar": "وَأَخْرَجَتِ",
+            "trigger_en": "Subject of active verb",
+            "target_ar": "ٱلْأَرْضُ",
+            "target_en": "Single ḍamma (ـُ)",
+            "reason": "Carries ḍamma because the earth itself is the grammatical doer (fāʿil) performing the discharge."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "ٱلْأَرْضُ",
+              "en": "the earth",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "أَثْقَالَهَا",
+              "en": "its burdens",
+              "tone": "ism"
+            },
+            "result": "the earth its burdens",
+            "note": "Repeated explicitly from v.1 to highlight the earth as a living witness casting off her loads."
+          },
+          "irab": {
+            "ar": "فاعل مرفوع وعلامة رفعه الضمة الظاهرة",
+            "en": "Subject in Rafa (nominative) marked by ḍamma."
+          },
+          "insight": {
+            "title_en": "Explicit repetition",
+            "en": "Instead of an invisible pronoun, repeating ٱلْأَرْضُ puts the whole planet back in center frame."
+          },
+          "synonym": {
+            "ar": "ٱلدُّنْيَا / ٱلثَّرَىٰ",
+            "en": "the earth / soil"
+          },
+          "opposite": {
+            "ar": "ٱلسَّمَاءُ",
+            "en": "the sky"
+          }
+        },
+        {
+          "position": 3,
+          "text_uthmani": "أَثْقَالَهَا",
+          "translation": "its burdens",
+          "primary_category": "ism",
+          "role_en": "Direct object (mafʿūl bihi) + pronoun \"its\"",
+          "segments": [
+            {
+              "text": "أَثْقَالَ",
+              "category": "ism",
+              "tag": "N",
+              "role": "stem",
+              "pos_name_ar": "مفعول به منصوب",
+              "pos_name_en": "Broken Plural Object (Naṣb)",
+              "desc_en": "What is cast out (buried dead & treasures); fatḥa as direct object"
+            },
+            {
+              "text": "هَا",
+              "category": "ism",
+              "tag": "PRON",
+              "role": "suffix",
+              "pos_name_ar": "ضمير متصل مضاف إليه",
+              "pos_name_en": "Attached Pronoun (\"its\")",
+              "desc_en": "Refers back to the earth (Jar as Muḍāf Ilayhi)"
+            }
+          ],
+          "idafa": {
+            "type": "compound",
+            "pair_id": "99:2:athqal-ha",
+            "label_en": "Noun + Attached Pronoun (Muḍāf)",
+            "mudaf_ar": "أَثْقَالَ",
+            "mudaf_en": "burdens of",
+            "mudaf_ilayhi_ar": "هَا",
+            "mudaf_ilayhi_en": "it (the earth)"
+          },
+          "sarf": {
+            "root": [
+              "ث",
+              "ق",
+              "ل"
+            ],
+            "root_meaning": "heavy weight, load, buried burden inside the earth",
+            "word_type_en": "Broken plural noun (plural of ثِقْل)",
+            "wazn": "أَفْعَال",
+            "family": [
+              {
+                "ar": "فَمَن ثَقُلَتْ مَوَٰزِينُهُۥ",
+                "en": "whoever’s scales are heavy",
+                "ref": "7:8"
+              },
+              {
+                "ar": "فَأُو۟لَـٰٓئِكَ هُمُ ٱلْمُفْلِحُونَ",
+                "en": "those are the successful (on heavy scales)",
+                "ref": "23:102"
+              },
+              {
+                "ar": "قَوْلًا ثَقِيلًا",
+                "en": "a weighty word",
+                "ref": "73:5"
+              }
+            ],
+            "noun": {
+              "number_en": "Plural (broken plural)",
+              "gender_en": "Feminine (grammatical broken plural)",
+              "definiteness_en": "Specific (attached to هَا)",
+              "case_en": "Accusative (Naṣb — Direct Object)",
+              "singular_ar": "ثِقْل",
+              "singular_en": "a heavy burden"
+            }
+          },
+          "ending_note": {
+            "badge": "Single fatḥa (ـلَ) before هَا",
+            "title": "Naṣb (accusative) as direct object",
+            "trigger_ar": "وَأَخْرَجَتِ",
+            "trigger_en": "Object of أَخْرَجَتِ",
+            "target_ar": "أَثْقَالَهَا",
+            "target_en": "Single fatḥa (ـلَ) before هَا",
+            "reason": "Carries fatḥa because أَثْقَالَ is the direct object thrown up by the earth; هَا attaches in Jar."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "ٱلْأَرْضُ",
+              "en": "the earth",
+              "tone": "ism"
+            },
+            "op": "→",
+            "b": {
+              "ar": "أَثْقَالَهَا",
+              "en": "its burdens",
+              "tone": "ism"
+            },
+            "result": "the earth its burdens",
+            "note": "Direct object of وَأَخْرَجَتِ (\"its buried loads\" — the dead and hidden treasures)."
+          },
+          "irab": {
+            "ar": "مفعول به منصوب بالفتحة وهو مضاف، وهاء الغائبة مضاف إليه",
+            "en": "Direct object in Naṣb (fatḥa) as Muḍāf; attached pronoun هَا is in Jar as Muḍāf Ilayhi."
+          },
+          "insight": {
+            "title_en": "What are the burdens?",
+            "en": "Classical commentators explain أَثْقَالَهَا as both buried bodies rising for judgment and hidden treasures."
+          },
+          "synonym": {
+            "ar": "أَحْمَالَهَا / مَوْتَاهَا وَكُنُوزَهَا",
+            "en": "its heavy loads / buried dead and treasures"
+          },
+          "opposite": {
+            "ar": "خِفَافَهَا",
+            "en": "its light things"
+          }
+        }
+      ]
+    },
+    "3": {
+      "verse_key": "99:3",
+      "verse_number": 3,
+      "structure_en": "Coordinated reaction: وَقَالَ ٱلْإِنسَـٰنُ (\"And humankind says\") + direct question مَا لَهَا (\"What is wrong with her?\").",
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "وَقَالَ",
+          "translation": "And says",
+          "primary_category": "fil",
+          "role_en": "Conjunction وَ + hollow past verb (\"he said\")",
+          "segments": [
+            {
+              "text": "وَ",
+              "category": "harf",
+              "tag": "CONJ",
+              "role": "prefix",
+              "pos_name_ar": "حرف عطف",
+              "pos_name_en": "And (Conjunction)",
+              "desc_en": "Connects human shock directly to the earth’s upheaval"
+            },
+            {
+              "text": "قَالَ",
+              "category": "fil",
+              "tag": "V",
+              "role": "stem",
+              "pos_name_ar": "فعل ماضٍ",
+              "pos_name_en": "Past Verb (Hollow Root)",
+              "desc_en": "3rd masculine singular verb (\"said\"); middle و became long ا"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "ق",
+              "و",
+              "ل"
+            ],
+            "root_meaning": "speech, utterance, crying out in words",
+            "word_type_en": "Form I hollow verb (middle و shifted to ا)",
+            "wazn": "فَعَلَ",
+            "family": [
+              {
+                "ar": "قَوْلٌ مَّعْرُوفٌ",
+                "en": "kind speech",
+                "ref": "2:263"
+              },
+              {
+                "ar": "أَن يَقُولَ لَهُۥ كُن فَيَكُونُ",
+                "en": "that He says to it \"Be,\" and it is",
+                "ref": "36:82"
+              },
+              {
+                "ar": "قُلْ هُوَ ٱللَّهُ أَحَدٌ",
+                "en": "Say: He is Allah, One",
+                "ref": "112:1"
+              },
+              {
+                "ar": "يَقُولُوا۟ ٱلَّتِى هِىَ أَحْسَنُ",
+                "en": "say that which is best",
+                "ref": "17:53"
+              }
+            ],
+            "verb": {
+              "form": "I (فَعَلَ)",
+              "pattern": "فَعَلَ / يَفْعُلُ",
+              "meaning_of_form_en": "Base Form I verb of speaking",
+              "tense_en": "Past (for certain future)",
+              "person_en": "3rd person masculine singular (man)",
+              "voice_en": "Active",
+              "conjugation": [
+                {
+                  "ar": "قَالَ",
+                  "label_en": "He said"
+                },
+                {
+                  "ar": "يَقُولُ",
+                  "label_en": "He says"
+                },
+                {
+                  "ar": "قُلْ",
+                  "label_en": "Say!"
+                },
+                {
+                  "ar": "قِيلَ",
+                  "label_en": "It was said"
+                },
+                {
+                  "ar": "قَوْل",
+                  "label_en": "Saying / speech"
+                }
+              ],
+              "conjugation_table": {
+                "verb_lemma_ar": "قَالَ",
+                "verb_lemma_en": "to say",
+                "form": "Form I (Hollow)",
+                "rows": [
+                  {
+                    "p": "3m.s. (he)",
+                    "past": "قَالَ",
+                    "present": "يَقُولُ",
+                    "en": "he said"
+                  },
+                  {
+                    "p": "3f.s. (she)",
+                    "past": "قَالَتْ",
+                    "present": "تَقُولُ",
+                    "en": "she said"
+                  },
+                  {
+                    "p": "3m.p. (they)",
+                    "past": "قَالُوا",
+                    "present": "يَقُولُونَ",
+                    "en": "they said"
+                  },
+                  {
+                    "p": "2m.s. (you)",
+                    "past": "قُلْتَ",
+                    "present": "تَقُولُ",
+                    "en": "you said"
+                  },
+                  {
+                    "p": "1p. (we)",
+                    "past": "قُلْنَا",
+                    "present": "نَقُولُ",
+                    "en": "we said"
+                  }
+                ],
+                "passive": [
+                  {
+                    "label_en": "Past Passive",
+                    "ar": "قِيلَ",
+                    "en": "it was said"
+                  },
+                  {
+                    "label_en": "Present Passive",
+                    "ar": "يُقَالُ",
+                    "en": "it is said"
+                  }
+                ],
+                "imperative": [
+                  {
+                    "p": "2m.s. (you sg.)",
+                    "ar": "قُلْ"
+                  },
+                  {
+                    "p": "2m.p. (you pl.)",
+                    "ar": "قُولُوا"
+                  },
+                  {
+                    "p": "2f.p. (you f.pl.)",
+                    "ar": "قُلْنَ"
+                  }
+                ]
+              }
+            }
+          },
+          "ending_note": {
+            "badge": "Fixed fatḥa (ـلَ)",
+            "title": "Past verb stays fixed with fatḥa",
+            "trigger_ar": "فِعْل مَاضٍ",
+            "trigger_en": "3rd person past verb",
+            "target_ar": "وَقَالَ",
+            "target_en": "Fixed fatḥa (ـلَ)",
+            "reason": "قَالَ is a 3rd-person singular past verb built permanently on fatḥa; original قَوَلَ softened و into long ا."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "وَقَالَ",
+              "en": "And says",
+              "tone": "verb"
+            },
+            "op": "+",
+            "b": {
+              "ar": "ٱلْإِنسَـٰنُ",
+              "en": "man",
+              "tone": "ism"
+            },
+            "result": "And says man",
+            "note": "Introduces humankind’s stunned cry مَا لَهَا."
+          },
+          "irab": {
+            "ar": "الواو عاطفة، قَالَ فعل ماضٍ مبني على الفتح",
+            "en": "Conjunction وَ + past verb built on fatḥa."
+          },
+          "insight": {
+            "title_en": "Hollow root shift",
+            "en": "Origin قَوَلَ softened into قَالَ — the same root as قَوْل and قُلْ."
+          },
+          "synonym": {
+            "ar": "وَنَطَقَ / وَتَسَاءَلَ",
+            "en": "and cried out / asked"
+          },
+          "opposite": {
+            "ar": "وَصَمَتَ / وَسَكَتَ",
+            "en": "and stayed silent"
+          }
+        },
+        {
+          "position": 2,
+          "text_uthmani": "ٱلْإِنسَـٰنُ",
+          "translation": "man",
+          "primary_category": "ism",
+          "role_en": "Subject (fāʿil) of وَقَالَ (Rafa)",
+          "segments": [
+            {
+              "text": "ٱلْإِنسَـٰنُ",
+              "category": "ism",
+              "tag": "N",
+              "role": "stem",
+              "pos_name_ar": "فاعل مرفوع",
+              "pos_name_en": "Noun (Rafa — Subject)",
+              "desc_en": "Humankind (specific species with ٱلْـ); takes ḍamma as speaker"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "أ",
+              "ن",
+              "س"
+            ],
+            "root_meaning": "humankind — social beings marked by familiarity or forgetfulness",
+            "word_type_en": "Collective human noun (specific species)",
+            "wazn": "إِفْعَال / فِعْلَان",
+            "family": [
+              {
+                "ar": "خَلَقْنَا ٱلْإِنسَـٰنَ",
+                "en": "We created humankind",
+                "ref": "95:4"
+              },
+              {
+                "ar": "إِنَّ ٱلْإِنسَـٰنَ لَفِى خُسْرٍ",
+                "en": "indeed humankind is in loss",
+                "ref": "103:2"
+              },
+              {
+                "ar": "إِنَّ ٱلْإِنسَـٰنَ لِرَبِّهِۦ لَكَنُودٌ",
+                "en": "humankind to his Lord is ungrateful",
+                "ref": "100:6"
+              },
+              {
+                "ar": "يَـٰٓأَيُّهَا ٱلْإِنسَـٰنُ",
+                "en": "O humankind!",
+                "ref": "82:6"
+              }
+            ],
+            "noun": {
+              "number_en": "Singular (stands for humankind)",
+              "gender_en": "Masculine",
+              "definiteness_en": "Specific",
+              "case_en": "Nominative (Rafa — Subject)",
+              "plural_ar": "أُنَاس / نَاس",
+              "plural_en": "people / humans"
+            }
+          },
+          "ending_note": {
+            "badge": "Single ḍamma (ـنُ)",
+            "title": "Rafa (nominative) as the speaker (fāʿil)",
+            "trigger_ar": "وَقَالَ",
+            "trigger_en": "Subject of verb",
+            "target_ar": "ٱلْإِنسَـٰنُ",
+            "target_en": "Single ḍamma (ـنُ)",
+            "reason": "Carries ḍamma because ٱلْإِنسَـٰنُ is the doer speaking the bewildered question."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "ٱلْإِنسَـٰنُ",
+              "en": "man",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "مَا",
+              "en": "What [is]",
+              "tone": "ism"
+            },
+            "result": "man What [is]",
+            "note": "Subject of وَقَالَ, stunned by the earth’s collapse."
+          },
+          "irab": {
+            "ar": "فاعل مرفوع وعلامة رفعه الضمة الظاهرة",
+            "en": "Subject in Rafa (nominative) marked by visible ḍamma."
+          },
+          "insight": {
+            "title_en": "The bewildered spectator",
+            "en": "The human being who once walked unheedingly atop the earth now cries out in bewilderment."
+          },
+          "synonym": {
+            "ar": "ٱلْبَشَرُ / بَنُو آدَمَ",
+            "en": "humankind / mortals"
+          },
+          "opposite": {
+            "ar": "ٱلْمَلَائِكَةُ",
+            "en": "angels (non-human)"
+          }
+        },
+        {
+          "position": 3,
+          "text_uthmani": "مَا",
+          "translation": "What [is]",
+          "primary_category": "ism",
+          "role_en": "Interrogative noun (\"What…?\") — subject (Rafa slot)",
+          "segments": [
+            {
+              "text": "مَا",
+              "category": "ism",
+              "tag": "INTG",
+              "role": "stem",
+              "pos_name_ar": "اسم استفهام مبتدأ",
+              "pos_name_en": "Question Noun (What?)",
+              "desc_en": "Fixed question noun starting the stunned question (mubtadaʾ)"
+            }
+          ],
+          "sarf_note_en": "Fixed question noun (ism istifhām mabnī) — occupies the Rafa (nominative) mubtadaʾ slot.",
+          "ending_note": {
+            "badge": "Fixed long alif (ـَا)",
+            "title": "Unchanging question noun in Rafa slot",
+            "trigger_ar": "مُبْتَدَأ مَبْنِيّ",
+            "trigger_en": "Opening subject of question",
+            "target_ar": "مَا",
+            "target_en": "Fixed long alif (ـَا)",
+            "reason": "مَا never changes form; here it stands in the Rafa (mubtadaʾ) slot before the predicate لَهَا."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "مَا",
+              "en": "What [is]",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "لَهَا",
+              "en": "[wrong] with it",
+              "tone": "harf"
+            },
+            "result": "What [is] [wrong] with it",
+            "note": "Pairs with لَهَا to form the terrified exclamation \"What is the matter with her?!\""
+          },
+          "irab": {
+            "ar": "اسم استفهام مبني على السكون في محل رفع مبتدأ",
+            "en": "Fixed interrogative noun in the Rafa (nominative) mubtadaʾ slot."
+          },
+          "insight": {
+            "title_en": "Sheer shock in two words",
+            "en": "Two brief words — مَا لَهَا (\"What’s with her?!\") — capture sudden panic better than a long speech."
+          },
+          "synonym": {
+            "ar": "أَىُّ شَىْءٍ",
+            "en": "what thing?"
+          },
+          "opposite": {
+            "ar": "كُلُّ شَىْءٍ مَعْلُومٌ",
+            "en": "everything is clear"
+          }
+        },
+        {
+          "position": 4,
+          "text_uthmani": "لَهَا",
+          "translation": "[wrong] with it",
+          "primary_category": "harf",
+          "role_en": "Preposition لَ (\"to/for\") + attached pronoun هَا (\"her/the earth\")",
+          "segments": [
+            {
+              "text": "لَ",
+              "category": "harf",
+              "tag": "P",
+              "role": "prefix",
+              "pos_name_ar": "حرف جر",
+              "pos_name_en": "Preposition (To / For)",
+              "desc_en": "Takes fatḥa before attached pronouns (except 1st person ي)"
+            },
+            {
+              "text": "هَا",
+              "category": "ism",
+              "tag": "PRON",
+              "role": "suffix",
+              "pos_name_ar": "ضمير متصل في محل جر",
+              "pos_name_en": "Attached Pronoun (\"it/her\")",
+              "desc_en": "Feminine singular pronoun in Jar slot after لَ"
+            }
+          ],
+          "sarf_note_en": "Preposition لَ joined to pronoun هَا (\"with it\"); the whole phrase is the predicate (khabar) of مَا.",
+          "ending_note": {
+            "badge": "Fixed pronoun هَا",
+            "title": "Prepositional phrase in Rafa predicate slot",
+            "trigger_ar": "لَ + مَا",
+            "trigger_en": "Khabar of question مَا",
+            "target_ar": "لَهَا",
+            "target_en": "Fixed pronoun هَا",
+            "reason": "Pronoun هَا is in the Jar slot after لَ, and the whole phrase لَهَا answers مَا as its predicate."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "مَا",
+              "en": "What [is]",
+              "tone": "ism"
+            },
+            "op": "→",
+            "b": {
+              "ar": "لَهَا",
+              "en": "[wrong] with it",
+              "tone": "harf"
+            },
+            "result": "What [is] [wrong] with it",
+            "note": "Completes the direct quotation spoken by mankind: مَا لَهَا (\"What is wrong with it?\")."
+          },
+          "irab": {
+            "ar": "اللام حرف جر وهاء الغائبة في محل جر؛ وشبه الجملة في محل رفع خبر المبتدأ (مَا)",
+            "en": "لَ + هَا in Jar; the prepositional phrase fills the Rafa predicate slot for مَا."
+          },
+          "insight": {
+            "title_en": "Why لَ instead of لِ?",
+            "en": "Preposition لِ shifts its vowel to fatḥa (لَـ) whenever any attached pronoun like هَا connects to it."
+          },
+          "synonym": {
+            "ar": "بِهَا / أَصَابَهَا",
+            "en": "with her / befell her"
+          },
+          "opposite": {
+            "ar": "عَنْهَا / سَلِمَتْ",
+            "en": "away from her / safe"
+          }
+        }
+      ]
+    },
+    "4": {
+      "verse_key": "99:4",
+      "verse_number": 4,
+      "structure_en": "Answer (jawāb) to the conditional clause of v.1: يَوْمَئِذٍ (\"On that Day\") + تُحَدِّثُ (\"it will report\") + أَخْبَارَهَا (\"its news\").",
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "يَوْمَئِذٍ",
+          "translation": "That Day",
+          "primary_category": "ism",
+          "role_en": "Time adverb يَوْمَ (Naṣb) + إِذٍ (\"that Day\")",
+          "segments": [
+            {
+              "text": "يَوْمَ",
+              "category": "ism",
+              "tag": "T",
+              "role": "stem",
+              "pos_name_ar": "ظرف زمان منصوب",
+              "pos_name_en": "Time Noun (Naṣb — Muḍāf)",
+              "desc_en": "\"Day\"; takes fatḥa as time adverb"
+            },
+            {
+              "text": "ئِذٍ",
+              "category": "ism",
+              "tag": "T",
+              "role": "suffix",
+              "pos_name_ar": "اسم زمان مضاف إليه",
+              "pos_name_en": "Fixed \"When / That\" (Jar slot)",
+              "desc_en": "Carries double kasra compensating for the omitted clause"
+            }
+          ],
+          "idafa": {
+            "type": "compound",
+            "pair_id": "99:4:yawma-idhin",
+            "label_en": "Time Compound (Muḍāf + إِذٍ)",
+            "mudaf_ar": "يَوْمَ",
+            "mudaf_en": "On the Day of",
+            "mudaf_ilayhi_ar": "إِذٍ",
+            "mudaf_ilayhi_en": "when that happens"
+          },
+          "sarf": {
+            "root": [
+              "ي",
+              "و",
+              "م"
+            ],
+            "root_meaning": "day, momentous time period",
+            "word_type_en": "Time noun compounded with إِذٍ",
+            "wazn": "فَعْل",
+            "family": [
+              {
+                "ar": "مَـٰلِكِ يَوْمِ ٱلدِّينِ",
+                "en": "Master of the Day of Recompense",
+                "ref": "1:4"
+              },
+              {
+                "ar": "وَٱلْأَمْرُ يَوْمَئِذٍ لِّلَّهِ",
+                "en": "the command that Day is for Allah",
+                "ref": "82:19"
+              },
+              {
+                "ar": "يَوْمَ يَكُونُ ٱلنَّاسُ",
+                "en": "the Day people will be...",
+                "ref": "101:4"
+              },
+              {
+                "ar": "يَوْمَ ٱلْقِيَـٰمَةِ",
+                "en": "the Day of Resurrection",
+                "ref": "3:185"
+              }
+            ],
+            "noun": {
+              "number_en": "Singular",
+              "gender_en": "Masculine",
+              "definiteness_en": "Specific (compounded with إِذٍ)",
+              "case_en": "Accusative (Naṣb — Time Adverb)",
+              "plural_ar": "أَيَّام",
+              "plural_en": "days"
+            }
+          },
+          "ending_note": {
+            "badge": "Fatḥa on يَوْمَ + ـٍ on إِذٍ",
+            "title": "Naṣb time adverb joined to إِذٍ",
+            "trigger_ar": "تُحَدِّثُ",
+            "trigger_en": "Answers \"when?\" for تُحَدِّثُ",
+            "target_ar": "يَوْمَئِذٍ",
+            "target_en": "Fatḥa on يَوْمَ + ـٍ on إِذٍ",
+            "reason": "يَوْمَ takes fatḥa as a time adverb pinned to تُحَدِّثُ; tanwīn on إِذٍ replaces the omitted \"when it quakes\"."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "يَوْمَئِذٍ",
+              "en": "That Day",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "تُحَدِّثُ",
+              "en": "it will report",
+              "tone": "verb"
+            },
+            "result": "That Day it will report",
+            "note": "Delivers the awaited answer to إِذَا in verse 1."
+          },
+          "irab": {
+            "ar": "ظرف زمان منصوب بالفتحة وهو مضاف، وإِذٍ مبنية في محل جر مضاف إليه والتنوين للعوض",
+            "en": "Time adverb يَوْمَ in Naṣb (fatḥa) as Muḍāf; إِذٍ is fixed in Jar with compensation tanwīn."
+          },
+          "insight": {
+            "title_en": "Compressed summary",
+            "en": "يَوْمَئِذٍ packs the entire scene of verses 1–3 into one word: \"on the day when all that occurs...\""
+          },
+          "synonym": {
+            "ar": "فِي ذٰلِكَ ٱلْيَوْمِ",
+            "en": "on that very Day"
+          },
+          "opposite": {
+            "ar": "ٱلْيَوْمَ / فِي ٱلدُّنْيَا",
+            "en": "today / in this world"
+          }
+        },
+        {
+          "position": 2,
+          "text_uthmani": "تُحَدِّثُ",
+          "translation": "it will report",
+          "primary_category": "fil",
+          "role_en": "Form II present verb (\"she will recount/report\")",
+          "segments": [
+            {
+              "text": "تُحَدِّثُ",
+              "category": "fil",
+              "tag": "V",
+              "role": "stem",
+              "pos_name_ar": "فعل مضارع مرفوع",
+              "pos_name_en": "Present Verb (Form II)",
+              "desc_en": "3rd feminine singular present verb (\"the earth reports\")"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "ح",
+              "د",
+              "ث"
+            ],
+            "root_meaning": "to happen, tell, narrate clearly, report an event",
+            "word_type_en": "Form II doubled present verb (she reports)",
+            "wazn": "تُفَعِّلُ",
+            "family": [
+              {
+                "ar": "حَدِيثُ ٱلْجُنُودِ",
+                "en": "the account of the forces",
+                "ref": "85:17"
+              },
+              {
+                "ar": "وَأَمَّا بِنِعْمَةِ رَبِّكَ فَحَدِّثْ",
+                "en": "and proclaim the favor of your Lord",
+                "ref": "93:11"
+              },
+              {
+                "ar": "يُحْدِثُ بَعْدَ ذَٰلِكَ أَمْرًا",
+                "en": "Allah will bring about a matter after it",
+                "ref": "65:1"
+              }
+            ],
+            "verb": {
+              "form": "II (فَعَّلَ)",
+              "pattern": "فَعَّلَ / يُفَعِّلُ",
+              "meaning_of_form_en": "Intensive narrative — speaking thoroughly and plainly",
+              "tense_en": "Present (future meaning in judgment scene)",
+              "person_en": "3rd person feminine singular (the earth)",
+              "voice_en": "Active",
+              "conjugation": [
+                {
+                  "ar": "حَدَّثَ",
+                  "label_en": "He narrated"
+                },
+                {
+                  "ar": "يُحَدِّثُ",
+                  "label_en": "He narrates"
+                },
+                {
+                  "ar": "تُحَدِّثُ",
+                  "label_en": "She narrates"
+                },
+                {
+                  "ar": "حَدِّثْ",
+                  "label_en": "Narrate!"
+                },
+                {
+                  "ar": "تَحْدِيث",
+                  "label_en": "Reporting"
+                }
+              ],
+              "conjugation_table": {
+                "verb_lemma_ar": "حَدَّثَ",
+                "verb_lemma_en": "to narrate",
+                "form": "Form II",
+                "rows": [
+                  {
+                    "p": "3m.s. (he)",
+                    "past": "حَدَّثَ",
+                    "present": "يُحَدِّثُ",
+                    "en": "he narrate"
+                  },
+                  {
+                    "p": "3f.s. (she/it f.)",
+                    "past": "حَدَّثَتْ",
+                    "present": "تُحَدِّثُ",
+                    "en": "she / it (f.) narrate"
+                  },
+                  {
+                    "p": "3m.p. (they)",
+                    "past": "حَدَّثَُوا",
+                    "present": "يُحَدِّثُُونَ",
+                    "en": "they narrate"
+                  },
+                  {
+                    "p": "2m.s. (you)",
+                    "past": "حَدَّثْتَ",
+                    "present": "تُحَدِّثُ",
+                    "en": "you narrate"
+                  },
+                  {
+                    "p": "1p. (we)",
+                    "past": "حَدَّثْنَا",
+                    "present": "نُحَدِّثُ",
+                    "en": "we narrate"
+                  }
+                ],
+                "passive": [
+                  {
+                    "label_en": "Past Passive",
+                    "ar": "حُدِّثَ",
+                    "en": "it was narrate"
+                  },
+                  {
+                    "label_en": "Present Passive",
+                    "ar": "يُحَدَّثُ",
+                    "en": "it is narrate"
+                  }
+                ],
+                "imperative": [
+                  {
+                    "p": "2m.s. (you sg.)",
+                    "ar": "حَدِّثْ"
+                  },
+                  {
+                    "p": "2m.p. (you pl.)",
+                    "ar": "حَدِّثُوا"
+                  },
+                  {
+                    "p": "2f.p. (you f.pl.)",
+                    "ar": "حَدِّثْنَ"
+                  }
+                ]
+              }
+            }
+          },
+          "ending_note": {
+            "badge": "Single ḍamma (ـثُ)",
+            "title": "Rafa present verb (no نَصْب or جَزْم particle)",
+            "trigger_ar": "فِعْل مُضَارِع",
+            "trigger_en": "Unaltered present verb",
+            "target_ar": "تُحَدِّثُ",
+            "target_en": "Single ḍamma (ـثُ)",
+            "reason": "Present-tense verbs take ḍamma (ـُ) whenever no particle pulls them into fatḥa or sukūn."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "تُحَدِّثُ",
+              "en": "it will report",
+              "tone": "verb"
+            },
+            "op": "+",
+            "b": {
+              "ar": "أَخْبَارَهَا",
+              "en": "its news",
+              "tone": "ism"
+            },
+            "result": "it will report its news",
+            "note": "The earth (implicit feminine subject هِىَ) testifies aloud to every deed done upon her."
+          },
+          "irab": {
+            "ar": "فعل مضارع مرفوع بالضمة، والفاعل ضمير مستتر تقديره هي يعود على الأرض",
+            "en": "Present verb in Rafa (ḍamma); hidden subject \"she\" refers to the earth."
+          },
+          "insight": {
+            "title_en": "Shift from past to present",
+            "en": "Notice v.1–3 use past verbs for sudden shock, while v.4 shifts to present تُحَدِّثُ so you hear the testimony unfolding live."
+          },
+          "synonym": {
+            "ar": "تُخْبِرُ / تَشْهَدُ",
+            "en": "recounts / testifies"
+          },
+          "opposite": {
+            "ar": "تَسْكُتُ / تَكْتُمُ",
+            "en": "remains silent / conceals"
+          }
+        },
+        {
+          "position": 3,
+          "text_uthmani": "أَخْبَارَهَا",
+          "translation": "its news",
+          "primary_category": "ism",
+          "role_en": "Direct object أَخْبَارَ (Naṣb) + pronoun هَا (\"its\")",
+          "segments": [
+            {
+              "text": "أَخْبَارَ",
+              "category": "ism",
+              "tag": "N",
+              "role": "stem",
+              "pos_name_ar": "مفعول به منصوب",
+              "pos_name_en": "Broken Plural Object (Naṣb)",
+              "desc_en": "News/reports told by the earth; fatḥa as direct object of تُحَدِّثُ"
+            },
+            {
+              "text": "هَا",
+              "category": "ism",
+              "tag": "PRON",
+              "role": "suffix",
+              "pos_name_ar": "ضمير متصل مضاف إليه",
+              "pos_name_en": "Attached Pronoun (\"its\")",
+              "desc_en": "Refers back to the earth (Jar as Muḍāf Ilayhi)"
+            }
+          ],
+          "idafa": {
+            "type": "compound",
+            "pair_id": "99:4:akhbar-ha",
+            "label_en": "Noun + Attached Pronoun (Muḍāf)",
+            "mudaf_ar": "أَخْبَارَ",
+            "mudaf_en": "news / reports of",
+            "mudaf_ilayhi_ar": "هَا",
+            "mudaf_ilayhi_en": "it (the earth)"
+          },
+          "sarf": {
+            "root": [
+              "خ",
+              "ب",
+              "ر"
+            ],
+            "root_meaning": "tested first-hand news, report, deep awareness",
+            "word_type_en": "Broken plural noun (plural of خَبَر)",
+            "wazn": "أَفْعَال",
+            "family": [
+              {
+                "ar": "لَّخَبِيرٌۢ",
+                "en": "surely All-Aware",
+                "ref": "100:11"
+              },
+              {
+                "ar": "ٱللَّطِيفُ ٱلْخَبِيرُ",
+                "en": "the Subtle, the All-Aware",
+                "ref": "67:14"
+              },
+              {
+                "ar": "ٱلْحَكِيمُ ٱلْخَبِيرُ",
+                "en": "the Wise, the Aware",
+                "ref": "34:1"
+              }
+            ],
+            "noun": {
+              "number_en": "Plural (broken plural)",
+              "gender_en": "Feminine (grammatical broken plural)",
+              "definiteness_en": "Specific (attached to هَا)",
+              "case_en": "Accusative (Naṣb — Direct Object)",
+              "singular_ar": "خَبَر",
+              "singular_en": "a piece of news"
+            }
+          },
+          "ending_note": {
+            "badge": "Single fatḥa (ـرَ) before هَا",
+            "title": "Naṣb (accusative) as object of تُحَدِّثُ",
+            "trigger_ar": "تُحَدِّثُ",
+            "trigger_en": "Direct object of verb",
+            "target_ar": "أَخْبَارَهَا",
+            "target_en": "Single fatḥa (ـرَ) before هَا",
+            "reason": "Carries fatḥa because أَخْبَارَ is the news recounted by the earth (mafʿūl bihi); هَا attaches in Jar."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "تُحَدِّثُ",
+              "en": "it will report",
+              "tone": "verb"
+            },
+            "op": "→",
+            "b": {
+              "ar": "أَخْبَارَهَا",
+              "en": "its news",
+              "tone": "ism"
+            },
+            "result": "it will report its news",
+            "note": "Direct object of تُحَدِّثُ: every hidden good or evil done on Earth’s surface."
+          },
+          "irab": {
+            "ar": "مفعول به منصوب بالفتحة وهو مضاف، وهاء الغائبة مضاف إليه",
+            "en": "Direct object in Naṣb (fatḥa) as Muḍāf; attached pronoun هَا is in Jar as Muḍāf Ilayhi."
+          },
+          "insight": {
+            "title_en": "Same root as خَبِير",
+            "en": "أَخْبَار (reports) shares its root خ-ب-ر with Allah’s Name ٱلْخَبِيرُ (All-Aware)."
+          },
+          "synonym": {
+            "ar": "أَنْبَاءَهَا / أَحْدَاثَهَا",
+            "en": "its tidings / recorded events"
+          },
+          "opposite": {
+            "ar": "أَسْرَارَهَا ٱلْمَكْتُومَةَ",
+            "en": "its concealed secrets"
+          }
+        }
+      ]
+    },
+    "5": {
+      "verse_key": "99:5",
+      "verse_number": 5,
+      "structure_en": "Causal clause: بِأَنَّ (\"because\") + subject رَبَّكَ (\"your Lord\") in Naṣb + predicate verb أَوْحَىٰ (\"has inspired\") + prepositional phrase لَهَا (\"to it\").",
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "بِأَنَّ",
+          "translation": "Because",
+          "primary_category": "harf",
+          "role_en": "Preposition بِ + particle of emphasis/clause أَنَّ (\"because\")",
+          "segments": [
+            {
+              "text": "بِ",
+              "category": "harf",
+              "tag": "P",
+              "role": "prefix",
+              "pos_name_ar": "حرف جر سببي",
+              "pos_name_en": "Causal Preposition (Because of)",
+              "desc_en": "Causal بِ (\"because\") introducing the reason the earth speaks"
+            },
+            {
+              "text": "أَنَّ",
+              "category": "harf",
+              "tag": "ACC",
+              "role": "stem",
+              "pos_name_ar": "حرف ناسخ مشبه بالفعل",
+              "pos_name_en": "Subordinating Particle (\"that\")",
+              "desc_en": "Pulls the noun right after it (رَبَّكَ) into Naṣb (fatḥa)"
+            }
+          ],
+          "sarf_note_en": "Fixed compound particle (harf jarr بِ + harf nāsikh أَنَّ) meaning \"because [that]…\"; never changes form.",
+          "ending_note": {
+            "badge": "Fixed shadda + fatḥa (ـنَّ)",
+            "title": "Fixed causal particle that puts رَبَّكَ in Naṣb",
+            "trigger_ar": "بِ + أَنَّ",
+            "trigger_en": "Causal particle governs رَبَّكَ",
+            "target_ar": "بِأَنَّ",
+            "target_en": "Fixed shadda + fatḥa (ـنَّ)",
+            "reason": "أَنَّ always stays fixed with fatḥa and forces its subject noun رَبَّكَ into Naṣb (fatḥa)."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "بِأَنَّ",
+              "en": "Because",
+              "tone": "harf"
+            },
+            "op": "→",
+            "b": {
+              "ar": "رَبَّكَ",
+              "en": "your Lord",
+              "tone": "ism"
+            },
+            "result": "Because your Lord",
+            "note": "Explains WHY the silent earth suddenly testifies: only because your Lord commanded her."
+          },
+          "irab": {
+            "ar": "الباء حرف جر للسببية، وأَنَّ حرف توكيد ونصب ينصب الاسم ويرفع الخبر",
+            "en": "Causal preposition بِ + أَنَّ which places رَبَّكَ in Naṣb and أَوْحَىٰ لَهَا in Rafa."
+          },
+          "insight": {
+            "title_en": "Cause behind the miracle",
+            "en": "Earth has no speech of its own; بِأَنَّ attributes everything squarely to divine command."
+          },
+          "synonym": {
+            "ar": "لِأَنَّ / بِسَبَبِ أَنَّ",
+            "en": "because / due to the fact that"
+          },
+          "opposite": {
+            "ar": "دُونَ أَنْ / عَبَثًا",
+            "en": "without cause / at random"
+          }
+        },
+        {
+          "position": 2,
+          "text_uthmani": "رَبَّكَ",
+          "translation": "your Lord",
+          "primary_category": "ism",
+          "role_en": "Subject of أَنَّ (\"your Lord\") in Naṣb + pronoun كَ",
+          "segments": [
+            {
+              "text": "رَبَّ",
+              "category": "ism",
+              "tag": "N",
+              "role": "stem",
+              "pos_name_ar": "اسم أنَّ منصوب",
+              "pos_name_en": "Noun (Naṣb — Subject of أَنَّ)",
+              "desc_en": "Pulled into fatḥa by أَنَّ; Muḍāf to كَ"
+            },
+            {
+              "text": "كَ",
+              "category": "ism",
+              "tag": "PRON",
+              "role": "suffix",
+              "pos_name_ar": "ضمير متصل مضاف إليه",
+              "pos_name_en": "Attached Pronoun (\"your\")",
+              "desc_en": "2nd masculine singular pronoun addressing the Prophet ﷺ (Jar slot)"
+            }
+          ],
+          "idafa": {
+            "type": "compound",
+            "pair_id": "99:5:rabb-ka",
+            "label_en": "Noun + Attached Pronoun (Muḍāf)",
+            "mudaf_ar": "رَبَّ",
+            "mudaf_en": "Lord of",
+            "mudaf_ilayhi_ar": "كَ",
+            "mudaf_ilayhi_en": "you (Muhammad ﷺ)"
+          },
+          "sarf": {
+            "root": [
+              "ر",
+              "ب",
+              "ب"
+            ],
+            "root_meaning": "Lord, Master, Owner who nurtures and governs everything",
+            "word_type_en": "Singular noun attached to possessive pronoun كَ",
+            "wazn": "فَعْل",
+            "family": [
+              {
+                "ar": "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ",
+                "en": "Praise be to Allah, Lord of worlds",
+                "ref": "1:2"
+              },
+              {
+                "ar": "بِرَبِّ ٱلنَّاسِ",
+                "en": "in the Lord of mankind",
+                "ref": "114:1"
+              },
+              {
+                "ar": "بِرَبِّ ٱلْفَلَقِ",
+                "en": "in the Lord of daybreak",
+                "ref": "113:1"
+              },
+              {
+                "ar": "رَّبِّ زِدْنِى عِلْمًا",
+                "en": "My Lord, increase me in knowledge",
+                "ref": "20:114"
+              }
+            ],
+            "noun": {
+              "number_en": "Singular",
+              "gender_en": "Masculine",
+              "definiteness_en": "Specific (attached to كَ)",
+              "case_en": "Accusative (Naṣb — Subject of أَنَّ)",
+              "plural_ar": "أَرْبَاب",
+              "plural_en": "lords"
+            }
+          },
+          "ending_note": {
+            "badge": "Single fatḥa (ـبَّ) before كَ",
+            "title": "Naṣb caused by أَنَّ",
+            "trigger_ar": "بِأَنَّ",
+            "trigger_en": "Preceded by أَنَّ",
+            "target_ar": "رَبَّكَ",
+            "target_en": "Single fatḥa (ـبَّ) before كَ",
+            "reason": "أَنَّ always puts its noun into Naṣb (fatḥa), turning رَبُّ into رَبَّ before كَ."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "رَبَّكَ",
+              "en": "your Lord",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "أَوْحَىٰ",
+              "en": "has commanded",
+              "tone": "verb"
+            },
+            "result": "your Lord has commanded",
+            "note": "Subject (ism أَنَّ) of بِأَنَّ رَبَّكَ أَوْحَىٰ لَهَا."
+          },
+          "irab": {
+            "ar": "اسم أَنَّ منصوب بالفتحة وهو مضاف، والكاف ضمير متصل في محل جر مضاف إليه",
+            "en": "Noun of أَنَّ in Naṣb (fatḥa) as Muḍāf; كَ is fixed in Jar as Muḍāf Ilayhi."
+          },
+          "insight": {
+            "title_en": "Tender address \"Your Lord\"",
+            "en": "Using رَبَّكَ comforts the Prophet ﷺ directly before scenes of cosmic reckoning."
+          },
+          "synonym": {
+            "ar": "مَوْلَاكَ / خَالِقَكَ",
+            "en": "your Master / Creator"
+          },
+          "opposite": {
+            "ar": "عَبْدَكَ",
+            "en": "servant (contrast)"
+          }
+        },
+        {
+          "position": 3,
+          "text_uthmani": "أَوْحَىٰ",
+          "translation": "has commanded",
+          "primary_category": "fil",
+          "role_en": "Form IV past verb (\"inspired / commanded\"); predicate of أَنَّ",
+          "segments": [
+            {
+              "text": "أَوْحَىٰ",
+              "category": "fil",
+              "tag": "V",
+              "role": "stem",
+              "pos_name_ar": "فعل ماضٍ",
+              "pos_name_en": "Past Verb (Form IV)",
+              "desc_en": "3rd masculine singular defective past verb (\"inspired / commanded\")"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "و",
+              "ح",
+              "ي"
+            ],
+            "root_meaning": "swift inspiration, divine communication or command",
+            "word_type_en": "Form IV weak verb (final ي changed to ىٰ)",
+            "wazn": "أَفْعَلَ",
+            "family": [
+              {
+                "ar": "وَأَوْحَيْنَآ إِلَىٰٓ أُمِّ مُوسَىٰٓ",
+                "en": "and We inspired Moses’s mother",
+                "ref": "28:7"
+              },
+              {
+                "ar": "وَحْىٌ يُوحَىٰ",
+                "en": "a revelation revealed",
+                "ref": "53:4"
+              },
+              {
+                "ar": "وَأَوْحَىٰ رَبُّكَ إِلَى ٱلنَّحْلِ",
+                "en": "and your Lord inspired the bee",
+                "ref": "16:68"
+              },
+              {
+                "ar": "يُوحَىٰٓ",
+                "en": "that which is revealed",
+                "ref": "20:13"
+              }
+            ],
+            "verb": {
+              "form": "IV (أَفْعَلَ)",
+              "pattern": "أَفْعَلَ / يُفْعِلُ",
+              "meaning_of_form_en": "Directing an authoritative inner command or revelation",
+              "tense_en": "Past",
+              "person_en": "3rd person masculine singular (\"He — your Lord\")",
+              "voice_en": "Active",
+              "conjugation": [
+                {
+                  "ar": "أَوْحَىٰ",
+                  "label_en": "He inspired"
+                },
+                {
+                  "ar": "يُوحِى",
+                  "label_en": "He inspires"
+                },
+                {
+                  "ar": "أَوْحِ",
+                  "label_en": "Inspire!"
+                },
+                {
+                  "ar": "أُوحِىَ",
+                  "label_en": "It was inspired"
+                },
+                {
+                  "ar": "وَحْى",
+                  "label_en": "Inspiration"
+                }
+              ],
+              "conjugation_table": {
+                "verb_lemma_ar": "أَوْحَىٰ",
+                "verb_lemma_en": "to inspire / command",
+                "form": "Form IV (Defective)",
+                "rows": [
+                  {
+                    "p": "3m.s. (he)",
+                    "past": "أَوْحَىٰ",
+                    "present": "يُوحِى",
+                    "en": "he inspired"
+                  },
+                  {
+                    "p": "3f.s. (she)",
+                    "past": "أَوْحَتْ",
+                    "present": "تُوحِى",
+                    "en": "she inspired"
+                  },
+                  {
+                    "p": "3m.p. (they)",
+                    "past": "أَوْحَوْا",
+                    "present": "يُوحُونَ",
+                    "en": "they inspired"
+                  },
+                  {
+                    "p": "2m.s. (you)",
+                    "past": "أَوْحَيْتَ",
+                    "present": "تُوحِى",
+                    "en": "you inspired"
+                  },
+                  {
+                    "p": "1p. (we)",
+                    "past": "أَوْحَيْنَا",
+                    "present": "نُوحِى",
+                    "en": "we inspired"
+                  }
+                ],
+                "passive": [
+                  {
+                    "label_en": "Past Passive",
+                    "ar": "أُوحِىَ",
+                    "en": "it was revealed"
+                  },
+                  {
+                    "label_en": "Present Passive",
+                    "ar": "يُوحَىٰ",
+                    "en": "it is revealed"
+                  }
+                ],
+                "imperative": [
+                  {
+                    "p": "2m.s. (you sg.)",
+                    "ar": "أَوْحِ"
+                  },
+                  {
+                    "p": "2m.p. (you pl.)",
+                    "ar": "أَوْحُوا"
+                  },
+                  {
+                    "p": "2f.p. (you f.pl.)",
+                    "ar": "أَوْحِينَ"
+                  }
+                ]
+              }
+            }
+          },
+          "ending_note": {
+            "badge": "Silent alif maqṣūra (ـىٰ)",
+            "title": "Implied fatḥa on final ىٰ",
+            "trigger_ar": "فِعْل مَاضٍ مُعْتَلّ",
+            "trigger_en": "Defective past verb",
+            "target_ar": "أَوْحَىٰ",
+            "target_en": "Silent alif maqṣūra (ـىٰ)",
+            "reason": "Because the verb ends in long alif (ىٰ), its past-tense fatḥa is implied rather than written openly."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "أَوْحَىٰ",
+              "en": "has commanded",
+              "tone": "verb"
+            },
+            "op": "+",
+            "b": {
+              "ar": "لَهَا",
+              "en": "to it",
+              "tone": "harf"
+            },
+            "result": "has commanded to it",
+            "note": "Verbal predicate (khabar أَنَّ) completing بِأَنَّ رَبَّكَ أَوْحَىٰ لَهَا."
+          },
+          "irab": {
+            "ar": "فعل ماضٍ مبني على الفتح المقدر على الألف، والفاعل مستتر يعود على ربك؛ والجملة في محل رفع خبر أَنَّ",
+            "en": "Past verb with implied fatḥa on ىٰ; sentence occupies the Rafa predicate slot of أَنَّ."
+          },
+          "insight": {
+            "title_en": "Same word used for creation & bees",
+            "en": "In the Qur’an, وَحْي (like here and 16:68) includes Allah’s direct command to creation as well as scripture."
+          },
+          "synonym": {
+            "ar": "أَمَرَ / أَلْهَمَ",
+            "en": "commanded / inspired"
+          },
+          "opposite": {
+            "ar": "نَهَىٰ / مَنَعَ",
+            "en": "forbade / withheld"
+          }
+        },
+        {
+          "position": 4,
+          "text_uthmani": "لَهَا",
+          "translation": "to it",
+          "primary_category": "harf",
+          "role_en": "Preposition لَ (\"to\") + attached pronoun هَا (\"the earth\")",
+          "segments": [
+            {
+              "text": "لَ",
+              "category": "harf",
+              "tag": "P",
+              "role": "prefix",
+              "pos_name_ar": "حرف جر",
+              "pos_name_en": "Preposition (To)",
+              "desc_en": "Takes fatḥa before attached pronoun هَا"
+            },
+            {
+              "text": "هَا",
+              "category": "ism",
+              "tag": "PRON",
+              "role": "suffix",
+              "pos_name_ar": "ضمير متصل في محل جر",
+              "pos_name_en": "Attached Pronoun (\"it/her\")",
+              "desc_en": "Refers to the earth in Jar slot after لَ"
+            }
+          ],
+          "sarf_note_en": "Preposition لَ + pronoun هَا (\"to her\"); completes the meaning of أَوْحَىٰ.",
+          "ending_note": {
+            "badge": "Fixed pronoun هَا",
+            "title": "Pronoun in Jar slot after لَ",
+            "trigger_ar": "لَ",
+            "trigger_en": "Preposition governing هَا",
+            "target_ar": "لَهَا",
+            "target_en": "Fixed pronoun هَا",
+            "reason": "Pronoun هَا is invariable and sits in the Jar slot because it follows preposition لَ."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "أَوْحَىٰ",
+              "en": "has commanded",
+              "tone": "verb"
+            },
+            "op": "→",
+            "b": {
+              "ar": "لَهَا",
+              "en": "to it",
+              "tone": "harf"
+            },
+            "result": "has commanded to it",
+            "note": "Links Allah’s command (أَوْحَىٰ) directly to the earth (لَهَا)."
+          },
+          "irab": {
+            "ar": "اللام حرف جر وهاء الغائبة ضمير متصل في محل جر متعلق بأوحى",
+            "en": "Preposition لَ + pronoun هَا in Jar, linked to أَوْحَىٰ."
+          },
+          "insight": {
+            "title_en": "Echo rhyme with v.1–4",
+            "en": "Notice verses 1–5 all end with هَا (\"her/its\"), centering the earth’s testimony."
+          },
+          "synonym": {
+            "ar": "إِلَيْهَا",
+            "en": "unto / to her"
+          },
+          "opposite": {
+            "ar": "عَنْهَا",
+            "en": "away from her"
+          }
+        }
+      ]
+    },
+    "6": {
+      "verse_key": "99:6",
+      "verse_number": 6,
+      "structure_en": "Resumed scene: يَوْمَئِذٍ (\"That Day\") + يَصْدُرُ ٱلنَّاسُ (\"people will depart\") + state أَشْتَاتًا (\"in scattered groups\") + purpose لِّيُرَوْا۟ أَعْمَـٰلَهُمْ (\"to be shown their deeds\").",
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "يَوْمَئِذٍ",
+          "translation": "That Day",
+          "primary_category": "ism",
+          "role_en": "Time adverb يَوْمَ (Naṣb) + إِذٍ (\"that Day\")",
+          "segments": [
+            {
+              "text": "يَوْمَ",
+              "category": "ism",
+              "tag": "T",
+              "role": "stem",
+              "pos_name_ar": "ظرف زمان منصوب",
+              "pos_name_en": "Time Noun (Naṣb — Muḍāf)",
+              "desc_en": "\"Day\"; fatḥa as time adverb anchored to يَصْدُرُ"
+            },
+            {
+              "text": "ئِذٍ",
+              "category": "ism",
+              "tag": "T",
+              "role": "suffix",
+              "pos_name_ar": "اسم زمان مضاف إليه",
+              "pos_name_en": "Fixed \"That\" (Jar slot)",
+              "desc_en": "Double kasra compensates for the earlier events"
+            }
+          ],
+          "idafa": {
+            "type": "compound",
+            "pair_id": "99:6:yawma-idhin",
+            "label_en": "Time Compound (Muḍāf + إِذٍ)",
+            "mudaf_ar": "يَوْمَ",
+            "mudaf_en": "On the Day of",
+            "mudaf_ilayhi_ar": "إِذٍ",
+            "mudaf_ilayhi_en": "when that happens"
+          },
+          "sarf": {
+            "root": [
+              "ي",
+              "و",
+              "م"
+            ],
+            "root_meaning": "day, momentous time of reckoning",
+            "word_type_en": "Time noun compounded with إِذٍ",
+            "wazn": "فَعْل",
+            "family": [
+              {
+                "ar": "مَـٰلِكِ يَوْمِ ٱلدِّينِ",
+                "en": "Master of the Day of Recompense",
+                "ref": "1:4"
+              },
+              {
+                "ar": "وَٱلْأَمْرُ يَوْمَئِذٍ لِّلَّهِ",
+                "en": "the command that Day is for Allah",
+                "ref": "82:19"
+              },
+              {
+                "ar": "يَوْمَ يَكُونُ ٱلنَّاسُ",
+                "en": "the Day people will be...",
+                "ref": "101:4"
+              },
+              {
+                "ar": "يَوْمَ ٱلْقِيَـٰمَةِ",
+                "en": "the Day of Resurrection",
+                "ref": "3:185"
+              }
+            ],
+            "noun": {
+              "number_en": "Singular",
+              "gender_en": "Masculine",
+              "definiteness_en": "Specific (compounded with إِذٍ)",
+              "case_en": "Accusative (Naṣb — Time Adverb)",
+              "plural_ar": "أَيَّام",
+              "plural_en": "days"
+            }
+          },
+          "ending_note": {
+            "badge": "Fatḥa on يَوْمَ + ـٍ on إِذٍ",
+            "title": "Naṣb time adverb anchored to يَصْدُرُ",
+            "trigger_ar": "يَصْدُرُ",
+            "trigger_en": "Specifies when mankind emerges",
+            "target_ar": "يَوْمَئِذٍ",
+            "target_en": "Fatḥa on يَوْمَ + ـٍ on إِذٍ",
+            "reason": "يَوْمَ takes fatḥa as time adverb pointing to يَصْدُرُ (\"on that very Day they will issue forth\")."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "يَوْمَئِذٍ",
+              "en": "That Day",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "يَصْدُرُ",
+              "en": "will proceed",
+              "tone": "verb"
+            },
+            "result": "That Day will proceed",
+            "note": "Re-anchors the gathering scene to the same Day described in verses 1–5."
+          },
+          "irab": {
+            "ar": "ظرف زمان منصوب متعلق بالفعل يَصْدُرُ وهو مضاف، وإِذٍ مضاف إليه",
+            "en": "Time adverb يَوْمَ in Naṣb linked to يَصْدُرُ; إِذٍ is fixed in Jar."
+          },
+          "insight": {
+            "title_en": "Repeated refrain",
+            "en": "Repeating يَوْمَئِذٍ moves us from the earth speaking (v.4) to humanity marching forward (v.6)."
+          },
+          "synonym": {
+            "ar": "فِي ذٰلِكَ ٱلْوَقْتِ",
+            "en": "at that Day"
+          },
+          "opposite": {
+            "ar": "ٱلْيَوْمَ",
+            "en": "today"
+          }
+        },
+        {
+          "position": 2,
+          "text_uthmani": "يَصْدُرُ",
+          "translation": "will proceed",
+          "primary_category": "fil",
+          "role_en": "Form I present verb (\"will issue forth / depart\")",
+          "segments": [
+            {
+              "text": "يَصْدُرُ",
+              "category": "fil",
+              "tag": "V",
+              "role": "stem",
+              "pos_name_ar": "فعل مضارع مرفوع",
+              "pos_name_en": "Present Verb (Form I)",
+              "desc_en": "3rd masculine singular present verb governing subject ٱلنَّاسُ"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "ص",
+              "د",
+              "ر"
+            ],
+            "root_meaning": "to move away from a watering hole/gathering, issue forth",
+            "word_type_en": "Form I sound verb (present tense)",
+            "wazn": "يَفْعُلُ",
+            "family": [
+              {
+                "ar": "حَتَّىٰ يُصْدِرَ ٱلرِّعَآءُ",
+                "en": "until the shepherds move away",
+                "ref": "28:23"
+              },
+              {
+                "ar": "فِى ٱلصُّدُورِ",
+                "en": "within the chests",
+                "ref": "100:10"
+              },
+              {
+                "ar": "لَكَ صَدْرَكَ",
+                "en": "for you your chest",
+                "ref": "94:1"
+              },
+              {
+                "ar": "ٱشْرَحْ لِى صَدْرِى",
+                "en": "expand for me my chest",
+                "ref": "20:25"
+              }
+            ],
+            "verb": {
+              "form": "I (فَعَلَ)",
+              "pattern": "فَعَلَ / يَفْعُلُ",
+              "meaning_of_form_en": "Base Form I verb of moving outward after gathering",
+              "tense_en": "Present (future sense)",
+              "person_en": "3rd person masculine singular (before plural subject)",
+              "voice_en": "Active",
+              "conjugation": [
+                {
+                  "ar": "صَدَرَ",
+                  "label_en": "He departed"
+                },
+                {
+                  "ar": "يَصْدُرُ",
+                  "label_en": "He departs"
+                },
+                {
+                  "ar": "ٱصْدُرْ",
+                  "label_en": "Depart!"
+                },
+                {
+                  "ar": "صُدُور",
+                  "label_en": "Issuing forth"
+                },
+                {
+                  "ar": "صَادِر",
+                  "label_en": "Issuing"
+                }
+              ],
+              "conjugation_table": {
+                "verb_lemma_ar": "صَدَرَ",
+                "verb_lemma_en": "to proceed/issue",
+                "form": "Form I",
+                "rows": [
+                  {
+                    "p": "3m.s. (he)",
+                    "past": "صَدَرَ",
+                    "present": "يَصْدُرُ",
+                    "en": "he proceed/issue"
+                  },
+                  {
+                    "p": "3f.s. (she/it f.)",
+                    "past": "صَدَرَتْ",
+                    "present": "تَصْدُرُ",
+                    "en": "she / it (f.) proceed/issue"
+                  },
+                  {
+                    "p": "3m.p. (they)",
+                    "past": "صَدَرَُوا",
+                    "present": "يَصْدُرُُونَ",
+                    "en": "they proceed/issue"
+                  },
+                  {
+                    "p": "2m.s. (you)",
+                    "past": "صَدَرْتَ",
+                    "present": "تَصْدُرُ",
+                    "en": "you proceed/issue"
+                  },
+                  {
+                    "p": "1p. (we)",
+                    "past": "صَدَرْنَا",
+                    "present": "نَصْدُرُ",
+                    "en": "we proceed/issue"
+                  }
+                ],
+                "passive": [
+                  {
+                    "label_en": "Past Passive",
+                    "ar": "صُدِرَ",
+                    "en": "it was proceed/issue"
+                  },
+                  {
+                    "label_en": "Present Passive",
+                    "ar": "يُصْدَرُ",
+                    "en": "it is proceed/issue"
+                  }
+                ],
+                "imperative": [
+                  {
+                    "p": "2m.s. (you sg.)",
+                    "ar": "ٱصْدُرْ"
+                  },
+                  {
+                    "p": "2m.p. (you pl.)",
+                    "ar": "ٱصْدُرُوا"
+                  },
+                  {
+                    "p": "2f.p. (you f.pl.)",
+                    "ar": "ٱصْدُرْنَ"
+                  }
+                ]
+              }
+            }
+          },
+          "ending_note": {
+            "badge": "Single ḍamma (ـرُ)",
+            "title": "Rafa present verb",
+            "trigger_ar": "فِعْل مُضَارِع",
+            "trigger_en": "Default present ending",
+            "target_ar": "يَصْدُرُ",
+            "target_en": "Single ḍamma (ـرُ)",
+            "reason": "Present verbs carry ḍamma (ـُ) when no particle alters their ending."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "يَصْدُرُ",
+              "en": "will proceed",
+              "tone": "verb"
+            },
+            "op": "+",
+            "b": {
+              "ar": "ٱلنَّاسُ",
+              "en": "the mankind",
+              "tone": "ism"
+            },
+            "result": "will proceed the mankind",
+            "note": "Starts the scene of people emerging from graves or departing judgment into separated groups."
+          },
+          "irab": {
+            "ar": "فعل مضارع مرفوع وعلامة رفعه الضمة الظاهرة",
+            "en": "Present verb in Rafa (nominative) marked by ḍamma."
+          },
+          "insight": {
+            "title_en": "Opposite of وَرَدَ",
+            "en": "In desert Arabic, وَرَدَ is arriving at water and صَدَرَ is dispersing outward afterward — matching how people disperse to see their deeds."
+          },
+          "synonym": {
+            "ar": "يَخْرُجُ / يَنْصَرِفُ",
+            "en": "issues forth / departs"
+          },
+          "opposite": {
+            "ar": "يَرِدُ / يَجْتَمِعُ",
+            "en": "arrives / gathers in one place"
+          }
+        },
+        {
+          "position": 3,
+          "text_uthmani": "ٱلنَّاسُ",
+          "translation": "the mankind",
+          "primary_category": "ism",
+          "role_en": "Subject (fāʿil) of يَصْدُرُ (Rafa)",
+          "segments": [
+            {
+              "text": "ٱلنَّاسُ",
+              "category": "ism",
+              "tag": "N",
+              "role": "stem",
+              "pos_name_ar": "فاعل مرفوع",
+              "pos_name_en": "Collective Noun (Rafa — Subject)",
+              "desc_en": "All humankind; specific with ٱلْـ; takes ḍamma as doer"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "ن",
+              "و",
+              "س"
+            ],
+            "root_meaning": "mankind, people (plural collective)",
+            "word_type_en": "Collective human plural noun (specific with ٱلْـ)",
+            "wazn": "فَعْل",
+            "family": [
+              {
+                "ar": "بِرَبِّ ٱلنَّاسِ",
+                "en": "Lord of mankind",
+                "ref": "114:1"
+              },
+              {
+                "ar": "يَكُونُ ٱلنَّاسُ",
+                "en": "mankind will become",
+                "ref": "101:4"
+              },
+              {
+                "ar": "يَـٰٓأَيُّهَا ٱلنَّاسُ",
+                "en": "O mankind!",
+                "ref": "2:21"
+              },
+              {
+                "ar": "يَـٰٓأَيُّهَا ٱلنَّاسُ إِنَّا خَلَقْنَـٰكُم",
+                "en": "O mankind, indeed We created you",
+                "ref": "49:13"
+              }
+            ],
+            "noun": {
+              "number_en": "Plural (collective)",
+              "gender_en": "Masculine",
+              "definiteness_en": "Specific",
+              "case_en": "Nominative (Rafa — Subject)",
+              "singular_ar": "إِنسَان",
+              "singular_en": "a human being"
+            }
+          },
+          "ending_note": {
+            "badge": "Single ḍamma (ـسُ)",
+            "title": "Rafa (nominative) as subject of يَصْدُرُ",
+            "trigger_ar": "يَصْدُرُ",
+            "trigger_en": "Subject of active verb",
+            "target_ar": "ٱلنَّاسُ",
+            "target_en": "Single ḍamma (ـسُ)",
+            "reason": "Takes ḍamma because ٱلنَّاسُ is the subject performing يَصْدُرُ (\"people proceed forth\")."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "ٱلنَّاسُ",
+              "en": "the mankind",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "أَشْتَاتًا",
+              "en": "[in] separated groups",
+              "tone": "ism"
+            },
+            "result": "the mankind [in] separated groups",
+            "note": "Explicit subject of يَصْدُرُ."
+          },
+          "irab": {
+            "ar": "فاعل مرفوع وعلامة رفعه الضمة الظاهرة",
+            "en": "Subject in Rafa (nominative) marked by visible ḍamma."
+          },
+          "insight": {
+            "title_en": "Singular verb before plural subject",
+            "en": "In Arabic VSO order, the verb يَصْدُرُ stays singular even when the subject ٱلنَّاسُ is plural."
+          },
+          "synonym": {
+            "ar": "ٱلْبَشَرُ / ٱلْخَلْقُ",
+            "en": "humanity / all people"
+          },
+          "opposite": {
+            "ar": "ٱلْفَرْدُ ٱلْوَاحِدُ",
+            "en": "a single individual"
+          }
+        },
+        {
+          "position": 4,
+          "text_uthmani": "أَشْتَاتًا",
+          "translation": "[in] separated groups",
+          "primary_category": "ism",
+          "role_en": "State adverb (ḥāl) describing how they proceed (Naṣb)",
+          "segments": [
+            {
+              "text": "أَشْتَاتًا",
+              "category": "ism",
+              "tag": "N",
+              "role": "stem",
+              "pos_name_ar": "حال منصوب",
+              "pos_name_en": "Broken Plural State Noun (Naṣb)",
+              "desc_en": "Indefinite state (ḥāl) with double fatḥa (\"in scattered groups\")"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "ش",
+              "ت",
+              "ت"
+            ],
+            "root_meaning": "scattered apart, divided into distinct parties",
+            "word_type_en": "Broken plural state noun (plural of شَتّ)",
+            "wazn": "أَفْعَال",
+            "family": [
+              {
+                "ar": "وَقُلُوبُهُمْ شَتَّىٰ",
+                "en": "their hearts are scattered/divided",
+                "ref": "59:14"
+              },
+              {
+                "ar": "جَمِيعًا أَوْ أَشْتَاتًا",
+                "en": "altogether or separately",
+                "ref": "24:61"
+              },
+              {
+                "ar": "نَّبَاتٍ شَتَّىٰ",
+                "en": "diverse/varied plants",
+                "ref": "20:53"
+              }
+            ],
+            "noun": {
+              "number_en": "Plural (broken plural)",
+              "gender_en": "Masculine",
+              "definiteness_en": "General",
+              "case_en": "Accusative (Naṣb — State / Ḥāl)",
+              "singular_ar": "شَتّ / شَتِيت",
+              "singular_en": "scattered one / separate part"
+            }
+          },
+          "ending_note": {
+            "badge": "Double fatḥa tanwīn (ـتًا)",
+            "title": "Naṣb (accusative) as state/manner (ḥāl)",
+            "trigger_ar": "يَصْدُرُ ٱلنَّاسُ",
+            "trigger_en": "Describes condition of ٱلنَّاسُ",
+            "target_ar": "أَشْتَاتًا",
+            "target_en": "Double fatḥa tanwīn (ـتًا)",
+            "reason": "State nouns (ḥāl) answering \"how?\" always appear indefinite in Naṣb with double fatḥa (ـًا)."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "أَشْتَاتًا",
+              "en": "[in] separated groups",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "لِّيُرَوْا۟",
+              "en": "to be shown",
+              "tone": "verb"
+            },
+            "result": "[in] separated groups to be shown",
+            "note": "Describes how ٱلنَّاسُ emerge — sorted by their faith and deeds rather than worldly tribes."
+          },
+          "irab": {
+            "ar": "حال منصوب وعلامة نصبه الفتحة الظاهرة",
+            "en": "State adverb (ḥāl) in Naṣb marked by double fatḥa."
+          },
+          "insight": {
+            "title_en": "Everyone sorted by deeds",
+            "en": "Though everyone is raised together, أَشْتَاتًا shows humanity separating by their own record."
+          },
+          "synonym": {
+            "ar": "مُتَفَرِّقِينَ / أَصْنَافًا",
+            "en": "divided / distinct groups"
+          },
+          "opposite": {
+            "ar": "جَمِيعًا / مُتَّحِدِينَ",
+            "en": "all united together"
+          }
+        },
+        {
+          "position": 5,
+          "text_uthmani": "لِّيُرَوْا۟",
+          "translation": "to be shown",
+          "primary_category": "fil",
+          "role_en": "Purpose لِ + passive subjunctive verb (\"so that they be shown\")",
+          "segments": [
+            {
+              "text": "لِّ",
+              "category": "harf",
+              "tag": "PRP",
+              "role": "prefix",
+              "pos_name_ar": "لام التعليل",
+              "pos_name_en": "Purpose Particle (So that)",
+              "desc_en": "Pulls present verb into Naṣb/subjunctive (drops final ن)"
+            },
+            {
+              "text": "يُرَوْا۟",
+              "category": "fil",
+              "tag": "V",
+              "role": "stem",
+              "pos_name_ar": "فعل مضارع مبني للمجهول منصوب",
+              "pos_name_en": "Passive Verb + Plural Pronoun \"they\"",
+              "desc_en": "Form IV passive subjunctive (\"they are shown\"); final ن dropped for لِـ"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "ر",
+              "أ",
+              "ي"
+            ],
+            "root_meaning": "seeing, beholding clearly — Form IV: making someone see/showing",
+            "word_type_en": "Form IV passive verb (doubly weak: hamza dropped in أَرَىٰ)",
+            "wazn": "يُفْعَلُوا",
+            "family": [
+              {
+                "ar": "لَتَرَوُنَّ ٱلْجَحِيمَ",
+                "en": "you will surely see the Blaze",
+                "ref": "102:6"
+              },
+              {
+                "ar": "أَرَءَيْتَ ٱلَّذِى يُكَذِّبُ",
+                "en": "have you seen him who denies?",
+                "ref": "107:1"
+              },
+              {
+                "ar": "أَلَمْ تَرَ كَيْفَ",
+                "en": "have you not seen how?",
+                "ref": "105:1"
+              },
+              {
+                "ar": "أَرَءَيْتَ إِن كَذَّبَ",
+                "en": "have you seen if he denies?",
+                "ref": "96:13"
+              },
+              {
+                "ar": "أَرَءَيْتَ ٱلَّذِى يَنْهَىٰ",
+                "en": "have you seen the one who forbids?",
+                "ref": "96:9"
+              }
+            ],
+            "verb": {
+              "form": "IV (أَرَىٰ)",
+              "pattern": "أَرَىٰ / يُرِي",
+              "meaning_of_form_en": "Causative (\"to show\"); passive يُرَوْا۟ (\"to be made to see / be shown\")",
+              "tense_en": "Present Subjunctive (purpose after لِـ)",
+              "person_en": "3rd person masculine plural (\"they\")",
+              "voice_en": "Passive",
+              "conjugation": [
+                {
+                  "ar": "أَرَىٰ",
+                  "label_en": "He showed"
+                },
+                {
+                  "ar": "يُرِى",
+                  "label_en": "He shows"
+                },
+                {
+                  "ar": "أَرِ",
+                  "label_en": "Show!"
+                },
+                {
+                  "ar": "أُرِىَ",
+                  "label_en": "He was shown"
+                },
+                {
+                  "ar": "يُرَوْنَ",
+                  "label_en": "They are shown"
+                }
+              ],
+              "conjugation_table": {
+                "verb_lemma_ar": "أَرَىٰ",
+                "verb_lemma_en": "to show",
+                "form": "Form IV (from رَأَىٰ)",
+                "rows": [
+                  {
+                    "p": "3m.s. (he)",
+                    "past": "أَرَىٰ",
+                    "present": "يُرِى",
+                    "en": "he showed"
+                  },
+                  {
+                    "p": "3f.s. (she)",
+                    "past": "أَرَتْ",
+                    "present": "تُرِى",
+                    "en": "she showed"
+                  },
+                  {
+                    "p": "3m.p. (they)",
+                    "past": "أَرَوْا",
+                    "present": "يُرُونَ",
+                    "en": "they showed"
+                  },
+                  {
+                    "p": "2m.s. (you)",
+                    "past": "أَرَيْتَ",
+                    "present": "تُرِى",
+                    "en": "you showed"
+                  },
+                  {
+                    "p": "1p. (we)",
+                    "past": "أَرَيْنَا",
+                    "present": "نُرِى",
+                    "en": "we showed"
+                  }
+                ],
+                "passive": [
+                  {
+                    "label_en": "Past Passive",
+                    "ar": "أُرِىَ",
+                    "en": "he was shown"
+                  },
+                  {
+                    "label_en": "Present Passive",
+                    "ar": "يُرَوْنَ",
+                    "en": "they are shown"
+                  }
+                ],
+                "imperative": [
+                  {
+                    "p": "2m.s. (you sg.)",
+                    "ar": "أَرِ"
+                  },
+                  {
+                    "p": "2m.p. (you pl.)",
+                    "ar": "أَرُوا"
+                  },
+                  {
+                    "p": "2f.p. (you f.pl.)",
+                    "ar": "أَرِينَ"
+                  }
+                ]
+              }
+            }
+          },
+          "ending_note": {
+            "badge": "Dropped ن (originally يُرَوْنَ)",
+            "title": "Naṣb subjunctive drops final ن after لِـ",
+            "trigger_ar": "لِّـ (لَامُ ٱلتَّعْلِيلِ)",
+            "trigger_en": "Purpose particle لِـ",
+            "target_ar": "لِّيُرَوْا۟",
+            "target_en": "Dropped ن (originally يُرَوْنَ)",
+            "reason": "Originally يُرَوْنَ; purpose particle لِـ drops final ن to mark Naṣb on plural verbs, leaving silent ا۟."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "لِّيُرَوْا۟",
+              "en": "to be shown",
+              "tone": "verb"
+            },
+            "op": "+",
+            "b": {
+              "ar": "أَعْمَـٰلَهُمْ",
+              "en": "their deeds",
+              "tone": "ism"
+            },
+            "result": "to be shown their deeds",
+            "note": "Explains WHY mankind departs in scattered groups: so they are shown (يُرَوْا۟) their own deeds."
+          },
+          "irab": {
+            "ar": "اللام للتعليل، يُرَوْا فعل مضارع مبني للمجهول منصوب بحذف النون؛ والواو نائب فاعل",
+            "en": "Purpose لِ + passive present verb in Naṣb marked by dropping ن; plural و is deputy subject."
+          },
+          "insight": {
+            "title_en": "Two objects in one verb",
+            "en": "Form IV of رَأَىٰ takes two objects: active أَرَاهُم أَعْمَالَهُم becomes passive يُرَوْا أَعْمَالَهُم (\"shown their deeds\")."
+          },
+          "synonym": {
+            "ar": "لِيُبْصِرُوا / لِيُعْرَضَ عَلَيْهِمْ",
+            "en": "so they witness / are presented with"
+          },
+          "opposite": {
+            "ar": "لِيُحْجَبُوا عَنْ",
+            "en": "so they are veiled from"
+          }
+        },
+        {
+          "position": 6,
+          "text_uthmani": "أَعْمَـٰلَهُمْ",
+          "translation": "their deeds",
+          "primary_category": "ism",
+          "role_en": "Second object أَعْمَـٰلَ (Naṣb) + pronoun هُمْ (\"their\")",
+          "segments": [
+            {
+              "text": "أَعْمَـٰلَ",
+              "category": "ism",
+              "tag": "N",
+              "role": "stem",
+              "pos_name_ar": "مفعول به ثانٍ منصوب",
+              "pos_name_en": "Broken Plural Object (Naṣb)",
+              "desc_en": "What they are shown (\"deeds\"); fatḥa as second object"
+            },
+            {
+              "text": "هُمْ",
+              "category": "ism",
+              "tag": "PRON",
+              "role": "suffix",
+              "pos_name_ar": "ضمير متصل مضاف إليه",
+              "pos_name_en": "Attached Pronoun (\"their\")",
+              "desc_en": "Refers to mankind (Jar as Muḍāf Ilayhi)"
+            }
+          ],
+          "idafa": {
+            "type": "compound",
+            "pair_id": "99:6:amal-hum",
+            "label_en": "Noun + Attached Pronoun (Muḍāf)",
+            "mudaf_ar": "أَعْمَـٰلَ",
+            "mudaf_en": "deeds of",
+            "mudaf_ilayhi_ar": "هُمْ",
+            "mudaf_ilayhi_en": "them"
+          },
+          "sarf": {
+            "root": [
+              "ع",
+              "م",
+              "ل"
+            ],
+            "root_meaning": "actions, deeds, purposeful work carried out",
+            "word_type_en": "Broken plural noun (plural of عَمَل)",
+            "wazn": "أَفْعَال",
+            "family": [
+              {
+                "ar": "وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ",
+                "en": "and do righteous deeds",
+                "ref": "103:3"
+              },
+              {
+                "ar": "وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ",
+                "en": "believed and did righteous deeds",
+                "ref": "95:6"
+              },
+              {
+                "ar": "وَلَا تَعْمَلُونَ مِنْ عَمَلٍ",
+                "en": "nor do you perform any deed",
+                "ref": "10:61"
+              },
+              {
+                "ar": "أَجْرَ مَنْ أَحْسَنَ عَمَلًا",
+                "en": "reward of whoever did good work",
+                "ref": "18:30"
+              }
+            ],
+            "noun": {
+              "number_en": "Plural (broken plural)",
+              "gender_en": "Feminine (grammatical broken plural)",
+              "definiteness_en": "Specific (attached to هُمْ)",
+              "case_en": "Accusative (Naṣb — Direct Object)",
+              "singular_ar": "عَمَل",
+              "singular_en": "a single deed"
+            }
+          },
+          "ending_note": {
+            "badge": "Single fatḥa (ـلَ) before هُمْ",
+            "title": "Naṣb as second object of يُرَوْا۟",
+            "trigger_ar": "لِّيُرَوْا۟",
+            "trigger_en": "Object shown to them",
+            "target_ar": "أَعْمَـٰلَهُمْ",
+            "target_en": "Single fatḥa (ـلَ) before هُمْ",
+            "reason": "Receives fatḥa (أَعْمَـٰلَ) as the second object of the passive verb يُرَوْا۟ (\"shown what? → their deeds\")."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "لِّيُرَوْا۟",
+              "en": "to be shown",
+              "tone": "verb"
+            },
+            "op": "→",
+            "b": {
+              "ar": "أَعْمَـٰلَهُمْ",
+              "en": "their deeds",
+              "tone": "ism"
+            },
+            "result": "to be shown their deeds",
+            "note": "Completes the purpose clause: every person beholds the exact deeds they sent forth."
+          },
+          "irab": {
+            "ar": "مفعول به ثانٍ منصوب بالفتحة وهو مضاف، وضمير الغائبين (هم) مضاف إليه",
+            "en": "Second object in Naṣb (fatḥa) as Muḍāf; pronoun هُمْ sits in Jar as Muḍāf Ilayhi."
+          },
+          "insight": {
+            "title_en": "Direct ownership",
+            "en": "Not someone else’s record — أَعْمَـٰلَهُمْ (\"THEIR deeds\") stands directly before their eyes."
+          },
+          "synonym": {
+            "ar": "أَفْعَالَهُمْ / كَسْبَهُمْ",
+            "en": "their actions / what they earned"
+          },
+          "opposite": {
+            "ar": "تُرُوكَهُمْ",
+            "en": "what they left undone"
+          }
+        }
+      ]
+    },
+    "7": {
+      "verse_key": "99:7",
+      "verse_number": 7,
+      "structure_en": "Universal conditional law: فَمَن (\"So whoever\") + jussive verb يَعْمَلْ (\"does\") + iḍāfa مِثْقَالَ ذَرَّةٍ (\"an atom’s weight\") + خَيْرًا (\"of good\") + jussive answer يَرَهُۥ (\"will see it\").",
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "فَمَن",
+          "translation": "So whoever",
+          "primary_category": "ism",
+          "role_en": "Connector فَ (\"so\") + conditional pronoun مَن (\"whoever\")",
+          "segments": [
+            {
+              "text": "فَ",
+              "category": "harf",
+              "tag": "CONJ",
+              "role": "prefix",
+              "pos_name_ar": "فاء الفصيحة / التفريع",
+              "pos_name_en": "Result Connector (So)",
+              "desc_en": "Branches into the universal rule following verse 6"
+            },
+            {
+              "text": "مَن",
+              "category": "ism",
+              "tag": "COND",
+              "role": "stem",
+              "pos_name_ar": "اسم شرط جازم مبتدأ",
+              "pos_name_en": "Conditional \"Whoever\" (Jazm)",
+              "desc_en": "Fixed conditional noun placing both يَعْمَلْ and يَرَهُۥ in Jazm"
+            }
+          ],
+          "sarf_note_en": "Fixed conditional noun (ism sharṭ mabnī) — occupies the Rafa mubtadaʾ slot and cuts the endings of two verbs (يَعْمَلْ and يَرَهُۥ).",
+          "ending_note": {
+            "badge": "Fixed sukūn (ـنْ)",
+            "title": "Fixed conditional noun in Rafa slot",
+            "trigger_ar": "ٱسْم شَرْط جَازِم",
+            "trigger_en": "Governs two jussive verbs",
+            "target_ar": "فَمَن",
+            "target_en": "Fixed sukūn (ـنْ)",
+            "reason": "مَن never inflects; it stands in the Rafa subject slot and puts both يَعْمَلْ (condition) and يَرَهُۥ (result) into Jazm."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "فَمَن",
+              "en": "So whoever",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "يَعْمَلْ",
+              "en": "does",
+              "tone": "verb"
+            },
+            "result": "So whoever does",
+            "note": "Establishes the absolute cosmic scale governing all human deeds."
+          },
+          "irab": {
+            "ar": "الفاء استئنافية، ومَن اسم شرط جازم مبني على السكون في محل رفع مبتدأ",
+            "en": "Connector فَ + conditional noun مَن in the Rafa mubtadaʾ slot, triggering Jazm on two verbs."
+          },
+          "insight": {
+            "title_en": "No exceptions in مَن",
+            "en": "\"Whoever\" covers every human being without distinction of status, era, or background."
+          },
+          "synonym": {
+            "ar": "فَأَىُّ شَخْصٍ",
+            "en": "so whichever person"
+          },
+          "opposite": {
+            "ar": "فَلَا أَحَدَ",
+            "en": "nobody"
+          }
+        },
+        {
+          "position": 2,
+          "text_uthmani": "يَعْمَلْ",
+          "translation": "does",
+          "primary_category": "fil",
+          "role_en": "Form I jussive present verb (\"does / performs\")",
+          "segments": [
+            {
+              "text": "يَعْمَلْ",
+              "category": "fil",
+              "tag": "V",
+              "role": "stem",
+              "pos_name_ar": "فعل مضارع مجزوم (فعل الشرط)",
+              "pos_name_en": "Present Verb (Jazm — Condition)",
+              "desc_en": "Takes sukūn as the conditional verb after مَن"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "ع",
+              "م",
+              "ل"
+            ],
+            "root_meaning": "to act, work, carry out a deed",
+            "word_type_en": "Form I sound verb (jussive conditional)",
+            "wazn": "يَفْعَلْ",
+            "family": [
+              {
+                "ar": "وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ",
+                "en": "and do righteous deeds",
+                "ref": "103:3"
+              },
+              {
+                "ar": "وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ",
+                "en": "believed and did righteous deeds",
+                "ref": "95:6"
+              },
+              {
+                "ar": "وَلَا تَعْمَلُونَ مِنْ عَمَلٍ",
+                "en": "nor do you perform any deed",
+                "ref": "10:61"
+              },
+              {
+                "ar": "أَجْرَ مَنْ أَحْسَنَ عَمَلًا",
+                "en": "reward of whoever did good work",
+                "ref": "18:30"
+              }
+            ],
+            "verb": {
+              "form": "I (فَعَلَ)",
+              "pattern": "فَعِلَ / يَفْعَلُ",
+              "meaning_of_form_en": "Base Form I verb of purposeful action",
+              "tense_en": "Present Jussive (Conditional)",
+              "person_en": "3rd person masculine singular (whoever)",
+              "voice_en": "Active",
+              "conjugation": [
+                {
+                  "ar": "عَمِلَ",
+                  "label_en": "He did"
+                },
+                {
+                  "ar": "يَعْمَلُ",
+                  "label_en": "He does"
+                },
+                {
+                  "ar": "يَعْمَلْ",
+                  "label_en": "If he does"
+                },
+                {
+                  "ar": "ٱعْمَلْ",
+                  "label_en": "Do!"
+                },
+                {
+                  "ar": "عَمَل",
+                  "label_en": "Deed"
+                }
+              ],
+              "conjugation_table": {
+                "verb_lemma_ar": "عَمِلَ",
+                "verb_lemma_en": "to do / work",
+                "form": "Form I",
+                "rows": [
+                  {
+                    "p": "3m.s. (he)",
+                    "past": "عَمِلَ",
+                    "present": "يَعْمَلُ",
+                    "en": "he do / work"
+                  },
+                  {
+                    "p": "3f.s. (she/it f.)",
+                    "past": "عَمِلَتْ",
+                    "present": "تَعْمَلُ",
+                    "en": "she / it (f.) do / work"
+                  },
+                  {
+                    "p": "3m.p. (they)",
+                    "past": "عَمِلَُوا",
+                    "present": "يَعْمَلُُونَ",
+                    "en": "they do / work"
+                  },
+                  {
+                    "p": "2m.s. (you)",
+                    "past": "عَمِلْتَ",
+                    "present": "تَعْمَلُ",
+                    "en": "you do / work"
+                  },
+                  {
+                    "p": "1p. (we)",
+                    "past": "عَمِلْنَا",
+                    "present": "نَعْمَلُ",
+                    "en": "we do / work"
+                  }
+                ],
+                "passive": [
+                  {
+                    "label_en": "Past Passive",
+                    "ar": "عُمِلَ",
+                    "en": "it was do / work"
+                  },
+                  {
+                    "label_en": "Present Passive",
+                    "ar": "يُعْمَلُ",
+                    "en": "it is do / work"
+                  }
+                ],
+                "imperative": [
+                  {
+                    "p": "2m.s. (you sg.)",
+                    "ar": "ٱعْمَلْ"
+                  },
+                  {
+                    "p": "2m.p. (you pl.)",
+                    "ar": "ٱعْمَلُوا"
+                  },
+                  {
+                    "p": "2f.p. (you f.pl.)",
+                    "ar": "ٱعْمَلْنَ"
+                  }
+                ]
+              }
+            }
+          },
+          "ending_note": {
+            "badge": "Sukūn (ـلْ)",
+            "title": "Jazm triggered by conditional مَن",
+            "trigger_ar": "مَن (ٱسْم شَرْط)",
+            "trigger_en": "Conditional \"whoever\"",
+            "target_ar": "يَعْمَلْ",
+            "target_en": "Sukūn (ـلْ)",
+            "reason": "Conditional مَن puts its verb into Jazm (jussive), cutting ḍamma down to sukūn on يَعْمَلْ."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "يَعْمَلْ",
+              "en": "does",
+              "tone": "verb"
+            },
+            "op": "+",
+            "b": {
+              "ar": "مِثْقَالَ",
+              "en": "[the] weight [of]",
+              "tone": "ism"
+            },
+            "result": "does [the] weight [of]",
+            "note": "First half of the conditional equation (\"whoever does even an atom’s weight…\")."
+          },
+          "irab": {
+            "ar": "فعل مضارع مجزوم لأنه فعل الشرط وعلامة جزمه السكون، والفاعل مستتر يعود على مَن",
+            "en": "Jussive conditional verb marked by sukūn; hidden subject refers to مَن."
+          },
+          "insight": {
+            "title_en": "Action paired with sight",
+            "en": "From ع-م-ل (\"doing\") comes أَعْمَـٰلَهُمْ (v.6) and يَعْمَلْ (v.7–8) — deeds are weighed right after they are shown."
+          },
+          "synonym": {
+            "ar": "يَفْعَلْ / يَأْتِ بِ",
+            "en": "performs / carries out"
+          },
+          "opposite": {
+            "ar": "يَتْرُكْ / يُهْمِلْ",
+            "en": "neglects / leaves undone"
+          }
+        },
+        {
+          "position": 3,
+          "text_uthmani": "مِثْقَالَ",
+          "translation": "[the] weight [of]",
+          "primary_category": "ism",
+          "role_en": "Direct object + Muḍāf (\"the weight of…\") (Naṣb)",
+          "segments": [
+            {
+              "text": "مِثْقَالَ",
+              "category": "ism",
+              "tag": "N",
+              "role": "stem",
+              "pos_name_ar": "مفعول به منصوب مضاف",
+              "pos_name_en": "Noun of Measure (Naṣb — Muḍāf)",
+              "desc_en": "Direct object of يَعْمَلْ; takes fatḥa and drops tanwīn to link with ذَرَّةٍ"
+            }
+          ],
+          "idafa": {
+            "type": "mudaf",
+            "pair_id": "99:7-3-4",
+            "label_en": "Muḍāf (weight of…)",
+            "mudaf_ar": "مِثْقَالَ",
+            "mudaf_en": "weight of",
+            "mudaf_ilayhi_ar": "ذَرَّةٍ",
+            "mudaf_ilayhi_en": "an atom / tiny speck",
+            "explanation_en": "مِثْقَالَ drops tanwīn because it links directly as Muḍāf to ذَرَّةٍ."
+          },
+          "sarf": {
+            "root": [
+              "ث",
+              "ق",
+              "ل"
+            ],
+            "root_meaning": "exact weight, standard measure of heaviness",
+            "word_type_en": "Noun of measure/weight (ism ālah/miqdār)",
+            "wazn": "مِفْعَال",
+            "family": [
+              {
+                "ar": "فَمَن ثَقُلَتْ مَوَٰزِينُهُۥ",
+                "en": "whoever’s scales are heavy",
+                "ref": "7:8"
+              },
+              {
+                "ar": "فَأُو۟لَـٰٓئِكَ هُمُ ٱلْمُفْلِحُونَ",
+                "en": "those are the successful (on heavy scales)",
+                "ref": "23:102"
+              },
+              {
+                "ar": "قَوْلًا ثَقِيلًا",
+                "en": "a weighty word",
+                "ref": "73:5"
+              }
+            ],
+            "noun": {
+              "number_en": "Singular",
+              "gender_en": "Masculine",
+              "definiteness_en": "General (Muḍāf to indefinite ذَرَّةٍ)",
+              "case_en": "Accusative (Naṣb — Direct Object)",
+              "plural_ar": "مَثَاقِيل",
+              "plural_en": "weights / measures"
+            }
+          },
+          "ending_note": {
+            "badge": "Single fatḥa (ـلَ)",
+            "title": "Naṣb as direct object + Muḍāf",
+            "trigger_ar": "يَعْمَلْ",
+            "trigger_en": "Object of يَعْمَلْ",
+            "target_ar": "مِثْقَالَ",
+            "target_en": "Single fatḥa (ـلَ)",
+            "reason": "Carries fatḥa as the direct object of يَعْمَلْ (\"does what? → the weight of…\") and omits tanwīn as Muḍāf."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "مِثْقَالَ",
+              "en": "[the] weight [of]",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "ذَرَّةٍ",
+              "en": "an atom",
+              "tone": "ism"
+            },
+            "result": "weight of an atom / tiny speck",
+            "note": "Pairs with ذَرَّةٍ in an iḍāfa meaning \"as tiny as a speck’s weight\"."
+          },
+          "irab": {
+            "ar": "مفعول به منصوب بالفتحة وهو مضاف",
+            "en": "Direct object in Naṣb (fatḥa) and Muḍāf to ذَرَّةٍ."
+          },
+          "insight": {
+            "title_en": "Smallest imaginable unit",
+            "en": "Combined with ذَرَّةٍ, مِثْقَالَ sets the smallest threshold imaginable — nothing is too small to count."
+          },
+          "synonym": {
+            "ar": "وَزْنَ / قَدْرَ",
+            "en": "weight / measure of"
+          },
+          "opposite": {
+            "ar": "جِبَالَ / أَطْنَانَ",
+            "en": "mountains / vast tons of"
+          }
+        },
+        {
+          "position": 4,
+          "text_uthmani": "ذَرَّةٍ",
+          "translation": "an atom",
+          "primary_category": "ism",
+          "role_en": "Muḍāf Ilayhi (\"…of a tiny speck/ant\") in Jar",
+          "segments": [
+            {
+              "text": "ذَرَّةٍ",
+              "category": "ism",
+              "tag": "N",
+              "role": "stem",
+              "pos_name_ar": "مضاف إليه مجرور",
+              "pos_name_en": "Noun (Jar — Muḍāf Ilayhi)",
+              "desc_en": "Tiny dust-mote / red ant; double kasra from owning pair with مِثْقَالَ"
+            }
+          ],
+          "idafa": {
+            "type": "mudaf_ilayhi",
+            "pair_id": "99:7-3-4",
+            "label_en": "Muḍāf Ilayhi (of a tiny speck)",
+            "mudaf_ar": "مِثْقَالَ",
+            "mudaf_en": "weight of",
+            "mudaf_ilayhi_ar": "ذَرَّةٍ",
+            "mudaf_ilayhi_en": "an atom / tiny speck",
+            "explanation_en": "ذَرَّةٍ takes double kasra because it completes the Muḍāf link begun by مِثْقَالَ."
+          },
+          "sarf": {
+            "root": [
+              "ذ",
+              "ر",
+              "ر"
+            ],
+            "root_meaning": "tiny dust particle visible in a sunbeam or minute ant",
+            "word_type_en": "Unit noun (ism marrah / waḥdah)",
+            "wazn": "فَعْلَة",
+            "family": [
+              {
+                "ar": "لَا يَظْلِمُ مِثْقَالَ ذَرَّةٍ",
+                "en": "does not wrong even an atom’s weight",
+                "ref": "4:40"
+              },
+              {
+                "ar": "مِن مِّثْقَالِ ذَرَّةٍ",
+                "en": "as much as an atom’s weight",
+                "ref": "10:61"
+              },
+              {
+                "ar": "مِثْقَالُ ذَرَّةٍ",
+                "en": "an atom’s weight",
+                "ref": "34:3"
+              },
+              {
+                "ar": "مِثْقَالَ ذَرَّةٍ",
+                "en": "the weight of a speck",
+                "ref": "34:22"
+              }
+            ],
+            "noun": {
+              "number_en": "Singular",
+              "gender_en": "Feminine",
+              "definiteness_en": "General",
+              "case_en": "Genitive (Jar — Muḍāf Ilayhi)",
+              "plural_ar": "ذَرَّات / ذَرّ",
+              "plural_en": "tiny particles / atoms"
+            }
+          },
+          "ending_note": {
+            "badge": "Double kasra tanwīn (ـةٍ)",
+            "title": "Jar because of Muḍāf Ilayhi link",
+            "trigger_ar": "مِثْقَالَ (مُضَاف)",
+            "trigger_en": "Paired with مِثْقَالَ",
+            "target_ar": "ذَرَّةٍ",
+            "target_en": "Double kasra tanwīn (ـةٍ)",
+            "reason": "Every Muḍāf Ilayhi sits in Jar; because ذَرَّةٍ has no ٱلْـ, it ends with double kasra (ـٍ)."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "مِثْقَالَ",
+              "en": "[the] weight [of]",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "ذَرَّةٍ",
+              "en": "an atom",
+              "tone": "ism"
+            },
+            "result": "weight of an atom / tiny speck",
+            "note": "Completes the iḍāfa مِثْقَالَ ذَرَّةٍ (\"weight of a tiny speck\")."
+          },
+          "irab": {
+            "ar": "مضاف إليه مجرور وعلامة جره الكسرة الظاهرة",
+            "en": "Muḍāf Ilayhi in Jar (genitive) marked by double kasra."
+          },
+          "insight": {
+            "title_en": "Not even a speck is overlooked",
+            "en": "Whether translated \"dust mote\" or \"atom\", ذَرَّةٍ is classical Arabic’s smallest visible weight."
+          },
+          "synonym": {
+            "ar": "هَبَاءَةٍ / نَمْلَةٍ صَغِيرَةٍ",
+            "en": "a dust speck / tiny ant"
+          },
+          "opposite": {
+            "ar": "جَبَلٍ / عَظِيمٍ",
+            "en": "a mountain / massive object"
+          }
+        },
+        {
+          "position": 5,
+          "text_uthmani": "خَيْرًا",
+          "translation": "of good",
+          "primary_category": "ism",
+          "role_en": "Specifier (tamyīz) clarifying what kind of speck (\"of good\") in Naṣb",
+          "segments": [
+            {
+              "text": "خَيْرًا",
+              "category": "ism",
+              "tag": "N",
+              "role": "stem",
+              "pos_name_ar": "تمييز منصوب",
+              "pos_name_en": "Specifier Noun (Naṣb — Tamyīz)",
+              "desc_en": "Clarifies what the atom’s weight consists of; indefinite double fatḥa"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "خ",
+              "ي",
+              "ر"
+            ],
+            "root_meaning": "goodness, righteousness, moral benefit",
+            "word_type_en": "Noun functioning as specifier (tamyīz)",
+            "wazn": "فَعْل",
+            "family": [
+              {
+                "ar": "لِحُبِّ ٱلْخَيْرِ",
+                "en": "in love of wealth/good",
+                "ref": "100:8"
+              },
+              {
+                "ar": "بِيَدِكَ ٱلْخَيْرُ",
+                "en": "in Your hand is all good",
+                "ref": "3:26"
+              },
+              {
+                "ar": "تَطَوَّعَ خَيْرًا فَهُوَ خَيْرٌ لَّهُۥ",
+                "en": "volunteers good, it is better for him",
+                "ref": "2:184"
+              },
+              {
+                "ar": "فِيهِنَّ خَيْرَٰتٌ حِسَانٌ",
+                "en": "in them are good and fair ones",
+                "ref": "55:70"
+              }
+            ],
+            "noun": {
+              "number_en": "Singular",
+              "gender_en": "Masculine",
+              "definiteness_en": "General",
+              "case_en": "Accusative (Naṣb — Specifier / Tamyīz)",
+              "plural_ar": "خَيْرَات / أَخْيَار",
+              "plural_en": "good deeds / blessings"
+            }
+          },
+          "ending_note": {
+            "badge": "Double fatḥa tanwīn (ـرًا)",
+            "title": "Naṣb (accusative) as specifier (tamyīz)",
+            "trigger_ar": "مِثْقَالَ ذَرَّةٍ",
+            "trigger_en": "Clarifies measure of what?",
+            "target_ar": "خَيْرًا",
+            "target_en": "Double fatḥa tanwīn (ـرًا)",
+            "reason": "Specifiers (tamyīz) answering \"an atom’s weight OF WHAT?\" appear indefinite in Naṣb with double fatḥa."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "خَيْرًا",
+              "en": "of good",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "يَرَهُۥ",
+              "en": "will see it",
+              "tone": "verb"
+            },
+            "result": "of good will see it",
+            "note": "Specifies the moral quality of the tiny deed in v.7, paired symmetrically with شَرًّا in v.8."
+          },
+          "irab": {
+            "ar": "تمييز منصوب وعلامة نصبه الفتحة الظاهرة (أو بدل)",
+            "en": "Specifier (tamyīz) in Naṣb (accusative) marked by double fatḥa."
+          },
+          "insight": {
+            "title_en": "Good comes first",
+            "en": "In parallel verses 7 and 8, خَيْرًا (good) precedes شَرًّا (evil) — highlighting Allah’s generosity first."
+          },
+          "synonym": {
+            "ar": "بِرًّا / إِحْسَانًا",
+            "en": "righteousness / kindness"
+          },
+          "opposite": {
+            "ar": "شَرًّا / سُوءًا",
+            "en": "evil / harm"
+          }
+        },
+        {
+          "position": 6,
+          "text_uthmani": "يَرَهُۥ",
+          "translation": "will see it",
+          "primary_category": "fil",
+          "role_en": "Jussive answer verb (\"he will see\") + pronoun هُۥ (\"it\")",
+          "segments": [
+            {
+              "text": "يَرَ",
+              "category": "fil",
+              "tag": "V",
+              "role": "stem",
+              "pos_name_ar": "فعل مضارع مجزوم بحذف حرف العلة",
+              "pos_name_en": "Verb (Jazm — Dropped Weak Letter)",
+              "desc_en": "Result of مَن; final ىٰ dropped from يَرَىٰ to mark Jazm"
+            },
+            {
+              "text": "هُۥ",
+              "category": "ism",
+              "tag": "PRON",
+              "role": "suffix",
+              "pos_name_ar": "ضمير متصل مفعول به",
+              "pos_name_en": "Attached Pronoun (\"it\")",
+              "desc_en": "Direct object referring to the tiny good deed (Naṣb slot)"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "ر",
+              "أ",
+              "ي"
+            ],
+            "root_meaning": "seeing with one’s own eyes, witnessing the outcome",
+            "word_type_en": "Form I doubly weak verb (mid-hamza & final weak letter dropped)",
+            "wazn": "يَفْعَ",
+            "family": [
+              {
+                "ar": "لَتَرَوُنَّ ٱلْجَحِيمَ",
+                "en": "you will surely see the Blaze",
+                "ref": "102:6"
+              },
+              {
+                "ar": "أَرَءَيْتَ ٱلَّذِى يُكَذِّبُ",
+                "en": "have you seen him who denies?",
+                "ref": "107:1"
+              },
+              {
+                "ar": "أَلَمْ تَرَ كَيْفَ",
+                "en": "have you not seen how?",
+                "ref": "105:1"
+              },
+              {
+                "ar": "أَرَءَيْتَ إِن كَذَّبَ",
+                "en": "have you seen if he denies?",
+                "ref": "96:13"
+              },
+              {
+                "ar": "أَرَءَيْتَ ٱلَّذِى يَنْهَىٰ",
+                "en": "have you seen the one who forbids?",
+                "ref": "96:9"
+              }
+            ],
+            "verb": {
+              "form": "I (رَأَىٰ)",
+              "pattern": "رَأَىٰ / يَرَىٰ",
+              "meaning_of_form_en": "Direct perception — seeing the deed and its reward",
+              "tense_en": "Present Jussive (Result / Jawāb al-Sharṭ)",
+              "person_en": "3rd person masculine singular (\"he sees it\")",
+              "voice_en": "Active",
+              "conjugation": [
+                {
+                  "ar": "رَأَىٰ",
+                  "label_en": "He saw"
+                },
+                {
+                  "ar": "يَرَىٰ",
+                  "label_en": "He sees"
+                },
+                {
+                  "ar": "يَرَ",
+                  "label_en": "He will see"
+                },
+                {
+                  "ar": "رَ",
+                  "label_en": "See!"
+                },
+                {
+                  "ar": "رُؤْيَة",
+                  "label_en": "Seeing"
+                }
+              ],
+              "conjugation_table": {
+                "verb_lemma_ar": "رَأَىٰ",
+                "verb_lemma_en": "to see",
+                "form": "Form I (from رَأَىٰ)",
+                "rows": [
+                  {
+                    "p": "3m.s. (he)",
+                    "past": "رَأَىٰ",
+                    "present": "يَرَىٰ",
+                    "en": "he saw"
+                  },
+                  {
+                    "p": "3f.s. (she)",
+                    "past": "رَأَتْ",
+                    "present": "تَرَىٰ",
+                    "en": "she saw"
+                  },
+                  {
+                    "p": "3m.p. (they)",
+                    "past": "رَأَوْا",
+                    "present": "يَرَوْنَ",
+                    "en": "they saw"
+                  },
+                  {
+                    "p": "2m.s. (you)",
+                    "past": "رَأَيْتَ",
+                    "present": "تَرَىٰ",
+                    "en": "you saw"
+                  },
+                  {
+                    "p": "1p. (we)",
+                    "past": "رَأَيْنَا",
+                    "present": "نَرَىٰ",
+                    "en": "we saw"
+                  }
+                ],
+                "passive": [
+                  {
+                    "label_en": "Past Passive",
+                    "ar": "رُئِىَ",
+                    "en": "it was seen"
+                  },
+                  {
+                    "label_en": "Present Passive",
+                    "ar": "يُرَىٰ",
+                    "en": "it is seen"
+                  }
+                ],
+                "imperative": [
+                  {
+                    "p": "2m.s. (you sg.)",
+                    "ar": "رَ / رَهْ"
+                  },
+                  {
+                    "p": "2m.p. (you pl.)",
+                    "ar": "رَوْا"
+                  },
+                  {
+                    "p": "2f.p. (you f.pl.)",
+                    "ar": "رَيْنَ"
+                  }
+                ]
+              }
+            }
+          },
+          "ending_note": {
+            "badge": "Dropped final ىٰ (originally يَرَىٰ)",
+            "title": "Jazm drops the final weak vowel letter",
+            "trigger_ar": "جَوَابُ ٱلشَّرْطِ لِـ مَن",
+            "trigger_en": "Result of conditional مَن",
+            "target_ar": "يَرَهُۥ",
+            "target_en": "Dropped final ىٰ (originally يَرَىٰ)",
+            "reason": "Weak-ending verbs drop their final vowel letter in Jazm: يَرَىٰ becomes يَرَ before attaching object pronoun هُۥ."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "خَيْرًا",
+              "en": "of good",
+              "tone": "ism"
+            },
+            "op": "→",
+            "b": {
+              "ar": "يَرَهُۥ",
+              "en": "will see it",
+              "tone": "verb"
+            },
+            "result": "of good will see it",
+            "note": "Delivers the guaranteed outcome of v.7: whoever does good will personally see it."
+          },
+          "irab": {
+            "ar": "فعل مضارع مجزوم لأنه جواب الشرط وعلامة جزمه حذف حرف العلة، والفاعل مستتر، والهاء مفعول به",
+            "en": "Jussive answer verb (Jazm marked by dropping ىٰ); hidden subject + هُۥ in Naṣb as object."
+          },
+          "insight": {
+            "title_en": "Two tiny letters left",
+            "en": "Because the middle hamza softened and the final ىٰ dropped in Jazm, only يَرَ remains of a 3-letter root!"
+          },
+          "synonym": {
+            "ar": "يُبْصِرْهُ / يَلْقَهُ",
+            "en": "shall behold it / meet it"
+          },
+          "opposite": {
+            "ar": "يَفْقِدْهُ / يُحْرَمْهُ",
+            "en": "shall lose it / miss seeing it"
+          }
+        }
+      ]
+    },
+    "8": {
+      "verse_key": "99:8",
+      "verse_number": 8,
+      "structure_en": "Mirror conditional law: وَمَن (\"And whoever\") + يَعْمَلْ (\"does\") + مِثْقَالَ ذَرَّةٍ (\"an atom’s weight\") + شَرًّا (\"of evil\") + يَرَهُۥ (\"will see it\").",
+      "words": [
+        {
+          "position": 1,
+          "text_uthmani": "وَمَن",
+          "translation": "And whoever",
+          "primary_category": "ism",
+          "role_en": "Conjunction وَ + conditional pronoun مَن (\"whoever\")",
+          "segments": [
+            {
+              "text": "وَ",
+              "category": "harf",
+              "tag": "CONJ",
+              "role": "prefix",
+              "pos_name_ar": "حرف عطف",
+              "pos_name_en": "And (Conjunction)",
+              "desc_en": "Pairs verse 8 directly with verse 7"
+            },
+            {
+              "text": "مَن",
+              "category": "ism",
+              "tag": "COND",
+              "role": "stem",
+              "pos_name_ar": "اسم شرط جازم مبتدأ",
+              "pos_name_en": "Conditional \"Whoever\" (Jazm)",
+              "desc_en": "Fixed conditional noun placing يَعْمَلْ and يَرَهُۥ in Jazm"
+            }
+          ],
+          "sarf_note_en": "Fixed conditional noun (ism sharṭ mabnī) joined with وَ; stands in the Rafa mubtadaʾ slot.",
+          "ending_note": {
+            "badge": "Fixed sukūn (ـنْ)",
+            "title": "Fixed conditional noun in Rafa slot",
+            "trigger_ar": "ٱسْم شَرْط جَازِم",
+            "trigger_en": "Cuts endings of two verbs",
+            "target_ar": "وَمَن",
+            "target_en": "Fixed sukūn (ـنْ)",
+            "reason": "Stays fixed with sukūn, sits in the Rafa subject slot, and puts يَعْمَلْ and يَرَهُۥ into Jazm."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "وَمَن",
+              "en": "And whoever",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "يَعْمَلْ",
+              "en": "does",
+              "tone": "verb"
+            },
+            "result": "And whoever does",
+            "note": "Opens the second half of the exact moral balance."
+          },
+          "irab": {
+            "ar": "الواو عاطفة، ومَن اسم شرط جازم مبني على السكون في محل رفع مبتدأ",
+            "en": "Conjunction وَ + fixed conditional noun مَن in the Rafa mubtadaʾ slot."
+          },
+          "insight": {
+            "title_en": "Exact structural twin",
+            "en": "Verse 8 mirrors verse 7 word-for-word, changing only فَ→وَ and خَيْرًا→شَرًّا so justice feels unyielding."
+          },
+          "synonym": {
+            "ar": "وَأَىُّ شَخْصٍ",
+            "en": "and whichever person"
+          },
+          "opposite": {
+            "ar": "وَلَا أَحَدَ",
+            "en": "and nobody"
+          }
+        },
+        {
+          "position": 2,
+          "text_uthmani": "يَعْمَلْ",
+          "translation": "does",
+          "primary_category": "fil",
+          "role_en": "Form I jussive present verb (\"does\")",
+          "segments": [
+            {
+              "text": "يَعْمَلْ",
+              "category": "fil",
+              "tag": "V",
+              "role": "stem",
+              "pos_name_ar": "فعل مضارع مجزوم",
+              "pos_name_en": "Present Verb (Jazm — Condition)",
+              "desc_en": "Takes sukūn as the conditional verb after مَن"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "ع",
+              "م",
+              "ل"
+            ],
+            "root_meaning": "to act, perform a deed",
+            "word_type_en": "Form I sound verb (jussive conditional)",
+            "wazn": "يَفْعَلْ",
+            "family": [
+              {
+                "ar": "وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ",
+                "en": "and do righteous deeds",
+                "ref": "103:3"
+              },
+              {
+                "ar": "وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ",
+                "en": "believed and did righteous deeds",
+                "ref": "95:6"
+              },
+              {
+                "ar": "وَلَا تَعْمَلُونَ مِنْ عَمَلٍ",
+                "en": "nor do you perform any deed",
+                "ref": "10:61"
+              },
+              {
+                "ar": "أَجْرَ مَنْ أَحْسَنَ عَمَلًا",
+                "en": "reward of whoever did good work",
+                "ref": "18:30"
+              }
+            ],
+            "verb": {
+              "form": "I (فَعَلَ)",
+              "pattern": "فَعِلَ / يَفْعَلُ",
+              "meaning_of_form_en": "Base Form I verb of carrying out an act",
+              "tense_en": "Present Jussive (Conditional)",
+              "person_en": "3rd person masculine singular",
+              "voice_en": "Active",
+              "conjugation": [
+                {
+                  "ar": "عَمِلَ",
+                  "label_en": "He did"
+                },
+                {
+                  "ar": "يَعْمَلُ",
+                  "label_en": "He does"
+                },
+                {
+                  "ar": "يَعْمَلْ",
+                  "label_en": "If he does"
+                },
+                {
+                  "ar": "ٱعْمَلْ",
+                  "label_en": "Do!"
+                },
+                {
+                  "ar": "عَمَل",
+                  "label_en": "Deed"
+                }
+              ],
+              "conjugation_table": {
+                "verb_lemma_ar": "عَمِلَ",
+                "verb_lemma_en": "to do / work",
+                "form": "Form I",
+                "rows": [
+                  {
+                    "p": "3m.s. (he)",
+                    "past": "عَمِلَ",
+                    "present": "يَعْمَلُ",
+                    "en": "he do / work"
+                  },
+                  {
+                    "p": "3f.s. (she/it f.)",
+                    "past": "عَمِلَتْ",
+                    "present": "تَعْمَلُ",
+                    "en": "she / it (f.) do / work"
+                  },
+                  {
+                    "p": "3m.p. (they)",
+                    "past": "عَمِلَُوا",
+                    "present": "يَعْمَلُُونَ",
+                    "en": "they do / work"
+                  },
+                  {
+                    "p": "2m.s. (you)",
+                    "past": "عَمِلْتَ",
+                    "present": "تَعْمَلُ",
+                    "en": "you do / work"
+                  },
+                  {
+                    "p": "1p. (we)",
+                    "past": "عَمِلْنَا",
+                    "present": "نَعْمَلُ",
+                    "en": "we do / work"
+                  }
+                ],
+                "passive": [
+                  {
+                    "label_en": "Past Passive",
+                    "ar": "عُمِلَ",
+                    "en": "it was do / work"
+                  },
+                  {
+                    "label_en": "Present Passive",
+                    "ar": "يُعْمَلُ",
+                    "en": "it is do / work"
+                  }
+                ],
+                "imperative": [
+                  {
+                    "p": "2m.s. (you sg.)",
+                    "ar": "ٱعْمَلْ"
+                  },
+                  {
+                    "p": "2m.p. (you pl.)",
+                    "ar": "ٱعْمَلُوا"
+                  },
+                  {
+                    "p": "2f.p. (you f.pl.)",
+                    "ar": "ٱعْمَلْنَ"
+                  }
+                ]
+              }
+            }
+          },
+          "ending_note": {
+            "badge": "Sukūn (ـلْ)",
+            "title": "Jazm triggered by conditional مَن",
+            "trigger_ar": "مَن (ٱسْم شَرْط)",
+            "trigger_en": "Conditional \"whoever\"",
+            "target_ar": "يَعْمَلْ",
+            "target_en": "Sukūn (ـلْ)",
+            "reason": "Takes sukūn on لْ because مَن governs the condition clause in Jazm."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "يَعْمَلْ",
+              "en": "does",
+              "tone": "verb"
+            },
+            "op": "+",
+            "b": {
+              "ar": "مِثْقَالَ",
+              "en": "[the] weight [of]",
+              "tone": "ism"
+            },
+            "result": "does [the] weight [of]",
+            "note": "Conditional verb governing مِثْقَالَ ذَرَّةٍ شَرًّا."
+          },
+          "irab": {
+            "ar": "فعل مضارع مجزوم بالسكون لأنه فعل الشرط",
+            "en": "Jussive conditional present verb marked by sukūn."
+          },
+          "insight": {
+            "title_en": "Even evil counts down to an atom",
+            "en": "Using the exact same verb يَعْمَلْ shows tiny harms carry real weight too."
+          },
+          "synonym": {
+            "ar": "يَفْعَلْ / يَرْتَكِبْ",
+            "en": "does / commits"
+          },
+          "opposite": {
+            "ar": "يَجْتَنِبْ / يَكُفَّ",
+            "en": "refrains from / avoids"
+          }
+        },
+        {
+          "position": 3,
+          "text_uthmani": "مِثْقَالَ",
+          "translation": "[the] weight [of]",
+          "primary_category": "ism",
+          "role_en": "Direct object + Muḍāf (\"the weight of…\") (Naṣb)",
+          "segments": [
+            {
+              "text": "مِثْقَالَ",
+              "category": "ism",
+              "tag": "N",
+              "role": "stem",
+              "pos_name_ar": "مفعول به منصوب مضاف",
+              "pos_name_en": "Noun of Measure (Naṣb — Muḍāf)",
+              "desc_en": "Direct object of يَعْمَلْ; takes fatḥa and omits tanwīn as Muḍāf"
+            }
+          ],
+          "idafa": {
+            "type": "mudaf",
+            "pair_id": "99:8-3-4",
+            "label_en": "Muḍāf (weight of…)",
+            "mudaf_ar": "مِثْقَالَ",
+            "mudaf_en": "weight of",
+            "mudaf_ilayhi_ar": "ذَرَّةٍ",
+            "mudaf_ilayhi_en": "an atom / tiny speck",
+            "explanation_en": "مِثْقَالَ drops tanwīn because it connects directly as Muḍāf to ذَرَّةٍ."
+          },
+          "sarf": {
+            "root": [
+              "ث",
+              "ق",
+              "ل"
+            ],
+            "root_meaning": "exact weight, standard measure",
+            "word_type_en": "Noun of measure (singular)",
+            "wazn": "مِفْعَال",
+            "family": [
+              {
+                "ar": "فَمَن ثَقُلَتْ مَوَٰزِينُهُۥ",
+                "en": "whoever’s scales are heavy",
+                "ref": "7:8"
+              },
+              {
+                "ar": "فَأُو۟لَـٰٓئِكَ هُمُ ٱلْمُفْلِحُونَ",
+                "en": "those are the successful (on heavy scales)",
+                "ref": "23:102"
+              },
+              {
+                "ar": "قَوْلًا ثَقِيلًا",
+                "en": "a weighty word",
+                "ref": "73:5"
+              }
+            ],
+            "noun": {
+              "number_en": "Singular",
+              "gender_en": "Masculine",
+              "definiteness_en": "General (Muḍāf to indefinite ذَرَّةٍ)",
+              "case_en": "Accusative (Naṣb — Direct Object)",
+              "plural_ar": "مَثَاقِيل",
+              "plural_en": "weights / measures"
+            }
+          },
+          "ending_note": {
+            "badge": "Single fatḥa (ـلَ)",
+            "title": "Naṣb as direct object + Muḍāf",
+            "trigger_ar": "يَعْمَلْ",
+            "trigger_en": "Object of يَعْمَلْ",
+            "target_ar": "مِثْقَالَ",
+            "target_en": "Single fatḥa (ـلَ)",
+            "reason": "Takes fatḥa as direct object of يَعْمَلْ and drops tanwīn because it is Muḍāf to ذَرَّةٍ."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "مِثْقَالَ",
+              "en": "[the] weight [of]",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "ذَرَّةٍ",
+              "en": "an atom",
+              "tone": "ism"
+            },
+            "result": "weight of an atom / tiny speck",
+            "note": "First half of the iḍāfa مِثْقَالَ ذَرَّةٍ."
+          },
+          "irab": {
+            "ar": "مفعول به منصوب بالفتحة وهو مضاف",
+            "en": "Direct object in Naṣb (fatḥa) as Muḍāf."
+          },
+          "insight": {
+            "title_en": "Symmetric scale",
+            "en": "Good and evil are measured on the exact same precision unit: مِثْقَالَ ذَرَّةٍ."
+          },
+          "synonym": {
+            "ar": "وَزْنَ / قَدْرَ",
+            "en": "weight / measure of"
+          },
+          "opposite": {
+            "ar": "جِبَالَ",
+            "en": "mountains of"
+          }
+        },
+        {
+          "position": 4,
+          "text_uthmani": "ذَرَّةٍ",
+          "translation": "an atom",
+          "primary_category": "ism",
+          "role_en": "Muḍāf Ilayhi (\"…of a speck\") in Jar",
+          "segments": [
+            {
+              "text": "ذَرَّةٍ",
+              "category": "ism",
+              "tag": "N",
+              "role": "stem",
+              "pos_name_ar": "مضاف إليه مجرور",
+              "pos_name_en": "Noun (Jar — Muḍāf Ilayhi)",
+              "desc_en": "Completes the owning pair مِثْقَالَ ذَرَّةٍ in Jar (double kasra)"
+            }
+          ],
+          "idafa": {
+            "type": "mudaf_ilayhi",
+            "pair_id": "99:8-3-4",
+            "label_en": "Muḍāf Ilayhi (of a tiny speck)",
+            "mudaf_ar": "مِثْقَالَ",
+            "mudaf_en": "weight of",
+            "mudaf_ilayhi_ar": "ذَرَّةٍ",
+            "mudaf_ilayhi_en": "an atom / tiny speck",
+            "explanation_en": "ذَرَّةٍ takes double kasra because it completes the Muḍāf link with مِثْقَالَ."
+          },
+          "sarf": {
+            "root": [
+              "ذ",
+              "ر",
+              "ر"
+            ],
+            "root_meaning": "tiny speck / dust particle / minute ant",
+            "word_type_en": "Unit noun (ism waḥdah)",
+            "wazn": "فَعْلَة",
+            "family": [
+              {
+                "ar": "لَا يَظْلِمُ مِثْقَالَ ذَرَّةٍ",
+                "en": "does not wrong even an atom’s weight",
+                "ref": "4:40"
+              },
+              {
+                "ar": "مِن مِّثْقَالِ ذَرَّةٍ",
+                "en": "as much as an atom’s weight",
+                "ref": "10:61"
+              },
+              {
+                "ar": "مِثْقَالُ ذَرَّةٍ",
+                "en": "an atom’s weight",
+                "ref": "34:3"
+              },
+              {
+                "ar": "مِثْقَالَ ذَرَّةٍ",
+                "en": "the weight of a speck",
+                "ref": "34:22"
+              }
+            ],
+            "noun": {
+              "number_en": "Singular",
+              "gender_en": "Feminine",
+              "definiteness_en": "General",
+              "case_en": "Genitive (Jar — Muḍāf Ilayhi)",
+              "plural_ar": "ذَرَّات / ذَرّ",
+              "plural_en": "tiny specks / atoms"
+            }
+          },
+          "ending_note": {
+            "badge": "Double kasra (ـةٍ)",
+            "title": "Jar as Muḍāf Ilayhi",
+            "trigger_ar": "مِثْقَالَ (مُضَاف)",
+            "trigger_en": "Paired with مِثْقَالَ",
+            "target_ar": "ذَرَّةٍ",
+            "target_en": "Double kasra (ـةٍ)",
+            "reason": "Takes double kasra because it completes مِثْقَالَ as Muḍāf Ilayhi."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "مِثْقَالَ",
+              "en": "[the] weight [of]",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "ذَرَّةٍ",
+              "en": "an atom",
+              "tone": "ism"
+            },
+            "result": "weight of an atom / tiny speck",
+            "note": "Completes the iḍāfa مِثْقَالَ ذَرَّةٍ."
+          },
+          "irab": {
+            "ar": "مضاف إليه مجرور بالكسرة الظاهرة",
+            "en": "Muḍāf Ilayhi in Jar marked by double kasra."
+          },
+          "insight": {
+            "title_en": "Warning against trivializing sin",
+            "en": "People brush off small wrongs; ذَرَّةٍ reminds us nothing escapes the record."
+          },
+          "synonym": {
+            "ar": "هَبَاءَةٍ",
+            "en": "a dust mote"
+          },
+          "opposite": {
+            "ar": "جَبَلٍ",
+            "en": "a mountain"
+          }
+        },
+        {
+          "position": 5,
+          "text_uthmani": "شَرًّا",
+          "translation": "of evil",
+          "primary_category": "ism",
+          "role_en": "Specifier (tamyīz) clarifying what kind (\"of evil\") in Naṣb",
+          "segments": [
+            {
+              "text": "شَرًّا",
+              "category": "ism",
+              "tag": "N",
+              "role": "stem",
+              "pos_name_ar": "تمييز منصوب",
+              "pos_name_en": "Specifier Noun (Naṣb — Tamyīz)",
+              "desc_en": "Clarifies what the atom’s weight consists of; double fatḥa"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "ش",
+              "ر",
+              "ر"
+            ],
+            "root_meaning": "evil, harm, wrongdoing",
+            "word_type_en": "Geminate root specifier noun (tamyīz)",
+            "wazn": "فَعْل",
+            "family": [
+              {
+                "ar": "أُو۟لَـٰٓئِكَ هُمْ شَرُّ ٱلْبَرِيَّةِ",
+                "en": "they are the worst of creatures",
+                "ref": "98:6"
+              },
+              {
+                "ar": "مِن شَرِّ مَا خَلَقَ",
+                "en": "from the evil of what He created",
+                "ref": "113:2"
+              },
+              {
+                "ar": "مِن شَرِّ ٱلْوَسْوَاسِ",
+                "en": "from the evil of the whisperer",
+                "ref": "114:4"
+              }
+            ],
+            "noun": {
+              "number_en": "Singular",
+              "gender_en": "Masculine",
+              "definiteness_en": "General",
+              "case_en": "Accusative (Naṣb — Specifier / Tamyīz)",
+              "plural_ar": "شُرُور",
+              "plural_en": "evils / harms"
+            }
+          },
+          "ending_note": {
+            "badge": "Double fatḥa tanwīn (ـرًّا)",
+            "title": "Naṣb (accusative) as specifier (tamyīz)",
+            "trigger_ar": "مِثْقَالَ ذَرَّةٍ",
+            "trigger_en": "Clarifies what kind of speck",
+            "target_ar": "شَرًّا",
+            "target_en": "Double fatḥa tanwīn (ـرًّا)",
+            "reason": "Specifiers (tamyīz) take indefinite double fatḥa (ـًا) in Naṣb."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "شَرًّا",
+              "en": "of evil",
+              "tone": "ism"
+            },
+            "op": "+",
+            "b": {
+              "ar": "يَرَهُۥ",
+              "en": "will see it",
+              "tone": "verb"
+            },
+            "result": "of evil will see it",
+            "note": "Directly contrasts with خَيْرًا of verse 7."
+          },
+          "irab": {
+            "ar": "تمييز منصوب وعلامة نصبه الفتحة الظاهرة",
+            "en": "Specifier (tamyīz) in Naṣb marked by double fatḥa."
+          },
+          "insight": {
+            "title_en": "Closing contrast",
+            "en": "The whole surah funnels down to two single words: خَيْرًا vs شَرًّا."
+          },
+          "synonym": {
+            "ar": "سُوءًا / أَذًى",
+            "en": "badness / harm"
+          },
+          "opposite": {
+            "ar": "خَيْرًا / صَلَاحًا",
+            "en": "goodness / righteousness"
+          }
+        },
+        {
+          "position": 6,
+          "text_uthmani": "يَرَهُۥ",
+          "translation": "will see it",
+          "primary_category": "fil",
+          "role_en": "Jussive answer verb (\"he will see\") + pronoun هُۥ (\"it\")",
+          "segments": [
+            {
+              "text": "يَرَ",
+              "category": "fil",
+              "tag": "V",
+              "role": "stem",
+              "pos_name_ar": "فعل مضارع مجزوم بحذف حرف العلة",
+              "pos_name_en": "Verb (Jazm — Dropped Weak Letter)",
+              "desc_en": "Result of مَن; final ىٰ dropped from يَرَىٰ to mark Jazm"
+            },
+            {
+              "text": "هُۥ",
+              "category": "ism",
+              "tag": "PRON",
+              "role": "suffix",
+              "pos_name_ar": "ضمير متصل مفعول به",
+              "pos_name_en": "Attached Pronoun (\"it\")",
+              "desc_en": "Direct object referring to the tiny evil deed (Naṣb slot)"
+            }
+          ],
+          "sarf": {
+            "root": [
+              "ر",
+              "أ",
+              "ي"
+            ],
+            "root_meaning": "to see plainly with one’s own eyes",
+            "word_type_en": "Form I doubly weak verb (mid-hamza & final weak letter dropped)",
+            "wazn": "يَفْعَ",
+            "family": [
+              {
+                "ar": "لَتَرَوُنَّ ٱلْجَحِيمَ",
+                "en": "you will surely see the Blaze",
+                "ref": "102:6"
+              },
+              {
+                "ar": "أَرَءَيْتَ ٱلَّذِى يُكَذِّبُ",
+                "en": "have you seen him who denies?",
+                "ref": "107:1"
+              },
+              {
+                "ar": "أَلَمْ تَرَ كَيْفَ",
+                "en": "have you not seen how?",
+                "ref": "105:1"
+              },
+              {
+                "ar": "أَرَءَيْتَ إِن كَذَّبَ",
+                "en": "have you seen if he denies?",
+                "ref": "96:13"
+              },
+              {
+                "ar": "أَرَءَيْتَ ٱلَّذِى يَنْهَىٰ",
+                "en": "have you seen the one who forbids?",
+                "ref": "96:9"
+              }
+            ],
+            "verb": {
+              "form": "I (رَأَىٰ)",
+              "pattern": "رَأَىٰ / يَرَىٰ",
+              "meaning_of_form_en": "Seeing one’s own record clearly",
+              "tense_en": "Present Jussive (Result)",
+              "person_en": "3rd person masculine singular",
+              "voice_en": "Active",
+              "conjugation": [
+                {
+                  "ar": "رَأَىٰ",
+                  "label_en": "He saw"
+                },
+                {
+                  "ar": "يَرَىٰ",
+                  "label_en": "He sees"
+                },
+                {
+                  "ar": "يَرَ",
+                  "label_en": "He will see"
+                },
+                {
+                  "ar": "رَ",
+                  "label_en": "See!"
+                },
+                {
+                  "ar": "رُؤْيَة",
+                  "label_en": "Seeing"
+                }
+              ],
+              "conjugation_table": {
+                "verb_lemma_ar": "رَأَىٰ",
+                "verb_lemma_en": "to see",
+                "form": "Form I (from رَأَىٰ)",
+                "rows": [
+                  {
+                    "p": "3m.s. (he)",
+                    "past": "رَأَىٰ",
+                    "present": "يَرَىٰ",
+                    "en": "he saw"
+                  },
+                  {
+                    "p": "3f.s. (she)",
+                    "past": "رَأَتْ",
+                    "present": "تَرَىٰ",
+                    "en": "she saw"
+                  },
+                  {
+                    "p": "3m.p. (they)",
+                    "past": "رَأَوْا",
+                    "present": "يَرَوْنَ",
+                    "en": "they saw"
+                  },
+                  {
+                    "p": "2m.s. (you)",
+                    "past": "رَأَيْتَ",
+                    "present": "تَرَىٰ",
+                    "en": "you saw"
+                  },
+                  {
+                    "p": "1p. (we)",
+                    "past": "رَأَيْنَا",
+                    "present": "نَرَىٰ",
+                    "en": "we saw"
+                  }
+                ],
+                "passive": [
+                  {
+                    "label_en": "Past Passive",
+                    "ar": "رُئِىَ",
+                    "en": "it was seen"
+                  },
+                  {
+                    "label_en": "Present Passive",
+                    "ar": "يُرَىٰ",
+                    "en": "it is seen"
+                  }
+                ],
+                "imperative": [
+                  {
+                    "p": "2m.s. (you sg.)",
+                    "ar": "رَ / رَهْ"
+                  },
+                  {
+                    "p": "2m.p. (you pl.)",
+                    "ar": "رَوْا"
+                  },
+                  {
+                    "p": "2f.p. (you f.pl.)",
+                    "ar": "رَيْنَ"
+                  }
+                ]
+              }
+            }
+          },
+          "ending_note": {
+            "badge": "Dropped final ىٰ",
+            "title": "Jazm drops final ىٰ in result clause",
+            "trigger_ar": "جَوَابُ ٱلشَّرْطِ لِـ مَن",
+            "trigger_en": "Result of conditional مَن",
+            "target_ar": "يَرَهُۥ",
+            "target_en": "Dropped final ىٰ",
+            "reason": "Final vowel letter of يَرَىٰ drops to mark Jazm, leaving يَرَ linked to object pronoun هُۥ."
+          },
+          "in_verse": {
+            "a": {
+              "ar": "شَرًّا",
+              "en": "of evil",
+              "tone": "ism"
+            },
+            "op": "→",
+            "b": {
+              "ar": "يَرَهُۥ",
+              "en": "will see it",
+              "tone": "verb"
+            },
+            "result": "of evil will see it",
+            "note": "Closes Surah Az-Zalzalah on an unmistakable personal reckoning."
+          },
+          "irab": {
+            "ar": "فعل مضارع مجزوم بحذف حرف العلة، والهاء مفعول به في محل نصب",
+            "en": "Jussive result verb (dropped ىٰ) + object pronoun هُۥ in Naṣb."
+          },
+          "insight": {
+            "title_en": "Mirror ending",
+            "en": "Both verses 7 and 8 close with the exact same two-syllable word يَرَهُۥ (\"he will see it\")."
+          },
+          "synonym": {
+            "ar": "يُبْصِرْهُ / يُعَايِنْهُ",
+            "en": "will see / face it"
+          },
+          "opposite": {
+            "ar": "يَنْجُ مِنْ رُؤْيَتِهِ",
+            "en": "escape facing it"
+          }
+        }
+      ]
+    }
+  }
+}

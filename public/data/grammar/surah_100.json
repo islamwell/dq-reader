@@ -220,6 +220,14 @@
             "target_ar": "ٱلْعَـٰدِيَـٰتِ",
             "target_en": "kasra on تِ",
             "reason": "The oath letter وَ ('By…') acts as a preposition (ḥarf jarr), pulling the sound feminine plural ٱلْعَـٰدِيَـٰتِ into the genitive case (majrūr) marked by kasra on تِ."
+          },
+          "synonym": {
+            "ar": "ٱلْجَارِيَاتُ / ٱلْمُسْرِعَاتُ",
+            "en": "galloping / swift steeds"
+          },
+          "opposite": {
+            "ar": "ٱلْوَاقِفَاتُ / ٱلْبَطِيئَاتُ",
+            "en": "halting / slow ones"
           }
         },
         {
@@ -293,7 +301,8 @@
               "number_en": "Singular",
               "definiteness_en": "Indefinite (\"a / -an\")",
               "case_en": "Ends in -an (describes the manner of running)",
-              "subclass_en": "Derived / Action Noun"
+              "subclass_en": "Derived / Action Noun",
+              "plural_note": "Verbal noun (maṣdar) — action of panting"
             },
             "family": []
           },
@@ -331,6 +340,14 @@
             "target_ar": "ضَبْحًا",
             "target_en": "double fatḥa (ـًا)",
             "reason": "Carries double fatḥa (tanwīn ـًا) as a verbal action/manner noun (mafʿūl muṭlaq / ḥāl) describing how the horses run — panting heavily."
+          },
+          "synonym": {
+            "ar": "نَهِيجًا / لَهْثًا",
+            "en": "heavy breathing / panting"
+          },
+          "opposite": {
+            "ar": "سُكُونًا / هُدُوءًا",
+            "en": "calmness / stillness"
           }
         }
       ]
@@ -536,6 +553,14 @@
             "target_ar": "ٱلْمُورِيَـٰتِ",
             "target_en": "kasra on تِ",
             "reason": "Linked by فَـ ('and then') back to ٱلْعَـٰدِيَـٰتِ under the oath preposition وَ, so it inherits the same genitive kasra ending on تِ."
+          },
+          "synonym": {
+            "ar": "ٱلْقَادِحَاتُ / ٱلْمُشْعِلَاتُ",
+            "en": "spark-strikers / kindlers"
+          },
+          "opposite": {
+            "ar": "ٱلْمُطْفِئَاتُ",
+            "en": "extinguishers"
           }
         },
         {
@@ -609,7 +634,8 @@
               "number_en": "Singular",
               "definiteness_en": "Indefinite (\"-an\")",
               "case_en": "Ends in -an (reinforces the action)",
-              "subclass_en": "Derived / Action Noun"
+              "subclass_en": "Derived / Action Noun",
+              "plural_note": "Verbal noun (maṣdar) — action of striking sparks"
             },
             "family": []
           },
@@ -647,6 +673,14 @@
             "target_ar": "قَدْحًا",
             "target_en": "double fatḥa (ـًا)",
             "reason": "Takes double fatḥa (tanwīn ـًا) as an action noun (mafʿūl muṭlaq) reinforcing the spark-striking force of their hooves."
+          },
+          "synonym": {
+            "ar": "شَرَرًا / إِشْعَالًا",
+            "en": "striking / igniting"
+          },
+          "opposite": {
+            "ar": "إِخْمَادًا",
+            "en": "putting out"
           }
         }
       ]
@@ -850,6 +884,14 @@
             "target_ar": "ٱلْمُغِيرَٰتِ",
             "target_en": "kasra on تِ",
             "reason": "Joined via فَـ ('and then') to the previous sworn-by nouns governed by the oath preposition وَ, keeping the genitive kasra on تِ."
+          },
+          "synonym": {
+            "ar": "ٱلْهَاجِمَاتُ / ٱلْمُقْبِلَاتُ",
+            "en": "the charging raiders"
+          },
+          "opposite": {
+            "ar": "ٱلْمُنْهَزِمَاتُ",
+            "en": "those retreating"
           }
         },
         {
@@ -923,7 +965,9 @@
               "number_en": "Singular",
               "definiteness_en": "Indefinite (\"-an\")",
               "case_en": "Ends in -an (time expression: \"at dawn\")",
-              "subclass_en": "Derived / Time Noun"
+              "subclass_en": "Derived / Time Noun",
+              "plural_ar": "أَصْبَاح",
+              "plural_en": "mornings / dawns"
             },
             "family": [
               {
@@ -977,6 +1021,14 @@
             "target_ar": "صُبْحًا",
             "target_en": "double fatḥa (ـًا)",
             "reason": "Time expressions answering 'when?' (ẓarf zamān — 'at dawn') take the accusative case marked by double fatḥa (ـًا)."
+          },
+          "synonym": {
+            "ar": "فَجْرًا / غَدَاةً",
+            "en": "early morning / daybreak"
+          },
+          "opposite": {
+            "ar": "مَسَاءً / لَيْلًا",
+            "en": "evening / night"
           }
         }
       ]
@@ -1336,6 +1388,14 @@
             "target_ar": "فَأَثَرْنَ",
             "target_en": "sukūn on رْ before نَ",
             "reason": "Past verbs lock onto sukūn on the last root letter (رْ) whenever the feminine plural subject نَ ('they [f.]') attaches."
+          },
+          "synonym": {
+            "ar": "فَهَيَّجْنَ / فَرَفَعْنَ",
+            "en": "so they stirred up / raised"
+          },
+          "opposite": {
+            "ar": "فَسَكَّنَّ",
+            "en": "so they settled / calmed"
           }
         },
         {
@@ -1401,6 +1461,14 @@
             "target_ar": "هِۦ",
             "target_en": "pronoun takes ـِۦ",
             "reason": "بِـ is a fixed preposition (always kasra), and the attached pronoun هُ shifts to kasra (هِۦ) to blend smoothly after the kasra of بِـ."
+          },
+          "synonym": {
+            "ar": "فِيهِ / بَعْدَهُ",
+            "en": "therein / with it"
+          },
+          "opposite": {
+            "ar": "دُونَهُ",
+            "en": "without it"
           }
         },
         {
@@ -1474,7 +1542,9 @@
               "number_en": "Singular (mass noun)",
               "definiteness_en": "Indefinite (\"a cloud of dust\")",
               "case_en": "Ends in -an (direct object of \"stirred up\")",
-              "subclass_en": "Derived Noun"
+              "subclass_en": "Derived Noun",
+              "plural_ar": "نِقَاع / نُقُوع",
+              "plural_en": "clouds of dust"
             },
             "family": []
           },
@@ -1512,6 +1582,14 @@
             "target_ar": "نَقْعًا",
             "target_en": "double fatḥa (ـًا)",
             "reason": "Takes double fatḥa (ـًا) because it is the direct object receiving the action of فَأَثَرْنَ ('what did they stir up? billowing dust')."
+          },
+          "synonym": {
+            "ar": "غُبَارًا / تُرَابًا",
+            "en": "swirling dust"
+          },
+          "opposite": {
+            "ar": "صَفَاءً",
+            "en": "clear air"
           }
         }
       ]
@@ -1835,6 +1913,14 @@
             "target_ar": "فَوَسَطْنَ",
             "target_en": "sukūn on طْ before نَ",
             "reason": "The root ends with sukūn on طْ because the feminine plural subject pronoun نَ ('they [f.]') attaches directly to the past verb."
+          },
+          "synonym": {
+            "ar": "فَتَوَسَّطْنَ / فَٱخْتَرَقْنَ",
+            "en": "so they pierced the middle"
+          },
+          "opposite": {
+            "ar": "فَتَجَنَّبْنَ",
+            "en": "so they stayed aside"
           }
         },
         {
@@ -1900,6 +1986,14 @@
             "target_ar": "هِۦ",
             "target_en": "pronoun takes ـِۦ",
             "reason": "بِـ is a fixed preposition built on kasra, pulling the attached pronoun هِۦ to harmonize with kasra (jarr position)."
+          },
+          "synonym": {
+            "ar": "فِيهِ / مَعَهُ",
+            "en": "thereby / with it"
+          },
+          "opposite": {
+            "ar": "بَعِيدًا عَنْهُ",
+            "en": "far from it"
           }
         },
         {
@@ -1973,7 +2067,9 @@
               "number_en": "Singular collective (represents a group)",
               "definiteness_en": "Indefinite (\"a gathering\")",
               "case_en": "Ends in -an (direct object of \"penetrated\")",
-              "subclass_en": "Derived / Collective Noun"
+              "subclass_en": "Derived / Collective Noun",
+              "plural_ar": "جُمُوع",
+              "plural_en": "hosts / gatherings"
             },
             "family": [
               {
@@ -2027,6 +2123,14 @@
             "target_ar": "جَمْعًا",
             "target_en": "double fatḥa (ـًا)",
             "reason": "Direct objects in Arabic take the accusative case — here marked with double fatḥa (tanwīn ـًا) since 'a host' is indefinite."
+          },
+          "synonym": {
+            "ar": "حَشْدًا / جَيْشًا",
+            "en": "throng / host"
+          },
+          "opposite": {
+            "ar": "فَرْدًا / شَتَاتًا",
+            "en": "individual / scattered"
           }
         }
       ]
@@ -2093,6 +2197,14 @@
             "target_ar": "ٱلْإِنسَـٰنَ",
             "target_en": "fatḥa on subject",
             "reason": "إِنَّ is fixed on fatḥa (نَّ), puts its subject noun after it (ٱلْإِنسَـٰنَ) into fatḥa, and keeps its predicate (لَكَنُودٌ) in ḍamma."
+          },
+          "synonym": {
+            "ar": "حَقًّا / لَا شَكَّ",
+            "en": "truly / undoubtedly"
+          },
+          "opposite": {
+            "ar": "كَلَّا / حَاشَا",
+            "en": "by no means"
           }
         },
         {
@@ -2183,7 +2295,9 @@
               "number_en": "Singular (stands for all humanity)",
               "definiteness_en": "Definite (\"the human being\")",
               "case_en": "Ends in -a (subject after \"Indeed\")",
-              "subclass_en": "Singular Noun"
+              "subclass_en": "Singular Noun",
+              "plural_ar": "أُنَاس / نَاس",
+              "plural_en": "people / humans"
             },
             "family": [
               {
@@ -2237,6 +2351,14 @@
             "target_ar": "ٱلْإِنسَـٰنَ",
             "target_en": "fatḥa on نَ",
             "reason": "Takes fatḥa on the final نَ because إِنَّ ('Indeed') puts its subject noun (ism inna) into the accusative case (manṣūb)."
+          },
+          "synonym": {
+            "ar": "ٱلْبَشَرَ / بَنِي آدَمَ",
+            "en": "humankind / mortals"
+          },
+          "opposite": {
+            "ar": "ٱلْمَلَائِكَةَ",
+            "en": "angels (non-human)"
           }
         },
         {
@@ -2326,7 +2448,9 @@
               "number_en": "Singular",
               "definiteness_en": "Definite (\"his Lord\")",
               "case_en": "Ends in -i (after preposition \"to\")",
-              "subclass_en": "Singular Noun (Muḍāf)"
+              "subclass_en": "Singular Noun (Muḍāf)",
+              "plural_ar": "أَرْبَاب",
+              "plural_en": "lords"
             },
             "transformation": {
               "type_en": "Merged identical letters",
@@ -2420,6 +2544,14 @@
             "target_ar": "رَبِّهِۦ",
             "target_en": "single kasra on بِّ",
             "reason": "The preposition لِـ ('to') pulls رَبِّ into kasra (jārr wa-majrūr). It takes one kasra (not ـٍ) because رَبِّ is Muḍāf linked to the Muḍāf Ilayhi pronoun هِۦ ('his')."
+          },
+          "synonym": {
+            "ar": "لِمَوْلَاهُ / لِخَالِقِهِ",
+            "en": "to his Master / Creator"
+          },
+          "opposite": {
+            "ar": "لِعَبْدِهِ",
+            "en": "to his servant"
           }
         },
         {
@@ -2504,7 +2636,9 @@
               "number_en": "Singular",
               "definiteness_en": "Indefinite (\"-un\")",
               "case_en": "Ends in -un (main statement / predicate)",
-              "subclass_en": "Derived / Intensive Noun"
+              "subclass_en": "Derived / Intensive Noun",
+              "plural_ar": "كُنُد",
+              "plural_en": "ungrateful ones"
             },
             "family": []
           },
@@ -2542,6 +2676,14 @@
             "target_ar": "لَكَنُودٌ",
             "target_en": "double ḍamma (ـٌ)",
             "reason": "Predicate of إِنَّ stays in the nominative case (double ḍamma ـٌ). Notice لَـ with fatḥa is the emphatic 'surely' — NOT the preposition لِـ — so it does not trigger kasra."
+          },
+          "synonym": {
+            "ar": "لَجَحُودٌ / لَكَفُورٌ",
+            "en": "ungrateful / denying favors"
+          },
+          "opposite": {
+            "ar": "لَشَكُورٌ",
+            "en": "deeply grateful"
           }
         }
       ]
@@ -2626,6 +2768,14 @@
             "target_ar": "هُۥ",
             "target_en": "pronoun subject (naṣb slot)",
             "reason": "وَ and إِنَّ are fixed on fatḥa, and the attached pronoun هُۥ ('he') fills the accusative subject slot of إِنَّ without changing its fixed vowel."
+          },
+          "synonym": {
+            "ar": "وَحَقًّا أَنَّهُ",
+            "en": "and indeed he"
+          },
+          "opposite": {
+            "ar": "وَمَا هُوَ",
+            "en": "and he is not"
           }
         },
         {
@@ -2682,6 +2832,14 @@
             "target_ar": "ذَٰلِكَ",
             "target_en": "genitive position",
             "reason": "عَلَىٰ is a fixed preposition (ḥarf jarr) whose spelling never inflects; it places ذَٰلِكَ right after it into the genitive (jarr) grammatical role."
+          },
+          "synonym": {
+            "ar": "فَوْقَ / بِشَأْنِ",
+            "en": "upon / over"
+          },
+          "opposite": {
+            "ar": "دُونَ / عَنْ",
+            "en": "apart from / away from"
           }
         },
         {
@@ -2757,6 +2915,14 @@
             "target_ar": "ذَٰلِكَ",
             "target_en": "always ends in كَ",
             "reason": "Stands in the genitive (jarr) slot because of عَلَىٰ ('to'), so you might expect a kasra — but pointer words like ذَٰلِكَ are fixed (mabnī) on fatḥa and never take kasra."
+          },
+          "synonym": {
+            "ar": "هٰذَا / ذٰلِكُم",
+            "en": "this / that very matter"
+          },
+          "opposite": {
+            "ar": "غَيْرُ ذٰلِكَ",
+            "en": "other than that"
           }
         },
         {
@@ -2841,7 +3007,9 @@
               "number_en": "Singular",
               "definiteness_en": "Indefinite (\"a witness\")",
               "case_en": "Ends in -un (main statement / predicate)",
-              "subclass_en": "Derived / Intensive Noun"
+              "subclass_en": "Derived / Intensive Noun",
+              "plural_ar": "شُهَدَاء",
+              "plural_en": "witnesses"
             },
             "family": [
               {
@@ -2895,6 +3063,14 @@
             "target_ar": "لَشَهِيدٌ",
             "target_en": "double ḍamma (ـٌ)",
             "reason": "Predicate of إِنَّ stays in double ḍamma (rafʿ). The prefix لَـ with fatḥa is the emphatic 'surely', not a preposition, leaving the ḍamma intact."
+          },
+          "synonym": {
+            "ar": "لَشَاهِدٌ / لَمُقِرٌّ",
+            "en": "witness / acknowledging"
+          },
+          "opposite": {
+            "ar": "لَمُنْكِرٌ",
+            "en": "denying"
           }
         }
       ]
@@ -2979,6 +3155,14 @@
             "target_ar": "هُۥ",
             "target_en": "pronoun subject (naṣb slot)",
             "reason": "وَ and إِنَّ stay fixed on fatḥa, while the attached pronoun هُۥ ('he') occupies the accusative subject slot of إِنَّ without changing its ending."
+          },
+          "synonym": {
+            "ar": "وَحَقًّا أَنَّهُ",
+            "en": "and truly he"
+          },
+          "opposite": {
+            "ar": "وَمَا هُوَ",
+            "en": "and he is not"
           }
         },
         {
@@ -3060,7 +3244,8 @@
               "number_en": "Singular",
               "definiteness_en": "Made definite by \"wealth\" right after it",
               "case_en": "Ends in -i (after preposition \"in / because of\")",
-              "subclass_en": "Singular Noun (Muḍāf)"
+              "subclass_en": "Singular Noun (Muḍāf)",
+              "plural_note": "Abstract noun — love / attachment"
             },
             "transformation": {
               "type_en": "Merged identical letters",
@@ -3145,6 +3330,14 @@
             "target_ar": "حُبِّ",
             "target_en": "kasra on بِّ (no tanwīn)",
             "reason": "Preposition لِـ ('in / because of') gives حُبِّ a kasra (jārr wa-majrūr). Only one kasra appears (not ـٍ) because حُبِّ is Muḍāf ('love of…') paired with ٱلْخَيْرِ."
+          },
+          "synonym": {
+            "ar": "لِوَدِّ / لِشَغَفِ",
+            "en": "for fondness / passion"
+          },
+          "opposite": {
+            "ar": "لِبُغْضِ / لِكُرْهِ",
+            "en": "for hatred / aversion"
           }
         },
         {
@@ -3230,7 +3423,9 @@
               "number_en": "Singular",
               "definiteness_en": "Definite (\"the wealth\")",
               "case_en": "Ends in -i (always genitive as 2nd word in Iḍāfa)",
-              "subclass_en": "Singular Noun (Muḍāf Ilayhi)"
+              "subclass_en": "Singular Noun (Muḍāf Ilayhi)",
+              "plural_ar": "خَيْرَات / خِيَار",
+              "plural_en": "good things / blessings"
             },
             "family": [
               {
@@ -3279,6 +3474,14 @@
             "target_ar": "ٱلْخَيْرِ",
             "target_en": "kasra on رِ",
             "reason": "Takes kasra on the final رِ because it is Muḍāf Ilayhi — the second noun in the possessive pair حُبِّ ٱلْخَيْرِ ('love of wealth'). Every Muḍāf Ilayhi takes kasra (jarr)."
+          },
+          "synonym": {
+            "ar": "ٱلْمَالِ / ٱلنَّعِيمِ",
+            "en": "wealth / good things"
+          },
+          "opposite": {
+            "ar": "ٱلشَّرِّ / ٱلْفَقْرِ",
+            "en": "harm / poverty"
           }
         },
         {
@@ -3363,7 +3566,9 @@
               "number_en": "Singular",
               "definiteness_en": "Indefinite (\"-un\")",
               "case_en": "Ends in -un (main statement / predicate)",
-              "subclass_en": "Derived / Intensive Noun"
+              "subclass_en": "Derived / Intensive Noun",
+              "plural_ar": "أَشِدَّاء / شِدَاد",
+              "plural_en": "intense / strong ones"
             },
             "family": [
               {
@@ -3412,6 +3617,14 @@
             "target_ar": "لَشَدِيدٌ",
             "target_en": "double ḍamma (ـٌ)",
             "reason": "Predicate of إِنَّ takes double ḍamma (ـٌ). Notice emphatic لَـ ('surely') has a fatḥa, unlike the kasra preposition لِـ ('in') on لِحُبِّ right before it."
+          },
+          "synonym": {
+            "ar": "لَبَخِيلٌ / لَحَرِيصٌ",
+            "en": "grasping / fiercely eager"
+          },
+          "opposite": {
+            "ar": "لَسَخِيٌّ / لَكَرِيمٌ",
+            "en": "generous / open-handed"
           }
         }
       ]
@@ -3493,6 +3706,14 @@
             "target_ar": "يَعْلَمُ",
             "target_en": "keeps ḍamma on مُ",
             "reason": "All three particles (أَ question, فَـ 'then', لَا 'not') are fixed words; unlike لَمْ ('did not'), negation with لَا leaves the present verb يَعْلَمُ with ḍamma."
+          },
+          "synonym": {
+            "ar": "أَوَلَا",
+            "en": "does he not then?"
+          },
+          "opposite": {
+            "ar": "بَلَىٰ قَدْ",
+            "en": "yes indeed"
           }
         },
         {
@@ -3798,6 +4019,14 @@
             "target_ar": "يَعْلَمُ",
             "target_en": "ḍamma on مُ",
             "reason": "A present-tense verb (fiʿl muḍāriʿ) always defaults to ḍamma on its final letter (مُ) unless a special particle like أَنْ or لَمْ changes it."
+          },
+          "synonym": {
+            "ar": "يُدْرِكُ / يَعِي",
+            "en": "realize / recognize"
+          },
+          "opposite": {
+            "ar": "يَجْهَلُ / يَغْفُلُ",
+            "en": "be ignorant / heedless"
           }
         },
         {
@@ -3855,6 +4084,14 @@
             "target_ar": "بُعْثِرَ",
             "target_en": "introduces time clause",
             "reason": "إِذَا is a fixed time word (mabnī) always ending in alif (sukūn); it opens a guaranteed future time clause."
+          },
+          "synonym": {
+            "ar": "حِينَ / وَقْتَمَا",
+            "en": "when / at the time"
+          },
+          "opposite": {
+            "ar": "قَبْلَ أَنْ",
+            "en": "before"
           }
         },
         {
@@ -4158,6 +4395,14 @@
             "target_ar": "بُ + ثِ + رَ",
             "target_en": "'u - i' signals passive",
             "reason": "Past passive verbs switch their internal vowels to ḍamma first (بُـ) and kasra before the end (ثِ) to mean 'is overturned', while the final رَ stays built on fatḥa."
+          },
+          "synonym": {
+            "ar": "أُخْرِجَ / نُثِرَ",
+            "en": "raised up / scattered out"
+          },
+          "opposite": {
+            "ar": "دُفِنَ / أُخْفِيَ",
+            "en": "buried / concealed"
           }
         },
         {
@@ -4215,6 +4460,14 @@
             "target_ar": "مَا",
             "target_en": "stands in rafʿ slot",
             "reason": "مَا ('that which') serves as the deputy subject (nāʾib fāʿil, nominative role) of بُعْثِرَ, though its alif ending stays fixed and never inflects."
+          },
+          "synonym": {
+            "ar": "ٱلَّذِي",
+            "en": "that which"
+          },
+          "opposite": {
+            "ar": "لَا شَيْءَ",
+            "en": "nothing"
           }
         },
         {
@@ -4271,6 +4524,14 @@
             "target_ar": "ٱلْقُبُورِ",
             "target_en": "kasra on رِ",
             "reason": "فِى is a fixed preposition (ḥarf jarr) built on sukūn; it always pulls the noun right after it (ٱلْقُبُورِ) into kasra."
+          },
+          "synonym": {
+            "ar": "دَاخِلَ / بِجَوْفِ",
+            "en": "inside / within"
+          },
+          "opposite": {
+            "ar": "خَارِجَ",
+            "en": "outside"
           }
         },
         {
@@ -4404,6 +4665,14 @@
             "target_ar": "ٱلْقُبُورِ",
             "target_en": "single kasra on رِ",
             "reason": "Takes kasra on the final رِ because of the preposition فِى ('in') right before it (jārr wa-majrūr). Single kasra (not ـٍ) because ٱلْ makes it definite."
+          },
+          "synonym": {
+            "ar": "ٱلْأَجْدَاثِ / ٱلْمَقَابِرِ",
+            "en": "the graves / tombs"
+          },
+          "opposite": {
+            "ar": "ٱلْمَسَاكِنِ / ظَهْرِ ٱلْأَرْضِ",
+            "en": "homes / surface of the earth"
           }
         }
       ]
@@ -4701,6 +4970,14 @@
             "target_ar": "حُ + صِّ + لَ",
             "target_en": "'u - i' signals passive",
             "reason": "Form II past passive changes vowels to ḍamma first (حُـ) and kasra on the middle (صِّ) to mean 'is brought out and sorted', ending on fixed fatḥa لَ."
+          },
+          "synonym": {
+            "ar": "وَكُشِفَ / وَأُظْهِرَ",
+            "en": "uncovered / brought out"
+          },
+          "opposite": {
+            "ar": "وَسُتِرَ / وَكُتِمَ",
+            "en": "concealed / hidden"
           }
         },
         {
@@ -4758,6 +5035,14 @@
             "target_ar": "مَا",
             "target_en": "stands in rafʿ slot",
             "reason": "مَا ('that which') acts as the deputy subject (nāʾib fāʿil) of حُصِّلَ while keeping its fixed alif ending."
+          },
+          "synonym": {
+            "ar": "ٱلَّذِي",
+            "en": "that which"
+          },
+          "opposite": {
+            "ar": "لَا شَيْءَ",
+            "en": "nothing"
           }
         },
         {
@@ -4814,6 +5099,14 @@
             "target_ar": "ٱلصُّدُورِ",
             "target_en": "kasra on رِ",
             "reason": "فِى is a fixed preposition (ḥarf jarr) built on sukūn; it pulls the following noun ٱلصُّدُورِ into kasra."
+          },
+          "synonym": {
+            "ar": "دَاخِلَ",
+            "en": "inside"
+          },
+          "opposite": {
+            "ar": "خَارِجَ",
+            "en": "outside"
           }
         },
         {
@@ -4952,6 +5245,14 @@
             "target_ar": "ٱلصُّدُورِ",
             "target_en": "single kasra on رِ",
             "reason": "Takes kasra on رِ because of the preposition فِى ('in') directly before it (jārr wa-majrūr). Single kasra (not ـٍ) because ٱل makes it definite."
+          },
+          "synonym": {
+            "ar": "ٱلْقُلُوبِ / ٱلْأَفْئِدَةِ",
+            "en": "hearts / inner chests"
+          },
+          "opposite": {
+            "ar": "ٱلظَّوَاهِرِ",
+            "en": "outward appearances"
           }
         }
       ]
@@ -5018,6 +5319,14 @@
             "target_ar": "رَبَّهُم",
             "target_en": "fatḥa on رَبَّ",
             "reason": "إِنَّ is fixed on fatḥa (نَّ), puts its subject noun رَبَّ into fatḥa (manṣūb), and keeps its predicate لَّخَبِيرٌۢ in ḍamma."
+          },
+          "synonym": {
+            "ar": "حَقًّا",
+            "en": "truly / indeed"
+          },
+          "opposite": {
+            "ar": "كَلَّا",
+            "en": "by no means"
           }
         },
         {
@@ -5098,7 +5407,9 @@
               "number_en": "Singular",
               "definiteness_en": "Definite (\"their Lord\")",
               "case_en": "Ends in -a (subject after \"Indeed\")",
-              "subclass_en": "Singular Noun (Muḍāf)"
+              "subclass_en": "Singular Noun (Muḍāf)",
+              "plural_ar": "أَرْبَاب",
+              "plural_en": "lords"
             },
             "transformation": {
               "type_en": "Merged identical letters",
@@ -5187,6 +5498,14 @@
             "target_ar": "رَبَّهُم",
             "target_en": "fatḥa on بَّ",
             "reason": "رَبَّ takes fatḥa because it is the subject (ism inna) of إِنَّ right before it, and acts as Muḍāf paired with the attached pronoun هُم ('their', Muḍāf Ilayhi)."
+          },
+          "synonym": {
+            "ar": "خَالِقَهُمْ / مَوْلَاهُمْ",
+            "en": "their Creator / Master"
+          },
+          "opposite": {
+            "ar": "عَبْدَهُمْ",
+            "en": "subject (contrast)"
           }
         },
         {
@@ -5252,6 +5571,14 @@
             "target_ar": "هِمْ",
             "target_en": "harmonized kasra on هِ",
             "reason": "بِـ is a fixed preposition built on kasra, pulling the attached pronoun هِمْ ('them') into the genitive (jarr) slot with kasra on هِ."
+          },
+          "synonym": {
+            "ar": "عَنْهُمْ / بِأَحْوَالِهِمْ",
+            "en": "about them / their state"
+          },
+          "opposite": {
+            "ar": "بِمَعْزِلٍ عَنْهُمْ",
+            "en": "unaware of them"
           }
         },
         {
@@ -5336,7 +5663,9 @@
               "number_en": "Singular",
               "definiteness_en": "Specified by \"that moment\"",
               "case_en": "Ends in -a (time expression: \"on that Day\")",
-              "subclass_en": "Derived / Time Noun (Muḍāf)"
+              "subclass_en": "Derived / Time Noun (Muḍāf)",
+              "plural_ar": "أَيَّام",
+              "plural_en": "days"
             },
             "family": [
               {
@@ -5385,6 +5714,14 @@
             "target_ar": "ئِذٍ",
             "target_en": "double kasra on ئِذٍ",
             "reason": "يَوْمَ ('on the Day of…') takes fatḥa because it is a time expression (ẓarf zamān), and إِذٍ ('that moment') joins it in a possessive link (Muḍāf Ilayhi) with tanwīn kasra (ـٍ) marking the compressed phrase."
+          },
+          "synonym": {
+            "ar": "فِي ذٰلِكَ ٱلْوَقْتِ",
+            "en": "at that appointed time"
+          },
+          "opposite": {
+            "ar": "فِي غَيْرِ ذٰلِكَ ٱلْحِينِ",
+            "en": "at another time"
           }
         },
         {
@@ -5469,7 +5806,9 @@
               "number_en": "Singular",
               "definiteness_en": "Indefinite (\"-un\" for greatness)",
               "case_en": "Ends in -un (main statement / predicate)",
-              "subclass_en": "Derived / Intensive Noun"
+              "subclass_en": "Derived / Intensive Noun",
+              "plural_ar": "خُبَرَاء",
+              "plural_en": "experts / well-informed ones"
             },
             "family": [
               {
@@ -5523,6 +5862,14 @@
             "target_ar": "لَّخَبِيرٌۢ",
             "target_en": "double ḍamma (ـٌۢ)",
             "reason": "Completes إِنَّ رَبَّهُم ('Indeed, their Lord is surely All-Aware') in the nominative case (double ḍamma ـٌۢ). Emphatic لَّـ ('surely') adds certainty without altering the ḍamma."
+          },
+          "synonym": {
+            "ar": "لَعَلِيمٌ / لَبَصِيرٌ",
+            "en": "All-Knowing / Insightful"
+          },
+          "opposite": {
+            "ar": "لَغَافِلٌ",
+            "en": "unaware (never befits Allah)"
           }
         }
       ]
