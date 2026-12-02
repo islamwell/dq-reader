@@ -270,9 +270,12 @@ describe('Surah 103 Enhanced Sarf Data & UI', () => {
       expect(screen.getByText('Specific')).toBeInTheDocument();
       expect(screen.getByText('Linked')).toBeInTheDocument();
 
-      // Detailed content renders directly without needing a "More details" toggle button
+      // Detailed content renders directly without needing a "More details" toggle button,
+      // and without duplicate "3-Letter Root & Core Meaning" or "Count & Gender" cards
       expect(screen.queryByTestId('toggle-more-details')).not.toBeInTheDocument();
-      expect(screen.getByTestId('root-summary-card')).toBeInTheDocument();
+      expect(screen.getByTestId('visual-root-card')).toBeInTheDocument();
+      expect(screen.queryByTestId('root-summary-card')).not.toBeInTheDocument();
+      expect(screen.queryByText('Count & Gender')).not.toBeInTheDocument();
       expect(screen.getByTestId('quick-facts-grid')).toBeInTheDocument();
 
       // Switch to Iʿrāb via click

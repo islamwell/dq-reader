@@ -251,7 +251,78 @@ export const RootSummaryCard = ({ sarf, theme, cardBg }) => {
 /* Tabs                                                                       */
 /* ------------------------------------------------------------------------ */
 
-export const MorphologyTab = ({ word, theme, cardBg, onOpenAyah, hideConjugationButton = false }) => {
+export const SameRootFamilySection = ({ sarf, theme, cardBg, onOpenAyah }) => {
+  if (!sarf?.root?.length || !sarf?.family?.length) return null;
+  const dark = isDarkSurface(theme);
+
+  return (
+    <div data-testid="same-root-family-section">
+      <SectionHeading
+        icon={FiBookOpen}
+        title={`Same Root (${sarf.root.join(' – ')}) in the Qur'an`}
+        subtitle="Tap to jump"
+        theme={theme}
+      />
+      <div dir="rtl" className="flex flex-wrap gap-2">
+        {sarf.family.map((f) => {
+          const parsedRef = parseQuranRef(f.ref);
+          const canNavigate = Boolean(parsedRef && onOpenAyah);
+          const chipContent = (
+            <>
+              <span className={`quran-text-pak !text-xl !leading-[1.7] [text-shadow:none] block ${dark ? '!text-slate-100' : '!text-slate-900'}`}>
+                {f.ar}
+              </span>
+              <span dir="ltr" className="flex items-center gap-1 text-[11px] opacity-85 leading-tight mt-0.5">
+                <span>{f.en}</span>
+                <span className="font-mono font-semibold text-islamic-gold">{f.ref}</span>
+                {canNavigate && (
+                  <SafeIcon
+                    icon={FiArrowUpRight}
+                    aria-hidden="true"
+                    className="text-[11px] text-islamic-gold shrink-0"
+                  />
+                )}
+              </span>
+            </>
+          );
+
+          if (canNavigate) {
+            return (
+              <button
+                key={`${f.ar}-${f.ref}`}
+                type="button"
+                onClick={() => onOpenAyah(parsedRef.surahNumber, parsedRef.ayahNumber)}
+                className={`px-3 py-1.5 rounded-xl border text-right transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${cardBg} ${
+                  dark ? 'hover:border-islamic-gold/70 hover:bg-white/10' : 'hover:border-islamic-gold hover:bg-amber-50/70'
+                }`}
+                title={`Open Surah ${parsedRef.surahNumber}, Ayah ${parsedRef.ayahNumber}`}
+                aria-label={`Open ${f.en} at Surah ${parsedRef.surahNumber}, Ayah ${parsedRef.ayahNumber}`}
+              >
+                {chipContent}
+              </button>
+            );
+          }
+
+          return (
+            <div key={`${f.ar}-${f.ref}`} className={`px-3 py-1.5 rounded-xl border ${cardBg}`}>
+              {chipContent}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+export const MorphologyTab = ({
+  word,
+  theme,
+  cardBg,
+  onOpenAyah,
+  hideConjugationButton = false,
+  hideRootSummary = false,
+  hideCountGender = false
+}) => {
   const [isConjugationModalOpen, setIsConjugationModalOpen] = useState(false);
   const dark = isDarkSurface(theme);
   const sarf = word.sarf;
@@ -292,7 +363,9 @@ export const MorphologyTab = ({ word, theme, cardBg, onOpenAyah, hideConjugation
         </div>
       ) : (
         <>
-          <RootSummaryCard sarf={sarf} theme={theme} cardBg={cardBg} />
+          {!hideRootSummary && (
+            <RootSummaryCard sarf={sarf} theme={theme} cardBg={cardBg} />
+          )}
 
           {/* At-a-glance Icon Fact Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5" data-testid="quick-facts-grid">
@@ -346,14 +419,16 @@ export const MorphologyTab = ({ word, theme, cardBg, onOpenAyah, hideConjugation
             )}
             {sarf.noun && (
               <>
-                <QuickFactCard
-                  icon={FiHash}
-                  label="Count & Gender"
-                  valueEn={`${sarf.noun.number_en} · ${sarf.noun.gender_en}`}
-                  theme={theme}
-                  cardBg={cardBg}
-                  accent="rose"
-                />
+                {!hideCountGender && (
+                  <QuickFactCard
+                    icon={FiHash}
+                    label="Count & Gender"
+                    valueEn={`${sarf.noun.number_en} · ${sarf.noun.gender_en}`}
+                    theme={theme}
+                    cardBg={cardBg}
+                    accent="rose"
+                  />
+                )}
                 <QuickFactCard
                   icon={FiCheckCircle}
                   label="Specificity & Ending"
@@ -591,63 +666,12 @@ export const MorphologyTab = ({ word, theme, cardBg, onOpenAyah, hideConjugation
           )}
 
           {/* 6. Same Root Across the Qur'an */}
-          {sarf.family?.length > 0 && (
-            <div>
-              <SectionHeading
-                icon={FiBookOpen}
-                title={`Same Root (${sarf.root.join(' – ')}) in the Qur'an`}
-                subtitle="Tap to jump"
-                theme={theme}
-              />
-              <div dir="rtl" className="flex flex-wrap gap-2">
-                {sarf.family.map((f) => {
-                  const parsedRef = parseQuranRef(f.ref);
-                  const canNavigate = Boolean(parsedRef && onOpenAyah);
-                  const chipContent = (
-                    <>
-                      <span className={`quran-text-pak !text-xl !leading-[1.7] [text-shadow:none] block ${dark ? '!text-slate-100' : '!text-slate-900'}`}>
-                        {f.ar}
-                      </span>
-                      <span dir="ltr" className="flex items-center gap-1 text-[11px] opacity-85 leading-tight mt-0.5">
-                        <span>{f.en}</span>
-                        <span className="font-mono font-semibold text-islamic-gold">{f.ref}</span>
-                        {canNavigate && (
-                          <SafeIcon
-                            icon={FiArrowUpRight}
-                            aria-hidden="true"
-                            className="text-[11px] text-islamic-gold shrink-0"
-                          />
-                        )}
-                      </span>
-                    </>
-                  );
-
-                  if (canNavigate) {
-                    return (
-                      <button
-                        key={`${f.ar}-${f.ref}`}
-                        type="button"
-                        onClick={() => onOpenAyah(parsedRef.surahNumber, parsedRef.ayahNumber)}
-                        className={`px-3 py-1.5 rounded-xl border text-right transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${cardBg} ${
-                          dark ? 'hover:border-islamic-gold/70 hover:bg-white/10' : 'hover:border-islamic-gold hover:bg-amber-50/70'
-                        }`}
-                        title={`Open Surah ${parsedRef.surahNumber}, Ayah ${parsedRef.ayahNumber}`}
-                        aria-label={`Open ${f.en} at Surah ${parsedRef.surahNumber}, Ayah ${parsedRef.ayahNumber}`}
-                      >
-                        {chipContent}
-                      </button>
-                    );
-                  }
-
-                  return (
-                    <div key={`${f.ar}-${f.ref}`} className={`px-3 py-1.5 rounded-xl border ${cardBg}`}>
-                      {chipContent}
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          )}
+          <SameRootFamilySection
+            sarf={sarf}
+            theme={theme}
+            cardBg={cardBg}
+            onOpenAyah={onOpenAyah}
+          />
         </>
       )}
     </div>

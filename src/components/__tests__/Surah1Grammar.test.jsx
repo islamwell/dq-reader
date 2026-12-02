@@ -90,8 +90,27 @@ describe('Surah Al-Fatiha (Surah 1) grammar data & clean inline UX', () => {
         expect(word.ending_note).toBeTruthy();
         expect(word.in_verse).toBeTruthy();
         expect(word.irab).toBeTruthy();
+        expect(word.synonym?.ar).toBeTruthy();
+        expect(word.synonym?.en).toBeTruthy();
+        expect(word.opposite?.ar).toBeTruthy();
+        expect(word.opposite?.en).toBeTruthy();
+        if (word.sarf?.root) {
+          expect(Array.isArray(word.sarf.family)).toBe(true);
+          expect(word.sarf.family.length).toBeGreaterThanOrEqual(3);
+          word.sarf.family.forEach((fam) => {
+            const [sNum, aNum] = fam.ref.split(':');
+            const targetVerse = quranVerses[sNum]?.verses?.find(
+              (v) => v.verse_number === Number(aNum)
+            );
+            expect(targetVerse).toBeDefined();
+            expect(targetVerse.text_uthmani).toContain(fam.ar);
+          });
+        }
       });
     });
+
+    const rootedWords = allWords.filter((w) => w.sarf?.root);
+    expect(rootedWords).toHaveLength(23);
   });
 
   it('includes complete conjugation tables for all 4 verbs in Surah 1 (5:2, 5:4, 6:1, 7:3)', () => {
@@ -264,5 +283,69 @@ describe('Ism case (Rafa / Nasab / Jar) classification and modal badges', () => 
     const badge = screen.getByTestId('ism-case-pill');
     expect(badge).toHaveTextContent(label);
     expect(badge).toHaveTextContent(ar);
+  });
+});
+
+describe('Surah 1 Root synonyms/opposites, Same Root in Qur\'an, and duplicate card removal', () => {
+  it('shows Same Root in the Qur\'an, synonym & opposite inside Root card, and removes duplicate Count & Gender and 3-Letter Root cards for noun 1:2 ٱلْحَمْدُ', () => {
+    const alHamd = getSurahWords(surah1).find((w) => w.ayahNumber === 2 && w.position === 1);
+    const onOpenAyah = vi.fn();
+
+    render(<GrammarBottomSheet word={alHamd} onClose={vi.fn()} onOpenAyah={onOpenAyah} />);
+
+    // Top Singular · Masculine tiles remain visible
+    expect(screen.getByText('Singular')).toBeInTheDocument();
+    expect(screen.getByText('Masculine')).toBeInTheDocument();
+
+    // Duplicate cards removed
+    expect(screen.queryByText('Count & Gender')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('root-summary-card')).not.toBeInTheDocument();
+
+    // Synonym & Opposite rendered inside Root card
+    const rootCard = screen.getByTestId('visual-root-card');
+    const lexBlock = screen.getByTestId('root-synonym-opposite');
+    expect(rootCard).toContainElement(lexBlock);
+    expect(lexBlock).toHaveTextContent('Synonym');
+    expect(lexBlock).toHaveTextContent(alHamd.synonym.ar);
+    expect(lexBlock).toHaveTextContent('Opposite');
+    expect(lexBlock).toHaveTextContent(alHamd.opposite.ar);
+
+    // Same Root section renders and is clickable
+    expect(screen.getByTestId('same-root-family-section')).toHaveTextContent(
+      /Same Root \(ح – م – د\) in the Qur'an/i
+    );
+    const firstFamilyBtn = screen.getByRole('button', { name: /glorifies Him with His praise/i });
+    fireEvent.click(firstFamilyBtn);
+    expect(onOpenAyah).toHaveBeenCalledWith(17, 44);
+  });
+
+  it('shows Same Root in the Qur\'an and synonym/opposite on Surah 1 verb 1:5 نَعْبُدُ without opening conjugation modal', () => {
+    const nabudu = getSurahWords(surah1).find((w) => w.ayahNumber === 5 && w.position === 2);
+    const onOpenAyah = vi.fn();
+
+    render(<GrammarBottomSheet word={nabudu} onClose={vi.fn()} onOpenAyah={onOpenAyah} />);
+
+    expect(screen.getByTestId('same-root-family-section')).toHaveTextContent(
+      /Same Root \(ع – ب – د\) in the Qur'an/i
+    );
+    const lexBlock = screen.getByTestId('root-synonym-opposite');
+    expect(lexBlock).toHaveTextContent(nabudu.synonym.ar);
+    expect(lexBlock).toHaveTextContent(nabudu.opposite.ar);
+
+    const famBtn = screen.getByRole('button', { name: /except to worship Me/i });
+    fireEvent.click(famBtn);
+    expect(onOpenAyah).toHaveBeenCalledWith(51, 56);
+  });
+
+  it('shows synonym & opposite inside the Root card for rootless fixed word 1:5 إِيَّاكَ', () => {
+    const iyyaka = getSurahWords(surah1).find((w) => w.ayahNumber === 5 && w.position === 1);
+    render(<GrammarBottomSheet word={iyyaka} onClose={vi.fn()} />);
+
+    const rootCard = screen.getByTestId('visual-root-card');
+    expect(rootCard).toHaveTextContent('Fixed word — no 3-letter root');
+    const lexBlock = screen.getByTestId('root-synonym-opposite');
+    expect(rootCard).toContainElement(lexBlock);
+    expect(lexBlock).toHaveTextContent(iyyaka.synonym.ar);
+    expect(lexBlock).toHaveTextContent(iyyaka.opposite.ar);
   });
 });

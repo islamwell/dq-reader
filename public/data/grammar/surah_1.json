@@ -105,7 +105,29 @@
               "gender_en": "Masculine",
               "definiteness_en": "Definite (Muḍāf)",
               "case_en": "Genitive (Jar)"
-            }
+            },
+            "family": [
+              {
+                "ar": "ٱسْمَ رَبِّكَ",
+                "en": "the name of your Lord",
+                "ref": "87:1"
+              },
+              {
+                "ar": "بِٱسْمِ رَبِّكَ",
+                "en": "in the name of your Lord",
+                "ref": "96:1"
+              },
+              {
+                "ar": "ٱلْأَسْمَآءُ ٱلْحُسْنَىٰ",
+                "en": "the Most Beautiful Names",
+                "ref": "7:180"
+              },
+              {
+                "ar": "ٱلْأَسْمَآءُ ٱلْحُسْنَىٰ",
+                "en": "the Best Names belong to Him",
+                "ref": "59:24"
+              }
+            ]
           },
           "ending_note": {
             "badge": "Kasra · Jar (جَرّ)",
@@ -137,6 +159,14 @@
           "insight": {
             "title_en": "Starting in His name",
             "en": "You begin not in your own strength, but under the authority, care, and blessing of ٱللَّهِ."
+          },
+          "synonym": {
+            "ar": "ذِكْر / تَسْمِيَة",
+            "en": "mention / naming"
+          },
+          "opposite": {
+            "ar": "غَفْلَة / إِغْفَال",
+            "en": "omission / heedlessness"
           }
         },
         {
@@ -181,7 +211,29 @@
               "definiteness_en": "Definite (Proper Name)",
               "definiteness_reason_en": "Unique divine proper name — intrinsically specific",
               "case_en": "Genitive (Jar — Muḍāf Ilayhi)"
-            }
+            },
+            "family": [
+              {
+                "ar": "وَإِلَـٰهُكُمْ إِلَـٰهٌ وَٰحِدٌ",
+                "en": "and your God is One God",
+                "ref": "2:163"
+              },
+              {
+                "ar": "ٱللَّهُ لَآ إِلَـٰهَ إِلَّا هُوَ",
+                "en": "Allah — there is no deity except Him",
+                "ref": "2:255"
+              },
+              {
+                "ar": "هُوَ ٱللَّهُ أَحَدٌ",
+                "en": "He is Allah, the One",
+                "ref": "112:1"
+              },
+              {
+                "ar": "أَنَا ٱللَّهُ لَآ إِلَـٰهَ إِلَّآ أَنَا۠",
+                "en": "I am Allah; no deity except Me",
+                "ref": "20:14"
+              }
+            ]
           },
           "ending_note": {
             "badge": "Kasra · Jar (جَرّ)",
@@ -213,6 +265,14 @@
           "insight": {
             "title_en": "The name belonging to none else",
             "en": "ٱللَّهِ gathers every attribute of perfection — and the very first attributes named right after it are two forms of His boundless mercy."
+          },
+          "synonym": {
+            "ar": "ٱلْإِلَٰهُ / ٱلرَّبُّ",
+            "en": "the One God / the Lord"
+          },
+          "opposite": {
+            "ar": "مَخْلُوق",
+            "en": "created being (contrast, not a peer)"
           }
         },
         {
@@ -255,7 +315,29 @@
               "gender_en": "Masculine",
               "definiteness_en": "Definite (al-)",
               "case_en": "Genitive (Jar — follows ٱللَّهِ)"
-            }
+            },
+            "family": [
+              {
+                "ar": "وَرَحْمَتِى وَسِعَتْ كُلَّ شَىْءٍ",
+                "en": "My mercy encompasses all things",
+                "ref": "7:156"
+              },
+              {
+                "ar": "رَحْمَةً لِّلْعَـٰلَمِينَ",
+                "en": "a mercy to the worlds",
+                "ref": "21:107"
+              },
+              {
+                "ar": "مِن رَّحْمَةِ ٱللَّهِ",
+                "en": "from the mercy of Allah",
+                "ref": "39:53"
+              },
+              {
+                "ar": "ٱرْحَمْهُمَا",
+                "en": "have mercy upon them both",
+                "ref": "17:24"
+              }
+            ]
           },
           "ending_note": {
             "badge": "Kasra · Jar (جَرّ)",
@@ -287,6 +369,14 @@
           "insight": {
             "title_en": "Mercy like an ocean",
             "en": "The فَعْلَان pattern (compare 'full', 'overflowing') expresses mercy pouring over all creation in the present moment — a title Arabs never gave to anyone other than Allah."
+          },
+          "synonym": {
+            "ar": "ٱلرَّءُوفُ",
+            "en": "the Most Compassionate"
+          },
+          "opposite": {
+            "ar": "ٱلْقَاسِي",
+            "en": "the harsh / unmerciful"
           }
         },
         {
@@ -329,7 +419,29 @@
               "gender_en": "Masculine",
               "definiteness_en": "Definite (al-)",
               "case_en": "Genitive (Jar — follows ٱللَّهِ)"
-            }
+            },
+            "family": [
+              {
+                "ar": "وَرَحْمَتِى وَسِعَتْ كُلَّ شَىْءٍ",
+                "en": "My mercy encompasses all things",
+                "ref": "7:156"
+              },
+              {
+                "ar": "رَحْمَةً لِّلْعَـٰلَمِينَ",
+                "en": "a mercy to the worlds",
+                "ref": "21:107"
+              },
+              {
+                "ar": "مِن رَّحْمَةِ ٱللَّهِ",
+                "en": "from the mercy of Allah",
+                "ref": "39:53"
+              },
+              {
+                "ar": "ٱرْحَمْهُمَا",
+                "en": "have mercy upon them both",
+                "ref": "17:24"
+              }
+            ]
           },
           "ending_note": {
             "badge": "Kasra · Jar (جَرّ)",
@@ -361,6 +473,14 @@
           "insight": {
             "title_en": "Vastness paired with permanence",
             "en": "ٱلرَّحْمَـٰنِ is mercy that is immense and immediate; ٱلرَّحِيمِ on فَعِيل is mercy that stays permanent and faithful toward believers in this world and the Next."
+          },
+          "synonym": {
+            "ar": "ٱلْعَطُوفُ / ٱللَّطِيفُ",
+            "en": "the Ever-Kind / Gentle"
+          },
+          "opposite": {
+            "ar": "ٱلشَّدِيدُ / ٱلْغَلِيظُ",
+            "en": "the severe / stern"
           }
         }
       ]
@@ -411,7 +531,29 @@
               "definiteness_en": "Definite (al- — all praise)",
               "definiteness_reason_en": "Alif-Lām (ٱلْ) covers every kind of praise (all-inclusive)",
               "case_en": "Nominative (Rafa — Mubtadaʾ)"
-            }
+            },
+            "family": [
+              {
+                "ar": "يُسَبِّحُ بِحَمْدِهِۦ",
+                "en": "glorifies Him with His praise",
+                "ref": "17:44"
+              },
+              {
+                "ar": "ٱلْحَمْدُ لِلَّهِ",
+                "en": "all praise is due to Allah",
+                "ref": "34:1"
+              },
+              {
+                "ar": "فَسَبِّحْ بِحَمْدِ رَبِّكَ",
+                "en": "glorify with the praise of your Lord",
+                "ref": "110:3"
+              },
+              {
+                "ar": "ٱسْمُهُۥٓ أَحْمَدُ",
+                "en": "whose name is Ahmad (most praised)",
+                "ref": "61:6"
+              }
+            ]
           },
           "ending_note": {
             "badge": "Ḍamma · Rafa (رَفْع)",
@@ -443,6 +585,14 @@
           "insight": {
             "title_en": "Timeless praise",
             "en": "Choosing a noun (ٱلْحَمْدُ) rather than a verb ('I praise') makes the statement timeless and universal: whether anyone speaks it or not, all praise inherently belongs to Allah."
+          },
+          "synonym": {
+            "ar": "ٱلثَّنَاءُ / ٱلشُّكْرُ",
+            "en": "praise / gratitude"
+          },
+          "opposite": {
+            "ar": "ٱلذَّمُّ",
+            "en": "blame / censure"
           }
         },
         {
@@ -522,7 +672,29 @@
               "definiteness_en": "Definite (Proper Name)",
               "definiteness_reason_en": "Unique divine proper name — intrinsically specific",
               "case_en": "Genitive (Jar — after لِـ)"
-            }
+            },
+            "family": [
+              {
+                "ar": "وَإِلَـٰهُكُمْ إِلَـٰهٌ وَٰحِدٌ",
+                "en": "and your God is One God",
+                "ref": "2:163"
+              },
+              {
+                "ar": "ٱللَّهُ لَآ إِلَـٰهَ إِلَّا هُوَ",
+                "en": "Allah — there is no deity except Him",
+                "ref": "2:255"
+              },
+              {
+                "ar": "هُوَ ٱللَّهُ أَحَدٌ",
+                "en": "He is Allah, the One",
+                "ref": "112:1"
+              },
+              {
+                "ar": "أَنَا ٱللَّهُ لَآ إِلَـٰهَ إِلَّآ أَنَا۠",
+                "en": "I am Allah; no deity except Me",
+                "ref": "20:14"
+              }
+            ]
           },
           "ending_note": {
             "badge": "Kasra · Jar (جَرّ)",
@@ -554,6 +726,14 @@
           "insight": {
             "title_en": "Ownership of praise",
             "en": "The preposition لِـ does not just say Allah receives praise — it says He owns it by right (istiḥqāq)."
+          },
+          "synonym": {
+            "ar": "ٱلْإِلَٰهُ / ٱلرَّبُّ",
+            "en": "the One God / the Lord"
+          },
+          "opposite": {
+            "ar": "مَخْلُوق",
+            "en": "created being (contrast, not a peer)"
           }
         },
         {
@@ -633,7 +813,29 @@
               "gender_en": "Masculine",
               "definiteness_en": "Definite (Muḍāf to ٱلْعَـٰلَمِينَ)",
               "case_en": "Genitive (Jar — follows لِلَّهِ)"
-            }
+            },
+            "family": [
+              {
+                "ar": "بِرَبِّ ٱلنَّاسِ",
+                "en": "in the Lord of mankind",
+                "ref": "114:1"
+              },
+              {
+                "ar": "بِرَبِّ ٱلْفَلَقِ",
+                "en": "in the Lord of daybreak",
+                "ref": "113:1"
+              },
+              {
+                "ar": "رَبَّيَانِى صَغِيرًا",
+                "en": "they raised/nurtured me when small",
+                "ref": "17:24"
+              },
+              {
+                "ar": "رَّبِّ زِدْنِى عِلْمًا",
+                "en": "My Lord, increase me in knowledge",
+                "ref": "20:114"
+              }
+            ]
           },
           "ending_note": {
             "badge": "Kasra · Jar (جَرّ)",
@@ -665,6 +867,14 @@
           "insight": {
             "title_en": "Nurturer, not merely master",
             "en": "رَبِّ combines absolute authority with tender upbringing (tarbiyah) — developing every realm of creation moment by moment."
+          },
+          "synonym": {
+            "ar": "ٱلسَّيِّدُ / ٱلْمُرَبِّي",
+            "en": "Master / Sustainer"
+          },
+          "opposite": {
+            "ar": "ٱلْعَبْدُ",
+            "en": "servant / subject"
           }
         },
         {
@@ -719,7 +929,29 @@
               "gender_en": "Masculine",
               "definiteness_en": "Definite (al-)",
               "case_en": "Genitive (Jar — marked by ـِينَ)"
-            }
+            },
+            "family": [
+              {
+                "ar": "وَعَلَّمَ ءَادَمَ",
+                "en": "and He taught Adam",
+                "ref": "2:31"
+              },
+              {
+                "ar": "زِدْنِى عِلْمًا",
+                "en": "increase me in knowledge",
+                "ref": "20:114"
+              },
+              {
+                "ar": "عَلَّمَ بِٱلْقَلَمِ",
+                "en": "taught by the pen",
+                "ref": "96:4"
+              },
+              {
+                "ar": "ٱلْعُلَمَـٰٓؤُا۟",
+                "en": "those of knowledge (scholars)",
+                "ref": "35:28"
+              }
+            ]
           },
           "ending_note": {
             "badge": "ـِينَ Marks Jar (جَرّ)",
@@ -751,6 +983,14 @@
           "insight": {
             "title_en": "From the same root as Knowledge",
             "en": "ٱلْعَـٰلَمِينَ shares its root (ع ل م — 'sign / knowledge') with 'ilm': every created world is a sign pointing back to the One who made it."
+          },
+          "synonym": {
+            "ar": "ٱلْخَلْقُ / ٱلْخَلَائِقُ",
+            "en": "all creation / beings"
+          },
+          "opposite": {
+            "ar": "ٱلْخَالِقُ",
+            "en": "the Creator"
           }
         }
       ]
@@ -800,7 +1040,29 @@
               "gender_en": "Masculine",
               "definiteness_en": "Definite (al-)",
               "case_en": "Genitive (Jar — follows لِلَّهِ)"
-            }
+            },
+            "family": [
+              {
+                "ar": "وَرَحْمَتِى وَسِعَتْ كُلَّ شَىْءٍ",
+                "en": "My mercy encompasses all things",
+                "ref": "7:156"
+              },
+              {
+                "ar": "رَحْمَةً لِّلْعَـٰلَمِينَ",
+                "en": "a mercy to the worlds",
+                "ref": "21:107"
+              },
+              {
+                "ar": "مِن رَّحْمَةِ ٱللَّهِ",
+                "en": "from the mercy of Allah",
+                "ref": "39:53"
+              },
+              {
+                "ar": "ٱرْحَمْهُمَا",
+                "en": "have mercy upon them both",
+                "ref": "17:24"
+              }
+            ]
           },
           "ending_note": {
             "badge": "Kasra · Jar (جَرّ)",
@@ -832,6 +1094,14 @@
           "insight": {
             "title_en": "Why mercy follows Lordship immediately",
             "en": "Hearing 'Lord of all worlds' might inspire fear; immediately repeating ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ reassures the believer that His rule is steeped in mercy."
+          },
+          "synonym": {
+            "ar": "ٱلرَّءُوفُ",
+            "en": "the Most Compassionate"
+          },
+          "opposite": {
+            "ar": "ٱلْقَاسِي",
+            "en": "the harsh / unmerciful"
           }
         },
         {
@@ -874,7 +1144,29 @@
               "gender_en": "Masculine",
               "definiteness_en": "Definite (al-)",
               "case_en": "Genitive (Jar — follows لِلَّهِ)"
-            }
+            },
+            "family": [
+              {
+                "ar": "وَرَحْمَتِى وَسِعَتْ كُلَّ شَىْءٍ",
+                "en": "My mercy encompasses all things",
+                "ref": "7:156"
+              },
+              {
+                "ar": "رَحْمَةً لِّلْعَـٰلَمِينَ",
+                "en": "a mercy to the worlds",
+                "ref": "21:107"
+              },
+              {
+                "ar": "مِن رَّحْمَةِ ٱللَّهِ",
+                "en": "from the mercy of Allah",
+                "ref": "39:53"
+              },
+              {
+                "ar": "ٱرْحَمْهُمَا",
+                "en": "have mercy upon them both",
+                "ref": "17:24"
+              }
+            ]
           },
           "ending_note": {
             "badge": "Kasra · Jar (جَرّ)",
@@ -906,6 +1198,14 @@
           "insight": {
             "title_en": "Mercy before justice",
             "en": "Before mentioning 'Master of the Day of Judgment' in Ayah 4, Allah anchors our hearts twice in His mercy."
+          },
+          "synonym": {
+            "ar": "ٱلْعَطُوفُ / ٱللَّطِيفُ",
+            "en": "the Ever-Kind / Gentle"
+          },
+          "opposite": {
+            "ar": "ٱلشَّدِيدُ / ٱلْغَلِيظُ",
+            "en": "the severe / stern"
           }
         }
       ]
@@ -957,7 +1257,29 @@
               "definiteness_en": "Definite (standing attribute of ٱللَّهِ / Muḍāf)",
               "definiteness_reason_en": "Linked (Muḍāf) to يَوْمِ ٱلدِّينِ and describes ٱللَّهِ",
               "case_en": "Genitive (Jar — follows لِلَّهِ)"
-            }
+            },
+            "family": [
+              {
+                "ar": "مَـٰلِكَ ٱلْمُلْكِ",
+                "en": "Owner of Sovereignty",
+                "ref": "3:26"
+              },
+              {
+                "ar": "ٱلْمَلِكُ ٱلْقُدُّوسُ",
+                "en": "the Sovereign, the Pure",
+                "ref": "59:23"
+              },
+              {
+                "ar": "مَلِكِ ٱلنَّاسِ",
+                "en": "the Sovereign of mankind",
+                "ref": "114:2"
+              },
+              {
+                "ar": "بِيَدِهِ ٱلْمُلْكُ",
+                "en": "in His hand is dominion",
+                "ref": "67:1"
+              }
+            ]
           },
           "ending_note": {
             "badge": "Kasra · Jar (جَرّ)",
@@ -989,6 +1311,14 @@
           "insight": {
             "title_en": "Owner when all earthly owners vanish",
             "en": "Earthly rulers have limits and end; on يَوْمِ ٱلدِّينِ, Allah alone is Sovereign (Mālik / Malik) with zero partners."
+          },
+          "synonym": {
+            "ar": "صَاحِبُ / سُلْطَانُ",
+            "en": "Owner / Sovereign"
+          },
+          "opposite": {
+            "ar": "مَمْلُوك",
+            "en": "owned / subject"
           }
         },
         {
@@ -1032,7 +1362,29 @@
               "gender_en": "Masculine",
               "definiteness_en": "Definite (Muḍāf to ٱلدِّينِ)",
               "case_en": "Genitive (Jar — Muḍāf Ilayhi)"
-            }
+            },
+            "family": [
+              {
+                "ar": "وَٱلْأَمْرُ يَوْمَئِذٍ لِّلَّهِ",
+                "en": "the command that Day is for Allah",
+                "ref": "82:19"
+              },
+              {
+                "ar": "بِٱلْيَوْمِ ٱلْـَٔاخِرِ",
+                "en": "in the Last Day",
+                "ref": "2:8"
+              },
+              {
+                "ar": "يَوْمَ يَكُونُ ٱلنَّاسُ",
+                "en": "the Day mankind will be...",
+                "ref": "101:4"
+              },
+              {
+                "ar": "يَوْمَ ٱلْقِيَـٰمَةِ",
+                "en": "the Day of Resurrection",
+                "ref": "3:185"
+              }
+            ]
           },
           "ending_note": {
             "badge": "Kasra · Jar (جَرّ)",
@@ -1064,6 +1416,14 @@
           "insight": {
             "title_en": "A 3-word chain of accountability",
             "en": "Arabic stacks three nouns in one unbroken Iḍāfa chain: Owner → Day → Recompense."
+          },
+          "synonym": {
+            "ar": "نَهَار / حِين",
+            "en": "daytime / appointed time"
+          },
+          "opposite": {
+            "ar": "لَيْل",
+            "en": "night"
           }
         },
         {
@@ -1116,7 +1476,29 @@
               "gender_en": "Masculine",
               "definiteness_en": "Definite (al-)",
               "case_en": "Genitive (Jar — Muḍāf Ilayhi)"
-            }
+            },
+            "family": [
+              {
+                "ar": "لَكُمْ دِينُكُمْ وَلِىَ دِينِ",
+                "en": "for you is your religion, for me is mine",
+                "ref": "109:6"
+              },
+              {
+                "ar": "إِنَّ ٱلدِّينَ عِندَ ٱللَّهِ ٱلْإِسْلَـٰمُ",
+                "en": "indeed the religion with Allah is Islam",
+                "ref": "3:19"
+              },
+              {
+                "ar": "يُكَذِّبُ بِٱلدِّينِ",
+                "en": "denies the Recompense",
+                "ref": "107:1"
+              },
+              {
+                "ar": "مَا يَوْمُ ٱلدِّينِ",
+                "en": "what is the Day of Recompense?",
+                "ref": "82:17"
+              }
+            ]
           },
           "ending_note": {
             "badge": "Kasra · Jar (جَرّ)",
@@ -1148,6 +1530,14 @@
           "insight": {
             "title_en": "From praise to standing before Him",
             "en": "In Al-Fātiḥah, Ayahs 1–4 move us from third-person praise to suddenly addressing Him directly ('You alone!') in Ayah 5 — right after remembering the Day of Judgment."
+          },
+          "synonym": {
+            "ar": "ٱلْجَزَاءُ / ٱلْحِسَابُ",
+            "en": "recompense / reckoning"
+          },
+          "opposite": {
+            "ar": "ٱلْإِهْمَالُ",
+            "en": "neglect / unaccountability"
           }
         }
       ]
@@ -1216,6 +1606,14 @@
           "insight": {
             "title_en": "The shift from 'He' to 'You!'",
             "en": "Notice how Ayahs 1–4 spoke about Allah ('Allah, Lord, Most Merciful'), and right here the believer looks up and speaks directly: 'You alone!'"
+          },
+          "synonym": {
+            "ar": "أَنْتَ وَحْدَكَ",
+            "en": "You alone"
+          },
+          "opposite": {
+            "ar": "غَيْرَكَ",
+            "en": "other than You"
           }
         },
         {
@@ -1383,7 +1781,29 @@
                   }
                 ]
               }
-            }
+            },
+            "family": [
+              {
+                "ar": "إِلَّا لِيَعْبُدُونِ",
+                "en": "except to worship Me",
+                "ref": "51:56"
+              },
+              {
+                "ar": "ٱعْبُدُوا۟ رَبَّكُمُ",
+                "en": "worship your Lord",
+                "ref": "2:21"
+              },
+              {
+                "ar": "لَآ أَعْبُدُ مَا تَعْبُدُونَ",
+                "en": "I do not worship what you worship",
+                "ref": "109:2"
+              },
+              {
+                "ar": "عَبْدًا مِّنْ عِبَادِنَآ",
+                "en": "a servant from among Our servants",
+                "ref": "18:65"
+              }
+            ]
           },
           "ending_note": {
             "badge": "Ḍamma on دُ ( ـُ )",
@@ -1415,6 +1835,14 @@
           "insight": {
             "title_en": "Why 'WE worship', not 'I worship'?",
             "en": "Even when you pray alone in a quiet room, you stand with the whole chorus of believers, angels, and prophets saying نَعْبُدُ — uniting humility with solidarity."
+          },
+          "synonym": {
+            "ar": "نُطِيعُ / نَخْضَعُ",
+            "en": "we obey / submit humbly"
+          },
+          "opposite": {
+            "ar": "نَعْصِي / نَسْتَكْبِرُ",
+            "en": "we disobey / act arrogant"
           }
         },
         {
@@ -1485,6 +1913,14 @@
           "insight": {
             "title_en": "Worship requires His help first",
             "en": "Notice the order: You pledge worship first (إِيَّاكَ نَعْبُدُ), then immediately admit you cannot even fulfill that worship without His help (وَإِيَّاكَ نَسْتَعِينُ)."
+          },
+          "synonym": {
+            "ar": "أَنْتَ وَحْدَكَ",
+            "en": "You alone"
+          },
+          "opposite": {
+            "ar": "غَيْرَكَ",
+            "en": "other than You"
           }
         },
         {
@@ -1682,7 +2118,29 @@
                   }
                 ]
               }
-            }
+            },
+            "family": [
+              {
+                "ar": "وَتَعَاوَنُوا۟ عَلَى ٱلْبِرِّ",
+                "en": "cooperate in righteousness",
+                "ref": "5:2"
+              },
+              {
+                "ar": "ٱسْتَعِينُوا۟ بِٱللَّهِ",
+                "en": "seek help through Allah",
+                "ref": "7:128"
+              },
+              {
+                "ar": "وَٱسْتَعِينُوا۟ بِٱلصَّبْرِ",
+                "en": "seek help through patience",
+                "ref": "2:45"
+              },
+              {
+                "ar": "فَأَعِينُونِى بِقُوَّةٍ",
+                "en": "assist me with strength",
+                "ref": "18:95"
+              }
+            ]
           },
           "ending_note": {
             "badge": "Ḍamma on نُ ( ـُ )",
@@ -1714,6 +2172,14 @@
           "insight": {
             "title_en": "What help are we asking for?",
             "en": "Notice نَسْتَعِينُ leaves the object open — help in worship, help in daily life, help in hardship — and immediately Ayah 6 names the single greatest help we need: Guidance!"
+          },
+          "synonym": {
+            "ar": "نَسْتَنْصِرُ / نَسْتَغِيثُ",
+            "en": "we seek support / aid"
+          },
+          "opposite": {
+            "ar": "نَسْتَغْنِي",
+            "en": "we claim self-sufficiency"
           }
         }
       ]
@@ -1921,7 +2387,29 @@
                   }
                 ]
               }
-            }
+            },
+            "family": [
+              {
+                "ar": "هُدًى لِّلْمُتَّقِينَ",
+                "en": "a guidance for the mindful",
+                "ref": "2:2"
+              },
+              {
+                "ar": "فَمَن تَبِعَ هُدَاىَ",
+                "en": "whoever follows My guidance",
+                "ref": "2:38"
+              },
+              {
+                "ar": "ٱللَّهَ يَهْدِى مَن يَشَآءُ",
+                "en": "Allah guides whom He wills",
+                "ref": "28:56"
+              },
+              {
+                "ar": "فَهَدَىٰ",
+                "en": "so He guided",
+                "ref": "93:7"
+              }
+            ]
           },
           "ending_note": {
             "badge": "Kasra on دِ (Dropped ى)",
@@ -1953,6 +2441,14 @@
           "insight": {
             "title_en": "Already on the path, still asking to be guided",
             "en": "Grammarians note ٱهْدِنَا ٱلصِّرَٰطَ has no 'ilā (to)' between verb and path — making the request fuller: show us the path, keep us on it, deepen our grasp of it, and guide us all the way home."
+          },
+          "synonym": {
+            "ar": "أَرْشِدْنَا / دُلَّنَا",
+            "en": "direct us / show us the way"
+          },
+          "opposite": {
+            "ar": "أَضِلَّنَا",
+            "en": "leave us astray"
           }
         },
         {
@@ -1995,7 +2491,29 @@
               "gender_en": "Masculine",
               "definiteness_en": "Definite (al-)",
               "case_en": "Accusative (Nasab — direct object)"
-            }
+            },
+            "family": [
+              {
+                "ar": "إِلَىٰ صِرَٰطٍ مُّسْتَقِيمٍ",
+                "en": "to a straight path",
+                "ref": "2:142"
+              },
+              {
+                "ar": "هَـٰذَا صِرَٰطٌ مُّسْتَقِيمٌ",
+                "en": "this is a straight path",
+                "ref": "3:51"
+              },
+              {
+                "ar": "هَـٰذَا صِرَٰطٌ مُّسْتَقِيمٌ",
+                "en": "this is a straight path",
+                "ref": "36:61"
+              },
+              {
+                "ar": "إِلَىٰ صِرَٰطٍ مُّسْتَقِيمٍ",
+                "en": "you guide to a straight path",
+                "ref": "42:52"
+              }
+            ]
           },
           "ending_note": {
             "badge": "Fatḥa · Nasab (نَصْب)",
@@ -2027,6 +2545,14 @@
           "insight": {
             "title_en": "Why singular ٱلصِّرَٰطَ?",
             "en": "Misguidance splits into scattered paths, whereas Allah's path is singular (ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ) — wide enough for everyone, straight enough never to confuse."
+          },
+          "synonym": {
+            "ar": "ٱلسَّبِيلُ / ٱلطَّرِيقُ",
+            "en": "the way / clear road"
+          },
+          "opposite": {
+            "ar": "ٱلتِّيهُ / ٱلْمَتَاهَةُ",
+            "en": "wandering / dead-end maze"
           }
         },
         {
@@ -2109,7 +2635,29 @@
               "gender_en": "Masculine",
               "definiteness_en": "Definite (al-)",
               "case_en": "Accusative (Nasab — follows ٱلصِّرَٰطَ)"
-            }
+            },
+            "family": [
+              {
+                "ar": "وَيُقِيمُونَ ٱلصَّلَوٰةَ",
+                "en": "and establish prayer",
+                "ref": "2:3"
+              },
+              {
+                "ar": "ثُمَّ ٱسْتَقَـٰمُوا۟",
+                "en": "then remained steadfast",
+                "ref": "41:30"
+              },
+              {
+                "ar": "ثُمَّ ٱسْتَقَـٰمُوا۟",
+                "en": "then stood firm",
+                "ref": "46:13"
+              },
+              {
+                "ar": "أَحْسَنِ تَقْوِيمٍ",
+                "en": "the best of stature",
+                "ref": "95:4"
+              }
+            ]
           },
           "ending_note": {
             "badge": "Fatḥa · Nasab (نَصْب)",
@@ -2141,6 +2689,14 @@
           "insight": {
             "title_en": "Standing straight through life",
             "en": "ٱلْمُسْتَقِيمَ comes from ق-و-م ('to stand firm / upright') in Form X — a path that makes whoever walks it upright, balanced, and resolute."
+          },
+          "synonym": {
+            "ar": "ٱلسَّوِيَّ / ٱلْقَوِيمَ",
+            "en": "upright / level and true"
+          },
+          "opposite": {
+            "ar": "ٱلْمُعْوَجَّ",
+            "en": "crooked / bent"
           }
         }
       ]
@@ -2191,7 +2747,29 @@
               "gender_en": "Masculine",
               "definiteness_en": "Definite (Muḍāf to ٱلَّذِينَ)",
               "case_en": "Accusative (Nasab — Badal of ٱلصِّرَٰطَ)"
-            }
+            },
+            "family": [
+              {
+                "ar": "إِلَىٰ صِرَٰطٍ مُّسْتَقِيمٍ",
+                "en": "to a straight path",
+                "ref": "2:142"
+              },
+              {
+                "ar": "هَـٰذَا صِرَٰطٌ مُّسْتَقِيمٌ",
+                "en": "this is a straight path",
+                "ref": "3:51"
+              },
+              {
+                "ar": "هَـٰذَا صِرَٰطٌ مُّسْتَقِيمٌ",
+                "en": "this is a straight path",
+                "ref": "36:61"
+              },
+              {
+                "ar": "إِلَىٰ صِرَٰطٍ مُّسْتَقِيمٍ",
+                "en": "you guide to a straight path",
+                "ref": "42:52"
+              }
+            ]
           },
           "ending_note": {
             "badge": "Fatḥa · Nasab (نَصْب)",
@@ -2223,6 +2801,14 @@
           "insight": {
             "title_en": "Guidance has human companions",
             "en": "Saying 'the path of those upon whom You bestowed favor' teaches us we don't have to invent righteousness alone — prophets, truthful ones, martyrs, and righteous servants already walked it."
+          },
+          "synonym": {
+            "ar": "ٱلسَّبِيلُ / ٱلطَّرِيقُ",
+            "en": "the way / clear road"
+          },
+          "opposite": {
+            "ar": "ٱلتِّيهُ / ٱلْمَتَاهَةُ",
+            "en": "wandering / dead-end maze"
           }
         },
         {
@@ -2285,6 +2871,14 @@
           "insight": {
             "title_en": "Who are 'those'?",
             "en": "Allah defines them elsewhere (4:69): the prophets, the steadfastly truthful (ṣiddīqīn), the martyrs, and the righteous."
+          },
+          "synonym": {
+            "ar": "مَنْ",
+            "en": "those who"
+          },
+          "opposite": {
+            "ar": "غَيْرُهُمْ",
+            "en": "others besides them"
           }
         },
         {
@@ -2442,7 +3036,29 @@
                   }
                 ]
               }
-            }
+            },
+            "family": [
+              {
+                "ar": "نِعْمَةَ ٱللَّهِ",
+                "en": "the favor of Allah",
+                "ref": "16:18"
+              },
+              {
+                "ar": "بِنِعْمَةِ رَبِّكَ",
+                "en": "the favor of your Lord",
+                "ref": "93:11"
+              },
+              {
+                "ar": "وَأَتْمَمْتُ عَلَيْكُمْ نِعْمَتِى",
+                "en": "and completed My favor upon you",
+                "ref": "5:3"
+              },
+              {
+                "ar": "نِّعْمَةً أَنْعَمَهَا",
+                "en": "a favor He bestowed",
+                "ref": "8:53"
+              }
+            ]
           },
           "ending_note": {
             "badge": "Sukūn + Fatḥa ( مْتَ )",
@@ -2474,6 +3090,14 @@
           "insight": {
             "title_en": "Qurʾānic courtesy in grammar",
             "en": "Notice the grammar teaches manners with Allah: blessing is attributed directly to Him in the active voice (أَنْعَمْتَ — 'You bestowed favor'), whereas anger is worded passively (ٱلْمَغْضُوبِ — 'those who earned anger') without naming Him as the doer!"
+          },
+          "synonym": {
+            "ar": "أَحْسَنْتَ / تَفَضَّلْتَ",
+            "en": "You showed kindness / grace"
+          },
+          "opposite": {
+            "ar": "حَرَمْتَ / عَاقَبْتَ",
+            "en": "You withheld / punished"
           }
         },
         {
@@ -2534,6 +3158,14 @@
           "insight": {
             "title_en": "Grace showered from above",
             "en": "The preposition عَلَىٰ ('upon / over') pictures Allah's guidance and favor descending and enveloping those servants completely."
+          },
+          "synonym": {
+            "ar": "فَوْقَهُمْ / إِلَيْهِمْ",
+            "en": "over / upon them"
+          },
+          "opposite": {
+            "ar": "دُونَهُمْ / تَحْتَهُمْ",
+            "en": "apart from / beneath them"
           }
         },
         {
@@ -2578,7 +3210,29 @@
               "definiteness_en": "Definite by context (qualifies definite ٱلَّذِينَ / Muḍāf to ٱلْمَغْضُوبِ)",
               "definiteness_reason_en": "Linked (Muḍāf) to ٱلْمَغْضُوبِ and qualifies ٱلَّذِينَ",
               "case_en": "Genitive (Jar — follows ٱلَّذِينَ)"
-            }
+            },
+            "family": [
+              {
+                "ar": "لَا يُغَيِّرُ مَا بِقَوْمٍ",
+                "en": "does not change what is in a people",
+                "ref": "13:11"
+              },
+              {
+                "ar": "مُغَيِّرًا نِّعْمَةً",
+                "en": "one to change a favor",
+                "ref": "8:53"
+              },
+              {
+                "ar": "غَيْرِ ٱللَّهِ",
+                "en": "other than Allah",
+                "ref": "4:82"
+              },
+              {
+                "ar": "غَيْرَ ٱلْإِسْلَـٰمِ",
+                "en": "other than Islam",
+                "ref": "3:85"
+              }
+            ]
           },
           "ending_note": {
             "badge": "Kasra · Jar (جَرّ)",
@@ -2610,6 +3264,14 @@
           "insight": {
             "title_en": "Why clarify what the path is NOT?",
             "en": "A good guide warns you about the cliffs along the road too: two traps await travellers — knowing truth and refusing it (ٱلْمَغْضُوبِ عَلَيْهِمْ), or acting blindly without truth (ٱلضَّآلِّينَ)."
+          },
+          "synonym": {
+            "ar": "سِوَىٰ / دُونَ",
+            "en": "other than / excluding"
+          },
+          "opposite": {
+            "ar": "مِثْلُ / نَفْسُ",
+            "en": "like / the very same as"
           }
         },
         {
@@ -2662,7 +3324,29 @@
               "gender_en": "Masculine",
               "definiteness_en": "Definite (al-)",
               "case_en": "Genitive (Jar — Muḍāf Ilayhi)"
-            }
+            },
+            "family": [
+              {
+                "ar": "بِغَضَبٍ مِّنَ ٱللَّهِ",
+                "en": "with anger from Allah",
+                "ref": "2:61"
+              },
+              {
+                "ar": "فَيَحِلَّ عَلَيْكُمْ غَضَبِى",
+                "en": "lest My anger descend upon you",
+                "ref": "20:81"
+              },
+              {
+                "ar": "غَضْبَـٰنَ أَسِفًا",
+                "en": "angry and grieved",
+                "ref": "7:150"
+              },
+              {
+                "ar": "وَإِذَا مَا غَضِبُوا۟",
+                "en": "and when they are angry",
+                "ref": "42:37"
+              }
+            ]
           },
           "ending_note": {
             "badge": "Kasra · Jar (جَرّ)",
@@ -2694,6 +3378,14 @@
           "insight": {
             "title_en": "Knowing vs. doing",
             "en": "Notice a passive participle (مَغْضُوبِ) always needs a preposition/deputy subject right after it — hence عَلَيْهِمْ comes immediately next."
+          },
+          "synonym": {
+            "ar": "ٱلْمَسْخُوطِ عَلَيْهِمْ",
+            "en": "those incurring displeasure"
+          },
+          "opposite": {
+            "ar": "ٱلْمَرْضِيِّ عَنْهُمْ",
+            "en": "those with whom Allah is pleased"
           }
         },
         {
@@ -2754,6 +3446,14 @@
           "insight": {
             "title_en": "Even anger is worded gently",
             "en": "First 'You blessed upon them' (عَلَيْهِمْ — grace resting upon them); then 'angered upon them' — echoing the exact phrase to warn us how easy it is to fall from grace to heedlessness."
+          },
+          "synonym": {
+            "ar": "فَوْقَهُمْ / إِلَيْهِمْ",
+            "en": "over / upon them"
+          },
+          "opposite": {
+            "ar": "دُونَهُمْ / تَحْتَهُمْ",
+            "en": "apart from / beneath them"
           }
         },
         {
@@ -2814,6 +3514,14 @@
           "insight": {
             "title_en": "Knowledge without action vs. action without knowledge",
             "en": "Early scholars summarized Ayah 7 memorably: avoid corruption of intent (knowing truth yet acting against it) AND avoid corruption of knowledge (straying sincerely without true guidance)."
+          },
+          "synonym": {
+            "ar": "وَلَيْسَ / وَمَا",
+            "en": "and not"
+          },
+          "opposite": {
+            "ar": "بَلَىٰ / نَعَمْ",
+            "en": "yes / indeed"
           }
         },
         {
@@ -2898,7 +3606,29 @@
               "gender_en": "Masculine",
               "definiteness_en": "Definite (al-)",
               "case_en": "Genitive (Jar — marked by ـِينَ)"
-            }
+            },
+            "family": [
+              {
+                "ar": "وَوَجَدَكَ ضَآلًّا",
+                "en": "and He found you unguided",
+                "ref": "93:7"
+              },
+              {
+                "ar": "ٱلضَّلَـٰلَةَ بِٱلْهُدَىٰ",
+                "en": "misguidance for guidance",
+                "ref": "2:16"
+              },
+              {
+                "ar": "ضَلَّ ضَلَـٰلًۢا بَعِيدًا",
+                "en": "has certainly gone far astray",
+                "ref": "4:116"
+              },
+              {
+                "ar": "لَّا يَضِلُّ رَبِّى",
+                "en": "my Lord never errs",
+                "ref": "20:52"
+              }
+            ]
           },
           "ending_note": {
             "badge": "ـِينَ Marks Jar (جَرّ)",
@@ -2930,6 +3660,14 @@
           "insight": {
             "title_en": "Symmetry sealing Al-Fātiḥah",
             "en": "Al-Fātiḥah begins with ٱلْعَـٰلَمِينَ (ـِينَ in Jar) and closes with ٱلضَّآلِّينَ (ـِينَ in Jar) — bringing every prayer back full circle to 'Āmīn'!"
+          },
+          "synonym": {
+            "ar": "ٱلتَّائِهِينَ / ٱلْغَاوِينَ",
+            "en": "the lost / those who wander off"
+          },
+          "opposite": {
+            "ar": "ٱلْمُهْتَدِينَ",
+            "en": "the rightly guided"
           }
         }
       ]

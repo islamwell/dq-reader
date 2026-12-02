@@ -12,7 +12,7 @@ import {
   isDarkSurface
 } from './sarfStyles';
 import MixedArabicText from './MixedArabicText';
-import { MorphologyTab, SyntaxTab, InsightTab } from './SarfDetails';
+import { MorphologyTab, SameRootFamilySection, SyntaxTab, InsightTab } from './SarfDetails';
 import VerbConjugationModal from './VerbConjugationModal';
 
 const Fi = (name) => FiIcons[name] || FiIcons.FiCircle;
@@ -1242,13 +1242,15 @@ const VisualDuoRow = ({ word, palette, dark, cardBg, reduce }) => {
 
   const rootLetters = word?.sarf?.root || [];
   const hasRoot = rootLetters.length > 0;
+  const hasWordRelations = Boolean(word?.synonym || word?.opposite);
+  const showRootCard = hasRoot || hasWordRelations;
   const deletedRadicals = word?.sarf?.deleted_radicals || [];
   const slotKeys = rootLetters.length === 4 ? ['f', 'a', 'l', 'l2'] : ['f', 'a', 'l'];
 
   return (
     <div
       data-testid="visual-duo-row"
-      className={`grid grid-cols-1 ${hasRoot ? 'sm:grid-cols-[1.45fr_1fr]' : ''} gap-3 pt-1`}
+      className={`grid grid-cols-1 ${showRootCard ? 'sm:grid-cols-[1.45fr_1fr]' : ''} gap-3 pt-1`}
     >
       {/* Left Card: In this verse */}
       <motion.div
@@ -1340,8 +1342,8 @@ const VisualDuoRow = ({ word, palette, dark, cardBg, reduce }) => {
         )}
       </motion.div>
 
-      {/* Right Card: Root letter blocks (RTL popping tiles) — omitted for rootless fixed words */}
-      {hasRoot && (
+      {/* Right Card: Root letter blocks + Synonym & Opposite */}
+      {showRootCard && (
         <motion.div
           data-testid="visual-root-card"
           initial={reduce ? false : { opacity: 0, y: 12 }}
@@ -1358,30 +1360,101 @@ const VisualDuoRow = ({ word, palette, dark, cardBg, reduce }) => {
           </h4>
 
           <div className="my-auto">
-            <div dir="rtl" className="flex items-center justify-center gap-2">
-              {rootLetters.map((letter, idx) => {
-                const isDropped = deletedRadicals.includes(slotKeys[idx]);
-                return (
-                  <i
-                    key={`${letter}-${idx}`}
-                    style={{ '--rd': `${0.25 + idx * 0.13}s` }}
-                    title={isDropped ? 'Dropped in this spelling for smoother pronunciation' : undefined}
-                    className={`grammar-root-tile not-italic quran-text-pak !text-2xl !leading-none [text-shadow:none] w-11 h-12 grid place-items-center rounded-[13px] border-[1.5px] font-bold ${
-                      isDropped ? 'border-dashed opacity-70 line-through' : ''
-                    } ${
-                      dark
-                        ? 'bg-amber-950/55 border-amber-500/50 !text-amber-300'
-                        : 'bg-amber-50 border-amber-300 !text-amber-800'
-                    }`}
-                  >
-                    {letter}
-                  </i>
-                );
-              })}
-            </div>
-            <p className="text-center mt-2.5 text-xs sm:text-[13px] font-bold leading-snug opacity-90">
-              <MixedArabicText text={word.sarf.root_meaning} />
-            </p>
+            {hasRoot ? (
+              <>
+                <div dir="rtl" className="flex items-center justify-center gap-2">
+                  {rootLetters.map((letter, idx) => {
+                    const isDropped = deletedRadicals.includes(slotKeys[idx]);
+                    return (
+                      <i
+                        key={`${letter}-${idx}`}
+                        style={{ '--rd': `${0.25 + idx * 0.13}s` }}
+                        title={isDropped ? 'Dropped in this spelling for smoother pronunciation' : undefined}
+                        className={`grammar-root-tile not-italic quran-text-pak !text-2xl !leading-none [text-shadow:none] w-11 h-12 grid place-items-center rounded-[13px] border-[1.5px] font-bold ${
+                          isDropped ? 'border-dashed opacity-70 line-through' : ''
+                        } ${
+                          dark
+                            ? 'bg-amber-950/55 border-amber-500/50 !text-amber-300'
+                            : 'bg-amber-50 border-amber-300 !text-amber-800'
+                        }`}
+                      >
+                        {letter}
+                      </i>
+                    );
+                  })}
+                </div>
+                <p className="text-center mt-2.5 text-xs sm:text-[13px] font-bold leading-snug opacity-90">
+                  <MixedArabicText text={word.sarf.root_meaning} />
+                </p>
+              </>
+            ) : (
+              <p className="text-center text-xs font-semibold opacity-70 py-1">
+                Fixed word — no 3-letter root
+              </p>
+            )}
+
+            {hasWordRelations && (
+              <div
+                data-testid="root-synonym-opposite"
+                className={`mt-3 pt-2.5 border-t space-y-1.5 text-left ${
+                  dark ? 'border-white/10' : 'border-slate-200/80'
+                }`}
+              >
+                {word.synonym && (
+                  <div className="flex flex-wrap items-center justify-between gap-1.5 text-xs">
+                    <span
+                      className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider shrink-0 ${
+                        dark
+                          ? 'bg-emerald-950/80 text-emerald-300 border border-emerald-500/40'
+                          : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                      }`}
+                    >
+                      Synonym
+                    </span>
+                    <div className="flex items-center gap-1.5 min-w-0 flex-wrap justify-end flex-1">
+                      <span
+                        dir="rtl"
+                        className={`quran-text-pak !text-xl !leading-[1.5] [text-shadow:none] font-bold ${
+                          dark ? '!text-emerald-200' : '!text-emerald-800'
+                        }`}
+                      >
+                        {word.synonym.ar}
+                      </span>
+                      {word.synonym.en && (
+                        <span className="text-[11px] opacity-75">({word.synonym.en})</span>
+                      )}
+                    </div>
+                  </div>
+                )}
+
+                {word.opposite && (
+                  <div className="flex flex-wrap items-center justify-between gap-1.5 text-xs">
+                    <span
+                      className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider shrink-0 ${
+                        dark
+                          ? 'bg-rose-950/80 text-rose-300 border border-rose-500/40'
+                          : 'bg-rose-50 text-rose-700 border border-rose-200'
+                      }`}
+                    >
+                      Opposite
+                    </span>
+                    <div className="flex items-center gap-1.5 min-w-0 flex-wrap justify-end flex-1">
+                      <span
+                        dir="rtl"
+                        className={`quran-text-pak !text-xl !leading-[1.5] [text-shadow:none] font-bold ${
+                          dark ? '!text-rose-200' : '!text-rose-800'
+                        }`}
+                      >
+                        {word.opposite.ar}
+                      </span>
+                      {word.opposite.en && (
+                        <span className="text-[11px] opacity-75">({word.opposite.en})</span>
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         </motion.div>
       )}
@@ -1488,22 +1561,32 @@ const FactsPanel = ({ word, theme, palette, cardBg, dark, reduce, onOpenAyah }) 
       {/* Bottom Duo Cards: "In this verse" + "Root" */}
       <VisualDuoRow word={word} palette={palette} dark={dark} cardBg={cardBg} reduce={reduce} />
 
-      {/* Verbs: Conjugation Table trigger; Inflected nouns: inline MorphologyTab; Fixed particles: no duplicate sarf-note */}
+      {/* Verbs: Conjugation Table trigger + Same Root section; Inflected nouns: inline MorphologyTab (without duplicate Root or Count & Gender) */}
       {hasVerbConjugation ? (
-        <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
-          <button
-            type="button"
-            data-testid="open-conjugation-modal"
-            onClick={() => setIsConjugationModalOpen(true)}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold border transition-all duration-150 shadow-xs hover:shadow-md active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 ${
-              dark
-                ? 'bg-emerald-950/90 text-emerald-200 border-emerald-500/80 hover:bg-emerald-900'
-                : 'bg-emerald-50 text-emerald-900 border-emerald-300 hover:bg-emerald-100'
-            }`}
-          >
-            <SafeIcon icon={Fi('FiMaximize2')} className="text-xs" aria-hidden="true" />
-            <span>Conjugation Table</span>
-          </button>
+        <div className="space-y-4 pt-1">
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
+            <button
+              type="button"
+              data-testid="open-conjugation-modal"
+              onClick={() => setIsConjugationModalOpen(true)}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold border transition-all duration-150 shadow-xs hover:shadow-md active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 ${
+                dark
+                  ? 'bg-emerald-950/90 text-emerald-200 border-emerald-500/80 hover:bg-emerald-900'
+                  : 'bg-emerald-50 text-emerald-900 border-emerald-300 hover:bg-emerald-100'
+              }`}
+            >
+              <SafeIcon icon={Fi('FiMaximize2')} className="text-xs" aria-hidden="true" />
+              <span>Conjugation Table</span>
+            </button>
+          </div>
+          {!isConjugationModalOpen && (
+            <SameRootFamilySection
+              sarf={word?.sarf}
+              theme={theme}
+              cardBg={cardBg}
+              onOpenAyah={onOpenAyah}
+            />
+          )}
         </div>
       ) : word?.sarf || word?.idafa ? (
         <div className="pt-1" data-testid="inline-more-details-body">
@@ -1513,6 +1596,8 @@ const FactsPanel = ({ word, theme, palette, cardBg, dark, reduce, onOpenAyah }) 
             cardBg={cardBg}
             onOpenAyah={onOpenAyah}
             hideConjugationButton={true}
+            hideRootSummary={true}
+            hideCountGender={true}
           />
         </div>
       ) : null}
