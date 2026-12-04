@@ -110,6 +110,10 @@ describe('Surah 103 Enhanced Sarf Data & UI', () => {
       }
 
       for (const w of allWords103) {
+        expect(w.id).toMatch(/^103:\d+:\d+$/);
+        expect(w.root).toBeUndefined();
+        expect(w.root_meaning).toBeUndefined();
+        expect(w.wazn).toBeUndefined();
         const joinedSegments = w.segments.map((s) => s.text).join('');
         expect(joinedSegments).toBe(w.text_uthmani);
         expect(w.irab?.ar).toBeTruthy();
@@ -133,6 +137,19 @@ describe('Surah 103 Enhanced Sarf Data & UI', () => {
           const expectedSlots = new Set(['f', 'a', 'l']);
           (w.sarf.deleted_radicals || []).forEach((d) => expectedSlots.delete(d));
           expect(covered).toEqual(expectedSlots);
+          if (w.sarf.verb) {
+            expect(w.sarf.verb.passive).toBeUndefined();
+            for (const row of w.sarf.verb.conjugation_table?.rows || []) {
+              expect(row.future_ar).toBeUndefined();
+              expect(row.future_en).toBeUndefined();
+            }
+          }
+          for (const fam of w.sarf.family || []) {
+            const [sNum, aNum] = fam.ref.split(':');
+            const targetVerse = versesJson[sNum]?.verses?.find((v) => v.verse_number === Number(aNum));
+            expect(targetVerse).toBeDefined();
+            expect(targetVerse.text_uthmani).toContain(fam.ar);
+          }
         } else {
           expect(w.sarf_note_ar).toBeTruthy();
           expect(w.sarf_note_en).toBeTruthy();
@@ -281,7 +298,7 @@ describe('Surah 103 Enhanced Sarf Data & UI', () => {
       // Switch to Iʿrāb via click
       fireEvent.click(irabTab);
       expect(irabTab).toHaveAttribute('aria-selected', 'true');
-      expect(screen.getByText(alAsr.irab.en)).toBeInTheDocument();
+      expect(screen.getByRole('tabpanel')).toHaveTextContent(alAsr.irab.en);
 
       // Switch tabs via keyboard ArrowRight inside tablist (without navigating words)
       fireEvent.keyDown(irabTab, { key: 'ArrowRight' });
@@ -388,14 +405,19 @@ describe('Surah 103 Enhanced Sarf Data & UI', () => {
       fireEvent.click(motionBtn);
       expect(motionBtn).toHaveTextContent('Play motion');
 
-      // Button reads "Conjugation Table" and opens the modal with details directly visible (no "More details" button)
+      // Button reads "Conjugation Table", sits above the feature tiles, and opens modal without Future column
       expect(screen.queryByTestId('toggle-more-details')).not.toBeInTheDocument();
       const openConjBtn = screen.getByTestId('open-conjugation-modal');
       expect(openConjBtn).toHaveTextContent('Conjugation Table');
+      const featureGroups = screen.getByTestId('visual-feature-groups');
+      expect(openConjBtn.compareDocumentPosition(featureGroups) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
       fireEvent.click(openConjBtn);
 
       const conjModal = screen.getByTestId('verb-conjugation-modal');
       expect(conjModal).toBeInTheDocument();
+      expect(screen.queryByRole('columnheader', { name: /Future/i })).not.toBeInTheDocument();
+      expect(screen.getByRole('columnheader', { name: /Past/i })).toBeInTheDocument();
+      expect(screen.getByRole('columnheader', { name: /Present/i })).toBeInTheDocument();
       expect(conjModal).toHaveTextContent('she believed');
       expect(conjModal).toHaveTextContent('we believed');
       expect(conjModal).toHaveTextContent('Believe!');

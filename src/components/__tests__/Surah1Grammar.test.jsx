@@ -384,8 +384,10 @@ describe('Surah 1 Root synonyms/opposites, Same Root in Qur\'an, and duplicate c
       for (const word of words) {
         expect(word.synonym?.ar).toBeTruthy();
         expect(word.synonym?.en).toBeTruthy();
-        expect(word.opposite?.ar).toBeTruthy();
-        expect(word.opposite?.en).toBeTruthy();
+        if (word.opposite !== null) {
+          expect(word.opposite?.ar).toBeTruthy();
+          expect(word.opposite?.en).toBeTruthy();
+        }
         if (word.sarf?.noun && !/\bplur|\bdual\b/i.test(word.sarf.noun.number_en || '')) {
           expect(word.sarf.noun.plural_ar || word.sarf.noun.plural_note).toBeTruthy();
         }

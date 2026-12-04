@@ -14,7 +14,7 @@
     "1": {
       "verse_key": "103:1",
       "verse_number": 1,
-      "structure_ar": "جملة القسم: واو القسم + المُقسَم به (العصر)، متعلقان بفعل محذوف تقديره: أُقسِمُ.",
+      "structure_ar": "جملة القسم: واو القسم + المُقسَم به (ٱلْعَصْرِ)، متعلقان بفعل محذوف تقديره: أُقْسِمُ.",
       "structure_en": "Oath clause: the wāw of oath + the thing sworn by (al-ʿaṣr), attached to an implied verb \"I swear\".",
       "words": [
         {
@@ -135,17 +135,14 @@
             ]
           },
           "irab": {
-            "ar": "الواو: واو القسم، حرف جر مبني على الفتح. العصرِ: اسم مجرور بالواو وعلامة جره الكسرة الظاهرة، والجار والمجرور متعلقان بفعل محذوف تقديره: أُقسِمُ.",
-            "en": "wa: the wāw of oath, a preposition. al-ʿaṣri: genitive noun governed by the wāw, marked by kasra. The phrase attaches to an omitted verb: \"I swear\"."
+            "ar": "الواو: واو القسم، حرف جر مبني على الفتح. ٱلْعَصْرِ: اسم مجرور بالواو وعلامة جره الكسرة الظاهرة، والجار والمجرور متعلقان بفعل محذوف تقديره: أُقْسِمُ.",
+            "en": "wa: the wāw of oath, a preposition. al-ʿaṣri: genitive noun governed by the wāw, marked by kasra. The phrase attaches to an omitted verb: أُقْسِمُ (\"I swear\")."
           },
           "insight": {
             "title_ar": "الزمن الذي يُعصَر",
             "title_en": "Time that is being squeezed",
             "en": "The root ʿ-ṣ-r means to press or squeeze out. Time is constantly being \"pressed\" — each moment is squeezed out of your life and never returns. By swearing by al-ʿaṣr, the passing of time itself becomes the witness to the verdict that follows."
           },
-          "root": "ع ص ر",
-          "root_meaning": "to press, squeeze out; an age or epoch; late afternoon",
-          "wazn": "فَعْل",
           "has_emphasis": true,
           "in_verse": {
             "a": {
@@ -175,10 +172,8 @@
             "ar": "وَٱلدَّهْرِ / وَٱلزَّمَانِ",
             "en": "by time / passing era"
           },
-          "opposite": {
-            "ar": "ٱلْأَبَدُ / ٱللَّازَمَنُ",
-            "en": "timelessness"
-          }
+          "opposite": null,
+          "id": "103:1:1"
         }
       ]
     },
@@ -221,9 +216,6 @@
             "title_en": "A triple emphasis",
             "en": "The verdict is stressed three times: by the oath (wal-ʿaṣr), by inna, and by the lām in lafī. The Qur'ān addresses a listener who would deny it — because no one naturally believes they are losing."
           },
-          "root": null,
-          "root_meaning": null,
-          "wazn": null,
           "has_emphasis": true,
           "in_verse": {
             "a": {
@@ -250,13 +242,11 @@
             "reason": "إِنَّ is a fixed particle always built on fatḥa (نَّ), and it pushes the subject noun after it (ٱلْإِنسَـٰنَ) into the accusative case with fatḥa."
           },
           "synonym": {
-            "ar": "حَقًّا / لَا رَيْبَ",
-            "en": "truly / without doubt"
+            "ar": "أَنَّ",
+            "en": "indeed / that (subordinating twin)"
           },
-          "opposite": {
-            "ar": "كَلَّا",
-            "en": "by no means"
-          }
+          "opposite": null,
+          "id": "103:2:1"
         },
         {
           "position": 2,
@@ -354,8 +344,9 @@
               "definiteness_en": "Definite (al-)",
               "case_ar": "منصوب",
               "case_en": "Accusative",
-              "plural_ar": "أُنَاس / نَاس",
-              "plural_en": "people / humans"
+              "plural_ar": "أَنَاسِيّ",
+              "plural_en": "people",
+              "plural_note": "أُنَاس / نَاس (people) are collective nouns, not regular plurals"
             },
             "scholarly_note_ar": "اختُلف في أصله: من «أنس» على وزن «فِعْلَان»، وقيل من «نسي» على وزن «إِفْعَان».",
             "scholarly_note_en": "Scholars differ: from ʾ-n-s (familiarity) on fiʿlān, or from n-s-y (forgetfulness) on ifʿān — man is both the sociable one and the forgetful one.",
@@ -379,6 +370,11 @@
                 "ar": "تَسْتَأْنِسُوا۟",
                 "en": "you ask permission (become familiar)",
                 "ref": "24:27"
+              },
+              {
+                "ar": "أَنَاسِىَّ",
+                "en": "people",
+                "ref": "25:49"
               }
             ]
           },
@@ -391,9 +387,6 @@
             "title_en": "Not one man — all of humanity",
             "en": "The \"al\" here is generic (al-jinsiyya): it refers to the human species as a whole, not a specific person. That is exactly why an exception (illā…) can follow — you can only make an exception out of a complete category."
           },
-          "root": "أ ن س",
-          "root_meaning": "to be familiar, sociable, at ease with; to perceive",
-          "wazn": "فِعْلَان",
           "in_verse": {
             "a": {
               "ar": "إِنَّ",
@@ -423,9 +416,10 @@
             "en": "humankind / mortals"
           },
           "opposite": {
-            "ar": "ٱلْمَلَائِكَةَ",
-            "en": "angels (non-human)"
-          }
+            "ar": "ٱلْجِنَّ / ٱلْمَلَائِكَةَ",
+            "en": "the jinn / angels"
+          },
+          "id": "103:2:2"
         },
         {
           "position": 3,
@@ -470,9 +464,6 @@
             "title_en": "The lām that \"slid\" forward",
             "en": "Grammarians call it al-lām al-muzaḥlaqa — the lām that slid. It belongs at the start of the sentence, but two emphasizers (inna and la-) may not stand side by side, so it slides onto the predicate. And note fī (\"inside\"): mankind is not near loss — it is immersed in it, contained within it."
           },
-          "root": null,
-          "root_meaning": null,
-          "wazn": null,
           "has_emphasis": true,
           "in_verse": {
             "a": {
@@ -502,10 +493,8 @@
             "ar": "لَدَاخِلَ",
             "en": "surely within"
           },
-          "opposite": {
-            "ar": "لَخَارِجَ",
-            "en": "surely outside"
-          }
+          "opposite": null,
+          "id": "103:2:3"
         },
         {
           "position": 4,
@@ -577,17 +566,16 @@
               "definiteness_en": "Indefinite (tanwīn)",
               "case_ar": "مجرور",
               "case_en": "Genitive",
-              "plural_ar": "خَسَائِر",
-              "plural_en": "losses"
+              "plural_note": "Maṣdar; not normally pluralised (خَسَائِر is the plural of خَسَارَة)"
             },
             "family": [
               {
-                "ar": "خَسِرَ ٱلدُّنْيَا وَٱلْءَاخِرَةَ",
+                "ar": "خَسِرَ ٱلدُّنْيَا وَٱلْـَٔاخِرَةَ",
                 "en": "he lost this world and the next",
                 "ref": "22:11"
               },
               {
-                "ar": "ٱلْخَٰسِرُونَ",
+                "ar": "ٱلْخَـٰسِرُونَ",
                 "en": "the losers",
                 "ref": "2:27"
               },
@@ -610,16 +598,13 @@
           },
           "irab": {
             "ar": "اسم مجرور بـ«في» وعلامة جره الكسرة الظاهرة (تنوين الكسر)، والجار والمجرور متعلقان بمحذوف خبر إنّ.",
-            "en": "Genitive noun governed by fī, marked by kasra (with tanwīn). The phrase fī khusr attaches to an omitted predicate of inna."
+            "en": "Genitive (jarr, tanwīn kasra) after فِى. The phrase فِى خُسْرٍ is attached to an omitted active participle (كَائِنٌ / مُسْتَقِرٌّ) and, as a whole, is the khabar of إِنَّ in the position of rafʿ."
           },
           "insight": {
             "title_ar": "تنكير للتهويل",
             "title_en": "An indefinite of magnitude",
             "en": "Khusr is indefinite (nakira) with tanwīn — not \"the loss\" but \"a loss\" so vast it is left undefined (tanwīn al-tahwīl). And khasira is a trader's word: your life is the capital, and every moment of time is currency being spent."
           },
-          "root": "خ س ر",
-          "root_meaning": "to lose, suffer loss (esp. of capital in trade); to diminish",
-          "wazn": "فُعْل",
           "in_verse": {
             "a": {
               "ar": "لَفِى",
@@ -651,15 +636,16 @@
           "opposite": {
             "ar": "رِبْحٍ / فَلَاحٍ",
             "en": "gain / success"
-          }
+          },
+          "id": "103:2:4"
         }
       ]
     },
     "3": {
       "verse_key": "103:3",
       "verse_number": 3,
-      "structure_ar": "استثناء: إلّا + المستثنى (الذين) + أربع جمل صلة متعاطفة: آمنوا، وعملوا الصالحات، وتواصوا بالحق، وتواصوا بالصبر.",
-      "structure_en": "Exception: illā + the excepted (alladhīna) + four coordinated relative clauses — believe, do righteous deeds, counsel one another to truth, counsel one another to patience.",
+      "structure_ar": "استثناء متصل من «ٱلْإِنسَـٰنَ»: إِلَّا + ٱلَّذِينَ (اسم موصول في محل نصب مستثنى) + صلة الموصول المكونة من أربع جمل فعلية متعاطفة: ءَامَنُوا۟، وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ، وَتَوَاصَوْا۟ بِٱلْحَقِّ، وَتَوَاصَوْا۟ بِٱلصَّبْرِ.",
+      "structure_en": "Connected exception (istithnāʾ muttaṣil) from al-insān: illā + alladhīna (relative pronoun; mustathnā, naṣb position) + one ṣila (صلة الموصول, no iʿrāb position) of four coordinated verbal clauses: ءَامَنُوا۟ / وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ / وَتَوَاصَوْا۟ بِٱلْحَقِّ / وَتَوَاصَوْا۟ بِٱلصَّبْرِ.",
       "words": [
         {
           "position": 1,
@@ -693,9 +679,6 @@
             "title_en": "The single door of rescue",
             "en": "One word lifts people out of a universal verdict. The exception is not by wealth, lineage or intellect — only by four qualities that follow, all of which are within anyone's reach."
           },
-          "root": null,
-          "root_meaning": null,
-          "wazn": null,
           "in_verse": {
             "a": {
               "ar": "خُسْرٍ",
@@ -721,13 +704,11 @@
             "reason": "إِلَّا is a fixed particle whose ending never changes; it places the noun phrase after it (ٱلَّذِينَ) into the excepted (mustathnā / accusative) role."
           },
           "synonym": {
-            "ar": "سِوَىٰ / غَيْرَ",
-            "en": "except / excluding"
+            "ar": "غَيْرَ / سِوَىٰ",
+            "en": "other than / except"
           },
-          "opposite": {
-            "ar": "جَمِيعًا / بِمَنْ فِيهِمْ",
-            "en": "all without exception"
-          }
+          "opposite": null,
+          "id": "103:3:1"
         },
         {
           "position": 2,
@@ -761,9 +742,6 @@
             "title_en": "Identity defined by action",
             "en": "A relative pronoun is empty until its ṣila (relative clause) defines it. \"Those who…\" means nothing on its own — in this sūrah a person is identified not by name or tribe, but by what they believe and do."
           },
-          "root": null,
-          "root_meaning": null,
-          "wazn": null,
           "in_verse": {
             "a": {
               "ar": "إِلَّا",
@@ -792,10 +770,8 @@
             "ar": "مَنْ",
             "en": "those who"
           },
-          "opposite": {
-            "ar": "غَيْرُهُمْ",
-            "en": "others besides them"
-          }
+          "opposite": null,
+          "id": "103:3:2"
         },
         {
           "position": 3,
@@ -914,20 +890,6 @@
                   "ar": "مُؤْمِن"
                 }
               ],
-              "passive": [
-                {
-                  "label_ar": "الماضي المجهول",
-                  "label_en": "Past Passive",
-                  "ar": "أُومِنَ",
-                  "en": "he / it was believed in (trusted)"
-                },
-                {
-                  "label_ar": "المضارع المجهول",
-                  "label_en": "Present Passive",
-                  "ar": "يُؤْمَنُ",
-                  "en": "he / it is believed in (trusted)"
-                }
-              ],
               "conjugation_table": {
                 "verb_lemma_ar": "ءَامَنَ",
                 "verb_lemma_en": "to believe, have faith",
@@ -946,9 +908,7 @@
                     "past_ar": "ءَامَنَ",
                     "past_en": "he believed",
                     "present_ar": "يُؤْمِنُ",
-                    "present_en": "he believes",
-                    "future_ar": "سَيُؤْمِنُ",
-                    "future_en": "he will believe"
+                    "present_en": "he believes"
                   },
                   {
                     "pronoun_ar": "هِيَ",
@@ -956,9 +916,7 @@
                     "past_ar": "ءَامَنَتْ",
                     "past_en": "she believed",
                     "present_ar": "تُؤْمِنُ",
-                    "present_en": "she believes",
-                    "future_ar": "سَتُؤْمِنُ",
-                    "future_en": "she will believe"
+                    "present_en": "she believes"
                   },
                   {
                     "pronoun_ar": "هُمْ",
@@ -967,39 +925,31 @@
                     "past_en": "they believed",
                     "present_ar": "يُؤْمِنُونَ",
                     "present_en": "they believe",
-                    "future_ar": "سَيُؤْمِنُونَ",
-                    "future_en": "they will believe",
                     "in_ayah": true
                   },
                   {
-                    "pronoun_ar": "أَنتَ",
+                    "pronoun_ar": "أَنْتَ",
                     "pronoun_en": "You (m.)",
-                    "past_ar": "ءَامَنتَ",
+                    "past_ar": "ءَامَنْتَ",
                     "past_en": "you believed",
                     "present_ar": "تُؤْمِنُ",
-                    "present_en": "you believe",
-                    "future_ar": "سَتُؤْمِنُ",
-                    "future_en": "you will believe"
+                    "present_en": "you believe"
                   },
                   {
-                    "pronoun_ar": "أَنتُمْ",
+                    "pronoun_ar": "أَنْتُمْ",
                     "pronoun_en": "You (pl.)",
-                    "past_ar": "ءَامَنتُمْ",
+                    "past_ar": "ءَامَنْتُمْ",
                     "past_en": "you all believed",
                     "present_ar": "تُؤْمِنُونَ",
-                    "present_en": "you all believe",
-                    "future_ar": "سَتُؤْمِنُونَ",
-                    "future_en": "you all will believe"
+                    "present_en": "you all believe"
                   },
                   {
                     "pronoun_ar": "أَنَا",
                     "pronoun_en": "I",
-                    "past_ar": "ءَامَنتُ",
+                    "past_ar": "ءَامَنْتُ",
                     "past_en": "I believed",
                     "present_ar": "أُؤْمِنُ",
-                    "present_en": "I believe",
-                    "future_ar": "سَأُؤْمِنُ",
-                    "future_en": "I will believe"
+                    "present_en": "I believe"
                   },
                   {
                     "pronoun_ar": "نَحْنُ",
@@ -1007,9 +957,7 @@
                     "past_ar": "ءَامَنَّا",
                     "past_en": "we believed",
                     "present_ar": "نُؤْمِنُ",
-                    "present_en": "we believe",
-                    "future_ar": "سَنُؤْمِنُ",
-                    "future_en": "we will believe"
+                    "present_en": "we believe"
                   }
                 ],
                 "passive": [
@@ -1028,13 +976,13 @@
                 ],
                 "imperative": [
                   {
-                    "pronoun_ar": "أَنتَ",
+                    "pronoun_ar": "أَنْتَ",
                     "pronoun_en": "You (sg.)",
                     "ar": "ءَامِنْ",
                     "en": "Believe!"
                   },
                   {
-                    "pronoun_ar": "أَنتُمْ",
+                    "pronoun_ar": "أَنْتُمْ",
                     "pronoun_en": "You (pl.)",
                     "ar": "ءَامِنُوا۟",
                     "en": "Believe! (all)"
@@ -1113,7 +1061,7 @@
                 "ref": "59:23"
               },
               {
-                "ar": "ٱلْإِيمَٰنِ",
+                "ar": "ٱلْإِيمَـٰنَ",
                 "en": "faith",
                 "ref": "49:7"
               }
@@ -1121,16 +1069,13 @@
           },
           "irab": {
             "ar": "فعل ماضٍ مبني على الضم لاتصاله بواو الجماعة، والواو ضمير متصل مبني على السكون في محل رفع فاعل، والألف فارقة. والجملة صلة الموصول لا محل لها من الإعراب.",
-            "en": "Perfect verb built on ḍamma because of the attached wāw; the wāw is the subject pronoun (nominative position); the alif is silent. The clause is the ṣila of the relative pronoun and has no grammatical case."
+            "en": "Past verb built on ḍamma because of wāw al-jamāʿa. The و is a pronoun built on sukūn, fāʿil in the position of rafʿ; the written alif is the separating alif (ألف فارقة). The clause is the ṣila of ٱلَّذِينَ and has no iʿrāb position."
           },
           "insight": {
             "title_ar": "الإيمان: أمانٌ وثقة",
             "title_en": "Faith as security and trust",
             "en": "Form IV often means \"to make/grant\". From amina (to be safe) comes āmana: to trust someone so completely that you feel safe with them. Īmān is not mere information — it is a relationship of trust in which the heart finds security."
           },
-          "root": "أ م ن",
-          "root_meaning": "safety, security, trust; to believe, have faith",
-          "wazn": "أَفْعَلُوا",
           "in_verse": {
             "a": {
               "ar": "ٱلَّذِينَ",
@@ -1162,7 +1107,8 @@
           "opposite": {
             "ar": "كَفَرُوا / كَذَّبُوا",
             "en": "disbelieved / rejected"
-          }
+          },
+          "id": "103:3:3"
         },
         {
           "position": 4,
@@ -1283,20 +1229,6 @@
                   "ar": "عَامِل"
                 }
               ],
-              "passive": [
-                {
-                  "label_ar": "الماضي المجهول",
-                  "label_en": "Past Passive",
-                  "ar": "عُمِلَ",
-                  "en": "it was done / worked"
-                },
-                {
-                  "label_ar": "المضارع المجهول",
-                  "label_en": "Present Passive",
-                  "ar": "يُعْمَلُ",
-                  "en": "it is done / worked"
-                }
-              ],
               "conjugation_table": {
                 "verb_lemma_ar": "عَمِلَ",
                 "verb_lemma_en": "to work, do deeds",
@@ -1315,9 +1247,7 @@
                     "past_ar": "عَمِلَ",
                     "past_en": "he did / worked",
                     "present_ar": "يَعْمَلُ",
-                    "present_en": "he does / works",
-                    "future_ar": "سَيَعْمَلُ",
-                    "future_en": "he will do"
+                    "present_en": "he does / works"
                   },
                   {
                     "pronoun_ar": "هِيَ",
@@ -1325,9 +1255,7 @@
                     "past_ar": "عَمِلَتْ",
                     "past_en": "she did / worked",
                     "present_ar": "تَعْمَلُ",
-                    "present_en": "she does / works",
-                    "future_ar": "سَتَعْمَلُ",
-                    "future_en": "she will do"
+                    "present_en": "she does / works"
                   },
                   {
                     "pronoun_ar": "هُمْ",
@@ -1336,29 +1264,23 @@
                     "past_en": "they did / worked",
                     "present_ar": "يَعْمَلُونَ",
                     "present_en": "they do / work",
-                    "future_ar": "سَيَعْمَلُونَ",
-                    "future_en": "they will do",
                     "in_ayah": true
                   },
                   {
-                    "pronoun_ar": "أَنتَ",
+                    "pronoun_ar": "أَنْتَ",
                     "pronoun_en": "You (m.)",
                     "past_ar": "عَمِلْتَ",
                     "past_en": "you did",
                     "present_ar": "تَعْمَلُ",
-                    "present_en": "you do",
-                    "future_ar": "سَتَعْمَلُ",
-                    "future_en": "you will do"
+                    "present_en": "you do"
                   },
                   {
-                    "pronoun_ar": "أَنتُمْ",
+                    "pronoun_ar": "أَنْتُمْ",
                     "pronoun_en": "You (pl.)",
                     "past_ar": "عَمِلْتُمْ",
                     "past_en": "you all did",
                     "present_ar": "تَعْمَلُونَ",
-                    "present_en": "you all do",
-                    "future_ar": "سَتَعْمَلُونَ",
-                    "future_en": "you all will do"
+                    "present_en": "you all do"
                   },
                   {
                     "pronoun_ar": "أَنَا",
@@ -1366,9 +1288,7 @@
                     "past_ar": "عَمِلْتُ",
                     "past_en": "I did",
                     "present_ar": "أَعْمَلُ",
-                    "present_en": "I do",
-                    "future_ar": "سَأَعْمَلُ",
-                    "future_en": "I will do"
+                    "present_en": "I do"
                   },
                   {
                     "pronoun_ar": "نَحْنُ",
@@ -1376,9 +1296,7 @@
                     "past_ar": "عَمِلْنَا",
                     "past_en": "we did",
                     "present_ar": "نَعْمَلُ",
-                    "present_en": "we do",
-                    "future_ar": "سَنَعْمَلُ",
-                    "future_en": "we will do"
+                    "present_en": "we do"
                   }
                 ],
                 "passive": [
@@ -1397,13 +1315,13 @@
                 ],
                 "imperative": [
                   {
-                    "pronoun_ar": "أَنتَ",
+                    "pronoun_ar": "أَنْتَ",
                     "pronoun_en": "You (sg.)",
                     "ar": "ٱعْمَلْ",
                     "en": "Do / Work!"
                   },
                   {
-                    "pronoun_ar": "أَنتُمْ",
+                    "pronoun_ar": "أَنْتُمْ",
                     "pronoun_en": "You (pl.)",
                     "ar": "ٱعْمَلُوا۟",
                     "en": "Do / Work! (all)"
@@ -1420,12 +1338,12 @@
             "noun": null,
             "family": [
               {
-                "ar": "عَمَلًا صَٰلِحًا",
+                "ar": "عَمَلًا صَـٰلِحًا",
                 "en": "a righteous deed",
                 "ref": "18:110"
               },
               {
-                "ar": "أَعْمَٰلُهُمْ",
+                "ar": "أَعْمَـٰلُهُمْ",
                 "en": "their deeds",
                 "ref": "18:105"
               },
@@ -1450,9 +1368,6 @@
             "title_en": "ʿAmal, not just fiʿl",
             "en": "Arabic has two words for doing: fiʿl (any act) and ʿamal (deliberate, sustained effort with intention). The Qur'ān pairs belief with ʿamal — faith must become a steady practice, not a single moment."
           },
-          "root": "ع م ل",
-          "root_meaning": "to work, act, do deeds with intention and effort",
-          "wazn": "فَعِلُوا",
           "in_verse": {
             "a": {
               "ar": "وَعَمِلُوا۟",
@@ -1484,7 +1399,8 @@
           "opposite": {
             "ar": "وَتَرَكُوا / وَقَعَدُوا",
             "en": "and neglected / refrained"
-          }
+          },
+          "id": "103:3:4"
         },
         {
           "position": 5,
@@ -1595,12 +1511,12 @@
             },
             "family": [
               {
-                "ar": "صَٰلِحًا",
+                "ar": "صَـٰلِحًا",
                 "en": "righteous",
                 "ref": "18:110"
               },
               {
-                "ar": "ٱلْإِصْلَٰحَ",
+                "ar": "ٱلْإِصْلَـٰحَ",
                 "en": "reform, setting right",
                 "ref": "11:88"
               },
@@ -1618,16 +1534,13 @@
           },
           "irab": {
             "ar": "مفعول به منصوب وعلامة نصبه الكسرة نيابةً عن الفتحة لأنه جمع مؤنث سالم.",
-            "en": "Direct object, accusative — but marked by kasra instead of fatḥa, because sound feminine plurals take kasra in the accusative."
+            "en": "Direct object (naṣb) of عَمِلُوا۟: a substantivised adjective standing for an elided mawṣūf (ٱلْأَعْمَالَ). Kasra replaces fatḥa because it is a sound feminine plural."
           },
           "insight": {
             "title_ar": "حذف الموصوف للتعميم",
             "title_en": "A dropped noun that widens the meaning",
             "en": "Ṣāliḥāt is an adjective whose noun was left out: (al-aʿmāl) al-ṣāliḥāt, \"(the) righteous (deeds)\". Omitting the noun opens it to every kind of good. And ṣ-l-ḥ means \"fitting, repairing\" — a righteous deed fits its place and mends what is broken."
           },
-          "root": "ص ل ح",
-          "root_meaning": "to be sound, right, fitting; to repair, set right",
-          "wazn": "فَاعِلَات",
           "in_verse": {
             "a": {
               "ar": "وَعَمِلُوا۟",
@@ -1659,7 +1572,8 @@
           "opposite": {
             "ar": "ٱلسَّيِّئَاتِ / ٱلْمَفَاسِدِ",
             "en": "evil, corrupt deeds"
-          }
+          },
+          "id": "103:3:5"
         },
         {
           "position": 6,
@@ -1792,20 +1706,6 @@
                   "ar": "مُتَوَاصٍ"
                 }
               ],
-              "passive": [
-                {
-                  "label_ar": "الماضي المجهول",
-                  "label_en": "Past Passive",
-                  "ar": "تُوُوصِيَ",
-                  "en": "it was mutually enjoined"
-                },
-                {
-                  "label_ar": "المضارع المجهول",
-                  "label_en": "Present Passive",
-                  "ar": "يُتَوَاصَى",
-                  "en": "it is mutually enjoined"
-                }
-              ],
               "conjugation_table": {
                 "verb_lemma_ar": "تَوَاصَى",
                 "verb_lemma_en": "to counsel one another",
@@ -1824,9 +1724,7 @@
                     "past_ar": "تَوَاصَى",
                     "past_en": "he counselled mutually",
                     "present_ar": "يَتَوَاصَى",
-                    "present_en": "he counsels mutually",
-                    "future_ar": "سَيَتَوَاصَى",
-                    "future_en": "he will counsel mutually"
+                    "present_en": "he counsels mutually"
                   },
                   {
                     "pronoun_ar": "هِيَ",
@@ -1834,9 +1732,7 @@
                     "past_ar": "تَوَاصَتْ",
                     "past_en": "she counselled mutually",
                     "present_ar": "تَتَوَاصَى",
-                    "present_en": "she counsels mutually",
-                    "future_ar": "سَتَتَوَاصَى",
-                    "future_en": "she will counsel mutually"
+                    "present_en": "she counsels mutually"
                   },
                   {
                     "pronoun_ar": "هُمْ",
@@ -1845,29 +1741,23 @@
                     "past_en": "they counselled each other",
                     "present_ar": "يَتَوَاصَوْنَ",
                     "present_en": "they counsel each other",
-                    "future_ar": "سَيَتَوَاصَوْنَ",
-                    "future_en": "they will counsel each other",
                     "in_ayah": true
                   },
                   {
-                    "pronoun_ar": "أَنتَ",
+                    "pronoun_ar": "أَنْتَ",
                     "pronoun_en": "You (m.)",
                     "past_ar": "تَوَاصَيْتَ",
                     "past_en": "you counselled mutually",
                     "present_ar": "تَتَوَاصَى",
-                    "present_en": "you counsel mutually",
-                    "future_ar": "سَتَتَوَاصَى",
-                    "future_en": "you will counsel mutually"
+                    "present_en": "you counsel mutually"
                   },
                   {
-                    "pronoun_ar": "أَنتُمْ",
+                    "pronoun_ar": "أَنْتُمْ",
                     "pronoun_en": "You (pl.)",
                     "past_ar": "تَوَاصَيْتُمْ",
                     "past_en": "you all counselled each other",
                     "present_ar": "تَتَوَاصَوْنَ",
-                    "present_en": "you all counsel each other",
-                    "future_ar": "سَتَتَوَاصَوْنَ",
-                    "future_en": "you all will counsel each other"
+                    "present_en": "you all counsel each other"
                   },
                   {
                     "pronoun_ar": "أَنَا",
@@ -1875,9 +1765,7 @@
                     "past_ar": "تَوَاصَيْتُ",
                     "past_en": "I counselled mutually",
                     "present_ar": "أَتَوَاصَى",
-                    "present_en": "I counsel mutually",
-                    "future_ar": "سَأَتَوَاصَى",
-                    "future_en": "I will counsel mutually"
+                    "present_en": "I counsel mutually"
                   },
                   {
                     "pronoun_ar": "نَحْنُ",
@@ -1885,9 +1773,7 @@
                     "past_ar": "تَوَاصَيْنَا",
                     "past_en": "we counselled each other",
                     "present_ar": "نَتَوَاصَى",
-                    "present_en": "we counsel each other",
-                    "future_ar": "سَنَتَوَاصَى",
-                    "future_en": "we will counsel each other"
+                    "present_en": "we counsel each other"
                   }
                 ],
                 "passive": [
@@ -1906,13 +1792,13 @@
                 ],
                 "imperative": [
                   {
-                    "pronoun_ar": "أَنتَ",
+                    "pronoun_ar": "أَنْتَ",
                     "pronoun_en": "You (sg.)",
                     "ar": "تَوَاصَ",
                     "en": "Counsel mutually!"
                   },
                   {
-                    "pronoun_ar": "أَنتُمْ",
+                    "pronoun_ar": "أَنْتُمْ",
                     "pronoun_en": "You (pl.)",
                     "ar": "تَوَاصَوْا۟",
                     "en": "Counsel each other!"
@@ -1995,7 +1881,7 @@
                 "ref": "4:11"
               },
               {
-                "ar": "وَأَوْصَٰنِى",
+                "ar": "وَأَوْصَـٰنِى",
                 "en": "and He enjoined upon me",
                 "ref": "19:31"
               },
@@ -2015,9 +1901,6 @@
             "title_en": "Counsel that flows both ways",
             "en": "Form VI (tafāʿala) expresses mutuality: everyone both gives and receives. Tawāṣaw is not \"they lectured others\" but \"they counselled one another\" — no one is only a preacher, and no one is only a listener. Waṣiyya is weighty, lasting counsel: the same word used for a dying person's final will."
           },
-          "root": "و ص ي",
-          "root_meaning": "to enjoin, entrust, give lasting counsel; to bequeath",
-          "wazn": "تَفَاعَوْا",
           "in_verse": {
             "a": {
               "ar": "وَتَوَاصَوْا۟",
@@ -2047,9 +1930,10 @@
             "en": "and counseled one another"
           },
           "opposite": {
-            "ar": "وَتَخَاذَلُوا / وَتَنَاهَوْا عَنِ ٱلْخَيْرِ",
-            "en": "and forsook each other"
-          }
+            "ar": "وَتَخَاذَلُوا / وَتَوَاصَوْا بِٱلْبَاطِلِ",
+            "en": "abandoned one another / enjoined falsehood"
+          },
+          "id": "103:3:6"
         },
         {
           "position": 7,
@@ -2138,7 +2022,7 @@
               "case_ar": "مجرور",
               "case_en": "Genitive",
               "plural_ar": "حُقُوق",
-              "plural_en": "truths / rights"
+              "plural_en": "rights / dues"
             },
             "transformation": {
               "type_ar": "إدغام",
@@ -2185,7 +2069,7 @@
                 "ref": "36:7"
               },
               {
-                "ar": "ٱلْحَآقَّةُ",
+                "ar": "ٱلْحَآقَّةُ",
                 "en": "the Inevitable Reality",
                 "ref": "69:1"
               },
@@ -2202,17 +2086,14 @@
             ]
           },
           "irab": {
-            "ar": "الباء: حرف جر مبني على الكسر. الحقِّ: اسم مجرور بالباء وعلامة جره الكسرة الظاهرة، والجار والمجرور متعلقان بالفعل «تواصوا».",
-            "en": "bi-: preposition. al-ḥaqqi: genitive noun, marked by kasra. The phrase attaches to the verb tawāṣaw."
+            "ar": "الباء: حرف جر مبني على الكسر. ٱلْحَقِّ: اسم مجرور بالباء وعلامة جره الكسرة الظاهرة، والجار والمجرور متعلقان بالفعل «تَوَاصَوْا۟» (103:3:6).",
+            "en": "bi-: preposition. al-ḥaqqi: genitive noun (ٱلْحَقِّ), marked by kasra. The phrase attaches to the verb tawāṣaw (103:3:6)."
           },
           "insight": {
             "title_ar": "الحق: الثابت الملزِم",
             "title_en": "Truth that makes a claim on you",
             "en": "Al-ḥaqq is what is firmly established and binding — truth that demands something of you. Al-Ḥāqqa, a name of the Day of Judgment, comes from the same root. Counselling with al-ḥaqq covers truth in belief and the rights owed to others."
           },
-          "root": "ح ق ق",
-          "root_meaning": "to be true, firmly established, binding; a right or due",
-          "wazn": "فَعْل",
           "in_verse": {
             "a": {
               "ar": "وَتَوَاصَوْا۟",
@@ -2244,7 +2125,8 @@
           "opposite": {
             "ar": "بِٱلْبَاطِلِ / بِٱلضَّلَالِ",
             "en": "to falsehood / misguidance"
-          }
+          },
+          "id": "103:3:7"
         },
         {
           "position": 8,
@@ -2377,20 +2259,6 @@
                   "ar": "مُتَوَاصٍ"
                 }
               ],
-              "passive": [
-                {
-                  "label_ar": "الماضي المجهول",
-                  "label_en": "Past Passive",
-                  "ar": "تُوُوصِيَ",
-                  "en": "it was mutually enjoined"
-                },
-                {
-                  "label_ar": "المضارع المجهول",
-                  "label_en": "Present Passive",
-                  "ar": "يُتَوَاصَى",
-                  "en": "it is mutually enjoined"
-                }
-              ],
               "conjugation_table": {
                 "verb_lemma_ar": "تَوَاصَى",
                 "verb_lemma_en": "to counsel one another",
@@ -2409,9 +2277,7 @@
                     "past_ar": "تَوَاصَى",
                     "past_en": "he counselled mutually",
                     "present_ar": "يَتَوَاصَى",
-                    "present_en": "he counsels mutually",
-                    "future_ar": "سَيَتَوَاصَى",
-                    "future_en": "he will counsel mutually"
+                    "present_en": "he counsels mutually"
                   },
                   {
                     "pronoun_ar": "هِيَ",
@@ -2419,9 +2285,7 @@
                     "past_ar": "تَوَاصَتْ",
                     "past_en": "she counselled mutually",
                     "present_ar": "تَتَوَاصَى",
-                    "present_en": "she counsels mutually",
-                    "future_ar": "سَتَتَوَاصَى",
-                    "future_en": "she will counsel mutually"
+                    "present_en": "she counsels mutually"
                   },
                   {
                     "pronoun_ar": "هُمْ",
@@ -2430,29 +2294,23 @@
                     "past_en": "they counselled each other",
                     "present_ar": "يَتَوَاصَوْنَ",
                     "present_en": "they counsel each other",
-                    "future_ar": "سَيَتَوَاصَوْنَ",
-                    "future_en": "they will counsel each other",
                     "in_ayah": true
                   },
                   {
-                    "pronoun_ar": "أَنتَ",
+                    "pronoun_ar": "أَنْتَ",
                     "pronoun_en": "You (m.)",
                     "past_ar": "تَوَاصَيْتَ",
                     "past_en": "you counselled mutually",
                     "present_ar": "تَتَوَاصَى",
-                    "present_en": "you counsel mutually",
-                    "future_ar": "سَتَتَوَاصَى",
-                    "future_en": "you will counsel mutually"
+                    "present_en": "you counsel mutually"
                   },
                   {
-                    "pronoun_ar": "أَنتُمْ",
+                    "pronoun_ar": "أَنْتُمْ",
                     "pronoun_en": "You (pl.)",
                     "past_ar": "تَوَاصَيْتُمْ",
                     "past_en": "you all counselled each other",
                     "present_ar": "تَتَوَاصَوْنَ",
-                    "present_en": "you all counsel each other",
-                    "future_ar": "سَتَتَوَاصَوْنَ",
-                    "future_en": "you all will counsel each other"
+                    "present_en": "you all counsel each other"
                   },
                   {
                     "pronoun_ar": "أَنَا",
@@ -2460,9 +2318,7 @@
                     "past_ar": "تَوَاصَيْتُ",
                     "past_en": "I counselled mutually",
                     "present_ar": "أَتَوَاصَى",
-                    "present_en": "I counsel mutually",
-                    "future_ar": "سَأَتَوَاصَى",
-                    "future_en": "I will counsel mutually"
+                    "present_en": "I counsel mutually"
                   },
                   {
                     "pronoun_ar": "نَحْنُ",
@@ -2470,9 +2326,7 @@
                     "past_ar": "تَوَاصَيْنَا",
                     "past_en": "we counselled each other",
                     "present_ar": "نَتَوَاصَى",
-                    "present_en": "we counsel each other",
-                    "future_ar": "سَنَتَوَاصَى",
-                    "future_en": "we will counsel each other"
+                    "present_en": "we counsel each other"
                   }
                 ],
                 "passive": [
@@ -2491,13 +2345,13 @@
                 ],
                 "imperative": [
                   {
-                    "pronoun_ar": "أَنتَ",
+                    "pronoun_ar": "أَنْتَ",
                     "pronoun_en": "You (sg.)",
                     "ar": "تَوَاصَ",
                     "en": "Counsel mutually!"
                   },
                   {
-                    "pronoun_ar": "أَنتُمْ",
+                    "pronoun_ar": "أَنْتُمْ",
                     "pronoun_en": "You (pl.)",
                     "ar": "تَوَاصَوْا۟",
                     "en": "Counsel each other!"
@@ -2580,7 +2434,7 @@
                 "ref": "4:11"
               },
               {
-                "ar": "وَأَوْصَٰنِى",
+                "ar": "وَأَوْصَـٰنِى",
                 "en": "and He enjoined upon me",
                 "ref": "19:31"
               },
@@ -2593,16 +2447,13 @@
           },
           "irab": {
             "ar": "الواو: حرف عطف مبني على الفتح. تواصوا: فعل ماضٍ مبني على الفتح المقدّر على الألف المحذوفة لالتقاء الساكنين، والواو ضمير متصل مبني على السكون في محل رفع فاعل، والألف فارقة. والجملة معطوفة على جملة الصلة لا محل لها من الإعراب.",
-            "en": "wa: conjunction. tawāṣaw: perfect verb, built on an implied fatḥa over the deleted alif; the wāw is the attached subject pronoun (nominative position); the final alif is silent. The clause is coordinated with the relative clause and has no grammatical case."
+            "en": "Same morphology as 103:3:6; coordinated (ʿaṭf) with the preceding clause وَتَوَاصَوْا۟ بِٱلْحَقِّ, still inside the same ṣila."
           },
           "insight": {
             "title_ar": "لماذا تكرّر الفعل؟",
             "title_en": "Why repeat the verb?",
             "en": "The verse could have said \"counselled one another to truth and patience\". Repeating tawāṣaw makes each counsel its own independent act: urging truth and urging patience are two separate duties — and the second is needed precisely because standing for truth brings hardship."
           },
-          "root": "و ص ي",
-          "root_meaning": "to enjoin, entrust, give lasting counsel; to bequeath",
-          "wazn": "تَفَاعَوْا",
           "in_verse": {
             "a": {
               "ar": "وَتَوَاصَوْا۟",
@@ -2632,9 +2483,11 @@
             "en": "and encouraged steadiness"
           },
           "opposite": {
-            "ar": "وَتَخَاذَلُوا",
-            "en": "and lost resolve together"
-          }
+            "ar": "وَتَخَاذَلُوا / وَتَوَاصَوْا بِٱلْبَاطِلِ",
+            "en": "abandoned one another / enjoined falsehood"
+          },
+          "id": "103:3:8",
+          "same_as": "103:3:6"
         },
         {
           "position": 9,
@@ -2735,13 +2588,13 @@
                 "ref": "3:200"
               },
               {
-                "ar": "ٱلصَّٰبِرِينَ",
+                "ar": "ٱلصَّـٰبِرِينَ",
                 "en": "the patient ones",
                 "ref": "2:155"
               },
               {
                 "ar": "صَبَّارٍ شَكُورٍ",
-                "en": "deeply patient, grateful",
+                "en": "ever-patient, grateful",
                 "ref": "14:5"
               },
               {
@@ -2752,17 +2605,14 @@
             ]
           },
           "irab": {
-            "ar": "الباء: حرف جر مبني على الكسر. الصبرِ: اسم مجرور بالباء وعلامة جره الكسرة الظاهرة، والجار والمجرور متعلقان بالفعل «تواصوا» الثاني.",
-            "en": "bi-: preposition. al-ṣabri: genitive noun, marked by kasra. The phrase attaches to the second tawāṣaw."
+            "ar": "الباء: حرف جر مبني على الكسر. ٱلصَّبْرِ: اسم مجرور بالباء وعلامة جره الكسرة الظاهرة، والجار والمجرور متعلقان بالفعل «تَوَاصَوْا۟» الثاني (103:3:8).",
+            "en": "bi-: preposition. al-ṣabri: genitive noun (ٱلصَّبْرِ), marked by kasra. The phrase attaches to the second tawāṣaw (103:3:8)."
           },
           "insight": {
             "title_ar": "الصبر: حبسٌ إيجابي",
             "title_en": "Patience is active restraint",
             "en": "Ṣ-b-r means to hold back, to bind something firmly in place. Ṣabr is not passive waiting: it is holding the self firm upon obedience, away from sin, and steady through hardship. (The shadda on ṣ comes from the sun-letter \"al\", not from the root.)"
           },
-          "root": "ص ب ر",
-          "root_meaning": "to restrain, hold back, bind firmly; to persevere",
-          "wazn": "فَعْل",
           "in_verse": {
             "a": {
               "ar": "وَتَوَاصَوْا۟",
@@ -2794,7 +2644,8 @@
           "opposite": {
             "ar": "بِٱلْجَزَعِ / بِٱلْهَلَعِ",
             "en": "to panic / impatience"
-          }
+          },
+          "id": "103:3:9"
         }
       ]
     }

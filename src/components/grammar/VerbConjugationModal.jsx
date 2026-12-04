@@ -271,7 +271,7 @@ const VerbConjugationModal = ({ isOpen, onClose, word, theme = 'light', onOpenAy
             </span>
             <span className="inline-flex items-center gap-1.5 font-semibold">
               <span className="w-2.5 h-2.5 rounded-full bg-teal-500 inline-block" aria-hidden="true" />
-              <span className={dark ? 'text-teal-300' : 'text-teal-700'}>Future &amp; Command</span>
+              <span className={dark ? 'text-teal-300' : 'text-teal-700'}>Command</span>
             </span>
           </div>
         </div>
@@ -300,11 +300,6 @@ const VerbConjugationModal = ({ isOpen, onClose, word, theme = 'light', onOpenAy
                 <th scope="col" className="text-center px-3 py-2.5 font-bold">
                   <span className={dark ? 'text-green-400' : 'text-green-700'}>
                     Present
-                  </span>
-                </th>
-                <th scope="col" className="text-center px-3 py-2.5 font-bold">
-                  <span className={dark ? 'text-teal-300' : 'text-teal-700'}>
-                    Future
                   </span>
                 </th>
               </tr>
@@ -379,19 +374,6 @@ const VerbConjugationModal = ({ isOpen, onClose, word, theme = 'light', onOpenAy
                         {row.present_ar}
                       </div>
                       <div className="text-[11px] opacity-85"><MixedArabicText text={row.present_en} /></div>
-                    </td>
-
-                    {/* Future Cell */}
-                    <td className="text-center px-3 py-2">
-                      <div
-                        dir="rtl"
-                        className={`quran-text-pak !text-2xl !leading-[1.6] [text-shadow:none] font-bold ${
-                          dark ? '!text-teal-300' : '!text-teal-600'
-                        }`}
-                      >
-                        {row.future_ar}
-                      </div>
-                      <div className="text-[11px] opacity-85"><MixedArabicText text={row.future_en} /></div>
                     </td>
                   </tr>
                 );

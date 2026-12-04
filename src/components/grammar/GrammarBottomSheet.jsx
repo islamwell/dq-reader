@@ -1476,6 +1476,25 @@ const FactsPanel = ({ word, theme, palette, cardBg, dark, reduce, onOpenAyah }) 
 
   return (
     <div className="space-y-3.5" data-testid="facts-panel">
+      {/* Verbs: prominent Conjugation Table button placed right at the top */}
+      {hasVerbConjugation && (
+        <div className="flex flex-wrap items-center justify-center gap-2.5">
+          <button
+            type="button"
+            data-testid="open-conjugation-modal"
+            onClick={() => setIsConjugationModalOpen(true)}
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold border transition-all duration-150 shadow-xs hover:shadow-md active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 ${
+              dark
+                ? 'bg-emerald-950/90 text-emerald-200 border-emerald-500/80 hover:bg-emerald-900'
+                : 'bg-emerald-50 text-emerald-900 border-emerald-300 hover:bg-emerald-100'
+            }`}
+          >
+            <SafeIcon icon={Fi('FiMaximize2')} className="text-xs" aria-hidden="true" />
+            <span>Conjugation Table</span>
+          </button>
+        </div>
+      )}
+
       {/* Grouped Feature Tiles (2 columns on desktop, 1 on mobile) */}
       <div
         data-testid="visual-feature-groups"
@@ -1559,33 +1578,18 @@ const FactsPanel = ({ word, theme, palette, cardBg, dark, reduce, onOpenAyah }) 
       {/* Bottom Duo Cards: "In this verse" + "Root" */}
       <VisualDuoRow word={word} palette={palette} dark={dark} cardBg={cardBg} reduce={reduce} />
 
-      {/* Verbs: Conjugation Table trigger + Same Root section; Inflected nouns: inline MorphologyTab (without duplicate Root or Count & Gender) */}
+      {/* Verbs: Same Root section; Inflected nouns: inline MorphologyTab (without duplicate Root or Count & Gender) */}
       {hasVerbConjugation ? (
-        <div className="space-y-4 pt-1">
-          <div className="flex flex-wrap items-center justify-center gap-2.5">
-            <button
-              type="button"
-              data-testid="open-conjugation-modal"
-              onClick={() => setIsConjugationModalOpen(true)}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold border transition-all duration-150 shadow-xs hover:shadow-md active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 ${
-                dark
-                  ? 'bg-emerald-950/90 text-emerald-200 border-emerald-500/80 hover:bg-emerald-900'
-                  : 'bg-emerald-50 text-emerald-900 border-emerald-300 hover:bg-emerald-100'
-              }`}
-            >
-              <SafeIcon icon={Fi('FiMaximize2')} className="text-xs" aria-hidden="true" />
-              <span>Conjugation Table</span>
-            </button>
-          </div>
-          {!isConjugationModalOpen && (
+        !isConjugationModalOpen && (
+          <div className="pt-1">
             <SameRootFamilySection
               sarf={word?.sarf}
               theme={theme}
               cardBg={cardBg}
               onOpenAyah={onOpenAyah}
             />
-          )}
-        </div>
+          </div>
+        )
       ) : word?.sarf || word?.idafa ? (
         <div className="pt-1" data-testid="inline-more-details-body">
           <MorphologyTab
