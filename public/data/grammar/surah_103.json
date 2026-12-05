@@ -131,6 +131,11 @@
                 "ar": "إِعْصَارٌ",
                 "en": "a whirlwind",
                 "ref": "2:266"
+              },
+              {
+                "ar": "وَٱلْعَصْرِ",
+                "en": "by the declining time / age",
+                "ref": "103:1"
               }
             ]
           },
@@ -172,7 +177,10 @@
             "ar": "وَٱلدَّهْرِ / وَٱلزَّمَانِ",
             "en": "by time / passing era"
           },
-          "opposite": null,
+          "opposite": {
+            "ar": "طَرْفُكَ / لَمْحِ ٱلْبَصَرِ",
+            "en": "blink of an eye / fleeting instant"
+          },
           "id": "103:1:1"
         }
       ]
@@ -245,7 +253,10 @@
             "ar": "أَنَّ",
             "en": "indeed / that (subordinating twin)"
           },
-          "opposite": null,
+          "opposite": {
+            "ar": "كَلَّا / لَا",
+            "en": "by no means / not"
+          },
           "id": "103:2:1"
         },
         {
@@ -375,6 +386,11 @@
                 "ar": "أَنَاسِىَّ",
                 "en": "people",
                 "ref": "25:49"
+              },
+              {
+                "ar": "خَلَقَ ٱلْإِنسَـٰنَ",
+                "en": "He created humankind",
+                "ref": "55:3"
               }
             ]
           },
@@ -493,7 +509,10 @@
             "ar": "لَدَاخِلَ",
             "en": "surely within"
           },
-          "opposite": null,
+          "opposite": {
+            "ar": "لَخَارِجَ / بِمَعْزِلٍ عَنْ",
+            "en": "outside / apart from"
+          },
           "id": "103:2:3"
         },
         {
@@ -593,6 +612,11 @@
                 "ar": "وَلَا تُخْسِرُوا۟ ٱلْمِيزَانَ",
                 "en": "and do not short the scale",
                 "ref": "55:9"
+              },
+              {
+                "ar": "خَسِرُوٓا۟ أَنفُسَهُمْ",
+                "en": "they lost their own souls",
+                "ref": "23:103"
               }
             ]
           },
@@ -707,7 +731,10 @@
             "ar": "غَيْرَ / سِوَىٰ",
             "en": "other than / except"
           },
-          "opposite": null,
+          "opposite": {
+            "ar": "جَمِيعًا / كُلُّهُمْ",
+            "en": "all together (without exception)"
+          },
           "id": "103:3:1"
         },
         {
@@ -770,7 +797,10 @@
             "ar": "مَنْ",
             "en": "those who"
           },
-          "opposite": null,
+          "opposite": {
+            "ar": "غَيْرُهُمْ / سِوَاهُمْ",
+            "en": "others besides them"
+          },
           "id": "103:3:2"
         },
         {
@@ -1064,6 +1094,11 @@
                 "ar": "ٱلْإِيمَـٰنَ",
                 "en": "faith",
                 "ref": "49:7"
+              },
+              {
+                "ar": "وَٱلْمُؤْمِنُونَ",
+                "en": "and the believers",
+                "ref": "2:285"
               }
             ]
           },
@@ -1356,6 +1391,16 @@
                 "ar": "ٱعْمَلُوا۟",
                 "en": "work! (act!)",
                 "ref": "9:105"
+              },
+              {
+                "ar": "فَمَن يَعْمَلْ",
+                "en": "so whoever does (a deed)",
+                "ref": "99:7"
+              },
+              {
+                "ar": "مَنْ عَمِلَ صَـٰلِحًا",
+                "en": "whoever does righteousness",
+                "ref": "16:97"
               }
             ]
           },
@@ -1529,6 +1574,16 @@
                 "ar": "وَٱلصُّلْحُ خَيْرٌ",
                 "en": "and reconciliation is best",
                 "ref": "4:128"
+              },
+              {
+                "ar": "ٱلْمُصْلِحِينَ",
+                "en": "the reformers / righteous",
+                "ref": "7:170"
+              },
+              {
+                "ar": "إِصْلَاحٌ لَّهُمْ خَيْرٌ",
+                "en": "setting affairs right for them is best",
+                "ref": "2:220"
               }
             ]
           },
@@ -1889,6 +1944,11 @@
                 "ar": "وَتَوَاصَوْا۟ بِٱلْمَرْحَمَةِ",
                 "en": "and enjoined one another to mercy",
                 "ref": "90:17"
+              },
+              {
+                "ar": "وَوَصَّيْنَا ٱلْإِنسَـٰنَ",
+                "en": "and We enjoined upon humankind",
+                "ref": "31:14"
               }
             ]
           },
@@ -2082,6 +2142,16 @@
                 "ar": "لِيُحِقَّ ٱلْحَقَّ",
                 "en": "to establish the truth",
                 "ref": "8:8"
+              },
+              {
+                "ar": "جَآءَ ٱلْحَقُّ",
+                "en": "the truth has come",
+                "ref": "17:81"
+              },
+              {
+                "ar": "وَلَا تَلْبِسُوا۟ ٱلْحَقَّ",
+                "en": "and do not mix truth (with falsehood)",
+                "ref": "2:42"
               }
             ]
           },
@@ -2442,6 +2512,11 @@
                 "ar": "وَتَوَاصَوْا۟ بِٱلْمَرْحَمَةِ",
                 "en": "and enjoined one another to mercy",
                 "ref": "90:17"
+              },
+              {
+                "ar": "وَوَصَّيْنَا ٱلْإِنسَـٰنَ",
+                "en": "and We enjoined upon humankind",
+                "ref": "31:14"
               }
             ]
           },
@@ -2601,6 +2676,16 @@
                 "ar": "وَٱصْطَبِرْ",
                 "en": "and be steadfast",
                 "ref": "19:65"
+              },
+              {
+                "ar": "وَٱسْتَعِينُوا۟ بِٱلصَّبْرِ",
+                "en": "and seek help through patience",
+                "ref": "2:45"
+              },
+              {
+                "ar": "مَعَ ٱلصَّـٰبِرِينَ",
+                "en": "with the patient ones",
+                "ref": "2:153"
               }
             ]
           },

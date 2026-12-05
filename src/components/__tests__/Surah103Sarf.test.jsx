@@ -144,6 +144,8 @@ describe('Surah 103 Enhanced Sarf Data & UI', () => {
               expect(row.future_en).toBeUndefined();
             }
           }
+          const minFam = w.sarf.root.join('-') === 'ع-ص-ر' ? 5 : 6;
+          expect(w.sarf.family?.length).toBeGreaterThanOrEqual(minFam);
           for (const fam of w.sarf.family || []) {
             const [sNum, aNum] = fam.ref.split(':');
             const targetVerse = versesJson[sNum]?.verses?.find((v) => v.verse_number === Number(aNum));
@@ -291,6 +293,12 @@ describe('Surah 103 Enhanced Sarf Data & UI', () => {
       // and without duplicate "3-Letter Root & Core Meaning" or "Count & Gender" cards
       expect(screen.queryByTestId('toggle-more-details')).not.toBeInTheDocument();
       expect(screen.getByTestId('visual-root-card')).toBeInTheDocument();
+      expect(screen.getByTestId('root-synonym-opposite')).toHaveTextContent('Contrast');
+      expect(screen.getByTestId('root-synonym-opposite')).toHaveTextContent('طَرْفُكَ / لَمْحِ ٱلْبَصَرِ');
+      const lightRefs = screen.getAllByTestId('same-root-ref');
+      expect(lightRefs.length).toBeGreaterThanOrEqual(5);
+      expect(lightRefs[0].className).toContain('text-slate-800');
+      expect(lightRefs[0].className).not.toContain('text-islamic-gold');
       expect(screen.queryByTestId('root-summary-card')).not.toBeInTheDocument();
       expect(screen.queryByText('Count & Gender')).not.toBeInTheDocument();
       expect(screen.getByTestId('quick-facts-grid')).toBeInTheDocument();

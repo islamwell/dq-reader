@@ -274,12 +274,21 @@ export const SameRootFamilySection = ({ sarf, theme, cardBg, onOpenAyah }) => {
               </span>
               <span dir="ltr" className="flex items-center gap-1 text-[11px] opacity-85 leading-tight mt-0.5">
                 <span>{f.en}</span>
-                <span className="font-mono font-semibold text-islamic-gold">{f.ref}</span>
+                <span
+                  data-testid="same-root-ref"
+                  className={`font-mono font-semibold ${
+                    dark ? 'text-islamic-gold' : 'text-slate-800'
+                  }`}
+                >
+                  {f.ref}
+                </span>
                 {canNavigate && (
                   <SafeIcon
                     icon={FiArrowUpRight}
                     aria-hidden="true"
-                    className="text-[11px] text-islamic-gold shrink-0"
+                    className={`text-[11px] shrink-0 ${
+                      dark ? 'text-islamic-gold' : 'text-slate-700'
+                    }`}
                   />
                 )}
               </span>
