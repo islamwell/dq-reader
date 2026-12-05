@@ -417,36 +417,15 @@ export const MorphologyTab = ({
                 />
               </>
             )}
-            {sarf.noun && (
-              <>
-                {!hideCountGender && (
-                  <QuickFactCard
-                    icon={FiHash}
-                    label="Count & Gender"
-                    valueEn={`${sarf.noun.number_en} · ${sarf.noun.gender_en}`}
-                    theme={theme}
-                    cardBg={cardBg}
-                    accent="rose"
-                  />
-                )}
-                <QuickFactCard
-                  icon={FiCheckCircle}
-                  label="Specificity & Ending"
-                  valueEn={(() => {
-                    const specReason = getSpecificityReason(word, sarf.noun, word.segments);
-                    const caseMeta = getIsmCaseMeta(word);
-                    const caseDisplay = caseMeta
-                      ? `${caseMeta.label} (${caseMeta.ar}) — ${sarf.noun.case_en}`
-                      : sarf.noun.case_en;
-                    return specReason
-                      ? `${sarf.noun.definiteness_en} (${specReason}) · ${caseDisplay}`
-                      : `${sarf.noun.definiteness_en} · ${caseDisplay}`;
-                  })()}
-                  theme={theme}
-                  cardBg={cardBg}
-                  accent="teal"
-                />
-              </>
+            {sarf.noun && !hideCountGender && (
+              <QuickFactCard
+                icon={FiHash}
+                label="Count & Gender"
+                valueEn={`${sarf.noun.number_en} · ${sarf.noun.gender_en}`}
+                theme={theme}
+                cardBg={cardBg}
+                accent="rose"
+              />
             )}
           </div>
 

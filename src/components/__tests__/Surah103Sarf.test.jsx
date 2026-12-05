@@ -275,7 +275,7 @@ describe('Surah 103 Enhanced Sarf Data & UI', () => {
         />
       );
 
-      expect(screen.getByText('Surah 103, ayah 1, word 1')).toBeInTheDocument();
+      expect(screen.getByText('103 : 1 : 1')).toBeInTheDocument();
       expect(screen.getByRole('tablist')).toBeInTheDocument();
 
       const sarfTab = screen.getByRole('tab', { name: /Ṣarf/i });
@@ -682,7 +682,7 @@ describe('Surah 103 Enhanced Sarf Data & UI', () => {
         </MemoryRouter>
       );
 
-      expect(screen.getByText('Surah 103, ayah 1, word 1')).toBeInTheDocument();
+      expect(screen.getByText('103 : 1 : 1')).toBeInTheDocument();
 
       // Advance from Ayah 1 position 1 -> Ayah 2 position 1
       fireEvent.click(screen.getByLabelText('Next word'));
@@ -700,7 +700,7 @@ describe('Surah 103 Enhanced Sarf Data & UI', () => {
           <Layout />
         </MemoryRouter>
       );
-      expect(screen.getByText('Surah 103, ayah 2, word 1')).toBeInTheDocument();
+      expect(screen.getByText('103 : 2 : 1')).toBeInTheDocument();
 
       fireEvent.click(screen.getByLabelText('Next word'));
       const thirdCall = mockContextState.setSelectedGrammarWord.mock.calls[1][0];

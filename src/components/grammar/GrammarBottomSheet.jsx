@@ -1407,7 +1407,7 @@ const VisualDuoRow = ({ word, palette, dark, cardBg, reduce }) => {
                           : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                       }`}
                     >
-                      Synonym
+                      Related
                     </span>
                     <div className="flex items-center gap-1.5 min-w-0 flex-wrap justify-end flex-1">
                       <span
@@ -1434,7 +1434,7 @@ const VisualDuoRow = ({ word, palette, dark, cardBg, reduce }) => {
                           : 'bg-rose-50 text-rose-700 border border-rose-200'
                       }`}
                     >
-                      Opposite
+                      Contrast
                     </span>
                     <div className="flex items-center gap-1.5 min-w-0 flex-wrap justify-end flex-1">
                       <span
@@ -1747,10 +1747,10 @@ const Sheet = ({
   };
 
   const place = [
-    isEnhanced && word.surahNumber ? `Surah ${word.surahNumber}` : null,
-    word.ayahNumber ? `ayah ${word.ayahNumber}` : null,
-    word.position ? `word ${word.position}` : null
-  ].filter(Boolean).join(', ');
+    word.surahNumber,
+    word.ayahNumber,
+    word.position
+  ].filter((v) => v != null && v !== '').join(' : ');
 
   return (
     <motion.div

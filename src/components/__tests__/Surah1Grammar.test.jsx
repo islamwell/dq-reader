@@ -312,9 +312,9 @@ describe('Surah 1 Root synonyms/opposites, Same Root in Qur\'an, and duplicate c
     const rootCard = screen.getByTestId('visual-root-card');
     const lexBlock = screen.getByTestId('root-synonym-opposite');
     expect(rootCard).toContainElement(lexBlock);
-    expect(lexBlock).toHaveTextContent('Synonym');
+    expect(lexBlock).toHaveTextContent('Related');
     expect(lexBlock).toHaveTextContent(alHamd.synonym.ar);
-    expect(lexBlock).toHaveTextContent('Opposite');
+    expect(lexBlock).toHaveTextContent('Contrast');
     expect(lexBlock).toHaveTextContent(alHamd.opposite.ar);
 
     // Same Root section renders and is clickable
