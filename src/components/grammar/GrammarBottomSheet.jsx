@@ -14,6 +14,8 @@ import {
 import MixedArabicText from './MixedArabicText';
 import { MorphologyTab, SameRootFamilySection, SyntaxTab, InsightTab, IdafaCard } from './SarfDetails';
 import VerbConjugationModal from './VerbConjugationModal';
+import toast from 'react-hot-toast';
+import useGrammarBookmarks, { getGrammarBookmarkId, toggleGrammarBookmark } from '../../hooks/useGrammarBookmarks';
 
 const Fi = (name) => FiIcons[name] || FiIcons.FiCircle;
 
@@ -1717,6 +1719,73 @@ const FactsPanel = ({ word, theme, palette, cardBg, dark, reduce, onOpenAyah }) 
   );
 };
 
+/* ------------------------------------------------------------------
+   SAVE WORD BUTTON (bookmark toggle inside the hero stage)
+------------------------------------------------------------------- */
+const SaveWordButton = ({ word, dark, reduce }) => {
+  const { isSaved, toggle } = useGrammarBookmarks();
+  const id = getGrammarBookmarkId(word);
+  const saved = isSaved(id);
+  const [burstKey, setBurstKey] = useState(0);
+
+  const handleClick = (e) => {
+    e.stopPropagation();
+    const result = toggle(word);
+    if (result === 'added') {
+      setBurstKey((k) => k + 1);
+      toast.success('Word saved to Bookmarks', { id: 'grammar-save', duration: 1800 });
+    } else if (result === 'removed') {
+      toast('Removed from Bookmarks', { id: 'grammar-save', icon: '🗑️', duration: 1600 });
+    }
+  };
+
+  const idle = dark
+    ? 'border-white/15 bg-white/5 text-slate-300 hover:bg-white/15 hover:text-white'
+    : 'border-slate-300/80 bg-white/80 text-slate-500 hover:text-amber-600 hover:border-amber-300 hover:bg-amber-50';
+  const active = dark
+    ? 'border-amber-400/60 bg-amber-500/20 text-amber-300 shadow-[0_0_0_4px_rgba(251,191,36,0.12)]'
+    : 'border-amber-300 bg-amber-50 text-amber-600 shadow-[0_0_0_4px_rgba(251,191,36,0.15)]';
+
+  return (
+    <button
+      type="button"
+      data-testid="grammar-save-word"
+      onClick={handleClick}
+      aria-pressed={saved}
+      aria-label={saved ? 'Remove word from bookmarks' : 'Save word to bookmarks'}
+      title={saved ? 'Saved — tap to remove' : 'Save to Bookmarks'}
+      className={`group absolute top-2.5 right-2.5 z-10 w-9 h-9 rounded-full border grid place-items-center backdrop-blur-sm transition-all duration-200 active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${
+        saved ? active : idle
+      }`}
+    >
+      {!reduce && burstKey > 0 && (
+        <motion.span
+          key={burstKey}
+          aria-hidden="true"
+          initial={{ scale: 0.6, opacity: 0.7 }}
+          animate={{ scale: 2.1, opacity: 0 }}
+          transition={{ duration: 0.55, ease: 'easeOut' }}
+          className="absolute inset-0 rounded-full border-2 border-amber-400 pointer-events-none"
+        />
+      )}
+      <motion.span
+        key={saved ? 'on' : 'off'}
+        initial={reduce ? false : { scale: saved ? 0.4 : 0.8 }}
+        animate={{ scale: 1 }}
+        transition={reduce ? { duration: 0.01 } : { type: 'spring', damping: 11, stiffness: 420 }}
+        className="grid place-items-center"
+      >
+        <SafeIcon
+          icon={Fi('FiBookmark')}
+          aria-hidden="true"
+          className="text-[17px]"
+          style={saved ? { fill: 'currentColor' } : undefined}
+        />
+      </motion.span>
+    </button>
+  );
+};
+
 const NavBtn = ({ icon, label, title, onClick, disabled, className }) => (
   <button
     type="button"
@@ -1809,6 +1878,7 @@ const Sheet = ({
     ? word.wordsInAyah.findIndex(
         (w) =>
           w.position === word.position &&
+          (w.surahNumber == null || word.surahNumber == null || w.surahNumber === word.surahNumber) &&
           (w.ayahNumber == null || word.ayahNumber == null || w.ayahNumber === word.ayahNumber)
       )
     : -1;
@@ -1976,7 +2046,7 @@ const Sheet = ({
                 <span
                   data-testid="grammar-word-copied"
                   role="status"
-                  className={`absolute top-2.5 right-3 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold shadow-xs ${
+                  className={`absolute top-2.5 left-3 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold shadow-xs ${
                     dark
                       ? 'bg-emerald-900/90 text-emerald-200 border border-emerald-500/40'
                       : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
@@ -1986,6 +2056,8 @@ const Sheet = ({
                   <span>Copied</span>
                 </span>
               )}
+
+              <SaveWordButton word={word} dark={dark} reduce={reduce} />
 
               {isEnhanced ? (
                 <WordBracketDiagram
@@ -2236,6 +2308,8 @@ const Sheet = ({
                     <span>Tabs</span>
                   </>
                 )}
+                <kbd className={`px-1.5 py-0.5 rounded text-[10px] ${kbd}`}>B</kbd>
+                <span>Save</span>
                 <kbd className={`px-1.5 py-0.5 rounded text-[10px] ${kbd}`}>?</kbd>
                 <span>Color guide</span>
               </div>
@@ -2302,6 +2376,16 @@ const GrammarBottomSheet = ({
       if (e.key === 'Escape') {
         e.preventDefault();
         onClose?.();
+        return;
+      }
+
+      if ((e.key === 'b' || e.key === 'B') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        const tag = e.target?.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || e.target?.isContentEditable) return;
+        e.preventDefault();
+        const result = toggleGrammarBookmark(word);
+        if (result === 'added') toast.success('Word saved to Bookmarks', { id: 'grammar-save', duration: 1800 });
+        else if (result === 'removed') toast('Removed from Bookmarks', { id: 'grammar-save', icon: '🗑️', duration: 1600 });
         return;
       }
 

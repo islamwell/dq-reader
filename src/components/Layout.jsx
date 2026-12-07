@@ -143,6 +143,7 @@ const Layout = () => {
     return selectedWord.wordsInAyah.findIndex(
       (w) =>
         w.position === selectedWord.position &&
+        (w.surahNumber == null || w.surahNumber === selectedWord.surahNumber) &&
         (w.ayahNumber == null || w.ayahNumber === selectedWord.ayahNumber)
     );
   };
@@ -156,16 +157,17 @@ const Layout = () => {
     if (nextIndex >= 0 && nextIndex < words.length) {
       const nextWord = words[nextIndex];
       const nextAyahNumber = nextWord.ayahNumber ?? selectedGrammarWord.ayahNumber;
+      const nextSurahNumber = nextWord.surahNumber ?? selectedGrammarWord.surahNumber;
       const nextAyahGrammar =
-        grammarData?.[selectedGrammarWord.surahNumber]?.ayahs?.[String(nextAyahNumber)];
+        grammarData?.[nextSurahNumber]?.ayahs?.[String(nextAyahNumber)];
       const nextAyahStructure = nextAyahGrammar?.structure_en
         ? { en: nextAyahGrammar.structure_en }
-        : selectedGrammarWord.ayahStructure ?? null;
+        : nextWord.ayahStructure ?? selectedGrammarWord.ayahStructure ?? null;
 
       setSelectedGrammarWord({
         ...nextWord,
         color_palette: nextWord.color_palette || selectedGrammarWord.color_palette,
-        surahNumber: selectedGrammarWord.surahNumber,
+        surahNumber: nextWord.surahNumber ?? selectedGrammarWord.surahNumber,
         ayahNumber: nextAyahNumber,
         wordsInAyah: words,
         ayahStructure: nextAyahStructure
@@ -259,7 +261,7 @@ const Layout = () => {
             <Link to="/credits" className="opacity-80 hover:opacity-100 hover:underline transition-opacity">Credits</Link>
           </div>
           <div className="text-xs opacity-75 font-mono">
-            v1.1.47 (updated 2026-12-07 14:27)
+            v1.1.48 (updated 2026-12-07 14:47)
           </div>
         </div>
       </footer>

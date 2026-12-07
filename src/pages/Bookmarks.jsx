@@ -1,10 +1,12 @@
 import React, { useMemo, useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import * as FiIcons from 'react-icons/fi';
 import SafeIcon from '../common/SafeIcon';
 import { useQuranData, useQuranAudio } from '../contexts/QuranContext';
 import { AyahCardSkeleton } from '../components/Skeleton';
+import SavedWordsPanel from '../components/grammar/SavedWordsPanel';
+import useGrammarBookmarks from '../hooks/useGrammarBookmarks';
 
 const {
   FiArrowLeft,
@@ -16,7 +18,8 @@ const {
   FiCheck,
   FiX,
   FiPlay,
-  FiPause
+  FiPause,
+  FiType
 } = FiIcons;
 
 const THEME_CARD_STYLES = {
@@ -57,8 +60,17 @@ const THEME_ACCENT_BOX_STYLES = {
 
 const Bookmarks = () => {
   const navigate = useNavigate();
-  const { bookmarks, surahs, removeBookmark, updateBookmarkNote, fetchSurahVerses, theme } = useQuranData();
+  const { bookmarks, surahs, removeBookmark, updateBookmarkNote, fetchSurahVerses, theme, setSelectedGrammarWord } = useQuranData();
   const { playAudio, pauseAudio, resumeAudio, playingAyah, isPaused } = useQuranAudio();
+  const { items: savedWords } = useGrammarBookmarks();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const activeView = searchParams.get('tab') === 'words' ? 'words' : 'ayahs';
+  const setActiveView = (view) => {
+    const next = new URLSearchParams(searchParams);
+    if (view === 'words') next.set('tab', 'words');
+    else next.delete('tab');
+    setSearchParams(next, { replace: true });
+  };
   const [editingId, setEditingId] = useState(null);
   const [noteValue, setNoteValue] = useState('');
   const [versesCache, setVersionsCache] = useState({});
@@ -164,12 +176,32 @@ const Bookmarks = () => {
     setNoteValue('');
   };
 
+  const handleStudyWord = (item, deck) => {
+    const deckWords = (deck || []).map((entry) => entry.word);
+    setSelectedGrammarWord({
+      ...item.word,
+      wordsInAyah: deckWords.length > 1 ? deckWords : undefined
+    });
+  };
+
+  const handleOpenWordAyah = (word) => {
+    navigate(`/surah/${word.surahNumber}?ayah=${word.ayahNumber}`);
+  };
+
+  const viewTabs = [
+    { id: 'ayahs', label: 'Ayahs', icon: FiBookmark, count: bookmarks.length },
+    { id: 'words', label: 'Words', icon: FiType, count: savedWords.length }
+  ];
+  const isDarkTheme = theme === 'dark';
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
           <h1 className={`text-3xl font-bold mb-1 ${textStyle}`}>Bookmarks</h1>
-          <p className={secondaryTextStyle}>Manage and revisit your saved ayahs.</p>
+          <p className={secondaryTextStyle}>
+            {activeView === 'words' ? 'Your personal deck of saved grammar words.' : 'Manage and revisit your saved ayahs.'}
+          </p>
         </div>
         <button
           type="button"
@@ -181,11 +213,62 @@ const Bookmarks = () => {
           }`}
         >
           <SafeIcon icon={FiArrowLeft} />
-          <span>Back to Home</span>
+          <span className="hidden sm:inline">Back to Home</span>
         </button>
       </div>
 
-      {sortedBookmarks.length === 0 ? (
+      {/* Segmented view switcher */}
+      <div
+        role="tablist"
+        aria-label="Bookmark type"
+        className={`inline-flex p-1 rounded-full border ${
+          isDarkTheme ? 'bg-slate-900/60 border-slate-700' : 'bg-white/70 border-slate-200 backdrop-blur-sm'
+        }`}
+      >
+        {viewTabs.map((tab) => {
+          const selected = activeView === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={selected}
+              onClick={() => setActiveView(tab.id)}
+              className={`relative inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${
+                selected ? (isDarkTheme ? 'text-slate-950' : 'text-white') : 'opacity-70 hover:opacity-100'
+              }`}
+            >
+              {selected && (
+                <motion.span
+                  layoutId="bookmarks-view-pill"
+                  transition={{ type: 'spring', damping: 28, stiffness: 380 }}
+                  className={`absolute inset-0 rounded-full shadow-sm ${isDarkTheme ? 'bg-amber-400' : 'bg-slate-900'}`}
+                />
+              )}
+              <SafeIcon icon={tab.icon} className="relative text-sm" />
+              <span className="relative">{tab.label}</span>
+              <span
+                className={`relative min-w-[1.5rem] px-1.5 py-0.5 rounded-full text-[11px] font-bold tabular-nums ${
+                  selected
+                    ? isDarkTheme ? 'bg-slate-950/15' : 'bg-white/20'
+                    : isDarkTheme ? 'bg-white/10' : 'bg-slate-900/10'
+                }`}
+              >
+                {tab.count}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {activeView === 'words' ? (
+        <SavedWordsPanel
+          theme={theme}
+          surahLookup={surahLookup}
+          onStudy={handleStudyWord}
+          onOpenAyah={handleOpenWordAyah}
+        />
+      ) : sortedBookmarks.length === 0 ? (
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
