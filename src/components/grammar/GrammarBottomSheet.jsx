@@ -12,7 +12,7 @@ import {
   isDarkSurface
 } from './sarfStyles';
 import MixedArabicText from './MixedArabicText';
-import { MorphologyTab, SameRootFamilySection, SyntaxTab, InsightTab } from './SarfDetails';
+import { MorphologyTab, SameRootFamilySection, SyntaxTab, InsightTab, IdafaCard } from './SarfDetails';
 import VerbConjugationModal from './VerbConjugationModal';
 
 const Fi = (name) => FiIcons[name] || FiIcons.FiCircle;
@@ -375,12 +375,53 @@ export const buildDiagramChips = (word, palette, dark) => {
         };
       }
       if (seg.tag === 'CONJ' || posLow.includes('conjunction')) {
+        const isFa = seg.text.startsWith('ف');
         return {
           segIndex: idx,
           id: `seg-${idx}`,
           icon: 'link',
-          title: 'And',
-          value: 'connects',
+          title: isFa ? 'Then' : 'And',
+          value: isFa ? 'so / thus' : 'connects',
+          color: getToneColor('harf', dark, palette)
+        };
+      }
+      if (seg.tag === 'INTG' || posLow.includes('interrogative') || posLow.includes('question')) {
+        return {
+          segIndex: idx,
+          id: `seg-${idx}`,
+          icon: 'particle',
+          title: 'Question',
+          value: 'is / do…?',
+          color: getToneColor('harf', dark, palette)
+        };
+      }
+      if (seg.tag === 'CERT' || seg.text === 'قَدْ') {
+        return {
+          segIndex: idx,
+          id: `seg-${idx}`,
+          icon: 'emphasis',
+          title: 'Certainly',
+          value: 'indeed / already',
+          color: getToneColor('harf', dark, palette)
+        };
+      }
+      if (seg.tag === 'FUT' || (seg.role === 'prefix' && seg.text === 'سَ')) {
+        return {
+          segIndex: idx,
+          id: `seg-${idx}`,
+          icon: 'present',
+          title: 'Soon',
+          value: 'will',
+          color: getToneColor('harf', dark, palette)
+        };
+      }
+      if (seg.tag === 'RES' || posLow.includes('restrict')) {
+        return {
+          segIndex: idx,
+          id: `seg-${idx}`,
+          icon: 'particle',
+          title: 'Only',
+          value: 'restricts',
           color: getToneColor('harf', dark, palette)
         };
       }
@@ -411,7 +452,17 @@ export const buildDiagramChips = (word, palette, dark) => {
             ? 'in / with'
             : seg.text.startsWith('ف')
               ? 'inside'
-              : 'link';
+              : seg.text.startsWith('م')
+                ? 'from / of'
+                : seg.text.startsWith('إ')
+                  ? 'to / toward'
+                  : seg.text.startsWith('عَل')
+                    ? 'on / upon'
+                    : seg.text.startsWith('عَ')
+                      ? 'from / about'
+                      : seg.text.startsWith('ك')
+                        ? 'like / as'
+                        : 'link';
         return {
           segIndex: idx,
           id: `seg-${idx}`,
@@ -433,7 +484,29 @@ export const buildDiagramChips = (word, palette, dark) => {
 
     // ism (noun, relative pronoun, or attached object/possessive pronoun like كُمْ / هُمْ)
     if (seg.role === 'suffix') {
-      const label = cleanShortMeaning(seg.pos_name_en, 'object');
+      const pronounMap = {
+        كُمْ: 'you / your',
+        كُم: 'you / your',
+        كُمُ: 'you / your',
+        كَ: 'you / your',
+        كِ: 'you (f.)',
+        هُمْ: 'them / their',
+        هُم: 'them / their',
+        هُمُ: 'them / their',
+        هِمْ: 'them / their',
+        هِم: 'them / their',
+        هُمَا: 'both of them',
+        هِمَا: 'both of them',
+        هَا: 'her / its / them',
+        هُ: 'him / his / it',
+        هُۥ: 'him / his / it',
+        هِ: 'him / his / it',
+        هِۦ: 'him / his / it',
+        نَا: 'us / our',
+        ى: 'me / my',
+        نِى: 'me'
+      };
+      const label = pronounMap[seg.text] || cleanShortMeaning(seg.pos_name_en, 'pronoun');
       return {
         segIndex: idx,
         id: `seg-${idx}`,
@@ -557,47 +630,64 @@ const WordBracketDiagram = ({ word, theme, palette, dark, onCopyWord }) => {
 
     // Sort left-to-right on screen (in RTL Arabic: suffix -> stem -> prefix)
     const ordered = [...measured].sort((a, b) => a.cx - b.cx);
-    const gap = 10;
-    const xs = ordered.map((m) => m.cx);
-
-    // Push overlapping adjacent chips apart
-    for (let i = 1; i < ordered.length; i += 1) {
-      const minCenterDist = (ordered[i - 1].w + ordered[i].w) / 2 + gap;
-      const dist = xs[i] - xs[i - 1];
-      if (dist < minCenterDist) {
-        const shift = (minCenterDist - dist) / 2;
-        xs[i - 1] -= shift;
-        xs[i] += shift;
-      }
-    }
-
-    // Clamp to container bounds and re-sweep to keep clean spacing
+    const gap = ordered.length >= 4 ? 4 : ordered.length === 3 ? 6 : 10;
     const pad = 4;
-    if (ordered.length > 0) {
-      xs[0] = Math.max(ordered[0].w / 2 + pad, xs[0]);
-      for (let i = 1; i < ordered.length; i += 1) {
-        const minX = xs[i - 1] + (ordered[i - 1].w + ordered[i].w) / 2 + gap;
-        if (xs[i] < minX) xs[i] = minX;
-      }
-      const last = ordered.length - 1;
-      const maxRight = W - ordered[last].w / 2 - pad;
-      if (xs[last] > maxRight) {
-        xs[last] = maxRight;
-        for (let i = last - 1; i >= 0; i -= 1) {
-          const maxX = xs[i + 1] - (ordered[i].w + ordered[i + 1].w) / 2 - gap;
-          if (xs[i] > maxX) xs[i] = maxX;
+    const totalNeeded =
+      ordered.reduce((sum, m) => sum + m.w, 0) + gap * Math.max(0, ordered.length - 1) + pad * 2;
+    const twoRows = totalNeeded > W && ordered.length >= 3;
+
+    const distributeRow = (indices) => {
+      if (!indices.length) return;
+      for (let k = 1; k < indices.length; k += 1) {
+        const prevI = indices[k - 1];
+        const curI = indices[k];
+        const minCenterDist = (ordered[prevI].w + ordered[curI].w) / 2 + gap;
+        const dist = xs[curI] - xs[prevI];
+        if (dist < minCenterDist) {
+          const shift = (minCenterDist - dist) / 2;
+          xs[prevI] -= shift;
+          xs[curI] += shift;
         }
       }
+      const firstI = indices[0];
+      xs[firstI] = Math.max(ordered[firstI].w / 2 + pad, xs[firstI]);
+      for (let k = 1; k < indices.length; k += 1) {
+        const prevI = indices[k - 1];
+        const curI = indices[k];
+        const minX = xs[prevI] + (ordered[prevI].w + ordered[curI].w) / 2 + gap;
+        if (xs[curI] < minX) xs[curI] = minX;
+      }
+      const lastI = indices[indices.length - 1];
+      const maxRight = W - ordered[lastI].w / 2 - pad;
+      if (xs[lastI] > maxRight) {
+        xs[lastI] = maxRight;
+        for (let k = indices.length - 2; k >= 0; k -= 1) {
+          const curI = indices[k];
+          const nextI = indices[k + 1];
+          const maxX = xs[nextI] - (ordered[curI].w + ordered[nextI].w) / 2 - gap;
+          if (xs[curI] > maxX) xs[curI] = maxX;
+        }
+      }
+    };
+
+    const xs = ordered.map((m) => m.cx);
+    if (twoRows) {
+      distributeRow(ordered.map((_, i) => i).filter((i) => i % 2 === 0));
+      distributeRow(ordered.map((_, i) => i).filter((i) => i % 2 === 1));
+    } else {
+      distributeRow(ordered.map((_, i) => i));
     }
 
-    const top = Math.max(...ordered.map((m) => m.y)) + 40;
+    const baseTop = Math.max(...ordered.map((m) => m.y)) + 40;
     const maxChipH = Math.max(...ordered.map((m) => m.h));
     const positions = {};
     const paths = [];
 
     ordered.forEach((m, i) => {
+      const row = twoRows ? i % 2 : 0;
+      const chipTop = Math.round(baseTop + row * (maxChipH + 10));
       const x = Math.round(Math.min(Math.max(xs[i], m.w / 2 + pad), W - m.w / 2 - pad));
-      positions[m.idx] = { left: x, top: Math.round(top) };
+      positions[m.idx] = { left: x, top: chipTop };
 
       const span = Math.max(0, m.r - m.l);
       const rad = Math.min(7, Math.max(1.5, span / 3));
@@ -605,7 +695,8 @@ const WordBracketDiagram = ({ word, theme, palette, dark, onCopyWord }) => {
         span > 6
           ? `M${m.l.toFixed(1)} ${(m.y - rad).toFixed(1)} Q${m.l.toFixed(1)} ${m.y.toFixed(1)} ${(m.l + rad).toFixed(1)} ${m.y.toFixed(1)} H${(m.r - rad).toFixed(1)} Q${m.r.toFixed(1)} ${m.y.toFixed(1)} ${m.r.toFixed(1)} ${(m.y - rad).toFixed(1)}`
           : `M${m.cx.toFixed(1)} ${(m.y - 4).toFixed(1)} V${m.y.toFixed(1)}`;
-      const stemPart = `M${m.cx.toFixed(1)} ${m.y.toFixed(1)} C${m.cx.toFixed(1)} ${(m.y + 20).toFixed(1)} ${x} ${(top - 20).toFixed(1)} ${x} ${top.toFixed(1)}`;
+      const midY = (m.y + chipTop) / 2;
+      const stemPart = `M${m.cx.toFixed(1)} ${m.y.toFixed(1)} C${m.cx.toFixed(1)} ${midY.toFixed(1)} ${x} ${midY.toFixed(1)} ${x} ${chipTop.toFixed(1)}`;
       paths.push({
         id: m.chip.id,
         color: m.chip.color,
@@ -614,7 +705,7 @@ const WordBracketDiagram = ({ word, theme, palette, dark, onCopyWord }) => {
     });
 
     const nextLayout = {
-      height: Math.ceil(top + maxChipH + 8),
+      height: Math.ceil(baseTop + (twoRows ? maxChipH * 2 + 18 : maxChipH + 8)),
       positions,
       paths
     };
@@ -974,7 +1065,9 @@ export const buildFeatureGroups = (word, palette, dark) => {
         ? 'exactly two'
         : isPlur
           ? n.singular_ar
-            ? `3 + · Singular is ${n.singular_ar}`
+            ? n.singular_en
+              ? `3 + · Singular is ${n.singular_ar} (${n.singular_en})`
+              : `3 + · Singular is ${n.singular_ar}`
             : '3 +'
           : n.plural_ar
             ? n.plural_en
@@ -984,13 +1077,13 @@ export const buildFeatureGroups = (word, palette, dark) => {
       color: getToneColor(isDual ? 'dual' : isPlur ? 'plur' : 'sing', dark, palette)
     });
 
-    if (word.idafa) {
+    if (sarf.wazn) {
       formTiles.push({
-        key: 'idafa',
-        icon: 'link',
-        title: word.idafa.label_en,
-        subtitle: `${word.idafa.mudaf_ar} + ${word.idafa.mudaf_ilayhi_ar}`,
-        color: getToneColor('idafa', dark, palette)
+        key: 'pattern',
+        icon: 'root',
+        title: `Pattern · ${sarf.wazn}`,
+        subtitle: sarf.word_type_en || 'Arabic word pattern (wazn)',
+        color: getToneColor('verseRole', dark, palette)
       });
     } else if (word.role_en) {
       formTiles.push({
@@ -1195,12 +1288,13 @@ const EndingReasonCard = ({ word, palette, dark, cardBg, reduce }) => {
 /* ------------------------------------------------------------------
    BOTTOM DUO ROW — "In this verse" equation + "Root" popping tiles
 ------------------------------------------------------------------- */
-const VisualDuoRow = ({ word, palette, dark, cardBg, reduce }) => {
+const VisualDuoRow = ({ word, theme, palette, dark, cardBg, reduce }) => {
   const habitColor = getToneColor('habit', dark, palette);
   const rootColor = getToneColor('root', dark, palette);
 
-  // Build "In this verse" equation data (curated in_verse -> idafa -> generic word role)
+  // Build "In this verse" equation data (curated in_verse when not using IdafaCard directly)
   const verseEq = useMemo(() => {
+    if (word?.idafa) return null;
     if (word?.in_verse?.a && word?.in_verse?.b) {
       return {
         a: {
@@ -1218,23 +1312,6 @@ const VisualDuoRow = ({ word, palette, dark, cardBg, reduce }) => {
         note: word.in_verse.note
       };
     }
-    if (word?.idafa) {
-      return {
-        a: {
-          ar: word.idafa.mudaf_ar,
-          en: 'Muḍāf (of…)',
-          color: getToneColor('ism', dark, palette)
-        },
-        op: '+',
-        b: {
-          ar: word.idafa.mudaf_ilayhi_ar,
-          en: 'Muḍāf Ilayhi',
-          color: getToneColor('link', dark, palette)
-        },
-        result: word.idafa.label_en,
-        note: word.idafa.explanation_en || 'Linked possessive pair'
-      };
-    }
     return null;
   }, [word, dark, palette]);
 
@@ -1250,13 +1327,22 @@ const VisualDuoRow = ({ word, palette, dark, cardBg, reduce }) => {
       data-testid="visual-duo-row"
       className={`grid grid-cols-1 ${showRootCard ? 'sm:grid-cols-[1.45fr_1fr]' : ''} gap-3 pt-1`}
     >
-      {/* Left Card: In this verse */}
-      <motion.div
-        initial={reduce ? false : { opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={reduce ? { duration: 0.01 } : { delay: 0.22, duration: 0.35 }}
-        className={`rounded-[20px] p-3.5 border ${cardBg}`}
-      >
+      {/* Left Card: Compact Possessive Pair (Iḍāfa) when present, otherwise "In this verse" */}
+      {word?.idafa ? (
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={reduce ? { duration: 0.01 } : { delay: 0.22, duration: 0.35 }}
+        >
+          <IdafaCard idafa={word.idafa} theme={theme} compact />
+        </motion.div>
+      ) : (
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={reduce ? { duration: 0.01 } : { delay: 0.22, duration: 0.35 }}
+          className={`rounded-[20px] p-3.5 border ${cardBg}`}
+        >
         <h4
           className="flex items-center gap-2 text-[11px] font-bold tracking-[0.14em] uppercase mb-2.5"
           style={{ color: habitColor }}
@@ -1338,7 +1424,8 @@ const VisualDuoRow = ({ word, palette, dark, cardBg, reduce }) => {
             </p>
           </div>
         )}
-      </motion.div>
+        </motion.div>
+      )}
 
       {/* Right Card: Root letter blocks + Synonym & Opposite */}
       {showRootCard && (
@@ -1575,10 +1662,10 @@ const FactsPanel = ({ word, theme, palette, cardBg, dark, reduce, onOpenAyah }) 
       {/* Ending Reason Card (kasra / fatḥa / ḍamma trigger & explanation) */}
       <EndingReasonCard word={word} palette={palette} dark={dark} cardBg={cardBg} reduce={reduce} />
 
-      {/* Bottom Duo Cards: "In this verse" + "Root" */}
-      <VisualDuoRow word={word} palette={palette} dark={dark} cardBg={cardBg} reduce={reduce} />
+      {/* Bottom Duo Cards: "In this verse" / Iḍāfa + "Root" */}
+      <VisualDuoRow word={word} theme={theme} palette={palette} dark={dark} cardBg={cardBg} reduce={reduce} />
 
-      {/* Verbs: Same Root section; Inflected nouns: inline MorphologyTab (without duplicate Root or Count & Gender) */}
+      {/* Verbs: Same Root section; Inflected nouns: inline MorphologyTab (without duplicate Root, Iḍāfa, Singular, or Count & Gender) */}
       {hasVerbConjugation ? (
         !isConjugationModalOpen && (
           <div className="pt-1">
@@ -1590,7 +1677,7 @@ const FactsPanel = ({ word, theme, palette, cardBg, dark, reduce, onOpenAyah }) 
             />
           </div>
         )
-      ) : word?.sarf || word?.idafa ? (
+      ) : word?.sarf ? (
         <div className="pt-1" data-testid="inline-more-details-body">
           <MorphologyTab
             word={word}
@@ -1600,6 +1687,8 @@ const FactsPanel = ({ word, theme, palette, cardBg, dark, reduce, onOpenAyah }) 
             hideConjugationButton={true}
             hideRootSummary={true}
             hideCountGender={true}
+            hideIdafaCard={true}
+            hideSingularFact={true}
           />
         </div>
       ) : null}
@@ -1618,6 +1707,8 @@ const FactsPanel = ({ word, theme, palette, cardBg, dark, reduce, onOpenAyah }) 
               cardBg={cardBg}
               onOpenAyah={handleJumpAyah}
               hideConjugationButton={true}
+              hideRootSummary={true}
+              hideVerbQuickFacts={true}
             />
           )}
         />
@@ -1699,7 +1790,7 @@ const Sheet = ({
   const palette =
     word.color_palette === 'surah_100'
       ? 'surah_100'
-      : word.color_palette === 'surah_103' || [1, 99, 101, 103].includes(Number(word.surahNumber))
+      : word.color_palette === 'surah_103' || [1, 32, 99, 101, 103].includes(Number(word.surahNumber))
         ? 'surah_103'
         : 'default';
   const dark = isDarkSurface(theme);
@@ -1707,8 +1798,6 @@ const Sheet = ({
   const cardBg = THEME_CARD_BG[theme] || THEME_CARD_BG.light;
   const themeMix = THEME_MODAL_MIX[theme] || THEME_MODAL_MIX.light;
   const segments = word.segments || [];
-  const singularAr = word.sarf?.noun?.singular_ar;
-  const singularEn = word.sarf?.noun?.singular_en;
   const wordKey = `${word.surahNumber ?? ''}-${word.ayahNumber ?? ''}-${word.position ?? ''}-${word.text_uthmani}`;
 
   const frameColors = FRAME_GRADIENT_COLORS[palette] || FRAME_GRADIENT_COLORS.default;
@@ -1902,44 +1991,6 @@ const Sheet = ({
               <p className="mt-2 text-xl sm:text-2xl font-extrabold tracking-tight">
                 {word.translation}
               </p>
-
-              {(word.idafa || singularAr) && (
-                <div className="mt-2.5 flex flex-wrap items-center justify-center gap-2">
-                  {word.idafa && (
-                    <span
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold border ${
-                        dark
-                          ? 'bg-amber-950/70 border-amber-500/60 text-amber-200'
-                          : 'bg-amber-100/80 border-amber-300 text-amber-950'
-                      }`}
-                    >
-                      <SafeIcon icon={Fi('FiLink')} className="text-xs shrink-0" aria-hidden="true" />
-                      <span>{word.idafa.label_en}:</span>
-                      <span dir="rtl" className="quran-text-pak !text-lg !leading-[1.5] [text-shadow:none] !text-inherit font-bold">
-                        {word.idafa.mudaf_ar} + {word.idafa.mudaf_ilayhi_ar}
-                      </span>
-                    </span>
-                  )}
-
-                  {singularAr && (
-                    <span
-                      data-testid="plural-singular-badge"
-                      className={`inline-flex items-center gap-2 px-3 py-0.5 rounded-full border text-xs ${
-                        dark
-                          ? 'bg-rose-950/60 border-rose-700/70 text-rose-100'
-                          : 'bg-rose-50 border-rose-200 text-rose-950'
-                      }`}
-                    >
-                      <SafeIcon icon={Fi('FiUser')} className="shrink-0" aria-hidden="true" />
-                      <span className="font-semibold">One of them:</span>
-                      <span dir="rtl" className={`quran-text-pak !text-xl !leading-[1.5] [text-shadow:none] font-bold ${dark ? '!text-rose-200' : '!text-rose-800'}`}>
-                        {singularAr}
-                      </span>
-                      {singularEn && <span className="opacity-80">({singularEn})</span>}
-                    </span>
-                  )}
-                </div>
-              )}
             </div>
 
             {isEnhanced ? (

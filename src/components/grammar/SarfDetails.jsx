@@ -95,37 +95,37 @@ const QuickFactCard = ({ icon, label, valueArabic, valueEn, theme, cardBg, accen
 /* Iḍāfa Possessive Pair Card: 1. Muḍāf ("of…") → 2. Muḍāf Ilayhi           */
 /* ------------------------------------------------------------------------ */
 
-export const IdafaCard = ({ idafa, theme }) => {
+export const IdafaCard = ({ idafa, theme, compact = false }) => {
   if (!idafa) return null;
   const dark = isDarkSurface(theme);
 
   return (
     <div
       data-testid="idafa-card"
-      className={`p-4 rounded-2xl border-2 ${
+      className={`${compact ? 'rounded-[20px] p-3.5 border' : 'p-4 rounded-2xl border-2'} ${
         dark
           ? 'bg-amber-950/35 border-amber-500/60 text-amber-50'
           : 'bg-amber-50/80 border-amber-400/90 text-slate-900'
       }`}
     >
-      <div className="flex items-center gap-2 mb-3">
+      <div className={`flex items-center gap-2 ${compact ? 'mb-2.5' : 'mb-3'}`}>
         <span
-          className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
+          className={`${compact ? 'w-6 h-6' : 'w-7 h-7'} rounded-lg flex items-center justify-center shrink-0 ${
             dark ? 'bg-amber-500/20 text-amber-300' : 'bg-amber-200/80 text-amber-800'
           }`}
           aria-hidden="true"
         >
-          <SafeIcon icon={FiLink} className="text-sm" />
+          <SafeIcon icon={FiLink} className={compact ? 'text-xs' : 'text-sm'} />
         </span>
-        <span className="text-xs font-bold uppercase tracking-wider">
+        <span className={`${compact ? 'text-[11px] tracking-[0.12em]' : 'text-xs tracking-wider'} font-bold uppercase`}>
           <MixedArabicText text={`Possessive Pair (Iḍāfa) · ${idafa.label_en}`} />
         </span>
       </div>
 
       {/* Visual RTL Chain: 1. Muḍāf ("of…") → 2. Muḍāf Ilayhi */}
-      <div dir="rtl" className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-stretch mb-3">
+      <div dir="rtl" className={`grid grid-cols-1 sm:grid-cols-2 ${compact ? 'gap-2 mb-2.5' : 'gap-2.5 mb-3'} items-stretch`}>
         <div
-          className={`p-3 rounded-xl border ${
+          className={`${compact ? 'p-2.5' : 'p-3'} rounded-xl border ${
             idafa.type === 'mudaf' || idafa.type === 'compound'
               ? dark
                 ? 'bg-red-950/60 border-red-500/70 ring-1 ring-amber-400/60'
@@ -135,11 +135,11 @@ export const IdafaCard = ({ idafa, theme }) => {
                 : 'bg-white/80 border-slate-200'
           }`}
         >
-          <div dir="ltr" className="text-[11px] font-bold uppercase opacity-75 mb-1">
+          <div dir="ltr" className="text-[11px] font-bold uppercase opacity-75 mb-0.5">
             1. Muḍāf (&ldquo;of…&rdquo;)
           </div>
           <div
-            className={`quran-text-pak !text-3xl !leading-[1.6] [text-shadow:none] font-bold ${
+            className={`quran-text-pak ${compact ? '!text-2xl' : '!text-3xl'} !leading-[1.55] [text-shadow:none] font-bold ${
               dark ? '!text-red-300' : '!text-red-700'
             }`}
           >
@@ -151,7 +151,7 @@ export const IdafaCard = ({ idafa, theme }) => {
         </div>
 
         <div
-          className={`p-3 rounded-xl border ${
+          className={`${compact ? 'p-2.5' : 'p-3'} rounded-xl border ${
             idafa.type === 'mudaf_ilayhi' || idafa.type === 'compound'
               ? dark
                 ? 'bg-rose-950/60 border-rose-500/70 ring-1 ring-amber-400/60'
@@ -161,11 +161,11 @@ export const IdafaCard = ({ idafa, theme }) => {
                 : 'bg-white/80 border-slate-200'
           }`}
         >
-          <div dir="ltr" className="text-[11px] font-bold uppercase opacity-75 mb-1">
+          <div dir="ltr" className="text-[11px] font-bold uppercase opacity-75 mb-0.5">
             2. Muḍāf Ilayhi (ends in -i)
           </div>
           <div
-            className={`quran-text-pak !text-3xl !leading-[1.6] [text-shadow:none] font-bold ${
+            className={`quran-text-pak ${compact ? '!text-2xl' : '!text-3xl'} !leading-[1.55] [text-shadow:none] font-bold ${
               dark ? '!text-rose-200' : '!text-rose-800'
             }`}
           >
@@ -330,7 +330,10 @@ export const MorphologyTab = ({
   onOpenAyah,
   hideConjugationButton = false,
   hideRootSummary = false,
-  hideCountGender = false
+  hideCountGender = false,
+  hideIdafaCard = false,
+  hideSingularFact = false,
+  hideVerbQuickFacts = false
 }) => {
   const [isConjugationModalOpen, setIsConjugationModalOpen] = useState(false);
   const dark = isDarkSurface(theme);
@@ -341,11 +344,15 @@ export const MorphologyTab = ({
       : sarf?.verb?.conjugation_table?.passive?.length
         ? sarf.verb.conjugation_table.passive.slice(0, 2)
         : [];
+  const showSingularFact = Boolean(sarf?.noun?.singular_ar && !hideSingularFact);
+  const showVerbFacts = Boolean(sarf?.verb && !hideVerbQuickFacts);
+  const showCountGender = Boolean(sarf?.noun && !hideCountGender);
+  const showQuickFactsGrid = showSingularFact || showVerbFacts || showCountGender;
 
   return (
     <div className="space-y-4">
       {/* 1. Possessive Pair (Iḍāfa) when present */}
-      {word.idafa && <IdafaCard idafa={word.idafa} theme={theme} />}
+      {word.idafa && !hideIdafaCard && <IdafaCard idafa={word.idafa} theme={theme} />}
 
       {/* 2. Root & Quick Icon Facts */}
       {!sarf ? (
@@ -376,67 +383,69 @@ export const MorphologyTab = ({
             <RootSummaryCard sarf={sarf} theme={theme} cardBg={cardBg} />
           )}
 
-          {/* At-a-glance Icon Fact Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5" data-testid="quick-facts-grid">
-            {sarf.noun?.singular_ar && (
-              <QuickFactCard
-                icon={FiUser}
-                label="Singular Form"
-                valueArabic={sarf.noun.singular_ar}
-                valueEn={sarf.noun.singular_en}
-                theme={theme}
-                cardBg={cardBg}
-                accent="orange"
-              />
-            )}
-            {sarf.verb && (
-              <>
+          {/* At-a-glance Icon Fact Grid (only rendered when it has visible cards) */}
+          {showQuickFactsGrid && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5" data-testid="quick-facts-grid">
+              {showSingularFact && (
                 <QuickFactCard
-                  icon={FiClock}
-                  label="Tense (When)"
-                  valueEn={sarf.verb.tense_en}
+                  icon={FiUser}
+                  label="Singular Form"
+                  valueArabic={sarf.noun.singular_ar}
+                  valueEn={sarf.noun.singular_en}
                   theme={theme}
                   cardBg={cardBg}
-                  accent="amber"
+                  accent="orange"
                 />
+              )}
+              {showVerbFacts && (
+                <>
+                  <QuickFactCard
+                    icon={FiClock}
+                    label="Tense (When)"
+                    valueEn={sarf.verb.tense_en}
+                    theme={theme}
+                    cardBg={cardBg}
+                    accent="amber"
+                  />
+                  <QuickFactCard
+                    icon={FiUsers}
+                    label="Who Does the Action"
+                    valueEn={sarf.verb.person_en}
+                    theme={theme}
+                    cardBg={cardBg}
+                    accent="blue"
+                  />
+                  <QuickFactCard
+                    icon={FiShield}
+                    label="Voice (Active / Passive)"
+                    valueEn={sarf.verb.voice_en}
+                    theme={theme}
+                    cardBg={cardBg}
+                    accent="violet"
+                  />
+                  <QuickFactCard
+                    icon={FiSliders}
+                    label={`Verb Form ${sarf.verb.form}`}
+                    valueArabic={sarf.verb.pattern}
+                    valueEn={sarf.verb.meaning_of_form_en}
+                    theme={theme}
+                    cardBg={cardBg}
+                    accent="emerald"
+                  />
+                </>
+              )}
+              {showCountGender && (
                 <QuickFactCard
-                  icon={FiUsers}
-                  label="Who Does the Action"
-                  valueEn={sarf.verb.person_en}
+                  icon={FiHash}
+                  label="Count & Gender"
+                  valueEn={`${sarf.noun.number_en} · ${sarf.noun.gender_en}`}
                   theme={theme}
                   cardBg={cardBg}
-                  accent="blue"
+                  accent="rose"
                 />
-                <QuickFactCard
-                  icon={FiShield}
-                  label="Voice (Active / Passive)"
-                  valueEn={sarf.verb.voice_en}
-                  theme={theme}
-                  cardBg={cardBg}
-                  accent="violet"
-                />
-                <QuickFactCard
-                  icon={FiSliders}
-                  label={`Verb Form ${sarf.verb.form}`}
-                  valueArabic={sarf.verb.pattern}
-                  valueEn={sarf.verb.meaning_of_form_en}
-                  theme={theme}
-                  cardBg={cardBg}
-                  accent="emerald"
-                />
-              </>
-            )}
-            {sarf.noun && !hideCountGender && (
-              <QuickFactCard
-                icon={FiHash}
-                label="Count & Gender"
-                valueEn={`${sarf.noun.number_en} · ${sarf.noun.gender_en}`}
-                theme={theme}
-                cardBg={cardBg}
-                accent="rose"
-              />
-            )}
-          </div>
+              )}
+            </div>
+          )}
 
           {/* 4. Verb Conjugation Strip + Passive Forms + Full Sub-Modal Trigger */}
           {sarf.verb?.conjugation && (
@@ -671,16 +680,25 @@ export const SyntaxTab = ({ word, theme, cardBg }) => {
   return (
     <div className="space-y-3.5">
       {word.role_en && (
-        <QuickFactCard
-          icon={FiTarget}
-          label="Role in This Ayah"
-          valueEn={word.role_en}
-          theme={theme}
-          cardBg={cardBg}
-          accent="amber"
-        />
+        <div className={`px-3.5 py-2.5 rounded-2xl border flex items-center gap-2.5 ${cardBg}`}>
+          <span
+            className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
+              dark ? 'bg-amber-500/20 text-amber-300' : 'bg-amber-100 text-amber-700'
+            }`}
+            aria-hidden="true"
+          >
+            <SafeIcon icon={FiTarget} className="text-xs" />
+          </span>
+          <div className="min-w-0 flex-1 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+            <span className="text-[10px] font-bold uppercase tracking-wider opacity-65 shrink-0">
+              Role in This Ayah:
+            </span>
+            <span className="text-xs sm:text-sm font-semibold leading-snug">
+              <MixedArabicText text={word.role_en} />
+            </span>
+          </div>
+        </div>
       )}
-      {word.idafa && <IdafaCard idafa={word.idafa} theme={theme} />}
       {word.irab?.en && (
         <div className={`p-4 rounded-2xl border-l-4 border-l-blue-500 border flex items-start gap-3 ${cardBg}`}>
           <span

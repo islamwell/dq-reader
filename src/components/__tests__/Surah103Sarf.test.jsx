@@ -301,7 +301,7 @@ describe('Surah 103 Enhanced Sarf Data & UI', () => {
       expect(lightRefs[0].className).not.toContain('text-islamic-gold');
       expect(screen.queryByTestId('root-summary-card')).not.toBeInTheDocument();
       expect(screen.queryByText('Count & Gender')).not.toBeInTheDocument();
-      expect(screen.getByTestId('quick-facts-grid')).toBeInTheDocument();
+      expect(screen.queryByTestId('quick-facts-grid')).not.toBeInTheDocument();
 
       // Switch to Iʿrāb via click
       fireEvent.click(irabTab);
@@ -566,11 +566,28 @@ describe('Surah 103 Enhanced Sarf Data & UI', () => {
       expect(screen.getByTestId('sound-step-after')).toHaveTextContent('تَوَاصَوْا۟');
     });
 
-    it('preserves v1 layout when opening a Surah 32 word without enhanced fields', () => {
-      const surah32Word = { ...surah32.ayahs['2'].words[0], ayahNumber: 2, surahNumber: 32 };
-      render(
+    it('preserves v1 layout when opening a legacy v1 word without enhanced fields and renders v2 for Surah 32', () => {
+      const legacyV1Word = {
+        position: 1,
+        text_uthmani: 'تَنزِيلُ',
+        translation: 'The revelation',
+        primary_category: 'ism',
+        root: 'ن ز ل',
+        segments: [
+          {
+            text: 'تَنزِيلُ',
+            category: 'ism',
+            tag: 'N',
+            role: 'stem',
+            pos_name_en: 'Noun'
+          }
+        ],
+        ayahNumber: 2,
+        surahNumber: 2
+      };
+      const { rerender } = render(
         <GrammarBottomSheet
-          word={surah32Word}
+          word={legacyV1Word}
           theme="dark"
           onClose={vi.fn()}
           onNavigateWord={vi.fn()}
@@ -582,6 +599,21 @@ describe('Surah 103 Enhanced Sarf Data & UI', () => {
       expect(screen.queryByRole('tablist')).not.toBeInTheDocument();
       expect(screen.getByText(/Sub-word Morpheme Breakdown/i)).toBeInTheDocument();
       expect(screen.getByText('ن ز ل')).toBeInTheDocument();
+
+      const surah32Word = { ...surah32.ayahs['2'].words[0], ayahNumber: 2, surahNumber: 32 };
+      rerender(
+        <GrammarBottomSheet
+          word={surah32Word}
+          theme="dark"
+          onClose={vi.fn()}
+          onNavigateWord={vi.fn()}
+          hasPreviousWord={false}
+          hasNextWord={true}
+        />
+      );
+
+      expect(screen.getByTestId('visual-duo-row')).toBeInTheDocument();
+      expect(screen.getByTestId('idafa-card')).toBeInTheDocument();
     });
   });
 
@@ -626,7 +658,7 @@ describe('Surah 103 Enhanced Sarf Data & UI', () => {
       expect(screen.queryByTestId('ayah-structure-banner')).not.toBeInTheDocument();
     });
 
-    it('omits Ṣarf Cards toggle button on Surah 103, Surah 100, and Surah 32, showing Red/Green/Yellow dots on Surah 103', () => {
+    it('omits Ṣarf Cards toggle button on Surah 103, Surah 100, and Surah 32, showing Red/Green/Yellow dots on Surah 103 & 32', () => {
       const { rerender, container } = render(<GrammarToggle surahNumber={103} />);
       expect(screen.queryByTestId('interlinear-toggle')).not.toBeInTheDocument();
       expect(container.querySelector('.bg-red-600')).toBeTruthy();
@@ -635,6 +667,9 @@ describe('Surah 103 Enhanced Sarf Data & UI', () => {
 
       rerender(<GrammarToggle surahNumber={32} />);
       expect(screen.queryByTestId('interlinear-toggle')).not.toBeInTheDocument();
+      expect(container.querySelector('.bg-red-600')).toBeTruthy();
+      expect(container.querySelector('.bg-emerald-600')).toBeTruthy();
+      expect(container.querySelector('.bg-yellow-500')).toBeTruthy();
 
       rerender(<GrammarToggle surahNumber={100} />);
       expect(screen.queryByTestId('interlinear-toggle')).not.toBeInTheDocument();

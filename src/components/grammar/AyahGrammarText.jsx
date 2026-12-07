@@ -4,7 +4,7 @@ import { CLEAN_INLINE_GRAMMAR_SURAHS } from './sarfStyles';
 import { useQuranData } from '../../contexts/QuranContext';
 
 // Surahs that show continuous wavy-mudaf idafa brackets on the main page
-const IDAFA_BRACKET_SURAHS = new Set([1, 99, 100, 101, 103]);
+const IDAFA_BRACKET_SURAHS = new Set([1, 32, 99, 100, 101, 103]);
 
 /**
  * Builds one continuous SVG path:

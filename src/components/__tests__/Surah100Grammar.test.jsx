@@ -211,10 +211,10 @@ describe('Surah 100 (Al-ʿĀdiyāt) Clean Grammar UX, Color Guide in ? Modal, Co
         />
       );
 
-      const singularBadge = screen.getByTestId('plural-singular-badge');
-      expect(singularBadge).toHaveTextContent('One of them:');
-      expect(singularBadge).toHaveTextContent('قَبْر');
-      expect(singularBadge).toHaveTextContent('a grave');
+      expect(screen.queryByTestId('plural-singular-badge')).not.toBeInTheDocument();
+      const featureGroups = screen.getByTestId('visual-feature-groups');
+      expect(featureGroups).toHaveTextContent('قَبْر');
+      expect(featureGroups).toHaveTextContent('a grave');
 
       // Plain-English facts derived from surah_100.json fields
       expect(buildTraits(qubur).map((t) => `${t.label}:${t.value}`)).toEqual([
