@@ -2,6 +2,7 @@ import React from 'react';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { render, screen, fireEvent, act } from '@testing-library/react';
 import SavedWordsPanel from '../grammar/SavedWordsPanel';
+import GrammarBottomSheet from '../grammar/GrammarBottomSheet';
 import {
   toggleGrammarBookmark,
   getGrammarBookmarkId,
@@ -40,6 +41,22 @@ describe('Saved grammar words', () => {
     expect(saved[0].id).toBe(getGrammarBookmarkId(word));
     expect(saved[0].word.wordsInAyah).toBeUndefined();
     expect(toggleGrammarBookmark(word)).toBe('removed');
+  });
+
+  it('Review button is not treated as an outside click by the open grammar modal', () => {
+    act(() => { toggleGrammarBookmark(word); });
+    const onClose = vi.fn();
+    render(
+      <>
+        <SavedWordsPanel theme="blue" surahLookup={{}} onStudy={vi.fn()} onOpenAyah={vi.fn()} />
+        <GrammarBottomSheet word={word} theme="blue" onClose={onClose} />
+      </>
+    );
+    const review = screen.getByTestId('saved-words-review');
+    fireEvent.pointerDown(review);
+    fireEvent.pointerUp(review);
+    fireEvent.click(review);
+    expect(onClose).not.toHaveBeenCalled();
   });
 
   it('renders saved words and opens study mode', () => {

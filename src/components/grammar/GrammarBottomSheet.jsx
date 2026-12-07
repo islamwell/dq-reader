@@ -2434,7 +2434,7 @@ const GrammarBottomSheet = ({
       if (!el || typeof el.closest !== 'function') return false;
       if (dialogRef.current?.contains(el)) return true;
       if (document.querySelector('dialog[open]')) return true;
-      if (el.closest('[data-arabic-word], .grammar-word-pill, .grammar-word-card')) {
+      if (el.closest('[data-arabic-word], [data-grammar-opener], .grammar-word-pill, .grammar-word-card')) {
         return true;
       }
       return false;

@@ -271,6 +271,8 @@ const SavedWordsPanel = ({ theme, surahLookup, onStudy, onOpenAyah }) => {
           disabled={filtered.length === 0}
           onClick={() => filtered[0] && studyFrom(filtered[0])}
           className={`inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full text-sm font-bold shadow-sm transition-all active:scale-95 disabled:opacity-40 disabled:pointer-events-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${styles.primary}`}
+          data-grammar-opener
+          data-testid="saved-words-review"
           title="Flip through your saved words with ← →"
         >
           <SafeIcon icon={FiPlay} />
