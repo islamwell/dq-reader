@@ -739,6 +739,7 @@ export const SyntaxTab = ({ word, theme, cardBg }) => {
           </div>
         </div>
       )}
+      {word.insight && <InsightTab word={word} theme={theme} cardBg={cardBg} />}
     </div>
   );
 };

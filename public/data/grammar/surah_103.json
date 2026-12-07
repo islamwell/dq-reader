@@ -669,7 +669,7 @@
       "verse_key": "103:3",
       "verse_number": 3,
       "structure_ar": "استثناء متصل من «ٱلْإِنسَـٰنَ»: إِلَّا + ٱلَّذِينَ (اسم موصول في محل نصب مستثنى) + صلة الموصول المكونة من أربع جمل فعلية متعاطفة: ءَامَنُوا۟، وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ، وَتَوَاصَوْا۟ بِٱلْحَقِّ، وَتَوَاصَوْا۟ بِٱلصَّبْرِ.",
-      "structure_en": "Connected exception (istithnāʾ muttaṣil) from al-insān: illā + alladhīna (relative pronoun; mustathnā, naṣb position) + one ṣila (صلة الموصول, no iʿrāb position) of four coordinated verbal clauses: ءَامَنُوا۟ / وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ / وَتَوَاصَوْا۟ بِٱلْحَقِّ / وَتَوَاصَوْا۟ بِٱلصَّبْرِ.",
+      "structure_en": "Everyone is in loss, EXCEPT (إِلَّا) those who (ٱلَّذِينَ) do four things together: (1) believe (ءَامَنُوا۟), (2) do good deeds (وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ), (3) encourage each other to truth (وَتَوَاصَوْا۟ بِٱلْحَقِّ), and (4) encourage each other to patience (وَتَوَاصَوْا۟ بِٱلصَّبْرِ).",
       "words": [
         {
           "position": 1,
@@ -810,7 +810,7 @@
           "transliteration": "āmanū",
           "primary_category": "fil",
           "role_ar": "صلة الموصول",
-          "role_en": "Relative clause",
+          "role_en": "Relative clause (describes \"those who\" — the believers)",
           "segments": [
             {
               "text": "ءَامَنُ",

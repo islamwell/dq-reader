@@ -110,7 +110,7 @@ const THEME_CONJ_SURFACES = {
   }
 };
 
-const VerbConjugationModal = ({ isOpen, onClose, word, theme = 'light', onOpenAyah, renderMoreDetails }) => {
+const VerbConjugationModal = ({ isOpen, onClose, word, theme = 'light', onOpenAyah, renderMoreDetails, inline = false }) => {
   const dialogRef = useRef(null);
   const titleId = useId();
   const captionId = useId();
@@ -149,6 +149,7 @@ const VerbConjugationModal = ({ isOpen, onClose, word, theme = 'light', onOpenAy
 
   // Progressive enhancement fallback for light-dismiss (`closedby="any"`) where unsupported
   useEffect(() => {
+    if (inline) return;
     const dialog = dialogRef.current;
     if (!dialog || !isOpen) return;
     if ('closedBy' in HTMLDialogElement.prototype) return;
@@ -198,16 +199,8 @@ const VerbConjugationModal = ({ isOpen, onClose, word, theme = 'light', onOpenAy
     onOpenAyah?.(surahNum, ayahNum);
   };
 
-  return (
-    <dialog
-      ref={dialogRef}
-      aria-labelledby={titleId}
-      {...{ closedby: 'any' }}
-      onClose={handleDialogClose}
-      data-testid="verb-conjugation-modal"
-      className={`w-[95vw] max-w-3xl rounded-3xl border p-0 m-auto overflow-hidden ${surfaceClass}`}
-    >
-      <div className="p-5 sm:p-6 max-h-[88vh] overflow-y-auto overscroll-contain space-y-5">
+  const body = (
+    <div className={inline ? 'space-y-4' : 'p-5 sm:p-6 max-h-[88vh] overflow-y-auto overscroll-contain space-y-5'}>
         {/* Modal Header */}
         <div className="flex items-start justify-between gap-4 pb-3 border-b border-current/15">
           <div>
@@ -463,6 +456,22 @@ const VerbConjugationModal = ({ isOpen, onClose, word, theme = 'light', onOpenAy
           </div>
         )}
       </div>
+  );
+
+  if (inline) {
+    return <div data-testid="verb-conjugation-inline">{body}</div>;
+  }
+
+  return (
+    <dialog
+      ref={dialogRef}
+      aria-labelledby={titleId}
+      {...{ closedby: 'any' }}
+      onClose={handleDialogClose}
+      data-testid="verb-conjugation-modal"
+      className={`w-[95vw] max-w-3xl rounded-3xl border p-0 m-auto overflow-hidden ${surfaceClass}`}
+    >
+      {body}
     </dialog>
   );
 };

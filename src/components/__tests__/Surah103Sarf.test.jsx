@@ -282,7 +282,7 @@ describe('Surah 103 Enhanced Sarf Data & UI', () => {
 
       const sarfTab = screen.getByRole('tab', { name: /Ṣarf/i });
       const irabTab = screen.getByRole('tab', { name: /Iʿrāb/i });
-      const insightTab = screen.getByRole('tab', { name: /Insight/i });
+      expect(screen.queryByRole('tab', { name: /Insight/i })).not.toBeInTheDocument();
 
       expect(sarfTab).toHaveAttribute('aria-selected', 'true');
       expect(screen.getByTestId('facts-panel')).toBeInTheDocument();
@@ -303,16 +303,11 @@ describe('Surah 103 Enhanced Sarf Data & UI', () => {
       expect(screen.queryByText('Count & Gender')).not.toBeInTheDocument();
       expect(screen.queryByTestId('quick-facts-grid')).not.toBeInTheDocument();
 
-      // Switch to Iʿrāb via click
+      // Switch to Iʿrāb via click — insight content is now inside In this verse
       fireEvent.click(irabTab);
       expect(irabTab).toHaveAttribute('aria-selected', 'true');
       expect(screen.getByRole('tabpanel')).toHaveTextContent(alAsr.irab.en);
-
-      // Switch tabs via keyboard ArrowRight inside tablist (without navigating words)
-      fireEvent.keyDown(irabTab, { key: 'ArrowRight' });
-      expect(insightTab).toHaveAttribute('aria-selected', 'true');
       expect(screen.getByText('Time that is being squeezed')).toBeInTheDocument();
-      expect(handleNavigate).not.toHaveBeenCalled();
 
       // Press 1 to jump back to Morphology tab, and ] to advance to next word
       fireEvent.keyDown(window, { key: '1' });

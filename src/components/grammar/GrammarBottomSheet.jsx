@@ -161,7 +161,7 @@ const getToneColor = (tone, dark, palette = 'surah_103') => {
 const TABS = [
   { id: 'morphology', label: 'Facts', srSuffix: 'Ṣarf', icon: Fi('FiGrid') },
   { id: 'syntax', label: 'In this verse', srSuffix: 'Iʿrāb', icon: Fi('FiCompass') },
-  { id: 'insight', label: 'Insight', srSuffix: '', icon: Fi('FiSun') }
+  { id: 'conjugation', label: 'Conjugation', srSuffix: '', icon: Fi('FiLayers') }
 ];
 
 /* ------------------------------------------------------------------
@@ -766,7 +766,7 @@ const WordBracketDiagram = ({ word, theme, palette, dark, onCopyWord }) => {
         onClick={onCopyWord}
         title="Tap to copy"
         aria-label={`Copy ${word.text_uthmani} to clipboard`}
-        className="quran-text-pak !text-5xl sm:!text-6xl !leading-[1.65] [text-shadow:none] !text-inherit inline-block appearance-none bg-transparent border-0 p-0 cursor-pointer rounded-xl transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400"
+        className="quran-text-pak !text-5xl sm:!text-6xl !leading-[1.65] [text-shadow:none] !text-inherit inline-block scale-[0.97] appearance-none bg-transparent border-0 p-0 cursor-pointer rounded-xl transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400"
       >
         {segments.map((seg, i) => (
           <span
@@ -994,7 +994,7 @@ export const buildFeatureGroups = (word, palette, dark) => {
     });
 
     return [
-      { key: 'verb-col', title: 'Verb', ar: lemmaAr, color: verbColor, tiles: verbTiles },
+      { key: 'verb-col', title: 'فعل', ar: '', color: verbColor, tiles: verbTiles },
       {
         key: 'subject-col',
         title: subjectTitle,
@@ -1920,14 +1920,40 @@ const Sheet = ({
             </div>
 
             <div className="flex items-center gap-1.5 shrink-0">
-              <NavBtn icon={Fi('FiChevronLeft')} label="Previous word" title="Previous word ([ or ←)" onClick={() => onNavigateWord?.(-1)} disabled={!hasPreviousWord} className={navBtn} />
-              <NavBtn icon={Fi('FiChevronRight')} label="Next word" title="Next word (] or →)" onClick={() => onNavigateWord?.(1)} disabled={!hasNextWord} className={navBtn} />
+              <NavBtn
+                icon={Fi('FiChevronLeft')}
+                label="Previous word"
+                title="Previous word ([ or ←)"
+                onClick={() => onNavigateWord?.(-1)}
+                disabled={!hasPreviousWord}
+                className={
+                  dark
+                    ? 'border-sky-400/50 bg-sky-500/15 text-sky-300 hover:bg-sky-500/25 hover:-translate-x-0.5 active:scale-90'
+                    : 'border-sky-300 bg-sky-50 text-sky-700 hover:bg-sky-100 hover:-translate-x-0.5 active:scale-90'
+                }
+              />
+              <NavBtn
+                icon={Fi('FiChevronRight')}
+                label="Next word"
+                title="Next word (] or →)"
+                onClick={() => onNavigateWord?.(1)}
+                disabled={!hasNextWord}
+                className={
+                  dark
+                    ? 'border-emerald-400/50 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25 hover:translate-x-0.5 active:scale-90'
+                    : 'border-emerald-300 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 hover:translate-x-0.5 active:scale-90'
+                }
+              />
               <button
                 type="button"
                 onClick={onClose}
                 title="Close (Esc)"
                 aria-label="Close grammar panel"
-                className={`ml-1 w-9 h-9 rounded-full border grid place-items-center transition-all duration-200 hover:rotate-90 active:scale-95 ${navBtn}`}
+                className={`ml-1 w-9 h-9 rounded-full border grid place-items-center transition-all duration-200 hover:rotate-90 hover:scale-105 active:scale-90 ${
+                  dark
+                    ? 'border-rose-400/50 bg-rose-500/15 text-rose-300 hover:bg-rose-500/25'
+                    : 'border-rose-300 bg-rose-50 text-rose-600 hover:bg-rose-100'
+                }`}
               >
                 <GrammarVisualIcon name="x" className="w-4 h-4" />
               </button>
@@ -1977,7 +2003,7 @@ const Sheet = ({
                   onClick={handleCopyWord}
                   title="Tap to copy"
                   aria-label={`Copy ${word.text_uthmani} to clipboard`}
-                  className="quran-text-pak !text-4xl sm:!text-5xl !leading-[1.7] [text-shadow:none] !text-inherit inline-block appearance-none bg-transparent border-0 p-0 cursor-pointer rounded-xl transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400"
+                  className="quran-text-pak !text-4xl sm:!text-5xl !leading-[1.7] [text-shadow:none] !text-inherit inline-block scale-[0.97] appearance-none bg-transparent border-0 p-0 cursor-pointer rounded-xl transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400"
                 >
                   {segments.map((seg, i) => (
                     <span
@@ -2003,7 +2029,7 @@ const Sheet = ({
                     dark ? 'bg-black/30 border-white/10' : 'bg-slate-100/90 border-slate-200/80'
                   }`}
                 >
-                  {TABS.map((tab) => {
+                  {(word?.sarf?.verb?.conjugation_table ? TABS : TABS.filter((t) => t.id !== 'conjugation')).map((tab) => {
                     const selected = activeTab === tab.id;
                     return (
                       <button
@@ -2053,7 +2079,15 @@ const Sheet = ({
                       />
                     )}
                     {activeTab === 'syntax' && <SyntaxTab word={word} theme={theme} cardBg={cardBg} />}
-                    {activeTab === 'insight' && <InsightTab word={word} theme={theme} cardBg={cardBg} />}
+                    {activeTab === 'conjugation' && word?.sarf?.verb?.conjugation_table && (
+                      <VerbConjugationModal
+                        inline
+                        isOpen={true}
+                        word={word}
+                        theme={theme}
+                        onOpenAyah={onOpenAyah}
+                      />
+                    )}
                   </motion.div>
                 </div>
               </div>
