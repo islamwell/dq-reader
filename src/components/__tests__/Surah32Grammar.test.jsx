@@ -3,7 +3,11 @@ import path from 'node:path';
 import React from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, within } from '@testing-library/react';
-import GrammarBottomSheet from '../grammar/GrammarBottomSheet';
+import GrammarBottomSheet, {
+  buildFeatureGroups,
+  buildTraits,
+  resolveVerbTense
+} from '../grammar/GrammarBottomSheet';
 import AyahGrammarText from '../grammar/AyahGrammarText';
 import GrammarToggle from '../grammar/GrammarToggle';
 import { getIsmCaseMeta } from '../grammar/sarfStyles';
@@ -26,6 +30,9 @@ vi.mock('../../contexts/QuranContext', () => ({
   useQuranData: () => mockContextState
 }));
 
+const surah1 = JSON.parse(
+  fs.readFileSync(path.resolve(process.cwd(), 'public/data/grammar/surah_1.json'), 'utf-8')
+);
 const surah32 = JSON.parse(
   fs.readFileSync(path.resolve(process.cwd(), 'public/data/grammar/surah_32.json'), 'utf-8')
 );
@@ -238,5 +245,86 @@ describe('Surah 32 (As-Sajdah) v2 Grammar Dataset & Consolidated Modal UI', () =
       expect(within(verbDialog).queryByText('Verb Form')).not.toBeInTheDocument();
       expect(within(verbDialog).queryByText('Tense & Time')).not.toBeInTheDocument();
     }
+  });
+
+  it('uses concise Past/Present/Command tense labels across all 101 Surah 32 verbs and fixes Present vs Past classification', () => {
+    const allWords = getAllWords(surah32);
+    const verbs = allWords.filter((w) => w.primary_category === 'fil');
+    expect(verbs).toHaveLength(101);
+
+    const counts = { Past: 0, Present: 0, Command: 0 };
+    for (const verb of verbs) {
+      const tenseEn = verb.sarf?.verb?.tense_en;
+      expect(['Past', 'Present', 'Command']).toContain(tenseEn);
+      counts[tenseEn] += 1;
+
+      const groups = buildFeatureGroups(verb, 'surah_103', false);
+      const tenseTile = groups[0].tiles.find((t) => t.key === 'tense');
+      expect(tenseTile.title).toBe(tenseEn);
+      expect(tenseTile.title).not.toBe('Now or later');
+      expect(tenseTile.title).not.toBe('Certain future');
+
+      const timeTrait = buildTraits(verb).find((t) => t.group === 'time');
+      expect(timeTrait?.value).toBe(tenseEn);
+    }
+
+    expect(counts).toEqual({ Past: 50, Present: 43, Command: 8 });
+
+    // Previously mislabeled Present verbs (containing "imperfect" or "past" in notes) and 32:10:3 ضَلَلْنَا
+    const findVerb = (ayahNum, pos) =>
+      verbs.find((w) => w.ayahNumber === ayahNum && w.position === pos);
+
+    expect(resolveVerbTense(findVerb(3, 2))).toBe('present'); // يَقُولُونَ
+    expect(resolveVerbTense(findVerb(14, 14))).toBe('present'); // تَعْمَلُونَ
+    expect(resolveVerbTense(findVerb(26, 2))).toBe('present'); // يَهْدِ
+    expect(resolveVerbTense(findVerb(27, 2))).toBe('present'); // يَرَوْا۟
+    expect(resolveVerbTense(findVerb(10, 3))).toBe('past'); // ضَلَلْنَا
+
+    // Surah 1 Present verb with "Imperfect" in tense_en also resolves to Present (not Past)
+    const nabudu = { ...surah1.ayahs['5'].words[1], surahNumber: 1, ayahNumber: 5 };
+    expect(resolveVerbTense(nabudu)).toBe('present');
+    expect(buildFeatureGroups(nabudu, 'surah_103', false)[0].tiles[0].title).toBe('Present');
+
+    // UI check on 32:3:2 (يَقُولُونَ) and 32:4:3 (خَلَقَ)
+    const yaqulun = findVerb(3, 2);
+    const khalaqa = findVerb(4, 3);
+    const { rerender } = render(
+      <GrammarBottomSheet
+        word={yaqulun}
+        theme="light"
+        onClose={vi.fn()}
+        onNavigateWord={vi.fn()}
+        hasPreviousWord={true}
+        hasNextWord={true}
+      />
+    );
+    const verbCol = screen.getByTestId('feature-group-verb-col');
+    expect(verbCol).toHaveTextContent('Present');
+    expect(verbCol).not.toHaveTextContent('Now or later');
+
+    rerender(
+      <GrammarBottomSheet
+        word={khalaqa}
+        theme="light"
+        onClose={vi.fn()}
+        onNavigateWord={vi.fn()}
+        hasPreviousWord={true}
+        hasNextWord={true}
+      />
+    );
+    expect(screen.getByTestId('feature-group-verb-col')).toHaveTextContent('Past');
+
+    // Conjugation table in_ayah highlights on 32:15:2, 32:15:6, 32:16:1, 32:20:11
+    const yuminu = findVerb(15, 2);
+    expect(yuminu.sarf.verb.conjugation_table.rows.find((r) => r.in_ayah)?.pronoun_ar).toBe('هُوَ');
+
+    const dhukkiru = findVerb(15, 6);
+    expect(dhukkiru.sarf.verb.conjugation_table.passive.find((p) => p.in_ayah)?.ar).toBe('ذُكِّرُوا۟');
+
+    const tatajafa = findVerb(16, 1);
+    expect(tatajafa.sarf.verb.conjugation_table.rows.find((r) => r.in_ayah)?.pronoun_ar).toBe('هِيَ');
+
+    const uidu = findVerb(20, 11);
+    expect(uidu.sarf.verb.conjugation_table.passive.find((p) => p.in_ayah)?.ar).toBe('أُعِيدُوا۟');
   });
 });

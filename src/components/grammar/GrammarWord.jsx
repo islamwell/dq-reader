@@ -127,10 +127,17 @@ export const getSimplePartOfSpeech = (word) => {
     return 'Ism';
   }
   if (word.primary_category === 'fil') {
-    if (word.tense === 'present') return 'Verb · Present';
-    if (word.tense === 'future') return 'Verb · Future';
-    if (word.voice === 'passive') return 'Verb · Past Passive';
-    return 'Verb · Past';
+    const voiceRaw = String(word.voice || word.sarf?.verb?.voice_en || '').toLowerCase();
+    const isPassive = voiceRaw.includes('passive');
+    const tenseHead = String(word.tense || word.sarf?.verb?.tense_en || '')
+      .toLowerCase()
+      .split('(')[0]
+      .trim();
+    if (/\b(?:command|imperative|amr)\b/.test(tenseHead)) return 'Verb · Command';
+    if (/\b(?:present|imperfect|mu[dḍ][aā]ri[ʿ']?|future)\b/.test(tenseHead)) {
+      return isPassive ? 'Verb · Present Passive' : 'Verb · Present';
+    }
+    return isPassive ? 'Verb · Past Passive' : 'Verb · Past';
   }
   if (word.has_emphasis || word.subclass === 'emphasis') {
     return 'Harf · Emphasis';

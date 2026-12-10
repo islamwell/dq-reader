@@ -176,6 +176,30 @@ const pick = (o, ...keys) => {
   return null;
 };
 
+export const resolveVerbTense = (word) => {
+  const sarf = word?.sarf || {};
+  const v = sarf.verb || (sarf.tense || sarf.tense_en || sarf.voice || sarf.voice_en ? sarf : {});
+  const explicit = s(pick(v, 'tense') ?? (word?.primary_category === 'fil' ? word.tense : null)).trim();
+  if (explicit === 'command' || explicit === 'imperative' || explicit === 'amr') return 'command';
+  if (explicit === 'present' || explicit === 'imperfect' || explicit === 'mudari') return 'present';
+  if (explicit === 'past' || explicit === 'perfect' || explicit === 'madi') return 'past';
+  if (explicit === 'future') return 'present';
+
+  const raw = s(pick(v, 'tense_en', 'verb_tense')).trim();
+  if (!raw) return null;
+
+  const head = raw.split('(')[0].trim();
+  const matchTense = (str) => {
+    if (/\b(?:command|imperative|amr)\b/.test(str)) return 'command';
+    if (/\b(?:present|imperfect|mu[dḍ][aā]ri[ʿ']?)\b/.test(str)) return 'present';
+    if (/\b(?:past|perfect|m[aā][dḍ][iī])\b/.test(str)) return 'past';
+    if (/\bfuture\b/.test(str)) return 'present';
+    return null;
+  };
+
+  return matchTense(head) ?? matchTense(raw) ?? 'past';
+};
+
 export const buildTraits = (word) => {
   const sarf = word?.sarf || {};
   const v = sarf.verb || (sarf.tense || sarf.tense_en || sarf.voice || sarf.voice_en ? sarf : {});
@@ -185,17 +209,19 @@ export const buildTraits = (word) => {
     out.push({ group, label, value, hint, ...visual });
 
   const tense = pick(v, 'tense_en', 'tense', 'verb_tense') ?? (word?.primary_category === 'fil' ? word.tense : null);
-  if (tense) {
-    if (has(tense, 'command', 'amr', 'imperative'))
+  const resolvedTense = resolveVerbTense(word);
+  if (resolvedTense) {
+    if (resolvedTense === 'command')
       add('time', 'Time', 'Command', 'Telling someone to do it', { icon: Fi('FiVolume2') });
-    else if (has(tense, 'present', 'mudari', 'imperfect') && !has(tense, 'past', 'perfect'))
-      add('time', 'Time', 'Now or later', 'Still happening, or yet to happen', { icon: Fi('FiPlay') });
-    else if (has(tense, 'past', 'madi', 'perfect') && has(tense, 'future'))
+    else if (resolvedTense === 'present')
+      add('time', 'Time', 'Present', 'Happening now or ongoing', { icon: Fi('FiPlay') });
+    else if (
+      resolvedTense === 'past' &&
+      /\b(?:certain|assured|guaranteed)\s+future\b|\bfuture\s+certainty\b/.test(s(tense))
+    )
       add('time', 'Time', 'Certain future', 'Past form used for a guaranteed future event', { icon: Fi('FiRewind') });
-    else if (has(tense, 'past', 'madi', 'perfect'))
+    else if (resolvedTense === 'past')
       add('time', 'Time', 'Past', 'It already happened', { icon: Fi('FiRewind') });
-    else if (has(tense, 'future'))
-      add('time', 'Time', 'Later', 'Yet to happen', { icon: Fi('FiPlay') });
   }
 
   const voice = pick(v, 'voice_en', 'voice') ?? (word?.primary_category === 'fil' ? word.voice : null);
@@ -888,39 +914,30 @@ export const buildFeatureGroups = (word, palette, dark) => {
 
     // Column 1: Verb (Tense + Timeline, Form Meaning, Active/Passive Voice)
     const verbTiles = [];
-    const tenseRaw = s(v.tense_en || word.tense || '');
-    if (has(tenseRaw, 'command', 'amr', 'imperative')) {
+    const resolvedTense = resolveVerbTense(word);
+    if (resolvedTense === 'command') {
       verbTiles.push({
         key: 'tense',
         icon: 'command',
         title: 'Command',
-        subtitle: 'request or command (Amr)',
+        subtitle: 'direct request or order',
         color: getToneColor('command', dark, palette)
       });
-    } else if (has(tenseRaw, 'present', 'imperfect') && !has(tenseRaw, 'past', 'perfect')) {
+    } else if (resolvedTense === 'present') {
       verbTiles.push({
         key: 'tense',
         icon: 'present',
-        title: 'Now or later',
-        subtitle: 'ongoing or habitual action',
+        title: 'Present',
+        subtitle: 'ongoing or unfolding action',
         color: getToneColor('present', dark, palette),
         timeline: 'present'
-      });
-    } else if (has(tenseRaw, 'past', 'perfect') && has(tenseRaw, 'future')) {
-      verbTiles.push({
-        key: 'tense',
-        icon: 'future',
-        title: 'Certain future',
-        subtitle: 'spoken as already guaranteed',
-        color: getToneColor('future', dark, palette),
-        timeline: 'future'
       });
     } else {
       verbTiles.push({
         key: 'tense',
         icon: 'past',
         title: 'Past',
-        subtitle: 'already happened',
+        subtitle: 'completed action',
         color: getToneColor('past', dark, palette),
         timeline: 'past'
       });
