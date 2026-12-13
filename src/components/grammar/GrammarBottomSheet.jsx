@@ -1876,7 +1876,7 @@ const Sheet = ({
   const palette =
     word.color_palette === 'surah_100'
       ? 'surah_100'
-      : word.color_palette === 'surah_103' || [1, 2, 18, 32, 99, 101, 103].includes(Number(word.surahNumber))
+      : word.color_palette === 'surah_103' || (Number(word.surahNumber) >= 1 && Number(word.surahNumber) <= 114 && Number(word.surahNumber) !== 100)
         ? 'surah_103'
         : 'default';
   const dark = isDarkSurface(theme);

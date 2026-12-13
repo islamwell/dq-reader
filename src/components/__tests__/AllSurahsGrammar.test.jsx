@@ -1,0 +1,140 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import React from 'react';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import GrammarBottomSheet, {
+  buildFeatureGroups,
+  resolveVerbTense
+} from '../grammar/GrammarBottomSheet';
+import AyahGrammarText from '../grammar/AyahGrammarText';
+import GrammarToggle from '../grammar/GrammarToggle';
+import { CLEAN_INLINE_GRAMMAR_SURAHS, getIsmCaseMeta } from '../grammar/sarfStyles';
+
+const mockContextState = {
+  grammarMode: 'colored',
+  theme: 'light',
+  selectedGrammarWord: null,
+  setSelectedGrammarWord: vi.fn(),
+  grammarData: {},
+  showInterlinear: true,
+  setShowInterlinear: vi.fn(),
+  emphasisPulsePaused: false,
+  setEmphasisPulsePaused: vi.fn(),
+  toggleGrammarMode: vi.fn(),
+  setGrammarMode: vi.fn()
+};
+
+vi.mock('../../contexts/QuranContext', () => ({
+  useQuranData: () => mockContextState
+}));
+
+const grammarDir = path.resolve(process.cwd(), 'public/data/grammar');
+const versesJson = JSON.parse(
+  fs.readFileSync(path.resolve(process.cwd(), 'public/data/quran-verses.json'), 'utf-8')
+);
+
+describe('All 114 Surahs Enhanced v2 Grammar Coverage', () => {
+  beforeEach(() => {
+    mockContextState.grammarMode = 'colored';
+    mockContextState.theme = 'light';
+    mockContextState.grammarData = {};
+  });
+
+  it('provides all 114 surah JSON files with 100% Uthmani parity, segment concatenation parity, valid ism cases, and valid verb tenses across all 6,236 ayahs', () => {
+    expect(CLEAN_INLINE_GRAMMAR_SURAHS.size).toBe(114);
+
+    let totalAyahs = 0;
+    let totalWords = 0;
+
+    for (let s = 1; s <= 114; s++) {
+      const filePath = path.join(grammarDir, `surah_${s}.json`);
+      expect(fs.existsSync(filePath)).toBe(true);
+
+      const surahData = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+      const expectedVerses = versesJson[String(s)].verses;
+
+      expect(surahData.surah_number).toBe(s);
+      expect(surahData.enhanced).toBe(true);
+      expect(surahData.total_verses).toBe(expectedVerses.length);
+      expect(Object.keys(surahData.ayahs)).toHaveLength(expectedVerses.length);
+
+      for (const qVerse of expectedVerses) {
+        const vn = qVerse.verse_number;
+        const ayahObj = surahData.ayahs[String(vn)];
+        expect(ayahObj).toBeDefined();
+
+        const qWords = qVerse.text_uthmani.trim().split(/\s+/);
+        expect(ayahObj.words).toHaveLength(qWords.length);
+
+        for (let idx = 0; idx < qWords.length; idx++) {
+          const word = ayahObj.words[idx];
+          expect(word.text_uthmani).toBe(qWords[idx]);
+          const joined = (word.segments || []).map((seg) => seg.text).join('');
+          expect(joined).toBe(word.text_uthmani);
+
+          if (word.primary_category === 'ism') {
+            expect(['rafa', 'nasab', 'jar']).toContain(getIsmCaseMeta(word).key);
+          }
+
+          if (word.sarf?.verb) {
+            const resolved = resolveVerbTense({ ...word, surahNumber: s, ayahNumber: vn });
+            expect(['past', 'present', 'command']).toContain(resolved);
+            const groups = buildFeatureGroups({ ...word, surahNumber: s, ayahNumber: vn }, 'surah_103', false);
+            expect(['Past', 'Present', 'Command']).toContain(groups[0].tiles[0].title);
+          }
+
+          totalWords += 1;
+        }
+        totalAyahs += 1;
+      }
+    }
+
+    expect(totalAyahs).toBe(6236);
+    expect(totalWords).toBe(77433);
+  });
+
+  it('renders clean inline grammar text, toggle dots, and accurate Command/Present modals on newly added surahs (Surah 36 & Surah 112)', () => {
+    const surah36 = JSON.parse(fs.readFileSync(path.join(grammarDir, 'surah_36.json'), 'utf-8'));
+    const surah112 = JSON.parse(fs.readFileSync(path.join(grammarDir, 'surah_112.json'), 'utf-8'));
+    mockContextState.grammarData = { 36: surah36, 112: surah112 };
+
+    render(<AyahGrammarText words={surah36.ayahs['2'].words} surahNumber={36} ayahNumber={2} />);
+    expect(screen.queryByTestId('interlinear-word')).not.toBeInTheDocument();
+
+    const { container } = render(<GrammarToggle surahNumber={112} />);
+    expect(screen.queryByTestId('interlinear-toggle')).not.toBeInTheDocument();
+    expect(container.querySelector('.bg-red-600')).toBeTruthy();
+    expect(container.querySelector('.bg-emerald-600')).toBeTruthy();
+    expect(container.querySelector('.bg-yellow-500')).toBeTruthy();
+
+    // 112:1:1 قُلْ -> Command
+    const qul = { ...surah112.ayahs['1'].words[0], ayahNumber: 1, surahNumber: 112 };
+    const { rerender } = render(
+      <GrammarBottomSheet
+        word={qul}
+        theme="light"
+        onClose={vi.fn()}
+        onNavigateWord={vi.fn()}
+        hasPreviousWord={false}
+        hasNextWord={true}
+      />
+    );
+    expect(screen.getByTestId('feature-group-verb-col')).toHaveTextContent('Command');
+
+    // 112:3:2 يَلِدْ -> Present
+    const yalid = { ...surah112.ayahs['3'].words[1], ayahNumber: 3, surahNumber: 112 };
+    rerender(
+      <GrammarBottomSheet
+        word={yalid}
+        theme="light"
+        onClose={vi.fn()}
+        onNavigateWord={vi.fn()}
+        hasPreviousWord={true}
+        hasNextWord={true}
+      />
+    );
+    expect(screen.getByTestId('feature-group-verb-col')).toHaveTextContent('Present');
+    expect(screen.getByTestId('feature-group-verb-col')).not.toHaveTextContent('Now or later');
+  });
+});

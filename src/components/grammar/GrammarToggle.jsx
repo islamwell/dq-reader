@@ -25,7 +25,7 @@ const GrammarToggle = ({ className = '', surahNumber = null }) => {
   );
   const isSurah100Palette = surahGrammar?.color_palette === 'surah_100';
   const isSurah103Palette =
-    surahGrammar?.color_palette === 'surah_103' || [1, 2, 18, 32, 99, 101, 103].includes(resolvedSurah);
+    surahGrammar?.color_palette === 'surah_103' || (resolvedSurah >= 1 && resolvedSurah <= 114 && resolvedSurah !== 100);
   const cardsActive = Boolean(supportsInterlinearCards && showInterlinear && grammarMode !== 'off');
 
   const getButtonStyles = () => {

@@ -211,14 +211,14 @@ describe('Surah Al-Fatiha (Surah 1) grammar data & clean inline UX', () => {
     });
   });
 
-  it('renders continuous wavy-mudaf brackets on Surah 100 Ayah 8 (لِحُبِّ ٱلْخَيْرِ) and omits brackets on Surah 3', () => {
+  it('renders continuous wavy-mudaf brackets on Surah 100 Ayah 8 (لِحُبِّ ٱلْخَيْرِ) and omits brackets on unknown surah 999', () => {
     const { rerender } = render(
       <AyahGrammarText words={surah100.ayahs['8'].words} surahNumber={100} ayahNumber={8} />
     );
     expect(screen.getAllByTestId('idafa-bracket')).toHaveLength(1);
 
     rerender(
-      <AyahGrammarText words={surah100.ayahs['8'].words} surahNumber={3} ayahNumber={8} />
+      <AyahGrammarText words={surah100.ayahs['8'].words} surahNumber={999} ayahNumber={8} />
     );
     expect(screen.queryByTestId('idafa-bracket')).not.toBeInTheDocument();
   });
