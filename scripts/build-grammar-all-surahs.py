@@ -233,6 +233,24 @@ CURATED_ROOT_MEANINGS = {
     "عدو": "enemy, crossing bounds",
     "شيطن": "being far from good, rebellious (Satan)",
     "شطن": "being far from good, rebellious (Satan)",
+    "قسط": "justice, fairness, acting equitably",
+    "شرك": "sharing, associating partners",
+    "صبح": "morning, dawn; entering upon a state",
+    "بني": "building, constructing; son or descendants",
+    "كلل": "wholeness, entirety, every part",
+    "حكم": "wise judgment, authority, firm wisdom",
+    "صدق": "truthfulness, sincerity, confirming truth",
+    "كذب": "lying, denying truth as false",
+    "شهد": "witnessing firsthand, testifying, being present",
+    "قضي": "decreeing, completing, settling a matter",
+    "هدي": "guiding onto the right path",
+    "ضلل": "straying, losing the right path",
+    "غفر": "forgiving, covering and protecting from harm",
+    "عذب": "torment, painful punishment",
+    "نعم": "blessing, comfort, ease and favor",
+    "بأس": "hardship, might, severe distress",
+    "ليس": "negating a state (is not / are not)",
+    "عسي": "hoping or expecting (perhaps / it may be)",
 }
 
 # Imperative / short Corpus lemmas mapped to proper past 3ms lemmas
@@ -284,6 +302,7 @@ LEMMA_FIXES = {
     "مَلَكَتْ": "مَلَكَ",
     "أَغْنَتْ": "أَغْنَى",
     "تَبْتَئِسْ": "اِبْتَأَسَ",
+    "حَىَّ": "حَيِيَ",
 }
 
 # Verified corrections to Quranic Arabic Corpus v0.4 verb tagging errors
@@ -346,6 +365,154 @@ VERB_CORPUS_OVERRIDES = {
     (36, 54, 3): {"passive": True, "mood": "IND"},
     (28, 58, 10): {"passive": True},
     (22, 46, 16): {"mood": "IND"},
+    # 7 Form IV Past 3MS verbs mistagged IMPF|1S in QAC v0.4
+    (4, 105, 10): {"tense": "PERF", "vf": "4", "person": "3MS"},
+    (7, 190, 2): {"tense": "PERF", "vf": "4", "person": "3MS"},
+    (7, 190, 8): {"tense": "PERF", "vf": "4", "person": "3MS"},
+    (9, 74, 20): {"tense": "PERF", "vf": "4", "person": "3MS"},
+    (9, 75, 6): {"tense": "PERF", "vf": "4", "person": "3MS"},
+    (65, 7, 20): {"tense": "PERF", "vf": "4", "person": "3MS"},
+    (79, 32, 2): {"tense": "PERF", "vf": "4", "person": "3MS"},
+    # 2:237:16 إِلَّا أَن يَعْفُونَ (3FP nūn al-niswah in subjunctive slot, mistagged 3MP|IND)
+    (2, 237, 16): {"person": "3FP", "mood": "SUBJ"},
+    # Subjunctive after أَن mistagged IND in QAC / mustafa0x
+    (2, 228, 10): {"mood": "SUBJ"},
+    (2, 232, 9): {"mood": "SUBJ"},
+    (4, 19, 19): {"mood": "SUBJ"},
+    (24, 60, 12): {"mood": "SUBJ"},
+    (28, 86, 5): {"mood": "SUBJ"},
+    (33, 37, 25): {"mood": "SUBJ"},
+    (33, 72, 10): {"mood": "SUBJ"},
+    (65, 1, 21): {"mood": "SUBJ"},
+    (65, 4, 19): {"mood": "SUBJ"},
+    (74, 52, 7): {"mood": "SUBJ"},
+    # Jussive after لَمْ / لَمَّا / لَا الناهية / إِنْ الشرطية / جواب الطلب mistagged SUBJ or IND
+    (2, 233, 23): {"mood": "JUS"},
+    (5, 41, 39): {"mood": "JUS"},
+    (8, 73, 7): {"mood": "JUS"},
+    (9, 8, 3): {"mood": "JUS"},
+    (9, 50, 8): {"mood": "JUS"},
+    (9, 50, 14): {"mood": "JUS"},
+    (9, 74, 26): {"mood": "JUS"},
+    (9, 74, 31): {"mood": "JUS"},
+    (11, 14, 2): {"mood": "JUS"},
+    (11, 38, 13): {"mood": "JUS"},
+    (14, 8, 4): {"mood": "JUS"},
+    (14, 31, 5): {"mood": "JUS"},
+    (14, 31, 7): {"mood": "JUS"},
+    (14, 34, 7): {"mood": "JUS"},
+    (15, 3, 2): {"mood": "JUS"},
+    (15, 3, 3): {"mood": "JUS"},
+    (16, 18, 2): {"mood": "JUS"},
+    (17, 25, 7): {"mood": "JUS"},
+    (17, 53, 3): {"mood": "JUS"},
+    (18, 20, 3): {"mood": "JUS"},
+    (18, 20, 5): {"mood": "JUS"},
+    (18, 29, 19): {"mood": "JUS"},
+    (18, 29, 20): {"mood": "JUS"},
+    (18, 82, 33): {"mood": "JUS"},
+    (22, 27, 5): {"mood": "JUS"},
+    (22, 42, 2): {"mood": "JUS"},
+    (24, 32, 9): {"mood": "JUS"},
+    (24, 49, 5): {"mood": "JUS"},
+    (24, 54, 7): {"mood": "JUS"},
+    (24, 54, 16): {"mood": "JUS"},
+    (24, 54, 17): {"mood": "JUS"},
+    (26, 37, 1): {"mood": "JUS"},
+    (29, 18, 2): {"mood": "JUS"},
+    (33, 20, 8): {"mood": "JUS"},
+    (33, 54, 2): {"mood": "JUS"},
+    (35, 4, 2): {"mood": "JUS"},
+    (35, 14, 2): {"mood": "JUS"},
+    (35, 25, 2): {"mood": "JUS"},
+    (39, 7, 2): {"mood": "JUS"},
+    (39, 7, 12): {"mood": "JUS"},
+    (40, 12, 11): {"mood": "JUS"},
+    (43, 83, 2): {"mood": "JUS"},
+    (43, 83, 3): {"mood": "JUS"},
+    (45, 14, 4): {"mood": "JUS"},
+    (47, 35, 3): {"mood": "JUS"},
+    (47, 36, 7): {"mood": "JUS"},
+    (47, 36, 8): {"mood": "JUS"},
+    (47, 37, 4): {"mood": "JUS"},
+    (47, 38, 22): {"mood": "JUS"},
+    (48, 16, 21): {"mood": "JUS"},
+    (49, 14, 16): {"mood": "JUS"},
+    (52, 44, 2): {"mood": "JUS"},
+    (52, 44, 7): {"mood": "JUS"},
+    (54, 2, 2): {"mood": "JUS"},
+    (54, 2, 4): {"mood": "JUS"},
+    (54, 2, 5): {"mood": "JUS"},
+    (62, 3, 4): {"mood": "JUS"},
+    # Defective -ā (ـَىٰ) Indicative verbs mistagged MOOD:SUBJ in QAC v0.4
+    (3, 5, 4): {"mood": "IND"},
+    (4, 108, 14): {"mood": "IND"},
+    (4, 127, 9): {"mood": "IND"},
+    (6, 50, 20): {"mood": "IND"},
+    (6, 160, 11): {"mood": "IND"},
+    (7, 203, 12): {"mood": "IND"},
+    (9, 94, 17): {"mood": "IND"},
+    (9, 96, 11): {"mood": "IND"},
+    (9, 105, 3): {"mood": "IND"},
+    (9, 127, 10): {"mood": "IND"},
+    (10, 104, 21): {"mood": "IND"},
+    (10, 109, 3): {"mood": "IND"},
+    (11, 12, 5): {"mood": "IND"},
+    (11, 27, 8): {"mood": "IND"},
+    (11, 27, 13): {"mood": "IND"},
+    (11, 84, 19): {"mood": "IND"},
+    (11, 91, 9): {"mood": "IND"},
+    (12, 36, 8): {"mood": "IND"},
+    (12, 36, 14): {"mood": "IND"},
+    (12, 36, 25): {"mood": "IND"},
+    (12, 78, 13): {"mood": "IND"},
+    (12, 111, 11): {"mood": "IND"},
+    (14, 38, 9): {"mood": "IND"},
+    (16, 59, 1): {"mood": "IND"},
+    (16, 70, 4): {"mood": "IND"},
+    (16, 90, 9): {"mood": "IND"},
+    (17, 13, 12): {"mood": "IND"},
+    (17, 18, 16): {"mood": "IND"},
+    (17, 107, 14): {"mood": "IND"},
+    (18, 110, 6): {"mood": "IND"},
+    (22, 30, 16): {"mood": "IND"},
+    (23, 37, 7): {"mood": "IND"},
+    (24, 40, 23): {"mood": "IND"},
+    (24, 47, 7): {"mood": "IND"},
+    (26, 218, 2): {"mood": "IND"},
+    (28, 20, 6): {"mood": "IND"},
+    (28, 53, 2): {"mood": "IND"},
+    (28, 57, 14): {"mood": "IND"},
+    (28, 80, 14): {"mood": "IND"},
+    (28, 84, 11): {"mood": "IND"},
+    (29, 51, 7): {"mood": "IND"},
+    (33, 2, 3): {"mood": "IND"},
+    (33, 34, 3): {"mood": "IND"},
+    (34, 6, 1): {"mood": "IND"},
+    (35, 18, 30): {"mood": "IND"},
+    (35, 28, 9): {"mood": "IND"},
+    (35, 36, 7): {"mood": "IND"},
+    (36, 20, 6): {"mood": "IND"},
+    (38, 70, 2): {"mood": "IND"},
+    (39, 7, 8): {"mood": "IND"},
+    (39, 10, 17): {"mood": "IND"},
+    (39, 42, 2): {"mood": "IND"},
+    (40, 16, 5): {"mood": "IND"},
+    (40, 40, 5): {"mood": "IND"},
+    (41, 6, 6): {"mood": "IND"},
+    (41, 35, 2): {"mood": "IND"},
+    (41, 35, 7): {"mood": "IND"},
+    (45, 24, 8): {"mood": "IND"},
+    (45, 34, 3): {"mood": "IND"},
+    (46, 9, 18): {"mood": "IND"},
+    (46, 25, 8): {"mood": "IND"},
+    (50, 17, 2): {"mood": "IND"},
+    (53, 4, 5): {"mood": "IND"},
+    (53, 12, 4): {"mood": "IND"},
+    (53, 35, 5): {"mood": "IND"},
+    (53, 40, 4): {"mood": "IND"},
+    (53, 41, 2): {"mood": "IND"},
+    (55, 27, 1): {"mood": "IND"},
 }
 
 VERB_PERSON_CODES = (
@@ -356,13 +523,13 @@ VERB_PERSON_CODES = (
 
 # Prohibitive لا particles mistagged NEG instead of PRO in QAC v0.4
 PROHIBITIVE_LA_OVERRIDES = {
-    (4, 105, 12), (9, 40, 19), (9, 49, 6), (9, 84, 1), (10, 94, 19), (10, 95, 1),
+    (2, 233, 22), (4, 105, 12), (9, 40, 19), (9, 49, 6), (9, 84, 1), (10, 94, 19), (10, 95, 1),
     (11, 17, 26), (11, 36, 13), (11, 46, 11), (16, 127, 6), (21, 89, 6), (23, 27, 26),
     (25, 52, 1), (26, 87, 1), (26, 213, 1), (27, 70, 1), (28, 76, 23), (28, 86, 12),
     (28, 87, 13), (28, 88, 1), (29, 8, 14), (31, 15, 12),
 }
 
-# Minimal clean mapping for common irregular English verbs (to produce natural past/present forms)
+# Clean mapping for irregular English verbs (produces natural past forms without "builded", "forbidded", etc.)
 IRREG_PAST = {
     "be": "was", "say": "said", "make": "made", "know": "knew", "give": "gave",
     "take": "took", "come": "came", "go": "went", "see": "saw", "do": "did",
@@ -378,6 +545,23 @@ IRREG_PAST = {
     "drive": "drove", "fall": "fell", "feed": "fed", "feel": "felt", "fight": "fought",
     "flee": "fled", "forgive": "forgave", "get": "got", "grow": "grew", "hurt": "hurt",
     "lose": "lost", "mean": "meant", "sit": "sat", "wear": "wore", "become": "became",
+    "build": "built", "spread": "spread", "split": "split", "forbid": "forbade",
+    "strive": "strove", "bind": "bound", "grind": "ground", "wind": "wound",
+    "shine": "shone", "arise": "arose", "awake": "awoke", "wake": "woke",
+    "tear": "tore", "shake": "shook", "forsake": "forsook", "overtake": "overtook",
+    "undertake": "undertook", "partake": "partook", "mistake": "mistook",
+    "withdraw": "withdrew", "withhold": "withheld", "uphold": "upheld", "behold": "beheld",
+    "overcome": "overcame", "outdo": "outdid", "undo": "undid", "mislead": "misled",
+    "shed": "shed", "shut": "shut", "thrust": "thrust", "spit": "spat",
+    "sink": "sank", "shrink": "shrank", "sing": "sang", "ring": "rang", "spring": "sprang",
+    "cling": "clung", "fling": "flung", "sling": "slung", "sting": "stung", "wring": "wrung",
+    "hang": "hung", "dig": "dug", "stick": "stuck", "spin": "spun", "swim": "swam",
+    "fly": "flew", "blow": "blew", "slay": "slew", "lay": "laid", "lie": "lay",
+    "bite": "bit", "light": "lit", "slide": "slid", "ride": "rode", "smite": "smote",
+    "stride": "strode", "freeze": "froze", "weave": "wove", "steal": "stole",
+    "weep": "wept", "sweep": "swept", "creep": "crept", "kneel": "knelt", "deal": "dealt",
+    "leap": "leapt", "dwell": "dwelt", "bend": "bent", "lend": "lent", "rend": "rent",
+    "breed": "bred", "bleed": "bled", "speed": "sped", "have": "had",
 }
 
 # Words ending in 's' that should NOT have 's' stripped as 3rd-person singular
@@ -559,28 +743,42 @@ def clean_noun_root_gloss(gloss):
     return g or "this meaning"
 
 
-def clean_verb_infinitive(gloss):
-    """Turn a WBW verb gloss like '(I) seek refuge' or 'whispers' or 'has sent down' into a clean base verb."""
+BAD_INFINITIVE_HEADS = {
+    "has", "have", "had", "is", "are", "was", "were", "am", "not", "no", "never",
+    "the", "a", "an", "in", "on", "of", "for", "with", "from", "to", "by", "at",
+}
+
+
+def clean_verb_infinitive(gloss, strip_trailing_obj=False, root_meaning_fallback=""):
+    """Turn a WBW verb gloss like '(I) seek refuge' or 'they drove you out' into a clean base verb."""
     g = clean_gloss(gloss).lower().strip(" .,;:!?\"'")
-    # Iteratively strip leading conjunctions, pronouns, and auxiliaries
     strip_rx = re.compile(
-        r"^(?:and|then|so|that|but|or|not|never|truly|surely|verily|indeed|if|when|who|which|"
-        r"i|we|you|he|she|they|it|those|them|him|her|us|"
+        r"^(?:and|then|so|that|but|or|not|never|truly|surely|verily|indeed|if|when|who|which|let|lest|"
+        r"i|we|you|he|she|they|it|those|them|him|her|us|both\s+of\s+you|all\s+of\s+you|"
         r"do|does|did|don't|didn't|won't|will|shall|would|should|may|might|can|could|must|"
         r"has|have|had|be|is|are|was|were|am|being|been|to)\s+"
     )
-    for _ in range(5):
+    for _ in range(6):
         nxt = strip_rx.sub("", g)
         if nxt == g:
             break
         g = nxt
     g = g.strip()
-    if not g:
-        return "act"
+
+    if strip_trailing_obj and g:
+        # Remove trailing direct-object pronouns that came from an attached suffix (e.g. "write it" -> "write", "drove you out" -> "drive out")
+        g = re.sub(r"\b(?:both of them|both of you|all of them|all of you|them|him|her|it|you|me|us)\b", " ", g)
+        g = re.sub(r"\s+", " ", g).strip()
+
+    if not g or g.split()[0] in BAD_INFINITIVE_HEADS:
+        if root_meaning_fallback:
+            rm = re.sub(r"\([^)]*\)", "", root_meaning_fallback.split(";")[0].split(",")[0]).strip().lower()
+            if rm.startswith("to "):
+                return rm[3:].strip() or "do"
+        return "be" if "not" in (gloss or "").lower() else "do"
 
     words = g.split()
     first = words[0]
-    # Normalize simple 3rd-person singular -s on the first verb word
     if len(first) > 3 and first.endswith("s") and first not in KEEP_FINAL_S and not first.endswith("ss"):
         if first.endswith("ies") and len(first) > 4:
             first = first[:-3] + "y"
@@ -588,6 +786,20 @@ def clean_verb_infinitive(gloss):
             first = first[:-2]
         else:
             first = first[:-1]
+    # Normalize past-tense first verb back to base infinitive if WBW used past (e.g. "drove" -> "drive", "created" -> "create")
+    rev_irreg = {v: k for k, v in IRREG_PAST.items() if k != "be" and v != k}
+    if first in rev_irreg:
+        first = rev_irreg[first]
+    elif len(first) > 4 and first.endswith("ied"):
+        first = first[:-3] + "y"
+    elif len(first) > 4 and first.endswith("ed") and not first.endswith(("eed", "ied")):
+        cand = first[:-2]
+        if len(cand) >= 3 and cand[-1] == cand[-2] and cand[-1] not in "aeioulsz":
+            first = cand[:-1]
+        elif cand.endswith(("at", "iv", "ov", "ul", "ur", "id", "ud", "ac", "ag", "ak", "am", "ap", "ar", "as", "av", "az", "ib", "ic", "ig", "ik", "il", "im", "ip", "ir", "is", "it", "iz", "ob", "oc", "od", "og", "ok", "ol", "om", "op", "or", "os", "ot", "oz", "ub", "uc", "ug", "uk", "um", "up", "us", "ut", "uz")):
+            first = first[:-1]
+        else:
+            first = cand
     words[0] = first
     return " ".join(words)
 
@@ -630,44 +842,99 @@ def to_pres3s_en(base_verb):
     return " ".join(words)
 
 
+def _form_viii_prefix(f1):
+    """Assimilate Form VIII infixed ت according to classical Arabic phonology."""
+    if f1 in ("و", "ي", "أ"):
+        return "تَّ"  # اتَّقَى، اتَّصَلَ، اتَّخَذَ
+    if f1 in ("ص", "ض", "ط", "ظ"):
+        return f"{f1}َّ" if f1 == "ط" else f"{f1}ْطَ"  # اصْطَفَى، اضْطَرَّ، اطَّلَعَ
+    if f1 in ("د", "ذ", "ز"):
+        return "دَّ" if f1 in ("د", "ذ") else "زْدَ"  # ازْدَادَ، ادَّكَرَ
+    return f"{f1}ْتَ"
+
+
+def _merge_hamza_Cluster(ar):
+    """Normalize impossible Arabic hamza sequences into standard orthography."""
+    ar = ar.replace("أَأْ", "آ").replace("أَا", "آ").replace("إِأْ", "إِي").replace("أُأْ", "أُو")
+    ar = ar.replace("اآ", "آ")
+    return ar
+
+
 def derive_past_3ms(r, form_roman):
     if len(r) == 4:
         f1, f2, f3, f4 = r
         return f"{f1}َ{f2}ْ{f3}َ{f4}َ"
     f1, f2, f3 = (r + ["", "", ""])[:3]
-    is_hollow = f2 in ("و", "ي")
     is_defective = f3 in ("و", "ي")
-    is_doubled = bool(f2 and f2 == f3)
+    is_hollow = (f2 in ("و", "ي")) and not is_defective
+    is_doubled = bool(f2 and f2 == f3) and not is_defective
     if form_roman == "II":
-        return f"{f1}َ{f2}َّى" if is_defective else f"{f1}َ{f2}َّ{f3}َ"
-    if form_roman == "III":
-        return f"{f1}َا{f2}َى" if is_defective else f"{f1}َا{f2}َ{f3}َ"
-    if form_roman == "IV":
+        out = f"{f1}َ{f2}َّى" if is_defective else f"{f1}َ{f2}َّ{f3}َ"
+    elif form_roman == "III":
+        if is_doubled:
+            out = f"{f1}َا{f2}َّ"
+        elif is_defective:
+            out = f"{f1}َا{f2}َى"
+        else:
+            out = f"{f1}َا{f2}َ{f3}َ"
+    elif form_roman == "IV":
         if is_hollow:
-            return f"أَ{f1}َا{f3}َ"
-        return f"أَ{f1}ْ{f2}َى" if is_defective else f"أَ{f1}ْ{f2}َ{f3}َ"
-    if form_roman == "V":
-        return f"تَ{f1}َ{f2}َّى" if is_defective else f"تَ{f1}َ{f2}َّ{f3}َ"
-    if form_roman == "VI":
-        return f"تَ{f1}َا{f2}َى" if is_defective else f"تَ{f1}َا{f2}َ{f3}َ"
-    if form_roman == "VII":
-        return f"اِن{f1}َ{f2}َ{f3}َ"
-    if form_roman == "VIII":
-        return f"اِ{f1}ْتَ{f2}َى" if is_defective else f"اِ{f1}ْتَ{f2}َ{f3}َ"
-    if form_roman == "X":
+            out = f"أَ{f1}َا{'ءَ' if f3 == 'أ' else f3 + 'َ'}"
+        elif is_doubled:
+            out = f"أَ{f1}َ{f2}َّ"
+        elif is_defective:
+            out = f"أَ{f1}ْ{f2}َا" if f2 == "ي" else f"أَ{f1}ْ{f2}َى"
+        else:
+            out = f"أَ{f1}ْ{f2}َ{f3}َ"
+    elif form_roman == "V":
+        out = f"تَ{f1}َ{f2}َّى" if is_defective else f"تَ{f1}َ{f2}َّ{f3}َ"
+    elif form_roman == "VI":
+        if is_doubled:
+            out = f"تَ{f1}َا{f2}َّ"
+        elif is_defective:
+            out = f"تَ{f1}َا{f2}َى"
+        else:
+            out = f"تَ{f1}َا{f2}َ{f3}َ"
+    elif form_roman == "VII":
         if is_hollow:
-            return f"اِسْتَ{f1}َا{f3}َ"
-        return f"اِسْتَ{f1}ْ{f2}َى" if is_defective else f"اِسْتَ{f1}ْ{f2}َ{f3}َ"
-    # Form I
-    if is_hollow:
-        return f"{f1}َا{f3}َ"
-    if is_doubled:
-        return f"{f1}َ{f2}َّ"
-    if f3 == "و":
-        return f"{f1}َ{f2}َا"
-    if f3 == "ي":
-        return f"{f1}َ{f2}َى"
-    return f"{f1}َ{f2}َ{f3}َ"
+            out = f"اِن{f1}َا{f3}َ"
+        elif is_doubled:
+            out = f"اِن{f1}َ{f2}َّ"
+        elif is_defective:
+            out = f"اِن{f1}َ{f2}َى"
+        else:
+            out = f"اِن{f1}َ{f2}َ{f3}َ"
+    elif form_roman == "VIII":
+        p8 = _form_viii_prefix(f1 if (f1 != "أ" or "".join(r) == "أخذ") else "ء").replace("ءْتَ", "ئْتَ")
+        if is_hollow:
+            out = f"اِ{p8[:-1]}َا{f3}َ"
+        elif is_doubled:
+            out = f"اِ{p8}{f2}َّ"
+        elif is_defective:
+            out = f"اِ{p8}{f2}َى"
+        else:
+            out = f"اِ{p8}{f2}َ{f3}َ"
+    elif form_roman == "X":
+        if is_hollow:
+            out = f"اِسْتَ{f1}َا{'ءَ' if f3 == 'أ' else f3 + 'َ'}"
+        elif is_doubled:
+            out = f"اِسْتَ{f1}َ{f2}َّ"
+        elif is_defective:
+            out = f"اِسْتَ{f1}ْ{f2}َا" if f2 == "ي" else f"اِسْتَ{f1}ْ{f2}َى"
+        else:
+            out = f"اِسْتَ{f1}ْ{f2}َ{f3}َ"
+    else:
+        if is_hollow:
+            out = f"{f1}َا{'ءَ' if f3 == 'أ' else f3 + 'َ'}"
+        elif is_doubled:
+            out = f"{f1}َ{f2}َّ"
+        elif f3 == "و":
+            out = f"{f1}َ{f2}َا"
+        elif f3 == "ي":
+            out = f"{f1}َ{f2}ِيَ" if f2 == "ي" else f"{f1}َ{f2}َى"
+        else:
+            out = f"{f1}َ{f2}َ{f3}َ"
+    return _merge_hamza_Cluster(out)
 
 
 def is_malformed_past_lemma(lemma, r, form_roman):
@@ -675,11 +942,17 @@ def is_malformed_past_lemma(lemma, r, form_roman):
         return True
     first_root = r[0] if r else ""
     last_root = r[-1] if r else ""
-    if form_roman not in ("V", "VI") and lemma[0] in ("ي", "ت") and first_root not in ("ي", "ت"):
+    if lemma[0] == "ي" and first_root != "ي":
+        return True
+    if form_roman not in ("V", "VI") and lemma[0] == "ت" and first_root != "ت":
         return True
     if (lemma.endswith("تْ") or lemma.endswith("تَ")) and last_root != "ت":
         return True
     if lemma.endswith(("ْ", "ُ")):
+        return True
+    if form_roman != "I" and len(strip_marks(lemma)) < 3:
+        return True
+    if len(r) == 3 and r[2] in ("و", "ي") and form_roman in ("II", "III", "IV", "V", "VI", "VII", "VIII", "X") and lemma.endswith("َّ"):
         return True
     return False
 
@@ -696,37 +969,131 @@ def derive_principal_parts(r, form_roman):
             f"يُ{f1}َ{f2}ْ{f3}َ{f4}ُ",
         )
     f1, f2, f3 = (r + ["", "", ""])[:3]
+    r_str = "".join(r)
+    is_defective = f3 in ("و", "ي")
+    is_hollow = (f2 in ("و", "ي")) and not is_defective
+    is_doubled = bool(f2 and f2 == f3) and not is_defective
+    f3_kasra = "ئ" if f3 == "أ" else f3
+
+    def finalize(parts):
+        return tuple(_merge_hamza_Cluster(p) for p in parts)
+
     if form_roman == "II":
-        if f3 in ("و", "ي"):
-            return f"يُ{f1}َ{f2}ِّي", f"{f1}َ{f2}ِّ", f"تَ{f1}ْ{f2}ِيَة", f"مُ{f1}َ{f2}ٍّ", f"{f1}ُ{f2}ِّيَ", f"يُ{f1}َ{f2}َّى"
-        return f"يُ{f1}َ{f2}ِّ{f3}ُ", f"{f1}َ{f2}ِّ{f3}ْ", f"تَ{f1}ْ{f2}ِي{f3}", f"مُ{f1}َ{f2}ِّ{f3}", f"{f1}ُ{f2}ِّ{f3}َ", f"يُ{f1}َ{f2}َّ{f3}ُ"
+        if is_defective:
+            return finalize((f"يُ{f1}َ{f2}ِّي", f"{f1}َ{f2}ِّ", f"تَ{f1}ْ{f2}ِيَة", f"مُ{f1}َ{f2}ٍّ", f"{f1}ُ{f2}ِّيَ", f"يُ{f1}َ{f2}َّى"))
+        if f3 == "أ":
+            return finalize((f"يُ{f1}َ{f2}ِّئُ", f"{f1}َ{f2}ِّئْ", f"تَ{f1}ْ{f2}ِئَة", f"مُ{f1}َ{f2}ِّئ", f"{f1}ُ{f2}ِّئَ", f"يُ{f1}َ{f2}َّأُ"))
+        return finalize((f"يُ{f1}َ{f2}ِّ{f3}ُ", f"{f1}َ{f2}ِّ{f3}ْ", f"تَ{f1}ْ{f2}ِي{f3}", f"مُ{f1}َ{f2}ِّ{f3}", f"{f1}ُ{f2}ِّ{f3}َ", f"يُ{f1}َ{f2}َّ{f3}ُ"))
+
     if form_roman == "III":
-        return f"يُ{f1}َا{f2}ِ{f3}ُ", f"{f1}َا{f2}ِ{f3}ْ", f"مُ{f1}َا{f2}َ{f3}َة", f"مُ{f1}َا{f2}ِ{f3}", f"{f1}ُو{f2}ِ{f3}َ", f"يُ{f1}َا{f2}َ{f3}ُ"
+        f1_u = "ؤ" if f1 == "أ" else f1
+        if is_defective:
+            return finalize((f"يُ{f1_u}َا{f2}ِي", f"{f1}َا{f2}ِ", f"مُ{f1_u}َا{f2}َاة", f"مُ{f1_u}َا{f2}ٍ", f"{f1}ُو{f2}ِيَ", f"يُ{f1_u}َا{f2}َى"))
+        if is_doubled:
+            return finalize((f"يُ{f1_u}َا{f2}ُّ", f"{f1}َا{f2}َّ", f"مُ{f1_u}َا{f2}َّة", f"مُ{f1_u}َا{f2}ّ", f"{f1}ُو{f2}َّ", f"يُ{f1_u}َا{f2}ُّ"))
+        return finalize((f"يُ{f1_u}َا{f2}ِ{f3_kasra}ُ", f"{f1}َا{f2}ِ{f3_kasra}ْ", f"مُ{f1_u}َا{f2}َ{f3}َة", f"مُ{f1_u}َا{f2}ِ{f3_kasra}", f"{f1}ُو{f2}ِ{f3}َ", f"يُ{f1_u}َا{f2}َ{f3}ُ"))
+
     if form_roman == "IV":
-        return f"يُ{f1}ْ{f2}ِ{f3}ُ", f"أَ{f1}ْ{f2}ِ{f3}ْ", f"إِ{f1}ْ{f2}َا{f3}", f"مُ{f1}ْ{f2}ِ{f3}", f"أُ{f1}ْ{f2}ِ{f3}َ", f"يُ{f1}ْ{f2}َ{f3}ُ"
+        f1_suk = "ؤْ" if f1 == "أ" else ("و" if f1 == "و" else f"{f1}ْ")
+        f1_cmd = "آ" if f1 == "أ" else f"أَ{f1}ْ"
+        f1_mas = "إِي" if f1 in ("أ", "و") else f"إِ{f1}ْ"
+        if is_hollow:
+            end_u = "ءُ" if f3 == "أ" else f"{f3}ُ"
+            end_suk = "ئْ" if f3 == "أ" else f"{f3}ْ"
+            end_a = "ءَة" if f3 == "أ" else f"{f3}َة"
+            end_d = "ء" if f3 == "أ" else f3
+            return finalize((f"يُ{f1}ِي{end_u}", f"أَ{f1}ِ{end_suk}", f"إِ{f1}َا{end_a}", f"مُ{f1}ِي{end_d}", f"أُ{f1}ِيمَ" if f3 == "م" else f"أُ{f1}ِي{end_d}َ", f"يُ{f1}َا{end_u}"))
+        if is_doubled:
+            return finalize((f"يُ{f1}ِ{f2}ُّ", f"أَ{f1}ِ{f2}َّ", f"{f1_mas}{f2}َا{f3}", f"مُ{f1}ِ{f2}ّ", f"أُ{f1}ِ{f2}َّ", f"يُ{f1}َ{f2}ُّ"))
+        if is_defective:
+            return finalize((f"يُ{f1_suk}{f2}ِي", f"{f1_cmd}{f2}ِ", f"{f1_mas}{f2}َاء", f"مُ{f1_suk}{f2}ٍ", f"أُو{f2}ِيَ" if f1 in ("أ", "و") else f"أُ{f1}ْ{f2}ِيَ", f"يُ{f1_suk}{f2}َى"))
+        return finalize((f"يُ{f1_suk}{f2}ِ{f3_kasra}ُ", f"{f1_cmd}{f2}ِ{f3_kasra}ْ", f"{f1_mas}{f2}َا{f3}", f"مُ{f1_suk}{f2}ِ{f3_kasra}", f"أُو{f2}ِ{f3}َ" if f1 in ("أ", "و") else f"أُ{f1}ْ{f2}ِ{f3}َ", f"يُ{f1_suk}{f2}َ{f3}ُ"))
+
     if form_roman == "V":
-        return f"يَتَ{f1}َ{f2}َّ{f3}ُ", f"تَ{f1}َ{f2}َّ{f3}ْ", f"تَ{f1}َ{f2}ُّ{f3}", f"مُتَ{f1}َ{f2}ِّ{f3}", f"تُ{f1}ُ{f2}ِّ{f3}َ", f"يُتَ{f1}َ{f2}َّ{f3}ُ"
+        if is_defective:
+            return finalize((f"يَتَ{f1}َ{f2}َّى", f"تَ{f1}َ{f2}َّ", f"تَ{f1}َ{f2}ٍّ", f"مُتَ{f1}َ{f2}ٍّ", f"تُ{f1}ُ{f2}ِّيَ", f"يُتَ{f1}َ{f2}َّى"))
+        return finalize((f"يَتَ{f1}َ{f2}َّ{f3}ُ", f"تَ{f1}َ{f2}َّ{f3}ْ", f"تَ{f1}َ{f2}ُّ{f3}", f"مُتَ{f1}َ{f2}ِّ{f3_kasra}", f"تُ{f1}ُ{f2}ِّ{f3}َ", f"يُتَ{f1}َ{f2}َّ{f3}ُ"))
+
     if form_roman == "VI":
-        return f"يَتَ{f1}َا{f2}َ{f3}ُ", f"تَ{f1}َا{f2}َ{f3}ْ", f"تَ{f1}َا{f2}ُ{f3}", f"مُتَ{f1}َا{f2}ِ{f3}", f"تُ{f1}ُو{f2}ِ{f3}َ", f"يُتَ{f1}َا{f2}َ{f3}ُ"
+        if is_defective:
+            return finalize((f"يَتَ{f1}َا{f2}َى", f"تَ{f1}َا{f2}َ", f"تَ{f1}َا{f2}ٍ", f"مُتَ{f1}َا{f2}ٍ", f"تُ{f1}ُو{f2}ِيَ", f"يُتَ{f1}َا{f2}َى"))
+        if is_doubled:
+            return finalize((f"يَتَ{f1}َا{f2}ُّ", f"تَ{f1}َا{f2}َّ", f"تَ{f1}َا{f2}ّ", f"مُتَ{f1}َا{f2}ّ", f"تُ{f1}ُو{f2}َّ", f"يُتَ{f1}َا{f2}ُّ"))
+        return finalize((f"يَتَ{f1}َا{f2}َ{f3}ُ", f"تَ{f1}َا{f2}َ{f3}ْ", f"تَ{f1}َا{f2}ُ{f3}", f"مُتَ{f1}َا{f2}ِ{f3_kasra}", f"تُ{f1}ُو{f2}ِ{f3}َ", f"يُتَ{f1}َا{f2}َ{f3}ُ"))
+
     if form_roman == "VII":
-        return f"يَن{f1}َ{f2}ِ{f3}ُ", f"اِن{f1}َ{f2}ِ{f3}ْ", f"اِن{f1}ِ{f2}َا{f3}", f"مُن{f1}َ{f2}ِ{f3}", f"أُن{f1}ُ{f2}ِ{f3}َ", f"يُن{f1}َ{f2}َ{f3}ُ"
+        if is_hollow:
+            return finalize((f"يَن{f1}َا{f3}ُ", f"اِن{f1}َ{f3}ْ", f"اِن{f1}ِيَا{f3}", f"مُن{f1}َا{f3}", f"أُن{f1}ِي{f3}َ", f"يُن{f1}َا{f3}ُ"))
+        if is_doubled:
+            return finalize((f"يَن{f1}َ{f2}ُّ", f"اِن{f1}َ{f2}َّ", f"اِن{f1}ِ{f2}َا{f3}", f"مُن{f1}َ{f2}ّ", f"أُن{f1}ُ{f2}َّ", f"يُن{f1}َ{f2}ُّ"))
+        if is_defective:
+            return finalize((f"يَن{f1}َ{f2}ِي", f"اِن{f1}َ{f2}ِ", f"اِن{f1}ِ{f2}َاء", f"مُن{f1}َ{f2}ٍ", f"أُن{f1}ُ{f2}ِيَ", f"يُن{f1}َ{f2}َى"))
+        return finalize((f"يَن{f1}َ{f2}ِ{f3_kasra}ُ", f"اِن{f1}َ{f2}ِ{f3_kasra}ْ", f"اِن{f1}ِ{f2}َا{f3}", f"مُن{f1}َ{f2}ِ{f3_kasra}", f"أُن{f1}ُ{f2}ِ{f3}َ", f"يُن{f1}َ{f2}َ{f3}ُ"))
+
     if form_roman == "VIII":
-        return f"يَ{f1}ْتَ{f2}ِ{f3}ُ", f"اِ{f1}ْتَ{f2}ِ{f3}ْ", f"اِ{f1}ْتِ{f2}َا{f3}", f"مُ{f1}ْتَ{f2}ِ{f3}", f"أُ{f1}ْتُ{f2}ِ{f3}َ", f"يُ{f1}ْتَ{f2}َ{f3}ُ"
+        p8 = _form_viii_prefix(f1 if (f1 != "أ" or r_str == "أخذ") else "ء")
+        p8_pres = p8.replace("ءْتَ", "أْتَ")
+        p8_cmd = p8.replace("ءْتَ", "ئْتَ")
+        p8_mas = p8_cmd[:-1] + "ِ"
+        p8_part = p8.replace("ءْتَ", "ؤْتَ")
+        p8_ppass = p8_part[:-1] + "ُ"
+        if is_hollow:
+            return finalize((f"يَ{p8_pres[:-1]}َا{f3}ُ", f"اِ{p8_cmd[:-1]}َ{f3}ْ", f"اِ{p8_mas}ِيَا{f3}", f"مُ{p8_part[:-1]}َا{f3}", f"أُ{p8_ppass[:-1]}ِي{f3}َ", f"يُ{p8_part[:-1]}َا{f3}ُ"))
+        if is_doubled:
+            return finalize((f"يَ{p8_pres}{f2}ُّ", f"اِ{p8_cmd}{f2}َّ", f"اِ{p8_mas}{f2}َا{f3}", f"مُ{p8_part}{f2}ّ", f"أُ{p8_ppass}{f2}َّ", f"يُ{p8_part}{f2}ُّ"))
+        if is_defective:
+            return finalize((f"يَ{p8_pres}{f2}ِي", f"اِ{p8_cmd}{f2}ِ", f"اِ{p8_mas}{f2}َاء", f"مُ{p8_part}{f2}ٍ", f"أُ{p8_ppass}{f2}ِيَ", f"يُ{p8_part}{f2}َى"))
+        return finalize((f"يَ{p8_pres}{f2}ِ{f3_kasra}ُ", f"اِ{p8_cmd}{f2}ِ{f3_kasra}ْ", f"اِ{p8_mas}{f2}َا{f3}", f"مُ{p8_part}{f2}ِ{f3_kasra}", f"أُ{p8_ppass}{f2}ِ{f3}َ", f"يُ{p8_part}{f2}َ{f3}ُ"))
+
     if form_roman == "X":
-        return f"يَسْتَ{f1}ْ{f2}ِ{f3}ُ", f"اِسْتَ{f1}ْ{f2}ِ{f3}ْ", f"اِسْتِ{f1}ْ{f2}َا{f3}", f"مُسْتَ{f1}ْ{f2}ِ{f3}", f"أُسْتُ{f1}ْ{f2}ِ{f3}َ", f"يُسْتَ{f1}ْ{f2}َ{f3}ُ"
+        if is_hollow:
+            end_u = "ءُ" if f3 == "أ" else f"{f3}ُ"
+            end_suk = "ئْ" if f3 == "أ" else f"{f3}ْ"
+            end_a = "ءَة" if f3 == "أ" else f"{f3}َة"
+            end_d = "ء" if f3 == "أ" else f3
+            return finalize((f"يَسْتَ{f1}ِي{end_u}", f"اِسْتَ{f1}ِ{end_suk}", f"اِسْتِ{f1}َا{end_a}", f"مُسْتَ{f1}ِي{end_d}", f"أُسْتُ{f1}ِي{end_d}َ", f"يُسْتَ{f1}َا{end_u}"))
+        if is_doubled:
+            return finalize((f"يَسْتَ{f1}ِ{f2}ُّ", f"اِسْتَ{f1}ِ{f2}َّ", f"اِسْتِ{f1}ْ{f2}َا{f3}", f"مُسْتَ{f1}ِ{f2}ّ", f"أُسْتُ{f1}ِ{f2}َّ", f"يُسْتَ{f1}َ{f2}ُّ"))
+        if is_defective:
+            return finalize((f"يَسْتَ{f1}ْ{f2}ِي", f"اِسْتَ{f1}ْ{f2}ِ", f"اِسْتِ{f1}ْ{f2}َاء", f"مُسْتَ{f1}ْ{f2}ٍ", f"أُسْتُ{f1}ْ{f2}ِيَ", f"يُسْتَ{f1}ْ{f2}َى"))
+        return finalize((f"يَسْتَ{f1}ْ{f2}ِ{f3_kasra}ُ", f"اِسْتَ{f1}ْ{f2}ِ{f3_kasra}ْ", f"اِسْتِ{f1}ْ{f2}َا{f3}", f"مُسْتَ{f1}ْ{f2}ِ{f3_kasra}", f"أُسْتُ{f1}ْ{f2}ِ{f3}َ", f"يُسْتَ{f1}ْ{f2}َ{f3}ُ"))
+
+    # Form I
+    if r_str == "حيي":
+        return ("يَحْيَا", "اِحْيَ", "حَيَاة", "حَيّ", "حُيِيَ", "يُحْيَا")
+    doer_f1 = "آ" if f1 == "أ" else f"{f1}َا"
     if f2 == "و":
-        return f"يَ{f1}ُو{f3}ُ", f"{f1}ُ{f3}ْ", f"{f1}َوْ{f3}", f"{f1}َا{f2}ِ{f3}", f"{f1}ِي{f3}َ", f"يُ{f1}َا{f3}ُ"
+        end_d = "ء" if f3 == "أ" else f3
+        return finalize((f"يَ{f1}ُو{end_d}ُ", f"{f1}ُ{end_d}ْ", f"{f1}َوْ{end_d}", f"{doer_f1}ئِ{end_d}", f"{f1}ِي{end_d}َ", f"يُ{f1}َا{end_d}ُ"))
     if f2 == "ي":
-        return f"يَ{f1}ِي{f3}ُ", f"{f1}ِ{f3}ْ", f"{f1}َيْ{f3}", f"{f1}َا{f2}ِ{f3}", f"{f1}ِي{f3}َ", f"يُ{f1}َا{f3}ُ"
-    if f3 in ("ي", "و"):
-        return f"يَ{f1}ْ{f2}ِي", f"اِ{f1}ْ{f2}ِ", f"{f1}َ{f2}ْ{f3}", f"{f1}َا{f2}ٍ", f"{f1}ُ{f2}ِيَ", f"يُ{f1}ْ{f2}َىٰ"
-    return f"يَ{f1}ْ{f2}ُ{f3}ُ", f"اُ{f1}ْ{f2}ُ{f3}ْ", f"{f1}َ{f2}ْ{f3}", f"{f1}َا{f2}ِ{f3}", f"{f1}ُ{f2}ِ{f3}َ", f"يُ{f1}ْ{f2}َ{f3}ُ"
+        if f3 == "أ":
+            return finalize((f"يَ{f1}ِيءُ", f"{f1}ِئْ", f"{f1}َيْء", f"{doer_f1}ءٍ", f"{f1}ِيءَ", f"يُ{f1}َاءُ"))
+        return finalize((f"يَ{f1}ِي{f3}ُ", f"{f1}ِ{f3}ْ", f"{f1}َيْ{f3}", f"{doer_f1}ئِ{f3}", f"{f1}ِي{f3}َ", f"يُ{f1}َا{f3}ُ"))
+    if is_doubled:
+        return finalize((f"يَ{f1}ُ{f2}ُّ", f"{f1}ُ{f2}َّ", f"{f1}َ{f2}ّ", f"{doer_f1}{f2}ّ", f"{f1}ُ{f2}َّ", f"يُ{f1}َ{f2}ُّ"))
+    if f3 == "و":
+        cmd = f"اُ{f1}ْ{f2}ُ" if f1 != "أ" else f"اُؤْ{f2}ُ"
+        return finalize((f"يَ{f1}ْ{f2}ُو", cmd, f"{f1}َ{f2}ْو", f"{doer_f1}{f2}ٍ", f"{f1}ُ{f2}ِيَ", f"يُ{f1}ْ{f2}َىٰ"))
+    if f3 == "ي":
+        cmd = "اِئْتِ" if r_str == "أتي" else ("رَ" if r_str == "رأي" else (f"{f2}ِ" if f1 == "و" else (f"اِئْ{f2}ِ" if f1 == "أ" else f"اِ{f1}ْ{f2}ِ")))
+        pres = f"يَ{f2}ِي" if f1 == "و" else ("يَرَىٰ" if r_str == "رأي" else f"يَ{f1}ْ{f2}ِي")
+        return finalize((pres, cmd, f"{f1}َ{f2}ْي", f"{doer_f1}{f2}ٍ", f"{f1}ُ{f2}ِيَ", f"يُ{f1}ْ{f2}َىٰ"))
+    if f1 == "و":
+        return finalize((f"يَ{f2}ِ{f3_kasra}ُ", f"{f2}ِ{f3_kasra}ْ", f"وَ{f2}ْ{f3}", f"وَا{f2}ِ{f3_kasra}", f"وُ{f2}ِ{f3}َ", f"يُو{f2}َ{f3}ُ"))
+    if r_str in ("أخذ", "أكل", "أمر"):
+        cmd = {"أخذ": "خُذْ", "أكل": "كُلْ", "أمر": "مُرْ"}[r_str]
+        return finalize((f"يَأْ{f2}ُ{f3}ُ", cmd, f"أَ{f2}ْ{f3}", f"آ{f2}ِ{f3}", f"أُ{f2}ِ{f3}َ", f"يُؤْ{f2}َ{f3}ُ"))
+    if f1 == "أ":
+        return finalize((f"يَأْ{f2}َ{f3}ُ", f"اِئْ{f2}َ{f3}ْ", f"أَ{f2}ْ{f3}", f"آ{f2}ِ{f3_kasra}", f"أُ{f2}ِ{f3}َ", f"يُؤْ{f2}َ{f3}ُ"))
+    if f3 == "أ":
+        return finalize((f"يَ{f1}ْ{f2}َأُ", f"اِ{f1}ْ{f2}َأْ", f"{f1}َ{f2}ْء", f"{doer_f1}{f2}ِئ", f"{f1}ُ{f2}ِئَ", f"يُ{f1}ْ{f2}َأُ"))
+    return finalize((f"يَ{f1}ْ{f2}ُ{f3}ُ", f"اُ{f1}ْ{f2}ُ{f3}ْ", f"{f1}َ{f2}ْ{f3}", f"{doer_f1}{f2}ِ{f3}", f"{f1}ُ{f2}ِ{f3}َ", f"يُ{f1}ْ{f2}َ{f3}ُ"))
 
 
 def tag_conjugation_in_ayah(ct, person_code, tense_en, voice_en):
     p_map = {
-        "3MS": "هُوَ", "3MD": "هُوَ", "3FS": "هِيَ", "3MP": "هُمْ", "3FP": "هُنَّ",
-        "2MS": "أَنتَ", "2FS": "أَنتِ", "2MP": "أَنتُمْ", "2FP": "أَنتُمْ",
+        "3MS": "هُوَ", "3MD": "هُوَ", "3FD": "هِيَ", "3FS": "هِيَ", "3MP": "هُمْ", "3FP": "هُنَّ",
+        "2MS": "أَنتَ", "2MD": "أَنتَ", "2FD": "أَنتِ", "2FS": "أَنتِ", "2MP": "أَنتُمْ", "2FP": "أَنتُمْ",
         "1S": "أَنَا", "1P": "نَحْنُ", "3D": "هُوَ", "2D": "أَنتَ",
     }
     target_ar = p_map.get(person_code, "هُوَ")
@@ -757,7 +1124,65 @@ def tag_conjugation_in_ayah(ct, person_code, tense_en, voice_en):
             ct["rows"][0]["in_ayah"] = True
 
 
-def make_conjugation_table(root_str, form_roman, lemma_ar, gloss, person_code, tense_en, voice_en, curated_tables):
+def _make_frozen_verb_table(kind, person_code, tense_en, voice_en):
+    """Authentic past-only tables for Arabic frozen verbs (الأفعال الجامدة: لَيْسَ، عَسَىٰ، نِعْمَ، بِئْسَ)."""
+    if kind == "ليس":
+        rows = [
+            {"pronoun_ar": "هُوَ", "pronoun_en": "He", "past_ar": "لَيْسَ", "past_en": "he is not", "present_ar": "—", "present_en": "frozen verb (no present)"},
+            {"pronoun_ar": "هِيَ", "pronoun_en": "She", "past_ar": "لَيْسَتْ", "past_en": "she is not", "present_ar": "—", "present_en": "frozen verb (no present)"},
+            {"pronoun_ar": "هُمْ", "pronoun_en": "They (m.)", "past_ar": "لَيْسُوا", "past_en": "they are not", "present_ar": "—", "present_en": "frozen verb (no present)"},
+            {"pronoun_ar": "هُنَّ", "pronoun_en": "They (f.)", "past_ar": "لَسْنَ", "past_en": "they f. are not", "present_ar": "—", "present_en": "frozen verb (no present)"},
+            {"pronoun_ar": "أَنتَ", "pronoun_en": "You (m. sg.)", "past_ar": "لَسْتَ", "past_en": "you are not", "present_ar": "—", "present_en": "frozen verb (no present)"},
+            {"pronoun_ar": "أَنتِ", "pronoun_en": "You (f. sg.)", "past_ar": "لَسْتِ", "past_en": "you f. are not", "present_ar": "—", "present_en": "frozen verb (no present)"},
+            {"pronoun_ar": "أَنتُمْ", "pronoun_en": "You (all)", "past_ar": "لَسْتُمْ", "past_en": "you all are not", "present_ar": "—", "present_en": "frozen verb (no present)"},
+            {"pronoun_ar": "أَنَا", "pronoun_en": "I", "past_ar": "لَسْتُ", "past_en": "I am not", "present_ar": "—", "present_en": "frozen verb (no present)"},
+            {"pronoun_ar": "نَحْنُ", "pronoun_en": "We", "past_ar": "لَسْنَا", "past_en": "we are not", "present_ar": "—", "present_en": "frozen verb (no present)"},
+        ]
+        lemma_ar, lemma_en = "لَيْسَ", "not to be"
+    elif kind == "عسى":
+        rows = [
+            {"pronoun_ar": "هُوَ", "pronoun_en": "He", "past_ar": "عَسَىٰ", "past_en": "perhaps he / it may be", "present_ar": "—", "present_en": "frozen verb (no present)"},
+            {"pronoun_ar": "هِيَ", "pronoun_en": "She", "past_ar": "عَسَتْ", "past_en": "perhaps she", "present_ar": "—", "present_en": "frozen verb (no present)"},
+            {"pronoun_ar": "هُمْ", "pronoun_en": "They (m.)", "past_ar": "عَسَوْا", "past_en": "perhaps they", "present_ar": "—", "present_en": "frozen verb (no present)"},
+            {"pronoun_ar": "هُنَّ", "pronoun_en": "They (f.)", "past_ar": "عَسَيْنَ", "past_en": "perhaps they f.", "present_ar": "—", "present_en": "frozen verb (no present)"},
+            {"pronoun_ar": "أَنتَ", "pronoun_en": "You (m. sg.)", "past_ar": "عَسَيْتَ", "past_en": "perhaps you", "present_ar": "—", "present_en": "frozen verb (no present)"},
+            {"pronoun_ar": "أَنتِ", "pronoun_en": "You (f. sg.)", "past_ar": "عَسَيْتِ", "past_en": "perhaps you f.", "present_ar": "—", "present_en": "frozen verb (no present)"},
+            {"pronoun_ar": "أَنتُمْ", "pronoun_en": "You (all)", "past_ar": "عَسَيْتُمْ", "past_en": "perhaps you all", "present_ar": "—", "present_en": "frozen verb (no present)"},
+            {"pronoun_ar": "أَنَا", "pronoun_en": "I", "past_ar": "عَسَيْتُ", "past_en": "perhaps I", "present_ar": "—", "present_en": "frozen verb (no present)"},
+            {"pronoun_ar": "نَحْنُ", "pronoun_en": "We", "past_ar": "عَسَيْنَا", "past_en": "perhaps we", "present_ar": "—", "present_en": "frozen verb (no present)"},
+        ]
+        lemma_ar, lemma_en = "عَسَىٰ", "to hope / perhaps be"
+    else:
+        is_nima = kind == "نعم"
+        lemma_ar = "نِعْمَ" if is_nima else "بِئْسَ"
+        lemma_en = "to be excellent" if is_nima else "to be wretched"
+        gloss_en = "how excellent is" if is_nima else "how wretched is"
+        rows = [
+            {"pronoun_ar": "هُوَ", "pronoun_en": "He", "past_ar": lemma_ar, "past_en": f"{gloss_en} he / it", "present_ar": "—", "present_en": "frozen praise/blame verb"},
+            {"pronoun_ar": "هِيَ", "pronoun_en": "She", "past_ar": f"{lemma_ar}تْ", "past_en": f"{gloss_en} she / it", "present_ar": "—", "present_en": "frozen praise/blame verb"},
+        ]
+    ct = {
+        "verb_lemma_ar": lemma_ar,
+        "verb_lemma_en": lemma_en,
+        "form": "Form I (Frozen)",
+        "rows": rows,
+        "passive": [{"label_en": "Note", "ar": "فِعْلٌ جَامِد", "en": "frozen verb — past form only"}],
+        "imperative": [],
+    }
+    tag_conjugation_in_ayah(ct, person_code, tense_en, voice_en)
+    strip = [{"label_en": "Past (frozen)", "ar": lemma_ar}]
+    return strip, ct
+
+
+def make_conjugation_table(root_str, form_roman, lemma_ar, gloss, person_code, tense_en, voice_en, curated_tables, has_obj_pron=False, root_meaning=""):
+    lem_stripped = strip_marks(lemma_ar or "")
+    if root_str == "ليس" or lem_stripped == "ليس":
+        return _make_frozen_verb_table("ليس", person_code, tense_en, voice_en)
+    if root_str in ("عسي", "عسو") or lem_stripped == "عسى":
+        return _make_frozen_verb_table("عسى", person_code, tense_en, voice_en)
+    if lemma_ar in ("نِعْمَ", "بِئْسَ"):
+        return _make_frozen_verb_table("نعم" if lemma_ar == "نِعْمَ" else "بئس", person_code, tense_en, voice_en)
+
     fixed_lemma = LEMMA_FIXES.get(lemma_ar, lemma_ar) if lemma_ar else None
     lemma_clean = strip_marks(fixed_lemma or "")
     template = curated_tables.get((lemma_clean, form_roman)) or curated_tables.get((root_str, form_roman))
@@ -789,51 +1214,117 @@ def make_conjugation_table(root_str, form_roman, lemma_ar, gloss, person_code, t
         if is_malformed_past_lemma(past_3ms, r, form_roman):
             past_3ms = derive_past_3ms(r, form_roman)
 
-    base_en = clean_verb_infinitive(gloss)
+    # Ensure doubled verbs keep final shadda+fatha (e.g. أَعَدَّ, مَدَّ, حَاجَّ, تَمَاسَّ)
+    is_defective_3 = len(r) == 3 and r[2] in ("و", "ي")
+    if len(r) == 3 and r[1] == r[2] and not is_defective_3 and form_roman in ("I", "III", "IV", "VI", "VII", "VIII", "X") and not past_3ms.endswith("َّ"):
+        past_3ms = derive_past_3ms(r, form_roman)
+
+    base_en = clean_verb_infinitive(gloss, strip_trailing_obj=has_obj_pron, root_meaning_fallback=root_meaning)
     past_en = to_past_en(base_en)
     pres3s_en = to_pres3s_en(base_en)
     pres_3ms, cmd_2ms, masdar, doer, pass_past, pass_pres = derive_principal_parts(r, form_roman)
 
+    is_doubled_3 = len(r) == 3 and f2 == f3 and not is_defective_3 and form_roman in ("I", "III", "IV", "VI", "VII", "VIII", "X")
+    is_hollow_3 = len(r) == 3 and f2 in ("و", "ي") and not is_defective_3 and form_roman in ("I", "IV", "VII", "VIII", "X")
     past_stem = re.sub(r"[َُِ]$", "", past_3ms)
-    if past_stem.endswith("ى") or past_stem.endswith("ا"):
-        past_12_stem = past_stem[:-1] + ("يْ" if past_stem.endswith("ى") else "وْ")
-        past_3mp = past_stem[:-1] + "وْا"
-        past_3fs = past_stem[:-1] + "تْ"
-    elif len(r) == 3 and f2 in ("و", "ي") and form_roman == "I":
-        past_12_stem = f"{f1}ُ{f3}ْ" if f2 == "و" else f"{f1}ِ{f3}ْ"
-        past_3mp = f"{past_stem}وا"
-        past_3fs = f"{past_stem}تْ"
-    elif len(r) == 3 and f2 == f3 and form_roman == "I":
-        past_12_stem = f"{f1}َ{f2}َ{f3}ْ"
-        past_3mp = f"{past_stem}وا"
-        past_3fs = f"{past_stem}تْ"
+
+    if past_stem.endswith(("ى", "ىٰ")) or (past_stem.endswith("ا") and is_defective_3):
+        base_def = re.sub(r"(?:ىٰ|ى|ا)$", "", past_stem)
+        is_alif_w = (f3 == "و" and form_roman == "I")
+        past_12_stem = base_def + ("وْ" if is_alif_w else "يْ")
+        past_3mp = base_def + "وْا"
+        past_3fs = base_def + "تْ"
+    elif is_doubled_3:
+        # Unroll gemination before consonant suffixes (أَعْدَدْتَ، مَدَدْتَ، حَاجَجْتَ، تَمَاسَسْتَ، اسْتَحْبَبْتَ)
+        unrolled_map = {
+            "I": f"{f1}َ{f2}َ{f3}ْ",
+            "III": _merge_hamza_Cluster(f"{f1}َا{f2}َ{f3}ْ"),
+            "IV": _merge_hamza_Cluster(f"أَ{f1}ْ{f2}َ{f3}ْ"),
+            "VI": f"تَ{f1}َا{f2}َ{f3}ْ",
+            "VII": f"اِن{f1}َ{f2}َ{f3}ْ",
+            "VIII": f"اِ{_form_viii_prefix(f1)}{f2}َ{f3}ْ",
+            "X": f"اِسْتَ{f1}ْ{f2}َ{f3}ْ",
+        }
+        past_12_stem = unrolled_map[form_roman]
+        past_3mp = f"{past_stem}ُوا"
+        past_3fs = f"{past_3ms}تْ"
+    elif is_hollow_3:
+        if form_roman == "I":
+            past_12_stem = f"{f1}ُ{f3}ْ" if f2 == "و" else f"{f1}ِ{f3}ْ"
+        else:
+            # Derived hollow verbs shorten ā -> a before consonant suffixes (أَقَمْتَ، اسْتَقَمْتَ، اخْتَرْتَ)
+            short_stem = re.sub(r"َا([^ا]+)$", r"َ\1", past_stem)
+            past_12_stem = f"{short_stem}ْ"
+        past_3mp = f"{past_stem}ُوا"
+        past_3fs = f"{past_3ms}تْ"
+    elif past_stem.endswith("ِي"):
+        # e.g. حَيِيَ -> حَيِيتَ / حَيُوا / حَيِيَتْ
+        past_12_stem = past_stem[:-1] + "ي"
+        past_3mp = past_stem[:-2] + "ُوا"
+        past_3fs = f"{past_3ms}تْ"
     else:
         past_12_stem = f"{past_stem}ْ"
-        past_3mp = f"{past_stem}وا"
-        past_3fs = f"{past_stem}تْ"
+        past_3mp = f"{past_stem}ُوا"
+        past_3fs = f"{past_3ms}تْ"
 
     pres_body = pres_3ms[1:] if pres_3ms and pres_3ms[0] in ("ي", "ت", "أ", "ن") else pres_3ms
     pres_no_end = re.sub(r"[َُِ]$", "", pres_body)
-    if pres_no_end.endswith(("ى", "ي", "و")):
-        pres_pl_tail = pres_no_end[:-1] + "ونَ"
-        pres_2fs_tail = pres_no_end[:-1] + "ينَ"
+    if pres_no_end.endswith(("ىٰ", "ى")):
+        stem_no_weak = re.sub(r"[َُِ]?(?:ىٰ|ى)$", "", pres_no_end)
+        pres_pl_tail = stem_no_weak + "َوْنَ"
+        pres_2fs_tail = stem_no_weak + "َيْنَ"
+        pres_3fp_tail = stem_no_weak + "َيْنَ"
+    elif pres_no_end.endswith(("ي", "و")):
+        stem_no_weak = re.sub(r"[ُِ]?[يو]$", "", pres_no_end)
+        pres_pl_tail = stem_no_weak + "ُونَ"
+        pres_2fs_tail = stem_no_weak + "ِينَ"
+        pres_3fp_tail = stem_no_weak + ("ِينَ" if pres_no_end.endswith("ي") else "ُونَ")
+    elif is_doubled_3:
+        pres_pl_tail = pres_no_end + "ُونَ"
+        pres_2fs_tail = pres_no_end + "ِينَ"
+        # Unroll gemination in 3FP present (يَمْدُدْنَ، يُضْلِلْنَ)
+        unroll_pres = {
+            "I": f"ْ{f1}ُ{f2}ْ" if False else f"{f1}ْ{f2}ُ{f3}ْ",
+        }
+        pres_3fp_tail = pres_no_end.replace("ّ", f"ْ{f3}") + "ْنَ" if "ّ" in pres_no_end else pres_no_end + "ْنَ"
     else:
-        pres_pl_tail = pres_no_end + "ونَ"
-        pres_2fs_tail = pres_no_end + "ينَ"
+        pres_pl_tail = pres_no_end + "ُونَ"
+        pres_2fs_tail = pres_no_end + "ِينَ"
+        pres_3fp_tail = pres_no_end + "ْنَ"
 
+    pres_1s = _merge_hamza_Cluster(f"أ{pres_body}")
     rows = [
         {"pronoun_ar": "هُوَ", "pronoun_en": "He", "past_ar": past_3ms, "past_en": f"he {past_en}", "present_ar": pres_3ms, "present_en": f"he {pres3s_en}"},
         {"pronoun_ar": "هِيَ", "pronoun_en": "She", "past_ar": past_3fs, "past_en": f"she {past_en}", "present_ar": f"ت{pres_body}", "present_en": f"she {pres3s_en}"},
         {"pronoun_ar": "هُمْ", "pronoun_en": "They (m.)", "past_ar": past_3mp, "past_en": f"they {past_en}", "present_ar": f"ي{pres_pl_tail}", "present_en": f"they {base_en}"},
-        {"pronoun_ar": "هُنَّ", "pronoun_en": "They (f.)", "past_ar": f"{past_12_stem}نَ", "past_en": f"they f. {past_en}", "present_ar": f"ي{pres_no_end}ْنَ", "present_en": f"they f. {base_en}"},
+        {"pronoun_ar": "هُنَّ", "pronoun_en": "They (f.)", "past_ar": f"{past_12_stem}نَ", "past_en": f"they f. {past_en}", "present_ar": f"ي{pres_3fp_tail}", "present_en": f"they f. {base_en}"},
         {"pronoun_ar": "أَنتَ", "pronoun_en": "You (m. sg.)", "past_ar": f"{past_12_stem}تَ", "past_en": f"you {past_en}", "present_ar": f"ت{pres_body}", "present_en": f"you {base_en}"},
         {"pronoun_ar": "أَنتِ", "pronoun_en": "You (f. sg.)", "past_ar": f"{past_12_stem}تِ", "past_en": f"you f. {past_en}", "present_ar": f"ت{pres_2fs_tail}", "present_en": f"you f. {base_en}"},
         {"pronoun_ar": "أَنتُمْ", "pronoun_en": "You (all)", "past_ar": f"{past_12_stem}تُمْ", "past_en": f"you all {past_en}", "present_ar": f"ت{pres_pl_tail}", "present_en": f"you all {base_en}"},
-        {"pronoun_ar": "أَنَا", "pronoun_en": "I", "past_ar": f"{past_12_stem}تُ", "past_en": f"I {past_en}", "present_ar": f"أ{pres_body}", "present_en": f"I {base_en}"},
+        {"pronoun_ar": "أَنَا", "pronoun_en": "I", "past_ar": f"{past_12_stem}تُ", "past_en": f"I {past_en}", "present_ar": pres_1s, "present_en": f"I {base_en}"},
         {"pronoun_ar": "نَحْنُ", "pronoun_en": "We", "past_ar": f"{past_12_stem}نَا", "past_en": f"we {past_en}", "present_ar": f"ن{pres_body}", "present_en": f"we {base_en}"},
     ]
 
-    cmd_pl = re.sub(r"ْ$", "", cmd_2ms) + "وا"
+    if cmd_2ms.endswith(("ِ", "ُ")):
+        cmd_pl = cmd_2ms[:-1] + "ُوا"
+    elif cmd_2ms.endswith("َ") and not is_doubled_3:
+        cmd_pl = cmd_2ms[:-1] + "َوْا"
+    elif is_doubled_3 and cmd_2ms.endswith("َّ"):
+        cmd_pl = cmd_2ms[:-1] + "ُوا"
+    elif is_hollow_3 and cmd_2ms.endswith("ْ"):
+        # Restore long vowel in plural hollow command (قُمْ -> قُومُوا، أَقِمْ -> أَقِيمُوا، خَفْ -> خَافُوا)
+        c_core = cmd_2ms[:-1]
+        if c_core.endswith("ُ" + f3):
+            cmd_pl = c_core[:-1] + "و" + f3 + "ُوا"
+        elif c_core.endswith("ِ" + f3):
+            cmd_pl = c_core[:-1] + "ي" + f3 + "ُوا"
+        elif c_core.endswith("َ" + f3):
+            cmd_pl = c_core[:-1] + "ا" + f3 + "ُوا"
+        else:
+            cmd_pl = c_core + "ُوا"
+    else:
+        cmd_pl = re.sub(r"ْ$", "", cmd_2ms) + "ُوا"
+
     form_label = "Quadriliteral" if len(r) == 4 else f"Form {form_roman}"
     ct = {
         "verb_lemma_ar": past_3ms,
@@ -867,11 +1358,14 @@ def person_en_from_code(code):
         "3MS": "He (3rd masc. singular)",
         "3FS": "She / It (3rd fem. singular)",
         "3MD": "They both (3rd masc. dual)",
+        "3FD": "They both (3rd fem. dual)",
         "3D": "They both (3rd dual)",
         "3MP": "They (3rd masc. plural)",
         "3FP": "They (3rd fem. plural)",
         "2MS": "You (2nd masc. singular)",
         "2FS": "You (2nd fem. singular)",
+        "2MD": "You both (2nd masc. dual)",
+        "2FD": "You both (2nd fem. dual)",
         "2D": "You both (2nd dual)",
         "2MP": "You all (2nd masc. plural)",
         "2FP": "You all (2nd fem. plural)",
@@ -889,6 +1383,16 @@ def case_en_from_feats(feats, uthmani, is_indef=False, prev_is_prep=False):
         if uthmani.endswith("ًا") or (is_indef and uthmani.endswith("ا") and not prev_is_prep):
             return "Accusative (Nasab)"
         return "Nominative (Rafa)"
+    # Infer case for caseless time/place adverbials (ظرف زمان / مكان)
+    if feats.get("T") or feats.get("LOC"):
+        if prev_is_prep:
+            return "Genitive (Jar)"
+        u_clean = re.sub(r"[\u06df-\u06ed]+$", "", uthmani)
+        if u_clean.endswith("ِ") and "ئِذٍ" not in u_clean:
+            return "Genitive (Jar)"
+        return "Accusative (Nasab)"
+    if prev_is_prep:
+        return "Genitive (Jar)"
     return None
 
 
@@ -901,12 +1405,20 @@ def number_en_from_feats(feats):
 
 
 def gender_en_from_feats(feats):
-    if any(k in feats for k in ("F", "FS", "FP", "FD", "2FS", "3FS", "3FP")):
+    if any(k in feats for k in ("F", "FS", "FP", "FD", "2FS", "2FD", "3FS", "3FD", "3FP")):
         return "Feminine"
     return "Masculine"
 
 
-def resolve_segment_meta(pos, feats, seg_text, is_verb_word):
+def verb_has_hidden_subject(v_feats, person_code):
+    if v_feats.get("IMPV"):
+        return person_code == "2MS"
+    if v_feats.get("IMPF"):
+        return person_code in ("3MS", "3FS", "2MS", "1S", "1P")
+    return person_code in ("3MS", "3FS")
+
+
+def resolve_segment_meta(pos, feats, seg_text, is_verb_word, is_subj_pron=False):
     if pos == "V":
         tense_label = "Command" if feats.get("IMPV") else ("Present" if feats.get("IMPF") else "Past")
         return "fil", "V", "stem", f"Verb ({tense_label})", "Root action stem"
@@ -921,11 +1433,15 @@ def resolve_segment_meta(pos, feats, seg_text, is_verb_word):
         if feats.get("REM"):
             return "harf", "REM", "prefix" if feats.get("PREF") else "stem", "Resumption particle", "Starts the next statement"
         if feats.get("PRP"):
-            return "harf", "P", "prefix", "Purpose particle (li-)", "Means \"in order to\""
+            return "harf", "PRP", "prefix", "Purpose particle (li-)", "Means \"in order to\""
+        if feats.get("IMPV"):
+            return "harf", "IMPV", "prefix" if feats.get("PREF") else "stem", "Command particle (li-)", "Turns a present verb into \"let…\""
         if feats.get("EMPH"):
             return "harf", "EMPH", "prefix" if feats.get("PREF") else "stem", "Emphasis particle", "Adds certainty or stress"
         if feats.get("CERT"):
-            return "harf", "CERT", "stem", "Certainty particle (qad)", "Confirms that it truly happens"
+            has_qad = "قد" in strip_marks(seg_text)
+            label = "Certainty particle (qad)" if has_qad else "Certainty particle"
+            return "harf", "CERT", "stem", label, "Confirms that it truly happens"
         if feats.get("FUT"):
             return "harf", "FUT", "prefix", "Future prefix (sa-)", "Marks the near future"
         if feats.get("NEG"):
@@ -947,16 +1463,18 @@ def resolve_segment_meta(pos, feats, seg_text, is_verb_word):
         if feats.get("RSLT"):
             return "harf", "RES", "prefix" if feats.get("PREF") else "stem", "Result particle", "Introduces the outcome (\"so / then\")"
         if feats.get("CAUS"):
-            return "harf", "CAUS", "prefix" if feats.get("PREF") else "stem", "Cause particle", "Gives the reason (\"because\")"
+            return "harf", "CAUS", "prefix" if feats.get("PREF") else "stem", "Cause particle", "Gives the reason (\"because / so that\")"
         if feats.get("CIRC"):
             return "harf", "CIRC", "prefix" if feats.get("PREF") else "stem", "Circumstantial particle", "Shows a simultaneous state (\"while\")"
+        if feats.get("COM"):
+            return "harf", "COM", "prefix" if feats.get("PREF") else "stem", "Accompaniment particle (with)", "Means \"along with\" and places the noun in Nasab"
         if feats.get("ANS"):
-            return "harf", "ANS", "stem", "Answer particle", "Replies \"yes\" or \"no\""
+            return "harf", "ANS", "stem", "Answer particle", "Replies \"yes\" or \"indeed\""
         if feats.get("AMD"):
             return "harf", "AMD", "stem", "Correction particle", "Means \"but\" or \"rather\""
         if feats.get("AVR"):
             return "harf", "AVR", "stem", "Aversion particle", "Strong rejection (\"no indeed!\")"
-        if feats.get("EXL"):
+        if feats.get("EXL") or feats.get("INT"):
             return "harf", "EXL", "stem", "Explanation particle", "Explains what came before"
         if feats.get("EXH"):
             return "harf", "EXH", "stem", "Encouragement particle", "Urges action (\"why not…?\")"
@@ -970,6 +1488,13 @@ def resolve_segment_meta(pos, feats, seg_text, is_verb_word):
             return "harf", "RET", "stem", "Retraction particle", "Shifts to a truer point (\"rather / nay\")"
         if feats.get("SUR"):
             return "harf", "SUR", "stem", "Surprise particle", "Shows suddenness (\"behold!\")"
+        if feats.get("ATT"):
+            role = "prefix" if feats.get("PREF") else ("suffix" if feats.get("SUFF") else "stem")
+            return "harf", "ATT", role, "Attention particle (hā-)", "Draws attention (\"behold / this\")"
+        if feats.get("ADDR"):
+            return "harf", "ADDR", "suffix", "Address marker", "Marks the person addressed in \"that\""
+        if feats.get("DIST"):
+            return "harf", "DIST", "suffix", "Distance marker", "Indicates farther distance (\"that\")"
         if feats.get("INL"):
             return "harf", "INL", "stem", "Opening letters", "Standalone letters opening a surah"
         if feats.get("P"):
@@ -977,16 +1502,19 @@ def resolve_segment_meta(pos, feats, seg_text, is_verb_word):
             gloss = PREPOSITION_GLOSS.get(first, "links the word")
             role = "prefix" if feats.get("PREF") else "stem"
             return "harf", "P", role, "Preposition", f"Links the noun ({gloss})"
-        return "harf", "P", ("prefix" if feats.get("PREF") else "stem"), "Particle", "Connects or shapes meaning"
+        return "harf", "PART", ("prefix" if feats.get("PREF") else "stem"), "Particle", "Connects or shapes meaning"
 
     if feats.get("PRON"):
         if feats.get("SUFF"):
             if is_verb_word:
-                clean = strip_marks(seg_text)
-                if clean in ("ا", "وا", "ون", "ن", "ت", "تم", "تما", "تن", "نا", "ي", "ين", "ان"):
+                if is_subj_pron:
                     return "fil", "PRON", "suffix", "Subject ending", "Shows who does the action"
+                return "ism", "PRON", "suffix", "Object pronoun", "Receives the action"
             return "ism", "PRON", "suffix", "Attached pronoun", "Attached pronoun"
         return "ism", "PRON", "stem", "Pronoun", "Stands in for a person or thing"
+
+    if feats.get("NV"):
+        return "ism", "NV", "stem", "Verbal noun (ism fiʿl)", "Fixed expression carrying the force of a verb"
 
     if feats.get("REL"):
         return "ism", "REL", "stem", "Relative pronoun", "Links a describing clause (\"who / which\")"
@@ -1171,6 +1699,9 @@ def main():
                 feats.pop("MOOD", None)
                 feats["PERF"] = True
                 feats["raw"] = [t for t in feats["raw"] if t != "IMPF" and not t.startswith("MOOD:")] + ["PERF"]
+            if "vf" in ov:
+                feats["VF"] = ov["vf"]
+                feats["raw"] = [t for t in feats["raw"] if not t.startswith("VF:")] + [f"VF:{ov['vf']}"]
             if "mood" in ov:
                 feats["MOOD"] = ov["mood"]
                 feats["raw"] = [t for t in feats["raw"] if not t.startswith("MOOD:")] + [f"MOOD:{ov['mood']}"]
@@ -1265,12 +1796,35 @@ def main():
                 aligned_texts, kept_segs = align_segments(u_word, raw_segs)
 
                 is_verb_word = any(p == "V" for _, p, _ in kept_segs)
+                v_stem_feats = next((ft for _, p, ft in kept_segs if p == "V"), None)
+                v_person_code = (
+                    next((k for k in VERB_PERSON_CODES if v_stem_feats.get(k)), "3MS")
+                    if v_stem_feats
+                    else None
+                )
+                v_hidden_subj = verb_has_hidden_subject(v_stem_feats, v_person_code) if v_stem_feats else True
+                subj_claimed = False
                 segments = []
                 has_emphasis = False
                 stem_info = None
 
                 for seg_text, (_, pos, feats) in zip(aligned_texts, kept_segs):
-                    cat, tag, role, pos_name_en, desc_en = resolve_segment_meta(pos, feats, seg_text, is_verb_word)
+                    is_subj_pron = False
+                    if is_verb_word and feats.get("PRON") and feats.get("SUFF") and not v_hidden_subj and not subj_claimed:
+                        sp = next((k for k in VERB_PERSON_CODES if feats.get(k)), None)
+                        dual_2 = {"2D", "2MD", "2FD"}
+                        dual_3 = {"3D", "3MD", "3FD"}
+                        if (
+                            sp == v_person_code
+                            or ({sp, v_person_code} <= dual_2)
+                            or ({sp, v_person_code} <= dual_3)
+                            or (s_num, vn, pos_idx) == (2, 237, 16)
+                        ):
+                            is_subj_pron = True
+                            subj_claimed = True
+                    cat, tag, role, pos_name_en, desc_en = resolve_segment_meta(
+                        pos, feats, seg_text, is_verb_word, is_subj_pron=is_subj_pron
+                    )
                     seg_obj = {
                         "text": seg_text,
                         "category": cat,
@@ -1323,18 +1877,21 @@ def main():
                     tense_en = "Command" if s_feats.get("IMPV") else ("Present" if s_feats.get("IMPF") else "Past")
                     voice_en = "Passive voice" if s_feats.get("PASS") else "Active voice"
                     person_code = next(
-                        (k for k in ("3MS", "3FS", "3MD", "3D", "3MP", "3FP", "2MS", "2FS", "2D", "2MP", "2FP", "1S", "1P") if s_feats.get(k)),
+                        (k for k in VERB_PERSON_CODES if s_feats.get(k)),
                         "3MS",
                     )
                     person_en = person_en_from_code(person_code)
-                    mood_code = s_feats.get("MOOD")
+                    mood_code = None if tense_en == "Command" else s_feats.get("MOOD")
                     mood_en = {"IND": "Indicative (Rafa)", "SUBJ": "Subjunctive (Nasab)", "JUS": "Jussive (Jazm)"}.get(mood_code)
 
+                    has_obj_pron = any(sg["role"] == "suffix" and sg["category"] == "ism" for sg in segments)
                     r_letters = list(root_str) if root_str else []
-                    base_verb = clean_verb_infinitive(gloss)
-                    r_meaning = root_meanings.get(root_str, f"to {base_verb}")
+                    r_meaning_known = root_meanings.get(root_str, "")
+                    base_verb = clean_verb_infinitive(gloss, strip_trailing_obj=has_obj_pron, root_meaning_fallback=r_meaning_known)
+                    r_meaning = r_meaning_known or f"to {base_verb}"
                     strip, ct = make_conjugation_table(
-                        root_str or "", form_roman, lemma_str, gloss, person_code, tense_en, voice_en, curated_tables
+                        root_str or "", form_roman, lemma_str, gloss, person_code, tense_en, voice_en, curated_tables,
+                        has_obj_pron=has_obj_pron, root_meaning=r_meaning_known,
                     )
 
                     verb_data = {
@@ -1377,7 +1934,13 @@ def main():
                     def_en = "Indefinite (Nakira)" if is_indef else "Definite"
                     stem_label = next((s["pos_name_en"] for s in segments if s["role"] == "stem"), segments[-1]["pos_name_en"])
 
-                    if root_str:
+                    is_fixed_uninflected = bool(
+                        not s_feats.get("NOM")
+                        and not s_feats.get("ACC")
+                        and not s_feats.get("GEN")
+                        and (s_feats.get("INTG") or s_feats.get("COND") or s_feats.get("REL") or s_feats.get("DEM") or s_feats.get("PRON") or s_feats.get("NV"))
+                    )
+                    if root_str and not is_fixed_uninflected:
                         r_letters = list(root_str)
                         r_meaning = root_meanings.get(root_str, clean_noun_root_gloss(gloss))
                         noun_meta = {
@@ -1400,10 +1963,13 @@ def main():
                         }
                     else:
                         word_obj["role_en"] = stem_label
-                        word_obj["sarf_note_en"] = f"Fixed {stem_label.lower()} — keeps the same form across sentences."
+                        if s_feats.get("NV"):
+                            word_obj["sarf_note_en"] = "Verbal noun (ism fiʿl) — fixed expression carrying the force of a verb."
+                        else:
+                            word_obj["sarf_note_en"] = f"Fixed {stem_label.lower()} — keeps the same form across sentences."
 
-                    word_obj["irab"] = {"en": fluid_irab_for_ism(case_en, segments, s_feats)}
-                    if prev_prep:
+                    word_obj["irab"] = {"en": fluid_irab_for_ism(case_en if not is_fixed_uninflected else (case_en if prev_prep else None), segments, s_feats)}
+                    if prev_prep and (is_fixed_uninflected or "Jar" in (case_en or "")):
                         prep_seg = next(s for s in segments if s["tag"] == "P")
                         word_obj["ending_note"] = {
                             "badge": "Jar (جَرّ)",
@@ -1414,11 +1980,18 @@ def main():
                             "target_en": "in Jar",
                             "reason": f"Follows the preposition {prep_seg['text']}, which places the noun in Jar.",
                         }
-                    if len(segments) > 1:
+                    pref_segs = [sg for sg in segments if sg["role"] == "prefix"]
+                    stem_seg_obj = next((sg for sg in segments if sg["role"] == "stem"), None)
+                    if pref_segs and stem_seg_obj:
+                        pref_ar = "".join(sg["text"] for sg in pref_segs)
+                        pref_en = " + ".join(sg["pos_name_en"] for sg in pref_segs)
+                        b_gloss = clean_gloss(gloss) or "meaning"
+                        if any(sg["tag"] == "DET" for sg in pref_segs):
+                            b_gloss = re.sub(r"^(?:and\s+|in\s+|by\s+|for\s+|to\s+)*the\s+", "", b_gloss, flags=re.I).strip() or b_gloss
                         word_obj["in_verse"] = {
-                            "a": {"ar": segments[0]["text"], "en": segments[0]["pos_name_en"], "tone": segments[0]["category"]},
+                            "a": {"ar": pref_ar, "en": pref_en, "tone": pref_segs[-1]["category"]},
                             "op": "+",
-                            "b": {"ar": segments[-1]["text"], "en": clean_gloss(gloss) or "meaning", "tone": "ism"},
+                            "b": {"ar": stem_seg_obj["text"], "en": b_gloss, "tone": "ism"},
                             "result": clean_gloss(gloss) or u_word,
                             "note": case_en or stem_label,
                         }

@@ -319,11 +319,13 @@ const getVerbSubjectLabel = (word) => {
   const person = s(word?.sarf?.verb?.person_en || '');
   const is1st = /1st|first|\bi\b|\bwe\b/.test(person);
   const is2nd = /2nd|second|\byou\b/.test(person);
-  const isPlur = /\bplur|\bthey\b|\bwe\b/.test(person);
+  const isDual = /\bdual\b|\bboth\b/.test(person);
+  const isPlur = !isDual && /\bplur|\bthey\b|\bwe\b/.test(person);
   const isFem = /\bfem|\bshe\b/.test(person);
 
-  if (is1st) return isPlur ? 'We' : 'I';
-  if (is2nd) return isPlur ? 'You all' : 'You';
+  if (is1st) return isPlur || isDual ? 'We' : 'I';
+  if (is2nd) return isDual ? 'You both' : isPlur ? 'You all' : 'You';
+  if (isDual) return 'They both';
   if (isPlur) return 'They';
   return isFem ? 'She' : 'He';
 };
@@ -483,6 +485,16 @@ export const buildDiagramChips = (word, palette, dark) => {
           color: getToneColor('harf', dark, palette)
         };
       }
+      if (seg.tag === 'PRO' || posLow.includes('prohibit')) {
+        return {
+          segIndex: idx,
+          id: `seg-${idx}`,
+          icon: 'command',
+          title: 'Do not',
+          value: 'prohibits',
+          color: getToneColor('harf', dark, palette)
+        };
+      }
       if (seg.tag === 'NEG' || posLow.includes('negat')) {
         return {
           segIndex: idx,
@@ -490,6 +502,107 @@ export const buildDiagramChips = (word, palette, dark) => {
           icon: 'particle',
           title: 'Not',
           value: 'negates',
+          color: getToneColor('harf', dark, palette)
+        };
+      }
+      if (seg.tag === 'REM' || posLow.includes('resump')) {
+        const isFa = seg.text.startsWith('ف');
+        return {
+          segIndex: idx,
+          id: `seg-${idx}`,
+          icon: 'link',
+          title: isFa ? 'Then' : 'And',
+          value: isFa ? 'so / next' : 'continues',
+          color: getToneColor('harf', dark, palette)
+        };
+      }
+      if (seg.tag === 'PRP' || posLow.includes('purpose')) {
+        return {
+          segIndex: idx,
+          id: `seg-${idx}`,
+          icon: 'link',
+          title: 'To',
+          value: 'in order to',
+          color: getToneColor('harf', dark, palette)
+        };
+      }
+      if (seg.tag === 'IMPV' || posLow.includes('command particle')) {
+        return {
+          segIndex: idx,
+          id: `seg-${idx}`,
+          icon: 'command',
+          title: 'Let…',
+          value: 'command lām',
+          color: getToneColor('harf', dark, palette)
+        };
+      }
+      if (seg.tag === 'SUB' || posLow.includes('subordinat')) {
+        return {
+          segIndex: idx,
+          id: `seg-${idx}`,
+          icon: 'link',
+          title: 'That',
+          value: 'to / that',
+          color: getToneColor('harf', dark, palette)
+        };
+      }
+      if (seg.tag === 'AVR' || posLow.includes('aversion')) {
+        return {
+          segIndex: idx,
+          id: `seg-${idx}`,
+          icon: 'emphasis',
+          title: 'No indeed',
+          value: 'rejects',
+          color: getToneColor('harf', dark, palette)
+        };
+      }
+      if (seg.tag === 'ANS' || posLow.includes('answer')) {
+        return {
+          segIndex: idx,
+          id: `seg-${idx}`,
+          icon: 'particle',
+          title: 'Answer',
+          value: 'yes / indeed',
+          color: getToneColor('harf', dark, palette)
+        };
+      }
+      if (seg.tag === 'ATT' || posLow.includes('attention')) {
+        return {
+          segIndex: idx,
+          id: `seg-${idx}`,
+          icon: 'particle',
+          title: 'Attention',
+          value: 'behold / this',
+          color: getToneColor('harf', dark, palette)
+        };
+      }
+      if (seg.tag === 'DIST' || posLow.includes('distance')) {
+        return {
+          segIndex: idx,
+          id: `seg-${idx}`,
+          icon: 'particle',
+          title: 'Distance',
+          value: 'farther (that)',
+          color: getToneColor('harf', dark, palette)
+        };
+      }
+      if (seg.tag === 'ADDR' || posLow.includes('address')) {
+        return {
+          segIndex: idx,
+          id: `seg-${idx}`,
+          icon: 'person',
+          title: 'Address',
+          value: 'to you',
+          color: getToneColor('harf', dark, palette)
+        };
+      }
+      if (seg.tag === 'COM' || posLow.includes('accompaniment')) {
+        return {
+          segIndex: idx,
+          id: `seg-${idx}`,
+          icon: 'link',
+          title: 'With',
+          value: 'along with',
           color: getToneColor('harf', dark, palette)
         };
       }

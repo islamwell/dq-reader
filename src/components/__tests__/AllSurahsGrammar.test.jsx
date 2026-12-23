@@ -244,4 +244,73 @@ describe('All 114 Surahs Enhanced v2 Grammar Coverage', () => {
     expect(s21.ayahs['47'].words[6].sarf.verb.voice_en).toBe('Passive voice');
     expect(s21.ayahs['47'].words[6].sarf.verb.mood_en).toBe('Indicative (Rafa)');
   });
+
+  it('fixes deep hidden Arabic sarf, particle, dual, frozen-verb, mood, and pronoun-role issues across surahs', () => {
+    const loadSurah = (n) => JSON.parse(fs.readFileSync(path.join(grammarDir, `surah_${n}.json`), 'utf-8'));
+
+    // 1. Defective command & irregular English past: 66:11:11 ٱبْنِ -> built, يَبْنُونَ, اِبْنُوا
+    const s66 = loadSurah(66);
+    const ibni = s66.ayahs['11'].words[10];
+    expect(ibni.sarf.verb.conjugation_table.rows[0].past_en).toBe('he built');
+    expect(ibni.sarf.verb.conjugation_table.rows[2].present_ar).toBe('يَبْنُونَ');
+    expect(ibni.sarf.verb.conjugation_table.imperative[1].ar).toBe('اِبْنُوا');
+
+    // 2. Weak/assimilated/doubled/hamzated derived verbs: 2:3:4 يُقِيمُونَ, 2:21:11 تَتَّقُونَ, 2:24:12 أُعِدَّتْ, 2:113:3 لَيْسَتِ
+    const s2 = loadSurah(2);
+    const yuqimuna = s2.ayahs['3'].words[3];
+    expect(yuqimuna.sarf.verb.conjugation.map((c) => c.ar)).toEqual(['أَقامَ', 'يُقِيمُ', 'أَقِمْ', 'إِقَامَة', 'مُقِيم']);
+
+    const tattaquna = s2.ayahs['21'].words[10];
+    expect(tattaquna.sarf.verb.conjugation.map((c) => c.ar)).toEqual(['اتَّقَى', 'يَتَّقِي', 'اِتَّقِ', 'اِتِّقَاء', 'مُتَّقٍ']);
+
+    const uiddat = s2.ayahs['24'].words[11];
+    expect(uiddat.sarf.verb.conjugation[1].ar).toBe('يُعِدُّ');
+    expect(uiddat.sarf.verb.conjugation_table.rows[1].past_ar).toBe('أَعَدَّتْ');
+    expect(uiddat.sarf.verb.conjugation_table.rows[4].past_ar).toBe('أَعْدَدْتَ');
+
+    // Frozen verb لَيْسَ has no fake present/command
+    const laysat = s2.ayahs['113'].words[2];
+    expect(laysat.sarf.verb.conjugation_table.rows[0].present_ar).toBe('—');
+    expect(laysat.sarf.verb.conjugation_table.imperative).toEqual([]);
+
+    // 3. Dual command 2MD: 2:125:17 طَهِّرَا -> You both (2nd masc. dual)
+    const tahhira = s2.ayahs['125'].words[16];
+    expect(tahhira.sarf.verb.person_en).toBe('You both (2nd masc. dual)');
+    const dualGroups = buildFeatureGroups(tahhira, 'surah_103', false);
+    expect(dualGroups[1].title).toBe('You both');
+
+    // 4. Subject ending vs Object pronoun on verbs: 2:191:7 أَخْرَجُوكُمْ & 2:201:5 ءَاتِنَا
+    const akhrajukum = s2.ayahs['191'].words[6];
+    expect(akhrajukum.segments[1].category).toBe('fil');
+    expect(akhrajukum.segments[1].is_subject_ending).toBe(true);
+    expect(akhrajukum.segments[2].category).toBe('ism');
+
+    const atina = s2.ayahs['201'].words[4]; // رَبَّنَآ ءَاتِنَا (2MS command + 1P object نَا)
+    const naSeg = atina.segments.find((sg) => sg.role === 'suffix');
+    expect(naSeg.category).toBe('ism');
+    expect(naSeg.is_subject_ending).toBeUndefined();
+
+    // 5. Particle disambiguation: 2:21:1 يَـٰٓأَيُّهَا has ATT (no fake Jar ending_note) & 68:51:1 وَإِن has no "(qad)"
+    const yaAyyuha = s2.ayahs['21'].words[0];
+    expect(yaAyyuha.ending_note).toBeUndefined();
+    expect(yaAyyuha.segments.some((sg) => sg.tag === 'ATT')).toBe(true);
+
+    const s68 = loadSurah(68);
+    expect(s68.ayahs['51'].words[0].role_en).toBe('Certainty particle');
+
+    // 6. Form IV Past 3MS mistagged IMPF|1S (9:74:20 أَغْنَىٰهُمُ), 3FP nūn al-niswah (2:237:16 يَعْفُونَ), & mood fixes
+    const s9 = loadSurah(9);
+    expect(s9.ayahs['74'].words[19].sarf.verb.tense_en).toBe('Past');
+    expect(s9.ayahs['74'].words[19].sarf.verb.form).toBe('IV');
+    expect(s9.ayahs['74'].words[19].sarf.verb.person_en).toBe('He (3rd masc. singular)');
+
+    expect(s2.ayahs['237'].words[15].sarf.verb.person_en).toBe('They (3rd fem. plural)');
+    expect(s2.ayahs['237'].words[15].sarf.verb.mood_en).toBe('Subjunctive (Nasab)');
+
+    const s53 = loadSurah(53);
+    expect(s53.ayahs['40'].words[3].sarf.verb.mood_en).toBe('Indicative (Rafa)'); // سَوْفَ يُرَىٰ
+
+    const s62 = loadSurah(62);
+    expect(s62.ayahs['3'].words[3].sarf.verb.mood_en).toBe('Jussive (Jazm)'); // وَلَمَّا يَلْحَقُوا۟
+  });
 });
