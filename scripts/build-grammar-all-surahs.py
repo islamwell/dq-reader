@@ -1,19 +1,18 @@
 # -*- coding: utf-8 -*-
 """
-Builds enhanced (v2) sarf + i'rab datasets for all remaining 106 surahs
-(leaving existing surahs {1, 2, 18, 32, 99, 100, 101, 103} untouched).
+Builds enhanced (v2) sarf + i'rab datasets for all 108 generated surahs
+(preserving handcrafted surahs {1, 32, 99, 100, 101, 103} untouched).
 
-Lean, redundancy-free v2 schema:
-- Exact Uthmani word parity with public/data/quran-verses.json
-- Exact segment concatenation parity (segments join to text_uthmani)
-- Concise verb tense_en ("Past", "Present", "Command")
-- No duplicate sarf.verb.passive, no future_ar/future_en in conjugation_table.rows
-- No in_verse alongside idafa or on single-segment nouns/verbs, no boilerplate ending_note
-- No legacy top-level root/wazn/root_meaning, no structure_ar/sarf_note_ar/irab.ar
-- All sarf.family entries verified verbatim against public/data/quran-verses.json
+Fixes & quality rules:
+- Normalizes interrogative/equalization hamza أَ/ءَ (INTG|PREF, EQ) to harf/INTG
+- Keeps prefix particles out of primary_category resolution (أَلَمْ/أَفَلَا/أَوَلَمْ -> harf)
+- Sets definiteness_en = "Definite (Muḍāf)" on construct nouns linked to definite Muḍāf Ilayhi or pronouns
+- Maps imperative/hollow Corpus lemmas to proper past-3ms lemmas & conjugates 4-letter quadriliteral roots
+- Clean, parenthetical-free English infinitives and conjugation glosses
+- Fluid, non-redundant plain English for root_meaning, irab.en, sarf_note_en, and family[].en (actual WBW gloss)
+- Exact Uthmani word parity and segment concatenation parity across all 108 surahs
 """
 from concurrent.futures import ThreadPoolExecutor, as_completed
-import glob
 import json
 import os
 import re
@@ -27,7 +26,7 @@ VERSES_PATH = os.path.join(ROOT_DIR, "public", "data", "quran-verses.json")
 SAHIH_PATH = os.path.join(ROOT_DIR, "public", "data", "en.sahih.txt")
 QURAN_DATA_JS = os.path.join(ROOT_DIR, "src", "data", "quran-data.js")
 
-PRESERVED_SURAHS = {1, 2, 18, 32, 99, 100, 101, 103}
+PRESERVED_SURAHS = {1, 32, 99, 100, 101, 103}
 MORPH_CACHE = "/tmp/quran-morphology.txt"
 WBW_CACHE_DIR = "/tmp/quran-wbw-cache"
 
@@ -41,15 +40,15 @@ ROMAN_FORMS = {
 
 FORM_MEANINGS = {
     "I": "Base action of the root",
-    "II": "Form II (intensive / causative)",
-    "III": "Form III (directed / interactive action)",
-    "IV": "Form IV (causative — to make or bring about)",
-    "V": "Form V (reflexive / gradual uptake)",
-    "VI": "Form VI (mutual / reciprocal action)",
-    "VII": "Form VII (passive-reflexive — to become affected)",
-    "VIII": "Form VIII (deliberate / reflexive action)",
-    "IX": "Form IX (color or physical quality)",
-    "X": "Form X (seeking or considering)",
+    "II": "Intensive or causative action",
+    "III": "Directed or mutual action",
+    "IV": "Causative — making or bringing about",
+    "V": "Reflexive or gradual uptake",
+    "VI": "Mutual or reciprocal action",
+    "VII": "Becoming affected by the action",
+    "VIII": "Deliberate or reflexive action",
+    "IX": "Color or physical quality",
+    "X": "Seeking or considering",
 }
 
 EMPHASIS_TAGS = {"EMPH", "CERT"}
@@ -63,6 +62,248 @@ PREPOSITION_GLOSS = {
     "إ": "to / toward",
     "ع": "on / upon / from",
     "ح": "until",
+}
+
+# Hand-curated core meanings for common roots not already in the 6 preserved surahs
+CURATED_ROOT_MEANINGS = {
+    "عوذ": "seeking refuge, protection, and shelter",
+    "وسوس": "whispering softly and repeatedly into the heart",
+    "خنس": "withdrawing, shrinking back, hiding away",
+    "صدر": "chest, breast; going forth or issuing",
+    "شرر": "evil, harm, and sparks of wrongdoing",
+    "جنن": "covering, veiling; hidden beings (jinn) and lush gardens",
+    "فلق": "splitting open, breaking forth (like dawn)",
+    "غسق": "deepening darkness of night",
+    "عقد": "tying knots, binding firmly",
+    "حسد": "envy, wishing a blessing removed",
+    "وقب": "entering deeply and settling over",
+    "نفث": "blowing softly",
+    "أحد": "absolute oneness, unique and alone",
+    "صمد": "eternal refuge, needed by all and needing none",
+    "ولد": "giving birth, bearing offspring",
+    "كفأ": "being equal, comparable, or a match",
+    "تبت": "perishing, being cut off in loss",
+    "لهب": "blazing flame",
+    "كسب": "earning, acquiring through effort",
+    "حمل": "carrying, bearing a burden",
+    "حطب": "firewood, fuel",
+    "جيد": "neck",
+    "حبل": "rope, cord, bond",
+    "مسد": "twisted palm fiber",
+    "نصر": "victory, decisive help and support",
+    "فتح": "opening, victory, clear resolution",
+    "دخل": "entering",
+    "فوج": "crowd, wave, group",
+    "سبح": "declaring absolute perfection and glory",
+    "غفر": "covering over sins with forgiving protection",
+    "توب": "turning back in sincere repentance",
+    "كفر": "rejecting, covering over clear truth",
+    "عبد": "worship, humble devotion, servitude",
+    "دين": "religion, way of life, recompense and judgment",
+    "كوثر": "abundant overflowing good",
+    "صلو": "prayer, devoted connection",
+    "نحر": "sacrificing earnestly",
+    "بتر": "cutting off without trace",
+    "شنأ": "deep hatred, hostility",
+    "أرأي": "seeing, considering, reflecting",
+    "كذب": "denying as false, lying",
+    "دعع": "pushing away harshly",
+    "يتم": "being orphaned, left without a father",
+    "حضض": "urging, encouraging others",
+    "طعم": "food, feeding",
+    "سكن": "stillness, dwelling; deep poverty or comfort",
+    "ويل": "woe, ruin, grief",
+    "سهو": "being heedless, neglectful, distracted",
+    "رأي": "seeing, perceiving, noticing",
+    "منع": "withholding, refusing, preventing",
+    "معن": "small acts of kindness, everyday help",
+    "ألف": "bringing together, familiarity, harmony",
+    "رحل": "journeying, setting out",
+    "شتو": "winter",
+    "صيف": "summer",
+    "بيت": "house, dwelling, staying overnight",
+    "جوع": "hunger",
+    "فيل": "elephant",
+    "كيد": "scheming, plotting",
+    "ضلل": "going astray, losing the way",
+    "طير": "flying, birds",
+    "رمي": "throwing, hurling, striking",
+    "حجر": "stone",
+    "سجل": "baked clay, inscribed record",
+    "عصف": "chaff, dry crushed straw",
+    "همز": "mocking, goading, slandering behind backs",
+    "لمز": "fault-finding, belittling",
+    "جمع": "gathering, collecting, bringing together",
+    "عدد": "counting, numbering",
+    "حسب": "supposing, assuming, reckoning",
+    "خلد": "lasting forever, eternity",
+    "نبذ": "flinging, casting away",
+    "حطم": "crushing, shattering into pieces",
+    "وقد": "kindling, setting ablaze",
+    "فأد": "heart, inner mind",
+    "أصد": "closing tightly, sealing shut",
+    "عمد": "columns, towering pillars",
+    "مدد": "extending, stretching out",
+    "كأث": "multiplying, competing for more",
+    "لهو": "distracting, diverting attention",
+    "زور": "visiting; turning toward",
+    "قبر": "grave, burial place",
+    "سأل": "asking, questioning",
+    "نعم": "blessing, favor, comfort",
+    "تبع": "following, walking after",
+    "جعل": "making, placing, appointing",
+    "قول": "saying, speaking, declaring",
+    "كون": "being, existing, becoming",
+    "علم": "knowing, clear awareness",
+    "عمل": "doing, working, acting",
+    "أمن": "safety, trust, sincere faith",
+    "هدي": "guiding gently onto the right path",
+    "رحم": "deep, nurturing mercy and compassion",
+    "ملك": "owning, ruling, full sovereignty",
+    "أله": "worshipping, turning to in awe (God)",
+    "ربب": "nurturing, raising, sustaining with care",
+    "خلق": "creating with exact measure and design",
+    "أخذ": "taking, adopting, seizing",
+    "جاء": "coming, arriving",
+    "جيأ": "coming, arriving",
+    "أتى": "coming, bringing",
+    "أتي": "coming, giving, bringing",
+    "نزل": "coming down, sending down in stages",
+    "رسل": "sending a messenger with a mission",
+    "كتب": "writing, recording, decreeing",
+    "قرأ": "reading, reciting, gathering",
+    "ذكر": "remembering, reminding, mentioning",
+    "شكر": "recognizing blessings with gratitude",
+    "صبر": "holding steady with patience and resolve",
+    "سمع": "hearing, listening attentively",
+    "بصر": "seeing clearly, insight",
+    "عقل": "reasoning, understanding deeply",
+    "فهم": "understanding, grasping",
+    "فكر": "thinking, reflecting",
+    "أمر": "commanding; affair, matter",
+    "نهي": "forbidding, restraining",
+    "خير": "good, benefit, best choice",
+    "حقّ": "truth, established reality, right",
+    "حقق": "truth, established reality, right",
+    "بطل": "falsehood, coming to nothing",
+    "عدل": "justice, fairness, balance",
+    "ظلم": "wrongdoing, placing things out of place, darkness",
+    "نور": "light, clarity, illumination",
+    "موت": "death, lifelessness",
+    "حيي": "living, life",
+    "بعث": "sending out, raising up",
+    "رجع": "returning, going back",
+    "حشر": "gathering together",
+    "نشر": "spreading out, resurrecting",
+    "وعد": "promising",
+    "وعظ": "advising warmly, admonishing",
+    "نذر": "warning clearly",
+    "بشر": "bringing glad tidings; human skin/mankind",
+    "رزق": "providing sustenance and livelihood",
+    "نفق": "spending; passing through",
+    "صرف": "turning away, varying, explaining from angles",
+    "بدل": "exchanging, replacing, altering",
+    "سأل": "asking, questioning",
+    "جوب": "answering, responding",
+    "سمو": "being high, exalted; heaven, name",
+    "أرض": "earth, land, ground",
+    "ماء": "water",
+    "شمس": "sun",
+    "قمر": "moon",
+    "نجم": "star",
+    "ليل": "night",
+    "نهر": "daytime, river",
+    "يوم": "day, appointed time",
+    "نفس": "soul, self, person",
+    "قلب": "heart, turning over",
+    "يدد": "hand, power",
+    "يدي": "hand, power",
+    "عين": "eye, spring of water",
+    "أذن": "ear; permitting",
+    "لسن": "tongue, language",
+    "فوه": "mouth",
+    "قوم": "people, standing upright",
+    "أنس": "humanity, companionship, familiarity",
+    "رجل": "man, foot",
+    "مرأ": "woman, person",
+    "أهل": "family, people worthy of",
+    "صاحب": "companion, friend",
+    "صحب": "accompanying, companionship",
+    "ولي": "close protector, ally, guardian",
+    "عدو": "enemy, crossing bounds",
+    "شيطن": "being far from good, rebellious (Satan)",
+    "شطن": "being far from good, rebellious (Satan)",
+}
+
+# Imperative / short Corpus lemmas mapped to proper past 3ms lemmas
+LEMMA_FIXES = {
+    "عُذْ": "عَاذَ",
+    "قُلْ": "قَالَ",
+    "كُن": "كَانَ",
+    "كُنْ": "كَانَ",
+    "قُمْ": "قَامَ",
+    "زُرْ": "زَارَ",
+    "صُمْ": "صَامَ",
+    "ذُقْ": "ذَاقَ",
+    "سِرْ": "سَارَ",
+    "بِعْ": "بَاعَ",
+    "جِئْ": "جَاءَ",
+    "خَفْ": "خَافَ",
+    "نَمْ": "نَامَ",
+    "عِشْ": "عَاشَ",
+    "طِرْ": "طَارَ",
+    "تُبْ": "تَابَ",
+    "دُمْ": "دَامَ",
+    "فُزْ": "فَازَ",
+    "ذَرْ": "وَدَعَ",
+    "دَعْ": "وَدَعَ",
+    "هَبْ": "وَهَبَ",
+    "صِلْ": "وَصَلَ",
+    "ضَعْ": "وَضَعَ",
+    "زِنْ": "وَزَنَ",
+    "صِفْ": "وَصَفَ",
+    "قِفْ": "وَقَفَ",
+    "عِ": "وَعَىٰ",
+    "قِ": "وَقَىٰ",
+    "رَ": "رَأَىٰ",
+    "سَلْ": "سَأَلَ",
+    "كُلْ": "أَكَلَ",
+    "خُذْ": "أَخَذَ",
+    "مُرْ": "أَمَرَ",
+    "ارْمِ": "رَمَىٰ",
+    "ادْعُ": "دَعَا",
+    "اهْدِ": "هَدَىٰ",
+    "اتْلُ": "تَلَا",
+    "اقْضِ": "قَضَىٰ",
+    "امْضِ": "مَضَىٰ",
+    "ابْنِ": "بَنَىٰ",
+    "أَتِ": "أَتَىٰ",
+    "بُشِّرَ": "بَشَّرَ",
+}
+
+# Minimal clean mapping for common irregular English verbs (to produce natural past/present forms)
+IRREG_PAST = {
+    "be": "was", "say": "said", "make": "made", "know": "knew", "give": "gave",
+    "take": "took", "come": "came", "go": "went", "see": "saw", "do": "did",
+    "bring": "brought", "send": "sent", "tell": "told", "hear": "heard", "find": "found",
+    "leave": "left", "keep": "kept", "put": "put", "set": "set", "hold": "held",
+    "stand": "stood", "eat": "ate", "drink": "drank", "read": "read", "write": "wrote",
+    "speak": "spoke", "break": "broke", "choose": "chose", "forget": "forgot", "hide": "hid",
+    "lead": "led", "meet": "met", "pay": "paid", "rise": "rose", "run": "ran",
+    "seek": "sought", "sell": "sold", "show": "showed", "sleep": "slept", "spend": "spent",
+    "strike": "struck", "swear": "swore", "teach": "taught", "think": "thought",
+    "throw": "threw", "understand": "understood", "win": "won", "begin": "began",
+    "bear": "bore", "buy": "bought", "cast": "cast", "cut": "cut", "draw": "drew",
+    "drive": "drove", "fall": "fell", "feed": "fed", "feel": "felt", "fight": "fought",
+    "flee": "fled", "forgive": "forgave", "get": "got", "grow": "grew", "hurt": "hurt",
+    "lose": "lost", "mean": "meant", "sit": "sat", "wear": "wore", "become": "became",
+}
+
+# Words ending in 's' that should NOT have 's' stripped as 3rd-person singular
+KEEP_FINAL_S = {
+    "bless", "pass", "cross", "miss", "kiss", "dress", "press", "guess", "confess",
+    "witness", "possess", "discuss", "focus", "address", "express", "oppress",
+    "suppress", "distress", "progress", "assess", "less", "thus", "plus", "yes",
 }
 
 
@@ -151,9 +392,10 @@ def align_segments(uthmani, raw_segs):
     if len(non_empty) == 1:
         return [uthmani], non_empty
 
-    # Explicit Uthmani dual vocative case: يَـٰصَـٰحِبَىِ (12:39:1, 12:41:1)
     if uthmani == "يَـٰصَـٰحِبَىِ" and len(non_empty) == 3:
         return ["يَـٰ", "صَـٰحِبَ", "ىِ"], non_empty
+    if uthmani == "إِلَىَّ" and len(non_empty) == 2:
+        return ["إِلَى", "َّ"], non_empty
 
     u_skel = skeleton(uthmani)
     s_skels = [skeleton(sf) for sf, _, _ in non_empty]
@@ -181,7 +423,7 @@ def parse_feats(feat_str):
 
 
 def load_curated_knowledge():
-    root_meanings = {}
+    root_meanings = dict(CURATED_ROOT_MEANINGS)
     verb_tables = {}
     noun_forms = {}
 
@@ -225,17 +467,100 @@ def clean_gloss(gloss):
     if not gloss:
         return ""
     g = re.sub(r"\s*\([^)]*\)\s*", " ", gloss).strip()
+    g = re.sub(r"\[[^\]]*\]", " ", g).strip()
     return re.sub(r"\s+", " ", g)
 
 
+def clean_noun_root_gloss(gloss):
+    g = clean_gloss(gloss).lower().strip(" .,;:!?\"'")
+    g = re.sub(r"^(?:the|a|an|of|to|in|from|by|with|for|and|or|on|at|any|every|all)\s+", "", g)
+    g = re.sub(r"^(?:the|a|an)\s+", "", g)
+    return g or "this meaning"
+
+
 def clean_verb_infinitive(gloss):
-    g = clean_gloss(gloss).lower()
-    g = re.sub(r"^(?:has|have|had|will|shall|would|may|might|can|could|to|and|then|so|that)\s+", "", g)
-    g = re.sub(r"^(?:be|is|are|was|were)\s+", "", g)
-    return g or "act"
+    """Turn a WBW verb gloss like '(I) seek refuge' or 'whispers' or 'has sent down' into a clean base verb."""
+    g = clean_gloss(gloss).lower().strip(" .,;:!?\"'")
+    # Iteratively strip leading conjunctions, pronouns, and auxiliaries
+    strip_rx = re.compile(
+        r"^(?:and|then|so|that|but|or|not|never|truly|surely|verily|indeed|if|when|who|which|"
+        r"i|we|you|he|she|they|it|those|them|him|her|us|"
+        r"do|does|did|don't|didn't|won't|will|shall|would|should|may|might|can|could|must|"
+        r"has|have|had|be|is|are|was|were|am|being|been|to)\s+"
+    )
+    for _ in range(5):
+        nxt = strip_rx.sub("", g)
+        if nxt == g:
+            break
+        g = nxt
+    g = g.strip()
+    if not g:
+        return "act"
+
+    words = g.split()
+    first = words[0]
+    # Normalize simple 3rd-person singular -s on the first verb word
+    if len(first) > 3 and first.endswith("s") and first not in KEEP_FINAL_S and not first.endswith("ss"):
+        if first.endswith("ies") and len(first) > 4:
+            first = first[:-3] + "y"
+        elif first.endswith(("ches", "shes", "xes", "zes", "oes")):
+            first = first[:-2]
+        else:
+            first = first[:-1]
+    words[0] = first
+    return " ".join(words)
 
 
-def derive_principal_parts(f1, f2, f3, form_roman):
+def to_past_en(base_verb):
+    words = base_verb.split()
+    if not words:
+        return "acted"
+    v = words[0]
+    if v in IRREG_PAST:
+        past = IRREG_PAST[v]
+    elif v.endswith("ed"):
+        past = v
+    elif v.endswith("e"):
+        past = v + "d"
+    elif v.endswith("y") and len(v) > 2 and v[-2] not in "aeiou":
+        past = v[:-1] + "ied"
+    else:
+        past = v + "ed"
+    words[0] = past
+    return " ".join(words)
+
+
+def to_pres3s_en(base_verb):
+    words = base_verb.split()
+    if not words:
+        return "acts"
+    v = words[0]
+    if v == "be":
+        pres = "is"
+    elif v == "have":
+        pres = "has"
+    elif v.endswith(("s", "x", "z", "ch", "sh", "o")):
+        pres = v + "es"
+    elif v.endswith("y") and len(v) > 2 and v[-2] not in "aeiou":
+        pres = v[:-1] + "ies"
+    else:
+        pres = v + "s"
+    words[0] = pres
+    return " ".join(words)
+
+
+def derive_principal_parts(r, form_roman):
+    if len(r) == 4:
+        f1, f2, f3, f4 = r
+        return (
+            f"يُ{f1}َ{f2}ْ{f3}ِ{f4}ُ",
+            f"{f1}َ{f2}ْ{f3}ِ{f4}ْ",
+            f"{f1}َ{f2}ْ{f3}َ{f4}َة",
+            f"مُ{f1}َ{f2}ْ{f3}ِ{f4}",
+            f"{f1}ُ{f2}ْ{f3}ِ{f4}َ",
+            f"يُ{f1}َ{f2}ْ{f3}َ{f4}ُ",
+        )
+    f1, f2, f3 = (r + ["", "", ""])[:3]
     if form_roman == "II":
         return f"يُ{f1}َ{f2}ِّ{f3}ُ", f"{f1}َ{f2}ِّ{f3}ْ", f"تَ{f1}ْ{f2}ِي{f3}", f"مُ{f1}َ{f2}ِّ{f3}", f"{f1}ُ{f2}ِّ{f3}َ", f"يُ{f1}َ{f2}َّ{f3}ُ"
     if form_roman == "III":
@@ -296,7 +621,8 @@ def tag_conjugation_in_ayah(ct, person_code, tense_en, voice_en):
 
 
 def make_conjugation_table(root_str, form_roman, lemma_ar, gloss, person_code, tense_en, voice_en, curated_tables):
-    lemma_clean = strip_marks(lemma_ar or "")
+    fixed_lemma = LEMMA_FIXES.get(lemma_ar, lemma_ar) if lemma_ar else None
+    lemma_clean = strip_marks(fixed_lemma or "")
     template = curated_tables.get((lemma_clean, form_roman)) or curated_tables.get((root_str, form_roman))
 
     if template:
@@ -311,15 +637,26 @@ def make_conjugation_table(root_str, form_roman, lemma_ar, gloss, person_code, t
             p.pop("in_ayah", None)
         for c in ct.get("imperative", []):
             c.pop("in_ayah", None)
-
         tag_conjugation_in_ayah(ct, person_code, tense_en, voice_en)
         return v_copy.get("conjugation", []), ct
 
     r = list(root_str)
-    f1, f2, f3 = (r + ["", "", ""])[:3]
-    past_3ms = lemma_ar or f"{f1}َ{f2}َ{f3}َ"
-    verb_en = clean_verb_infinitive(gloss)
-    pres_3ms, cmd_2ms, masdar, doer, pass_past, pass_pres = derive_principal_parts(f1, f2, f3, form_roman)
+    if len(r) == 4:
+        f1, f2, f3, f4 = r
+        past_3ms = fixed_lemma or f"{f1}َ{f2}ْ{f3}َ{f4}َ"
+        if len(strip_marks(past_3ms)) != 4:
+            past_3ms = f"{f1}َ{f2}ْ{f3}َ{f4}َ"
+    else:
+        f1, f2, f3 = (r + ["", "", ""])[:3]
+        past_3ms = fixed_lemma or f"{f1}َ{f2}َ{f3}َ"
+        # If lemma looks like a bare command with sukun on end, fall back to root form
+        if past_3ms.endswith("ْ") and len(r) == 3:
+            past_3ms = f"{f1}َا{f3}َ" if f2 in ("و", "ي") else f"{f1}َ{f2}َ{f3}َ"
+
+    base_en = clean_verb_infinitive(gloss)
+    past_en = to_past_en(base_en)
+    pres3s_en = to_pres3s_en(base_en)
+    pres_3ms, cmd_2ms, masdar, doer, pass_past, pass_pres = derive_principal_parts(r, form_roman)
 
     past_stem = re.sub(r"[َُِ]$", "", past_3ms)
     if past_stem.endswith("ى") or past_stem.endswith("ا"):
@@ -327,7 +664,7 @@ def make_conjugation_table(root_str, form_roman, lemma_ar, gloss, person_code, t
         past_3mp = past_stem[:-1] + "وْا"
         past_3fs = past_stem[:-1] + "تْ"
     elif len(r) == 3 and f2 in ("و", "ي") and form_roman == "I":
-        past_12_stem = f"{f1}ُ" + f3 + "ْ" if f2 == "و" else f"{f1}ِ" + f3 + "ْ"
+        past_12_stem = f"{f1}ُ{f3}ْ" if f2 == "و" else f"{f1}ِ{f3}ْ"
         past_3mp = f"{past_stem}وا"
         past_3fs = f"{past_stem}تْ"
     elif len(r) == 3 and f2 == f3 and form_roman == "I":
@@ -341,7 +678,7 @@ def make_conjugation_table(root_str, form_roman, lemma_ar, gloss, person_code, t
 
     pres_body = pres_3ms[1:] if pres_3ms and pres_3ms[0] in ("ي", "ت", "أ", "ن") else pres_3ms
     pres_no_end = re.sub(r"[َُِ]$", "", pres_body)
-    if pres_no_end.endswith("ى") or pres_no_end.endswith("ي") or pres_no_end.endswith("و"):
+    if pres_no_end.endswith(("ى", "ي", "و")):
         pres_pl_tail = pres_no_end[:-1] + "ونَ"
         pres_2fs_tail = pres_no_end[:-1] + "ينَ"
     else:
@@ -349,30 +686,31 @@ def make_conjugation_table(root_str, form_roman, lemma_ar, gloss, person_code, t
         pres_2fs_tail = pres_no_end + "ينَ"
 
     rows = [
-        {"pronoun_ar": "هُوَ", "pronoun_en": "He", "past_ar": past_3ms, "past_en": f"he ({verb_en})", "present_ar": pres_3ms, "present_en": f"he ({verb_en})"},
-        {"pronoun_ar": "هِيَ", "pronoun_en": "She", "past_ar": past_3fs, "past_en": f"she ({verb_en})", "present_ar": f"ت{pres_body}", "present_en": f"she ({verb_en})"},
-        {"pronoun_ar": "هُمْ", "pronoun_en": "They (m.)", "past_ar": past_3mp, "past_en": f"they ({verb_en})", "present_ar": f"ي{pres_pl_tail}", "present_en": f"they ({verb_en})"},
-        {"pronoun_ar": "هُنَّ", "pronoun_en": "They (f.)", "past_ar": f"{past_12_stem}نَ", "past_en": f"they f. ({verb_en})", "present_ar": f"ي{pres_no_end}ْنَ", "present_en": f"they f. ({verb_en})"},
-        {"pronoun_ar": "أَنتَ", "pronoun_en": "You (m. sg.)", "past_ar": f"{past_12_stem}تَ", "past_en": f"you ({verb_en})", "present_ar": f"ت{pres_body}", "present_en": f"you ({verb_en})"},
-        {"pronoun_ar": "أَنتِ", "pronoun_en": "You (f. sg.)", "past_ar": f"{past_12_stem}تِ", "past_en": f"you f. ({verb_en})", "present_ar": f"ت{pres_2fs_tail}", "present_en": f"you f. ({verb_en})"},
-        {"pronoun_ar": "أَنتُمْ", "pronoun_en": "You (all)", "past_ar": f"{past_12_stem}تُمْ", "past_en": f"you all ({verb_en})", "present_ar": f"ت{pres_pl_tail}", "present_en": f"you all ({verb_en})"},
-        {"pronoun_ar": "أَنَا", "pronoun_en": "I", "past_ar": f"{past_12_stem}تُ", "past_en": f"I ({verb_en})", "present_ar": f"أ{pres_body}", "present_en": f"I ({verb_en})"},
-        {"pronoun_ar": "نَحْنُ", "pronoun_en": "We", "past_ar": f"{past_12_stem}نَا", "past_en": f"we ({verb_en})", "present_ar": f"ن{pres_body}", "present_en": f"we ({verb_en})"},
+        {"pronoun_ar": "هُوَ", "pronoun_en": "He", "past_ar": past_3ms, "past_en": f"he {past_en}", "present_ar": pres_3ms, "present_en": f"he {pres3s_en}"},
+        {"pronoun_ar": "هِيَ", "pronoun_en": "She", "past_ar": past_3fs, "past_en": f"she {past_en}", "present_ar": f"ت{pres_body}", "present_en": f"she {pres3s_en}"},
+        {"pronoun_ar": "هُمْ", "pronoun_en": "They (m.)", "past_ar": past_3mp, "past_en": f"they {past_en}", "present_ar": f"ي{pres_pl_tail}", "present_en": f"they {base_en}"},
+        {"pronoun_ar": "هُنَّ", "pronoun_en": "They (f.)", "past_ar": f"{past_12_stem}نَ", "past_en": f"they f. {past_en}", "present_ar": f"ي{pres_no_end}ْنَ", "present_en": f"they f. {base_en}"},
+        {"pronoun_ar": "أَنتَ", "pronoun_en": "You (m. sg.)", "past_ar": f"{past_12_stem}تَ", "past_en": f"you {past_en}", "present_ar": f"ت{pres_body}", "present_en": f"you {base_en}"},
+        {"pronoun_ar": "أَنتِ", "pronoun_en": "You (f. sg.)", "past_ar": f"{past_12_stem}تِ", "past_en": f"you f. {past_en}", "present_ar": f"ت{pres_2fs_tail}", "present_en": f"you f. {base_en}"},
+        {"pronoun_ar": "أَنتُمْ", "pronoun_en": "You (all)", "past_ar": f"{past_12_stem}تُمْ", "past_en": f"you all {past_en}", "present_ar": f"ت{pres_pl_tail}", "present_en": f"you all {base_en}"},
+        {"pronoun_ar": "أَنَا", "pronoun_en": "I", "past_ar": f"{past_12_stem}تُ", "past_en": f"I {past_en}", "present_ar": f"أ{pres_body}", "present_en": f"I {base_en}"},
+        {"pronoun_ar": "نَحْنُ", "pronoun_en": "We", "past_ar": f"{past_12_stem}نَا", "past_en": f"we {past_en}", "present_ar": f"ن{pres_body}", "present_en": f"we {base_en}"},
     ]
 
     cmd_pl = re.sub(r"ْ$", "", cmd_2ms) + "وا"
+    form_label = "Quadriliteral" if len(r) == 4 else f"Form {form_roman}"
     ct = {
         "verb_lemma_ar": past_3ms,
-        "verb_lemma_en": f"to {verb_en}",
-        "form": f"Form {form_roman}",
+        "verb_lemma_en": f"to {base_en}",
+        "form": form_label,
         "rows": rows,
         "passive": [
-            {"label_en": "Past Passive", "ar": pass_past, "en": f"was ({verb_en})"},
-            {"label_en": "Present Passive", "ar": pass_pres, "en": f"is ({verb_en})"},
+            {"label_en": "Past Passive", "ar": pass_past, "en": f"was {past_en}"},
+            {"label_en": "Present Passive", "ar": pass_pres, "en": f"is {past_en}"},
         ],
         "imperative": [
-            {"pronoun_ar": "أَنتَ", "pronoun_en": "You (m. sg.)", "ar": cmd_2ms, "en": f"{verb_en.capitalize()}!"},
-            {"pronoun_ar": "أَنتُمْ", "pronoun_en": "You (all)", "ar": cmd_pl, "en": f"{verb_en.capitalize()}! (all)"},
+            {"pronoun_ar": "أَنتَ", "pronoun_en": "You (m. sg.)", "ar": cmd_2ms, "en": f"{base_en.capitalize()}!"},
+            {"pronoun_ar": "أَنتُمْ", "pronoun_en": "You (all)", "ar": cmd_pl, "en": f"{base_en.capitalize()}! (all)"},
         ],
     }
 
@@ -415,7 +753,7 @@ def case_en_from_feats(feats, uthmani, is_indef=False, prev_is_prep=False):
         if uthmani.endswith("ًا") or (is_indef and uthmani.endswith("ا") and not prev_is_prep):
             return "Accusative (Nasab)"
         return "Nominative (Rafa)"
-    return "Nominative (Rafa)"
+    return None
 
 
 def number_en_from_feats(feats):
@@ -438,37 +776,69 @@ def resolve_segment_meta(pos, feats, seg_text, is_verb_word):
         return "fil", "V", "stem", f"Verb ({tense_label})", "Root action stem"
 
     if pos == "P":
+        if feats.get("INTG") or feats.get("EQ"):
+            return "harf", "INTG", "prefix" if feats.get("PREF") else "stem", "Question particle", "Turns the statement into a question"
         if feats.get("DET"):
             return "harf", "DET", "prefix", "Definite article (al-)", "Makes the noun specific"
         if feats.get("CONJ"):
-            return "harf", "CONJ", "prefix", "Conjunction", "Connects clauses or words"
+            return "harf", "CONJ", "prefix" if feats.get("PREF") else "stem", "Conjunction", "Connects clauses or words"
         if feats.get("REM"):
-            return "harf", "REM", "prefix", "Resumption particle", "Begins a connected clause"
+            return "harf", "REM", "prefix" if feats.get("PREF") else "stem", "Resumption particle", "Starts the next statement"
         if feats.get("PRP"):
-            return "harf", "P", "prefix", "Purpose particle (li-)", "Expresses purpose (\"in order to\")"
+            return "harf", "P", "prefix", "Purpose particle (li-)", "Means \"in order to\""
         if feats.get("EMPH"):
-            return "harf", "EMPH", "prefix", "Emphasis particle", "Adds certainty or stress"
+            return "harf", "EMPH", "prefix" if feats.get("PREF") else "stem", "Emphasis particle", "Adds certainty or stress"
         if feats.get("CERT"):
-            return "harf", "CERT", "stem", "Certainty particle (qad)", "Confirms realization or certainty"
+            return "harf", "CERT", "stem", "Certainty particle (qad)", "Confirms that it truly happens"
         if feats.get("FUT"):
-            return "harf", "FUT", "prefix", "Future prefix (sa-)", "Indicates near future"
-        if feats.get("INTG"):
-            return "harf", "INTG", "prefix", "Question particle", "Introduces a question"
+            return "harf", "FUT", "prefix", "Future prefix (sa-)", "Marks the near future"
         if feats.get("NEG"):
-            return "harf", "NEG", "stem", "Negation particle", "Negates the following verb or noun"
+            return "harf", "NEG", "stem", "Negation particle", "Says \"not\" or \"never\""
+        if feats.get("PRO"):
+            return "harf", "PRO", "stem", "Prohibition (do not)", "Tells someone not to do something"
         if feats.get("EXP"):
             return "harf", "EXP", "stem", "Exceptive particle", "Marks an exception"
         if feats.get("RES"):
-            return "harf", "RES", "stem", "Restriction particle", "Restricts the statement to what follows"
+            return "harf", "RES", "stem", "Restriction particle", "Limits the statement to what follows"
         if feats.get("ACC"):
-            return "harf", "ACC", "stem", "Emphasis particle (inna/anna)", "Confirms the statement and puts its subject in Nasab"
+            return "harf", "ACC", "stem", "Emphasis particle (inna/anna)", "Stresses the sentence and marks its subject with fatḥa"
         if feats.get("COND"):
-            return "harf", "COND", "stem", "Conditional particle", "Introduces a condition"
+            return "harf", "COND", "stem", "Conditional particle", "Introduces an \"if\" clause"
+        if feats.get("VOC"):
+            return "harf", "VOC", "prefix" if feats.get("PREF") else "stem", "Calling particle (O…)", "Calls directly to someone"
+        if feats.get("SUB"):
+            return "harf", "SUB", "stem", "Subordinating particle", "Links a dependent clause"
+        if feats.get("RSLT"):
+            return "harf", "RES", "prefix" if feats.get("PREF") else "stem", "Result particle", "Introduces the outcome (\"so / then\")"
+        if feats.get("CAUS"):
+            return "harf", "CAUS", "prefix" if feats.get("PREF") else "stem", "Cause particle", "Gives the reason (\"because\")"
+        if feats.get("CIRC"):
+            return "harf", "CIRC", "prefix" if feats.get("PREF") else "stem", "Circumstantial particle", "Shows a simultaneous state (\"while\")"
+        if feats.get("ANS"):
+            return "harf", "ANS", "stem", "Answer particle", "Replies \"yes\" or \"no\""
+        if feats.get("AMD"):
+            return "harf", "AMD", "stem", "Correction particle", "Means \"but\" or \"rather\""
+        if feats.get("AVR"):
+            return "harf", "AVR", "stem", "Aversion particle", "Strong rejection (\"no indeed!\")"
+        if feats.get("EXL"):
+            return "harf", "EXL", "stem", "Explanation particle", "Explains what came before"
+        if feats.get("EXH"):
+            return "harf", "EXH", "stem", "Encouragement particle", "Urges action (\"why not…?\")"
+        if feats.get("SUP"):
+            return "harf", "SUP", "prefix" if feats.get("PREF") else "stem", "Supporting particle", "Smooths the flow of the sentence"
+        if feats.get("PREV"):
+            return "harf", "PREV", "stem", "Preventive particle", "Stops the previous particle from changing the noun ending"
+        if feats.get("INC"):
+            return "harf", "INC", "stem", "Opening particle", "Draws attention at the start of a verse"
+        if feats.get("RET"):
+            return "harf", "RET", "stem", "Retraction particle", "Shifts to a truer point (\"rather / nay\")"
+        if feats.get("SUR"):
+            return "harf", "SUR", "stem", "Surprise particle", "Shows suddenness (\"behold!\")"
         if feats.get("INL"):
-            return "harf", "INL", "stem", "Qur'anic opening letters", "Standalone opening letters"
+            return "harf", "INL", "stem", "Opening letters", "Standalone letters opening a surah"
         if feats.get("P"):
             first = strip_marks(seg_text)[:1]
-            gloss = PREPOSITION_GLOSS.get(first, "connects word")
+            gloss = PREPOSITION_GLOSS.get(first, "links the word")
             role = "prefix" if feats.get("PREF") else "stem"
             return "harf", "P", role, "Preposition", f"Links the noun ({gloss})"
         return "harf", "P", ("prefix" if feats.get("PREF") else "stem"), "Particle", "Connects or shapes meaning"
@@ -478,19 +848,27 @@ def resolve_segment_meta(pos, feats, seg_text, is_verb_word):
             if is_verb_word:
                 clean = strip_marks(seg_text)
                 if clean in ("ا", "وا", "ون", "ن", "ت", "تم", "تما", "تن", "نا", "ي", "ين", "ان"):
-                    return "fil", "PRON", "suffix", "Subject ending", "Verb subject ending"
+                    return "fil", "PRON", "suffix", "Subject ending", "Shows who does the action"
             return "ism", "PRON", "suffix", "Attached pronoun", "Attached pronoun"
-        return "ism", "PRON", "stem", "Pronoun", "Independent pronoun"
+        return "ism", "PRON", "stem", "Pronoun", "Stands in for a person or thing"
 
     if feats.get("REL"):
-        return "ism", "REL", "stem", "Relative pronoun", "Connects a descriptive clause"
+        return "ism", "REL", "stem", "Relative pronoun", "Links a describing clause (\"who / which\")"
     if feats.get("DEM"):
-        return "ism", "DEM", "stem", "Demonstrative", "Points to a specific referent"
+        return "ism", "DEM", "stem", "Demonstrative", "Points to someone or something (\"this / that\")"
+    if feats.get("INTG"):
+        return "ism", "INTG", "stem", "Question word", "Asks \"who\", \"what\", \"when\", or \"how\""
+    if feats.get("COND"):
+        return "ism", "COND", "stem", "Conditional noun", "Introduces a condition (\"whoever / whatever\")"
+    if feats.get("T"):
+        return "ism", "T", "stem", "Time noun", "Marks when something happens"
+    if feats.get("LOC"):
+        return "ism", "LOC", "stem", "Place noun", "Marks where something happens"
     if feats.get("PN"):
         return "ism", "PN", "stem", "Proper name", "Specific name"
     if feats.get("ADJ"):
-        return "ism", "ADJ", "stem", "Adjective", "Describes a preceding noun"
-    return "ism", "N", "stem", "Noun", "Core noun stem"
+        return "ism", "ADJ", "stem", "Adjective", "Describes a noun"
+    return "ism", "N", "stem", "Noun", "Core noun"
 
 
 def detect_idafa_pairs(ayah_words, surah_num, vn):
@@ -513,8 +891,12 @@ def detect_idafa_pairs(ayah_words, surah_num, vn):
                 "mudaf_en": clean_gloss(w["translation"]),
                 "mudaf_ilayhi_ar": suff["text"],
                 "mudaf_ilayhi_en": "possessive pronoun",
-                "explanation_en": f"{stem_seg['text']} links as Muḍāf to the attached pronoun {suff['text']}.",
+                "explanation_en": f"{stem_seg['text']} links as Muḍāf to the pronoun {suff['text']}.",
             }
+            noun = (w.get("sarf") or {}).get("noun")
+            if noun:
+                noun["definiteness_en"] = "Definite (Muḍāf)"
+                noun["definiteness_reason_en"] = f"Linked as Muḍāf to the pronoun {suff['text']}"
             w.pop("in_verse", None)
             i += 1
             continue
@@ -528,13 +910,12 @@ def detect_idafa_pairs(ayah_words, surah_num, vn):
             and not has_pron_suffix
         ):
             nxt = ayah_words[i + 1]
-            nxt_case = (nxt.get("sarf", {}).get("noun", {}) or {}).get("case_en", "")
+            nxt_noun = (nxt.get("sarf") or {}).get("noun") or {}
+            nxt_case = nxt_noun.get("case_en", "")
             nxt_has_prep = any(s["tag"] == "P" for s in nxt["segments"])
             if nxt["primary_category"] == "ism" and "Jar" in nxt_case and not nxt_has_prep and "idafa" not in nxt:
                 pair_id = f"{surah_num}:{vn}-{w['position']}-{nxt['position']}"
-                explanation = (
-                    f"{w['text_uthmani']} drops tanwīn because it links as Muḍāf to {nxt['text_uthmani']}."
-                )
+                explanation = f"{w['text_uthmani']} drops tanwīn to link directly with {nxt['text_uthmani']}."
                 w["idafa"] = {
                     "type": "mudaf",
                     "pair_id": pair_id,
@@ -555,6 +936,10 @@ def detect_idafa_pairs(ayah_words, surah_num, vn):
                     "mudaf_ilayhi_en": clean_gloss(nxt["translation"]),
                     "explanation_en": explanation,
                 }
+                w_noun = (w.get("sarf") or {}).get("noun")
+                if w_noun and "Indefinite" not in nxt_noun.get("definiteness_en", ""):
+                    w_noun["definiteness_en"] = "Definite (Muḍāf)"
+                    w_noun["definiteness_reason_en"] = f"Linked as Muḍāf to {nxt['text_uthmani']}"
                 w.pop("in_verse", None)
                 nxt.pop("in_verse", None)
                 i += 2
@@ -571,6 +956,31 @@ def split_corpus_word(morph_dict, s, v, w_idx, split_at_seg):
     morph_dict[(s, v, w_idx + 1)] = orig[split_at_seg:]
 
 
+def fluid_irab_for_ism(case_en, segs, feats):
+    if case_en == "Genitive (Jar)":
+        return "Genitive (Jar) — linked after a preposition or possessive pair."
+    if case_en == "Accusative (Nasab)":
+        return "Accusative (Nasab) — target or detail of the action."
+    if case_en == "Nominative (Rafa)":
+        return "Nominative (Rafa) — subject or main statement."
+    # Uninflected fixed words without explicit case tag
+    if feats.get("REL"):
+        return "Fixed relative pronoun — takes its role from the sentence."
+    if feats.get("DEM"):
+        return "Fixed demonstrative — points to a noun in the sentence."
+    if feats.get("INTG"):
+        return "Fixed question word — introduces a question."
+    if feats.get("COND"):
+        return "Fixed conditional word — introduces a condition."
+    if feats.get("T"):
+        return "Fixed time word — tells when something happens."
+    if feats.get("LOC"):
+        return "Fixed place word — tells where something happens."
+    if feats.get("PRON"):
+        return "Fixed pronoun — stands in for a person or thing."
+    return "Fixed noun — keeps one spelling across sentences."
+
+
 def main():
     ensure_morphology()
     verses_data = json.load(open(VERSES_PATH, encoding="utf-8"))
@@ -583,7 +993,6 @@ def main():
             if len(parts) == 3 and parts[0].isdigit():
                 sahih_map[(int(parts[0]), int(parts[1]))] = parts[2]
 
-    # Build verses lookup and morphology index across all 114 surahs
     verses_lookup = {}
     verse_words_lookup = {}
     for s_str, s_obj in verses_data.items():
@@ -604,41 +1013,54 @@ def main():
         s_s, v_s, w_s, _ = parts[0].split(":")
         s_n, v_n, w_n = int(s_s), int(v_s), int(w_s)
         feats = parse_feats(parts[3])
-        morph.setdefault((s_n, v_n, w_n), []).append((parts[1], parts[2], feats))
+        pos = parts[2]
+        # Fix Corpus mis-tagging of interrogative/equalization hamza أَ/ءَ as N
+        if pos == "N" and ((feats.get("INTG") and feats.get("PREF")) or feats.get("EQ")):
+            pos = "P"
+        morph.setdefault((s_n, v_n, w_n), []).append((parts[1], pos, feats))
         r_str = feats.get("ROOT")
         if r_str:
             words_list = verse_words_lookup.get((s_n, v_n))
             if words_list and 1 <= w_n <= len(words_list):
-                by_root.setdefault(r_str, []).append((words_list[w_n - 1], f"{s_n}:{v_n}"))
+                by_root.setdefault(r_str, []).append((words_list[w_n - 1], f"{s_n}:{v_n}", w_n))
 
-    # Apply the 3 known word splits (8:6, 13:37, 37:130)
+    # Apply the 4 known word splits (2:181, 8:6, 13:37, 37:130)
+    split_corpus_word(morph, 2, 181, 3, 1)
     split_corpus_word(morph, 8, 6, 4, 1)
     split_corpus_word(morph, 13, 37, 8, 1)
-    # 37:130:3 ("إِلْ يَاسِينَ") -> split into 2 tokens
     max_37 = max(w for (ss, vv, w) in morph if ss == 37 and vv == 130)
     if max_37 == 3:
         orig = morph[(37, 130, 3)]
         morph[(37, 130, 3)] = [("إِلْ", orig[0][1], orig[0][2])]
         morph[(37, 130, 4)] = [("يَاسِينَ", orig[0][1], orig[0][2])]
 
-    target_surahs = [s for s in range(1, 115) if s not in PRESERVED_SURAHS]
-    print(f"Fetching WBW data for {len(target_surahs)} surahs...")
+    # Fetch WBW for ALL 114 surahs so family entries can show real English word glosses
+    print("Fetching/loading WBW data for all 114 surahs...")
     wbw_all = {}
     with ThreadPoolExecutor(max_workers=8) as pool:
-        futs = {pool.submit(fetch_wbw_surah, s): s for s in target_surahs}
+        futs = {pool.submit(fetch_wbw_surah, s): s for s in range(1, 115)}
         for fut in as_completed(futs):
             s = futs[fut]
             wbw_all[s] = fut.result()
 
-    # Apply the 3 WBW splits for 8:6, 13:37, 37:130
-    if 8 in wbw_all and len(wbw_all[8]["6"]) == 11:
+    # Apply matching WBW splits
+    if len(wbw_all[2]["181"]) == 13:
+        wbw_all[2]["181"] = wbw_all[2]["181"][:2] + ["after", "what"] + wbw_all[2]["181"][3:]
+    if len(wbw_all[8]["6"]) == 11:
         wbw_all[8]["6"] = wbw_all[8]["6"][:3] + ["after", "what"] + wbw_all[8]["6"][4:]
-    if 13 in wbw_all and len(wbw_all[13]["37"]) == 19:
+    if len(wbw_all[13]["37"]) == 19:
         wbw_all[13]["37"] = wbw_all[13]["37"][:7] + ["after", "what"] + wbw_all[13]["37"][8:]
-    if 37 in wbw_all and len(wbw_all[37]["130"]) == 3:
+    if len(wbw_all[37]["130"]) == 3:
         wbw_all[37]["130"] = wbw_all[37]["130"][:2] + ["Ilyas", "(Elijah)"]
 
     root_meanings, curated_tables, noun_forms = load_curated_knowledge()
+
+    def wbw_gloss_at(ref, w_n):
+        s_s, v_s = ref.split(":")
+        lst = wbw_all.get(int(s_s), {}).get(v_s, [])
+        if 1 <= w_n <= len(lst):
+            return clean_gloss(lst[w_n - 1])
+        return ""
 
     def family_for_root(root_str, current_ref):
         if not root_str:
@@ -646,17 +1068,22 @@ def main():
         occs = by_root.get(root_str, [])
         res = []
         seen = set()
-        for tok, ref in occs:
+        for tok, ref, w_n in occs:
             if ref == current_ref or ref in seen:
                 continue
             if ref in verses_lookup and tok in verses_lookup[ref]:
+                en = wbw_gloss_at(ref, w_n)
+                if not en:
+                    continue
                 seen.add(ref)
-                res.append({"ar": tok, "en": f"Surah {ref.replace(':', ', Ayah ')}", "ref": ref})
+                res.append({"ar": tok, "en": en, "ref": ref})
                 if len(res) >= 3:
                     break
         return res
 
+    target_surahs = [s for s in range(1, 115) if s not in PRESERVED_SURAHS]
     total_words_built = 0
+
     for s_num in target_surahs:
         s_verses = verses_data[str(s_num)]["verses"]
         wbw_surah = wbw_all[s_num]
@@ -701,7 +1128,9 @@ def main():
                         stem_info = (pos, feats, seg_text)
 
                 if stem_info is None:
-                    stem_info = (kept_segs[0][1], kept_segs[0][2], aligned_texts[0])
+                    # Prefer first non-prefix segment, falling back to last segment
+                    idx_pick = next((i for i, seg in enumerate(segments) if seg["role"] != "prefix"), len(segments) - 1)
+                    stem_info = (kept_segs[idx_pick][1], kept_segs[idx_pick][2], aligned_texts[idx_pick])
 
                 s_pos, s_feats, s_text = stem_info
                 if is_verb_word:
@@ -741,14 +1170,15 @@ def main():
                     mood_en = {"IND": "Indicative (Rafa)", "SUBJ": "Subjunctive (Nasab)", "JUS": "Jussive (Jazm)"}.get(mood_code)
 
                     r_letters = list(root_str) if root_str else []
-                    r_meaning = root_meanings.get(root_str, f"root meaning of {clean_gloss(gloss) or 'action'}")
+                    base_verb = clean_verb_infinitive(gloss)
+                    r_meaning = root_meanings.get(root_str, f"to {base_verb}")
                     strip, ct = make_conjugation_table(
                         root_str or "", form_roman, lemma_str, gloss, person_code, tense_en, voice_en, curated_tables
                     )
 
                     verb_data = {
                         "form": form_roman,
-                        "pattern": f"{ct.get('verb_lemma_ar', lemma_str or s_text)}",
+                        "pattern": ct.get("verb_lemma_ar", lemma_str or s_text),
                         "meaning_of_form_en": FORM_MEANINGS.get(form_roman, "Verb action"),
                         "tense_en": tense_en,
                         "person_en": person_en,
@@ -767,10 +1197,10 @@ def main():
                         "verb": verb_data,
                         "family": family_for_root(root_str, f"{s_num}:{vn}"),
                     }
+                    subject_short = person_en.split("(")[0].strip()
+                    mood_note = f", {mood_en.lower()}" if mood_en else ""
                     word_obj["irab"] = {
-                        "en": f"Form {form_roman} {tense_en.lower()} verb ({voice_en.lower()}), {person_en.split('(')[0].strip()}"
-                        + (f", {mood_en}" if mood_en else "")
-                        + "."
+                        "en": f"{tense_en} verb ({voice_en.lower()}), subject: {subject_short}{mood_note}."
                     }
 
                 elif primary_cat == "ism":
@@ -778,38 +1208,40 @@ def main():
                     has_det = any(s["tag"] == "DET" for s in segments)
                     has_pron_suff = any(s["role"] == "suffix" for s in segments)
                     is_indef = bool(s_feats.get("INDEF")) or (
-                        not has_det and not has_pron_suff and not s_feats.get("PN") and not s_feats.get("PRON") and not s_feats.get("REL") and not s_feats.get("DEM")
+                        not has_det and not has_pron_suff and not s_feats.get("PN") and not s_feats.get("PRON") and not s_feats.get("REL") and not s_feats.get("DEM") and not s_feats.get("INTG") and not s_feats.get("COND") and not s_feats.get("T") and not s_feats.get("LOC")
                     )
                     case_en = case_en_from_feats(s_feats, u_word, is_indef, prev_prep)
                     num_en = number_en_from_feats(s_feats)
                     gen_en = gender_en_from_feats(s_feats)
                     def_en = "Indefinite (Nakira)" if is_indef else "Definite"
+                    stem_label = next((s["pos_name_en"] for s in segments if s["role"] == "stem"), segments[-1]["pos_name_en"])
+
                     if root_str:
                         r_letters = list(root_str)
-                        r_meaning = root_meanings.get(root_str, f"core idea of {clean_gloss(gloss) or 'noun'}")
+                        r_meaning = root_meanings.get(root_str, clean_noun_root_gloss(gloss))
                         noun_meta = {
                             "number_en": num_en,
                             "gender_en": gen_en,
                             "definiteness_en": def_en,
-                            "case_en": case_en,
+                            "case_en": case_en or "Nominative (Rafa)",
                         }
                         extra = noun_forms.get((root_str, strip_marks(u_word)))
                         if extra:
                             noun_meta.update({k: v for k, v in extra.items() if v})
 
-                        word_obj["role_en"] = f"Noun ({case_en.split('(')[1].rstrip(')')})"
+                        word_obj["role_en"] = f"{stem_label} ({(case_en or 'Rafa').split('(')[1].rstrip(')')})" if case_en else stem_label
                         word_obj["sarf"] = {
                             "root": r_letters,
                             "root_meaning": r_meaning,
-                            "word_type_en": "Adjective" if s_feats.get("ADJ") else ("Proper Name" if s_feats.get("PN") else "Noun"),
+                            "word_type_en": stem_label,
                             "noun": noun_meta,
                             "family": family_for_root(root_str, f"{s_num}:{vn}"),
                         }
                     else:
-                        word_obj["role_en"] = "Fixed Noun / Pronoun" if (s_feats.get("PRON") or s_feats.get("REL") or s_feats.get("DEM")) else "Fixed Noun"
-                        word_obj["sarf_note_en"] = "Fixed word form — keeps one spelling across grammatical roles."
+                        word_obj["role_en"] = stem_label
+                        word_obj["sarf_note_en"] = f"Fixed {stem_label.lower()} — keeps the same form across sentences."
 
-                    word_obj["irab"] = {"en": f"{word_obj['role_en']} in {case_en}."}
+                    word_obj["irab"] = {"en": fluid_irab_for_ism(case_en, segments, s_feats)}
                     if prev_prep:
                         prep_seg = next(s for s in segments if s["tag"] == "P")
                         word_obj["ending_note"] = {
@@ -818,8 +1250,8 @@ def main():
                             "trigger_ar": prep_seg["text"],
                             "trigger_en": "preposition",
                             "target_ar": s_text,
-                            "target_en": "governed in Jar",
-                            "reason": f"Preceded by the attached preposition {prep_seg['text']}, placing the noun in Jar.",
+                            "target_en": "in Jar",
+                            "reason": f"Follows the preposition {prep_seg['text']}, which places the noun in Jar.",
                         }
                     if len(segments) > 1:
                         word_obj["in_verse"] = {
@@ -827,12 +1259,13 @@ def main():
                             "op": "+",
                             "b": {"ar": segments[-1]["text"], "en": clean_gloss(gloss) or "meaning", "tone": "ism"},
                             "result": clean_gloss(gloss) or u_word,
-                            "note": case_en,
+                            "note": case_en or stem_label,
                         }
                 else:
-                    word_obj["role_en"] = segments[-1]["pos_name_en"]
-                    word_obj["sarf_note_en"] = f"Fixed particle ({segments[-1]['pos_name_en']}) — never changes form."
-                    word_obj["irab"] = {"en": f"{segments[-1]['pos_name_en']} (fixed particle, مبني)."}
+                    p_seg = next((s for s in segments if s["role"] != "prefix"), segments[-1])
+                    word_obj["role_en"] = p_seg["pos_name_en"]
+                    word_obj["sarf_note_en"] = p_seg["desc_en"]
+                    word_obj["irab"] = {"en": f"{p_seg['pos_name_en']} — {p_seg['desc_en'].lower()}."}
 
                 built_words.append(word_obj)
                 surah_words += 1
@@ -858,16 +1291,26 @@ def main():
                 for legacy_key in ("root", "root_meaning", "wazn", "sarf_note_ar"):
                     assert legacy_key not in w
                 assert "ar" not in (w.get("irab") or {})
+                assert not re.search(r"\((Rafa|Nasab|Jar)\) in \w+ \(\1\)", (w.get("irab") or {}).get("en", ""))
+                for seg in w["segments"]:
+                    if seg["tag"] == "INTG" and seg["role"] == "prefix":
+                        assert seg["category"] == "harf", f"INTG prefix misclassified on {w['id']}"
                 if w.get("idafa"):
                     assert "in_verse" not in w
-                v_data = (w.get("sarf") or {}).get("verb")
+                sf = w.get("sarf") or {}
+                rm = sf.get("root_meaning", "")
+                assert not rm.startswith(("core idea of", "root meaning of")), f"Bad root_meaning on {w['id']}: {rm}"
+                for fam in sf.get("family", []):
+                    assert fam["ar"] in verses_lookup[fam["ref"]]
+                    assert not fam["en"].startswith("Surah "), f"Redundant family en on {w['id']}: {fam['en']}"
+                v_data = sf.get("verb")
                 if v_data:
                     assert v_data["tense_en"] in {"Past", "Present", "Command"}
                     assert "passive" not in v_data
                     for row in v_data["conjugation_table"]["rows"]:
                         assert "future_ar" not in row and "future_en" not in row
-                for fam in (w.get("sarf") or {}).get("family", []):
-                    assert fam["ar"] in verses_lookup[fam["ref"]]
+                        assert not re.search(r"^(?:he|she|they|you|we|I)(?:\s+(?:all|f\.))?\s+\((?!(?:f\.|m\.|all|sg\.|pl\.|du\.)\))", row["past_en"]), row["past_en"]
+                        assert not re.search(r"^(?:he|she|they|you|we|I)(?:\s+(?:all|f\.))?\s+\((?!(?:f\.|m\.|all|sg\.|pl\.|du\.)\))", row["present_en"]), row["present_en"]
 
         dataset = {
             "surah_number": s_num,
@@ -892,7 +1335,7 @@ def main():
 
     missing = [s for s in range(1, 115) if not os.path.exists(os.path.join(GRAMMAR_DIR, f"surah_{s}.json"))]
     assert not missing, f"Missing surah JSONs: {missing}"
-    print(f"Successfully generated {len(target_surahs)} surahs ({total_words_built} words). All 114 surah JSONs present!")
+    print(f"Successfully regenerated {len(target_surahs)} surahs ({total_words_built} words). All assertions passed!")
 
 
 if __name__ == "__main__":

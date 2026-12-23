@@ -137,4 +137,51 @@ describe('All 114 Surahs Enhanced v2 Grammar Coverage', () => {
     expect(screen.getByTestId('feature-group-verb-col')).toHaveTextContent('Present');
     expect(screen.getByTestId('feature-group-verb-col')).not.toHaveTextContent('Now or later');
   });
+
+  it('classifies interrogative hamza as harf/INTG and fixes Surah 114 definiteness, lemmas, and fluid English', () => {
+    const loadSurah = (n) => JSON.parse(fs.readFileSync(path.join(grammarDir, `surah_${n}.json`), 'utf-8'));
+
+    const s2 = loadSurah(2);
+    const atajal = s2.ayahs['30'].words[10]; // أَتَجْعَلُ
+    expect(atajal.primary_category).toBe('fil');
+    expect(atajal.segments[0].category).toBe('harf');
+    expect(atajal.segments[0].tag).toBe('INTG');
+
+    const alam2 = s2.ayahs['33'].words[8]; // أَلَمْ
+    expect(alam2.primary_category).toBe('harf');
+    expect(alam2.segments[0].category).toBe('harf');
+    expect(alam2.segments[0].tag).toBe('INTG');
+
+    const s105 = loadSurah(105);
+    expect(s105.ayahs['1'].words[0].primary_category).toBe('harf');
+    expect(s105.ayahs['1'].words[0].segments[0].tag).toBe('INTG');
+
+    const s107 = loadSurah(107);
+    expect(s107.ayahs['1'].words[0].primary_category).toBe('fil');
+    expect(s107.ayahs['1'].words[0].segments[0].category).toBe('harf');
+    expect(s107.ayahs['1'].words[0].segments[0].tag).toBe('INTG');
+
+    const s114 = loadSurah(114);
+    const aoodhu = s114.ayahs['1'].words[1]; // أَعُوذُ
+    expect(aoodhu.sarf.verb.conjugation_table.verb_lemma_ar).toBe('عَاذَ');
+    expect(aoodhu.sarf.verb.conjugation_table.verb_lemma_en).toBe('to seek refuge');
+
+    const yuwaswisu = s114.ayahs['5'].words[1]; // يُوَسْوِسُ
+    expect(yuwaswisu.sarf.verb.conjugation_table.verb_lemma_ar).toBe('وَسْوَسَ');
+    expect(yuwaswisu.sarf.verb.conjugation_table.verb_lemma_en).toBe('to whisper');
+
+    // Muḍāf nouns linked to definite ٱلنَّاسِ / ٱلْوَسْوَاسِ are Definite (Muḍāf)
+    for (const [a, p] of [['1', 2], ['2', 0], ['3', 0], ['4', 1], ['5', 3]]) {
+      expect(s114.ayahs[a].words[p].sarf.noun.definiteness_en).toBe('Definite (Muḍāf)');
+    }
+
+    // Fixed relative pronoun ٱلَّذِى has no false Nominative (Rafa) claim in irab.en
+    expect(s114.ayahs['5'].words[0].irab.en).not.toContain('Nominative (Rafa)');
+
+    // Zero placeholder/redundant text anywhere in Surah 114
+    const raw114 = JSON.stringify(s114);
+    expect(raw114).not.toContain('core idea of');
+    expect(raw114).not.toContain('root meaning of');
+    expect(raw114).not.toContain('Noun (Jar) in Genitive (Jar)');
+  });
 });

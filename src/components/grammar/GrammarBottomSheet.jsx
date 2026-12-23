@@ -423,6 +423,26 @@ export const buildDiagramChips = (word, palette, dark) => {
           color: getToneColor('harf', dark, palette)
         };
       }
+      if (seg.tag === 'VOC' || posLow.includes('calling')) {
+        return {
+          segIndex: idx,
+          id: `seg-${idx}`,
+          icon: 'particle',
+          title: 'Calling',
+          value: 'O…',
+          color: getToneColor('harf', dark, palette)
+        };
+      }
+      if (seg.tag === 'COND' || posLow.includes('conditional')) {
+        return {
+          segIndex: idx,
+          id: `seg-${idx}`,
+          icon: 'particle',
+          title: 'If',
+          value: 'condition',
+          color: getToneColor('harf', dark, palette)
+        };
+      }
       if (seg.tag === 'CERT' || seg.text === 'قَدْ') {
         return {
           segIndex: idx,
