@@ -184,4 +184,64 @@ describe('All 114 Surahs Enhanced v2 Grammar Coverage', () => {
     expect(raw114).not.toContain('root meaning of');
     expect(raw114).not.toContain('Noun (Jar) in Genitive (Jar)');
   });
+
+  it('fixes QAC v0.4 verb person, tense, mood, voice, prohibitive la, and malformed lemma errors across surahs', () => {
+    const loadSurah = (n) => JSON.parse(fs.readFileSync(path.join(grammarDir, `surah_${n}.json`), 'utf-8'));
+
+    // 9:40:20 تَحْزَنْ (do not grieve) + 9:40:19 لَا
+    const s9 = loadSurah(9);
+    const la940 = s9.ayahs['40'].words[18];
+    expect(la940.segments.some((seg) => seg.tag === 'PRO')).toBe(true);
+    const tahzan9 = s9.ayahs['40'].words[19];
+    expect(tahzan9.sarf.verb.person_en).toBe('You (2nd masc. singular)');
+    expect(tahzan9.sarf.verb.mood_en).toBe('Jussive (Jazm)');
+    expect(tahzan9.sarf.verb.tense_en).toBe('Present');
+    expect(tahzan9.sarf.verb.pattern).toBe('حَزِنَ');
+    expect(tahzan9.sarf.verb.conjugation_table.rows.find((r) => r.pronoun_ar === 'أَنتَ')?.in_ayah).toBe(true);
+
+    // 9:84:2 تُصَلِّ (do not pray) + 9:84:1 وَلَا
+    const wala984 = s9.ayahs['84'].words[0];
+    expect(wala984.segments.some((seg) => seg.tag === 'PRO')).toBe(true);
+    const tusalli9 = s9.ayahs['84'].words[1];
+    expect(tusalli9.sarf.verb.person_en).toBe('You (2nd masc. singular)');
+    expect(tusalli9.sarf.verb.mood_en).toBe('Jussive (Jazm)');
+    expect(tusalli9.sarf.verb.conjugation[1].ar).toBe('يُصَلِّي');
+
+    // 10:94:20 تَكُونَنَّ (do not be) + 10:94:19 فَلَا
+    const s10 = loadSurah(10);
+    const fala1094 = s10.ayahs['94'].words[18];
+    expect(fala1094.segments.some((seg) => seg.tag === 'PRO')).toBe(true);
+    const takunanna10 = s10.ayahs['94'].words[19];
+    expect(takunanna10.sarf.verb.person_en).toBe('You (2nd masc. singular)');
+    expect(takunanna10.sarf.verb.mood_en).toBe('Jussive (Jazm)');
+
+    // 16:127:7 تَحْزَنْ (do not grieve) + 16:127:6 وَلَا
+    const s16 = loadSurah(16);
+    const wala16127 = s16.ayahs['127'].words[5];
+    expect(wala16127.segments.some((seg) => seg.tag === 'PRO')).toBe(true);
+    const tahzan16 = s16.ayahs['127'].words[6];
+    expect(tahzan16.sarf.verb.person_en).toBe('You (2nd masc. singular)');
+    expect(tahzan16.sarf.verb.mood_en).toBe('Jussive (Jazm)');
+
+    // Spot-check additional systemic QAC v0.4 fixes
+    const s7 = loadSurah(7);
+    expect(s7.ayahs['17'].words[1].sarf.verb.person_en).toContain('1st singular');
+    expect(s7.ayahs['189'].words[12].sarf.verb.tense_en).toBe('Past');
+
+    const s69 = loadSurah(69);
+    expect(s69.ayahs['25'].words[8].sarf.verb.person_en).toContain('1st singular');
+
+    const s59 = loadSurah(59);
+    expect(s59.ayahs['7'].words[28].sarf.verb.tense_en).toBe('Past');
+
+    expect(s10.ayahs['42'].words[5].sarf.verb.person_en).toContain('2nd masc. singular');
+
+    const s28 = loadSurah(28);
+    expect(s28.ayahs['86'].words[12].sarf.verb.person_en).toContain('2nd masc. singular');
+    expect(s28.ayahs['86'].words[12].sarf.verb.mood_en).toBe('Jussive (Jazm)');
+
+    const s21 = loadSurah(21);
+    expect(s21.ayahs['47'].words[6].sarf.verb.voice_en).toBe('Passive voice');
+    expect(s21.ayahs['47'].words[6].sarf.verb.mood_en).toBe('Indicative (Rafa)');
+  });
 });

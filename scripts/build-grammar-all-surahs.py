@@ -279,6 +279,87 @@ LEMMA_FIXES = {
     "ابْنِ": "بَنَىٰ",
     "أَتِ": "أَتَىٰ",
     "بُشِّرَ": "بَشَّرَ",
+    "يَحْزُن": "حَزِنَ",
+    "يَذَرَ": "ذَرَ",
+    "مَلَكَتْ": "مَلَكَ",
+    "أَغْنَتْ": "أَغْنَى",
+    "تَبْتَئِسْ": "اِبْتَأَسَ",
+}
+
+# Verified corrections to Quranic Arabic Corpus v0.4 verb tagging errors
+# (47 homographic تَـ/تُـ verbs mistagged 3FS instead of 2MS, plus 8 prefix/tense/voice/mood fixes)
+VERB_CORPUS_OVERRIDES = {
+    # 47 3FS -> 2MS fixes
+    (4, 105, 13): {"person": "2MS"},
+    (4, 113, 28): {"person": "2MS"},
+    (7, 23, 9): {"person": "2MS"},
+    (7, 150, 32): {"person": "2MS"},
+    (9, 40, 20): {"person": "2MS"},
+    (9, 49, 7): {"person": "2MS"},
+    (9, 84, 2): {"person": "2MS"},
+    (10, 42, 6): {"person": "2MS"},
+    (10, 43, 6): {"person": "2MS"},
+    (10, 78, 3): {"person": "2MS"},
+    (10, 94, 20): {"person": "2MS", "mood": "JUS"},
+    (10, 95, 2): {"person": "2MS", "mood": "JUS"},
+    (10, 99, 11): {"person": "2MS"},
+    (11, 17, 27): {"person": "2MS"},
+    (11, 36, 14): {"person": "2MS"},
+    (11, 46, 12): {"person": "2MS"},
+    (11, 49, 9): {"person": "2MS"},
+    (16, 127, 7): {"person": "2MS"},
+    (20, 131, 2): {"person": "2MS"},
+    (21, 89, 7): {"person": "2MS"},
+    (23, 27, 27): {"person": "2MS"},
+    (25, 45, 2): {"person": "2MS"},
+    (25, 52, 2): {"person": "2MS"},
+    (26, 87, 2): {"person": "2MS"},
+    (26, 213, 2): {"person": "2MS"},
+    (27, 70, 2): {"person": "2MS"},
+    (27, 80, 3): {"person": "2MS"},
+    (27, 88, 3): {"person": "2MS"},
+    (28, 19, 14): {"person": "2MS"},
+    (28, 45, 13): {"person": "2MS"},
+    (28, 56, 3): {"person": "2MS"},
+    (28, 76, 24): {"person": "2MS"},
+    (28, 86, 3): {"person": "2MS"},
+    (28, 86, 13): {"person": "2MS", "mood": "JUS"},
+    (28, 87, 14): {"person": "2MS", "mood": "JUS"},
+    (28, 88, 2): {"person": "2MS"},
+    (29, 8, 15): {"person": "2MS"},
+    (29, 48, 3): {"person": "2MS"},
+    (31, 15, 13): {"person": "2MS"},
+    (33, 37, 20): {"person": "2MS"},
+    (36, 10, 6): {"person": "2MS"},
+    (37, 56, 5): {"person": "2MS"},
+    (38, 22, 19): {"person": "2MS"},
+    (39, 19, 7): {"person": "2MS"},
+    (39, 46, 10): {"person": "2MS"},
+    (41, 39, 4): {"person": "2MS"},
+    (42, 7, 11): {"person": "2MS"},
+    # 8 prefix/person, tense, voice, and mood fixes
+    (7, 17, 2): {"person": "1S"},
+    (69, 25, 9): {"person": "1S"},
+    (7, 189, 13): {"tense": "PERF"},
+    (59, 7, 29): {"tense": "PERF"},
+    (21, 47, 7): {"passive": True, "mood": "IND"},
+    (36, 54, 3): {"passive": True, "mood": "IND"},
+    (28, 58, 10): {"passive": True},
+    (22, 46, 16): {"mood": "IND"},
+}
+
+VERB_PERSON_CODES = (
+    "3MS", "3FS", "3MD", "3FD", "3D", "3MP", "3FP",
+    "2MS", "2FS", "2MD", "2FD", "2D", "2MP", "2FP",
+    "1S", "1P",
+)
+
+# Prohibitive لا particles mistagged NEG instead of PRO in QAC v0.4
+PROHIBITIVE_LA_OVERRIDES = {
+    (4, 105, 12), (9, 40, 19), (9, 49, 6), (9, 84, 1), (10, 94, 19), (10, 95, 1),
+    (11, 17, 26), (11, 36, 13), (11, 46, 11), (16, 127, 6), (21, 89, 6), (23, 27, 26),
+    (25, 52, 1), (26, 87, 1), (26, 213, 1), (27, 70, 1), (28, 76, 23), (28, 86, 12),
+    (28, 87, 13), (28, 88, 1), (29, 8, 14), (31, 15, 12),
 }
 
 # Minimal clean mapping for common irregular English verbs (to produce natural past/present forms)
@@ -549,6 +630,60 @@ def to_pres3s_en(base_verb):
     return " ".join(words)
 
 
+def derive_past_3ms(r, form_roman):
+    if len(r) == 4:
+        f1, f2, f3, f4 = r
+        return f"{f1}َ{f2}ْ{f3}َ{f4}َ"
+    f1, f2, f3 = (r + ["", "", ""])[:3]
+    is_hollow = f2 in ("و", "ي")
+    is_defective = f3 in ("و", "ي")
+    is_doubled = bool(f2 and f2 == f3)
+    if form_roman == "II":
+        return f"{f1}َ{f2}َّى" if is_defective else f"{f1}َ{f2}َّ{f3}َ"
+    if form_roman == "III":
+        return f"{f1}َا{f2}َى" if is_defective else f"{f1}َا{f2}َ{f3}َ"
+    if form_roman == "IV":
+        if is_hollow:
+            return f"أَ{f1}َا{f3}َ"
+        return f"أَ{f1}ْ{f2}َى" if is_defective else f"أَ{f1}ْ{f2}َ{f3}َ"
+    if form_roman == "V":
+        return f"تَ{f1}َ{f2}َّى" if is_defective else f"تَ{f1}َ{f2}َّ{f3}َ"
+    if form_roman == "VI":
+        return f"تَ{f1}َا{f2}َى" if is_defective else f"تَ{f1}َا{f2}َ{f3}َ"
+    if form_roman == "VII":
+        return f"اِن{f1}َ{f2}َ{f3}َ"
+    if form_roman == "VIII":
+        return f"اِ{f1}ْتَ{f2}َى" if is_defective else f"اِ{f1}ْتَ{f2}َ{f3}َ"
+    if form_roman == "X":
+        if is_hollow:
+            return f"اِسْتَ{f1}َا{f3}َ"
+        return f"اِسْتَ{f1}ْ{f2}َى" if is_defective else f"اِسْتَ{f1}ْ{f2}َ{f3}َ"
+    # Form I
+    if is_hollow:
+        return f"{f1}َا{f3}َ"
+    if is_doubled:
+        return f"{f1}َ{f2}َّ"
+    if f3 == "و":
+        return f"{f1}َ{f2}َا"
+    if f3 == "ي":
+        return f"{f1}َ{f2}َى"
+    return f"{f1}َ{f2}َ{f3}َ"
+
+
+def is_malformed_past_lemma(lemma, r, form_roman):
+    if not lemma:
+        return True
+    first_root = r[0] if r else ""
+    last_root = r[-1] if r else ""
+    if form_roman not in ("V", "VI") and lemma[0] in ("ي", "ت") and first_root not in ("ي", "ت"):
+        return True
+    if (lemma.endswith("تْ") or lemma.endswith("تَ")) and last_root != "ت":
+        return True
+    if lemma.endswith(("ْ", "ُ")):
+        return True
+    return False
+
+
 def derive_principal_parts(r, form_roman):
     if len(r) == 4:
         f1, f2, f3, f4 = r
@@ -562,6 +697,8 @@ def derive_principal_parts(r, form_roman):
         )
     f1, f2, f3 = (r + ["", "", ""])[:3]
     if form_roman == "II":
+        if f3 in ("و", "ي"):
+            return f"يُ{f1}َ{f2}ِّي", f"{f1}َ{f2}ِّ", f"تَ{f1}ْ{f2}ِيَة", f"مُ{f1}َ{f2}ٍّ", f"{f1}ُ{f2}ِّيَ", f"يُ{f1}َ{f2}َّى"
         return f"يُ{f1}َ{f2}ِّ{f3}ُ", f"{f1}َ{f2}ِّ{f3}ْ", f"تَ{f1}ْ{f2}ِي{f3}", f"مُ{f1}َ{f2}ِّ{f3}", f"{f1}ُ{f2}ِّ{f3}َ", f"يُ{f1}َ{f2}َّ{f3}ُ"
     if form_roman == "III":
         return f"يُ{f1}َا{f2}ِ{f3}ُ", f"{f1}َا{f2}ِ{f3}ْ", f"مُ{f1}َا{f2}َ{f3}َة", f"مُ{f1}َا{f2}ِ{f3}", f"{f1}ُو{f2}ِ{f3}َ", f"يُ{f1}َا{f2}َ{f3}ُ"
@@ -643,15 +780,14 @@ def make_conjugation_table(root_str, form_roman, lemma_ar, gloss, person_code, t
     r = list(root_str)
     if len(r) == 4:
         f1, f2, f3, f4 = r
-        past_3ms = fixed_lemma or f"{f1}َ{f2}ْ{f3}َ{f4}َ"
-        if len(strip_marks(past_3ms)) != 4:
-            past_3ms = f"{f1}َ{f2}ْ{f3}َ{f4}َ"
+        past_3ms = fixed_lemma or derive_past_3ms(r, form_roman)
+        if len(strip_marks(past_3ms)) != 4 or is_malformed_past_lemma(past_3ms, r, form_roman):
+            past_3ms = derive_past_3ms(r, form_roman)
     else:
         f1, f2, f3 = (r + ["", "", ""])[:3]
-        past_3ms = fixed_lemma or f"{f1}َ{f2}َ{f3}َ"
-        # If lemma looks like a bare command with sukun on end, fall back to root form
-        if past_3ms.endswith("ْ") and len(r) == 3:
-            past_3ms = f"{f1}َا{f3}َ" if f2 in ("و", "ي") else f"{f1}َ{f2}َ{f3}َ"
+        past_3ms = fixed_lemma or derive_past_3ms(r, form_roman)
+        if is_malformed_past_lemma(past_3ms, r, form_roman):
+            past_3ms = derive_past_3ms(r, form_roman)
 
     base_en = clean_verb_infinitive(gloss)
     past_en = to_past_en(base_en)
@@ -1017,6 +1153,31 @@ def main():
         # Fix Corpus mis-tagging of interrogative/equalization hamza أَ/ءَ as N
         if pos == "N" and ((feats.get("INTG") and feats.get("PREF")) or feats.get("EQ")):
             pos = "P"
+        # Fix Corpus v0.4 prohibitive لا particles mistagged NEG instead of PRO
+        if pos == "P" and feats.get("NEG") and feats.get("LEM") == "لا" and (s_n, v_n, w_n) in PROHIBITIVE_LA_OVERRIDES:
+            feats.pop("NEG", None)
+            feats["PRO"] = True
+            feats["raw"] = [t for t in feats["raw"] if t != "NEG"] + ["PRO"]
+        # Fix verified Corpus v0.4 verb person, tense, mood, and voice tagging errors
+        if pos == "V" and (s_n, v_n, w_n) in VERB_CORPUS_OVERRIDES:
+            ov = VERB_CORPUS_OVERRIDES[(s_n, v_n, w_n)]
+            if "person" in ov:
+                for pk in VERB_PERSON_CODES:
+                    feats.pop(pk, None)
+                feats[ov["person"]] = True
+                feats["raw"] = [t for t in feats["raw"] if t not in VERB_PERSON_CODES] + [ov["person"]]
+            if ov.get("tense") == "PERF":
+                feats.pop("IMPF", None)
+                feats.pop("MOOD", None)
+                feats["PERF"] = True
+                feats["raw"] = [t for t in feats["raw"] if t != "IMPF" and not t.startswith("MOOD:")] + ["PERF"]
+            if "mood" in ov:
+                feats["MOOD"] = ov["mood"]
+                feats["raw"] = [t for t in feats["raw"] if not t.startswith("MOOD:")] + [f"MOOD:{ov['mood']}"]
+            if ov.get("passive"):
+                feats["PASS"] = True
+                if "PASS" not in feats["raw"]:
+                    feats["raw"].append("PASS")
         morph.setdefault((s_n, v_n, w_n), []).append((parts[1], pos, feats))
         r_str = feats.get("ROOT")
         if r_str:
@@ -1307,6 +1468,16 @@ def main():
                 if v_data:
                     assert v_data["tense_en"] in {"Past", "Present", "Command"}
                     assert "passive" not in v_data
+                    v_loc = (s_num, vn, w["position"])
+                    if v_loc in VERB_CORPUS_OVERRIDES:
+                        ov = VERB_CORPUS_OVERRIDES[v_loc]
+                        if ov.get("person") == "2MS":
+                            assert v_data["person_en"] != "She / It (3rd fem. singular)", f"Override failed on {w['id']}"
+                            assert v_data["person_en"] == "You (2nd masc. singular)", f"Unexpected person on {w['id']}: {v_data['person_en']}"
+                    r_letters = sf.get("root") or []
+                    v_lemma = v_data["conjugation_table"].get("verb_lemma_ar", "")
+                    if v_data["form"] not in {"V", "VI"} and r_letters and r_letters[0] != "ي":
+                        assert not v_lemma.startswith("ي"), f"Malformed verb lemma on {w['id']}: {v_lemma} (root={''.join(r_letters)})"
                     for row in v_data["conjugation_table"]["rows"]:
                         assert "future_ar" not in row and "future_en" not in row
                         assert not re.search(r"^(?:he|she|they|you|we|I)(?:\s+(?:all|f\.))?\s+\((?!(?:f\.|m\.|all|sg\.|pl\.|du\.)\))", row["past_en"]), row["past_en"]
