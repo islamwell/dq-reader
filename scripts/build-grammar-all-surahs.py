@@ -375,6 +375,10 @@ VERB_CORPUS_OVERRIDES = {
     (79, 32, 2): {"tense": "PERF", "vf": "4", "person": "3MS"},
     # 2:237:16 إِلَّا أَن يَعْفُونَ (3FP nūn al-niswah in subjunctive slot, mistagged 3MP|IND)
     (2, 237, 16): {"person": "3FP", "mood": "SUBJ"},
+    # 3 dual person mistags in QAC v0.4
+    (3, 122, 6): {"person": "3FD"},
+    (35, 41, 7): {"person": "3FD"},
+    (46, 17, 6): {"person": "2MD"},
     # Subjunctive after أَن mistagged IND in QAC / mustafa0x
     (2, 228, 10): {"mood": "SUBJ"},
     (2, 232, 9): {"mood": "SUBJ"},
@@ -561,7 +565,7 @@ IRREG_PAST = {
     "stride": "strode", "freeze": "froze", "weave": "wove", "steal": "stole",
     "weep": "wept", "sweep": "swept", "creep": "crept", "kneel": "knelt", "deal": "dealt",
     "leap": "leapt", "dwell": "dwelt", "bend": "bent", "lend": "lent", "rend": "rent",
-    "breed": "bred", "bleed": "bled", "speed": "sped", "have": "had",
+    "breed": "bred", "bleed": "bled", "speed": "sped", "have": "had", "repay": "repaid",
 }
 
 # Words ending in 's' that should NOT have 's' stripped as 3rd-person singular
@@ -749,24 +753,181 @@ BAD_INFINITIVE_HEADS = {
 }
 
 
+def _degerund_en(word):
+    """Turn an English -ing participle like 'afflicting'/'giving'/'running'/'carrying' into its base verb."""
+    keep_ing = {
+        "bring", "sing", "cling", "fling", "sling", "sting", "wring", "ring",
+        "spring", "swing", "string", "king", "thing", "wing", "during", "nothing",
+    }
+    if word in keep_ing or not word.endswith("ing") or len(word) <= 4:
+        return word
+    # Verbs where stripping -ing leaves a silent -e stem
+    silent_e_stems = {
+        "mak", "tak", "giv", "liv", "lov", "mov", "sav", "hav", "com", "becom",
+        "writ", "rid", "hid", "bit", "strik", "rais", "prais", "pleas", "amus",
+        "disgrac", "disput", "dispers", "convers", "caus", "disclos", "reduc",
+        "receiv", "deceiv", "believ", "achiev", "forgiv", "griev", "striv",
+        "prov", "approv", "remov", "desir", "inquir", "expir", "retir", "inspir",
+        "creat", "hat", "relat", "separat", "celebrat", "hesitat", "meditat",
+        "decid", "provid", "divid", "guid", "abid", "slid", "glid", "resid",
+        "judg", "chang", "challeng", "arrang", "enlarg", "emerg", "submerg",
+        "exchang", "aveng", "acknowledg", "pledg", "charg", "urg", "purg",
+        "choos", "clos", "los", "us", "abus", "accus", "excus", "refus", "confus",
+        "oppos", "propos", "compos", "expos", "suppos", "impos", "dispos",
+        "promis", "practis", "recogniz", "realiz", "despis", "aris", "ris",
+        "car", "dar", "shar", "spar", "prepar", "compar", "declar", "star",
+        "argu", "continu", "pursu", "rescu", "valu", "issu", "subdu",
+        "observ", "serv", "deserv", "preserv", "reserv", "carv", "starv",
+        "leav", "weav", "heav", "cleav", "perceiv", "conceiv", "surviv", "reviv",
+        "deriv", "depriv", "arriv", "driv", "div", "thriving", "thriv", "carv",
+        "shak", "wak", "awak", "forsak", "partak", "overtak", "undertak", "mistak",
+        "bak", "quak", "escap", "shap", "hop", "wip", "rop", "cop", "grop",
+        "glorif", "justif", "purif", "testif", "verif", "specif", "notif", "certif",
+        "rac", "plac", "replac", "embrac", "fac", "trac", "grac", "produc", "seduc",
+        "introduc", "induc", "deduc", "advanc", "glanc", "danc", "balanc", "forc",
+        "pierrc", "notic", "rejoic", "entic", "denounc", "announc", "pronounc",
+        "bounc", "pounc", "silenc", "commenc", "defenc", "experienc", "influenc",
+        "convinc", "enabl", "trembl", "stumbl", "humbl", "assembl", "resembl",
+        "troubl", "doubl", "sett", "battl", "handl", "kindl", "middl", "riddl",
+        "dazzl", "trampl", "wrinkl", "mingl", "strang", "engag", "enrag", "manag",
+        "damag", "discourag", "encourag", "imagin", "examin", "determin", "combin",
+        "defin", "refin", "confin", "inclin", "declin", "reclin", "shin", "whin",
+        "inton", "aton", "postpon", "commun", "ignor", "explor", "implor", "restor",
+        "ador", "snor", "assur", "ensur", "secur", "endur", "incur", "injur", "measur",
+        "treasur", "pressur", "ventur", "captur", "tortur", "nurtur", "cultur",
+        "complicat", "communicat", "concentrat", "demonstrat", "generat", "illustrat",
+        "indicat", "investigat", "motiv", "negoti", "operat", "participat", "tolerat",
+        "translat", "violat", "associat", "appreciat", "humiliat", "deviat", "mediat",
+        "alleviat", "exaggerat", "elaborat", "exagerat", "anticip", "emancipat",
+        "wast", "tast", "hast", "past", "bat", "dat", "gat", "lat", "mat", "rat",
+        "stat", "rotat", "dictat", "mitigat", "litigat", "propagat", "delegat",
+        "congregat", "segregat", "elevat", "cultivat", "motivat", "activat",
+        "recit", "invit", "incit", "excit", "ignit", "unit", "writ", "bit", "smok",
+        "chok", "evok", "invok", "provok", "revok", "awak", "spok", "brok", "stol",
+        "consol", "control", "rul", "fil", "smil", "exil", "reconcil", "compil",
+        "becom", "overcom", "welcom", "consum", "assum", "presum", "resum", "blam",
+        "flam", "nam", "fram", "sham", "tam", "tim", "rim", "chim", "fum", "plag",
+        "wrestl", "whistl", "hustl", "rustl", "castl", "gentl", "subtl", "titl",
+        "behold", "wield",
+    }
+    stem = word[:-3]
+    if stem == "dy":
+        return "die"
+    if stem == "ly":
+        return "lie"
+    if stem == "ty":
+        return "tie"
+    if stem == "vy":
+        return "vie"
+    if stem in ("be", "see", "flee", "free", "agree", "decree", "guarantee"):
+        return stem
+    if stem in silent_e_stems:
+        return stem + "e"
+    # Doubled final consonant before -ing (e.g. running -> run, letting -> let, plotting -> plot, stopping -> stop, cutting -> cut)
+    if len(stem) >= 3 and stem[-1] == stem[-2] and stem[-1] not in "lsz":
+        return stem[:-1]
+    # Suffixes that always drop silent -e before -ing (-ating -> -ate, -izing -> -ize, -ising -> -ise, -uring -> -ure, -using -> -use, -osing -> -ose, -acing -> -ace, -icing -> -ice, -ucing -> -uce, -iving -> -ive, -oving -> -ove, -aming -> -ame, -oming -> -ome, -uming -> -ume, -aning -> -ane, -ining -> -ine, -oning -> -one, -uning -> -une, -aping -> -ape, -iping -> -ipe, -oping -> -ope, -uping -> -upe, -ading -> -ade, -iding -> -ide, -oding -> -ode, -uding -> -ude, -aging -> -age, -eging -> -ege, -iging -> -ige, -oging -> -oge, -uging -> -uge, -ating -> -ate, -eting -> -ete, -iting -> -ite, -oting -> -ote, -uting -> -ute)
+    if re.search(r"(?:at|iz|is|ur|us|os|ac|ic|uc|iv|am|om|um|in|on|un|ap|ip|op|up|ad|id|od|ud|ag|ug|et|it|ot|ut|ir|ar|or)ing$", word):
+        # Exclude common non-silent-e verbs
+        non_e = {
+            "eating", "beating", "cheating", "heating", "seating", "treating", "repeating",
+            "entering", "offering", "suffering", "uttering", "scattering", "gathering",
+            "whispering", "remembering", "considering", "wandering", "wondering",
+            "answering", "murmuring", "conquering", "hovering", "covering", "discovering",
+            "recovering", "delivering", "shivering", "quivering", "uttering", "altering",
+            "filtering", "watering", "flattering", "shattering", "spattering", "battering",
+            "entering", "differing", "hearing", "fearing", "clearing", "wearing", "bearing",
+            "tearing", "swearing", "appearing", "disappearing", "nearing", "smearing",
+            "visiting", "limiting", "benefiting", "inheriting", "exhibiting", "inhibiting",
+            "prohibiting", "depositing", "orbiting", "editing", "crediting", "profiting",
+            "waiting", "baiting", "sitting", "hitting", "splitting", "committing",
+            "submitting", "permitting", "admitting", "omitting", "emitting", "forgetting",
+            "getting", "setting", "letting", "putting", "cutting", "shutting", "rotting",
+            "plotting", "spotting", "jotting", "knottting", "opening", "happening",
+            "listening", "fastening", "hastening", "loosening", "worsening", "lessening",
+            "strengthening", "brightening", "frightening", "darkening", "wakening",
+            "awakening", "threatening", "straightening", "lengthening", "widening",
+            "softening", "hardening", "quickening", "thickening", "ripening", "sweetening",
+            "sharpening", "deepening", "loosening", "freshening", "glistening", "shining",
+            "beginning", "winning", "sinning", "spinning", "thinning", "grinning",
+            "joining", "coining", "ruining", "staining", "gaining", "raining", "paining",
+            "draining", "training", "straining", "obtaining", "containing", "sustaining",
+            "retaining", "maintaining", "remaining", "attaining", "restraining", "abstaining",
+            "complaining", "explaining", "proclaiming", "exclaiming", "claiming",
+            "aiming", "naming", "taming", "blaming", "shaming", "framing", "flaming",
+            "focusing", "promising", "rising", "praising", "raising", "crossing",
+            "missing", "passing", "blessing", "dressing", "pressing", "guessing",
+            "confessing", "witnessing", "possessing", "discussing", "addressing",
+            "expressing", "oppressing", "suppressing", "distressing", "progressing",
+            "assessing", "amassing", "surpassing", "trespassing", "encompassing",
+            "harassing", "embarrassing", "kissing", "hissing", "tossing", "glossing",
+            "returning", "turning", "burning", "learning", "earning", "yearning",
+            "warning", "mourning", "adorning", "scorning", "concerning", "discerning",
+            "governing", "pouring", "devouring", "scouring", "coloring", "honoring",
+            "favoring", "laboring", "neighboring", "harboring", "anchoring", "tutoring",
+            "ignoring", "imploring", "exploring", "restoring", "adoring", "storing",
+            "snoring", "appearing", "cheering", "steering", "jeering", "sneering",
+            "peering", "veering", "monitoring", "mentoring", "censoring", "sponsoring",
+            "mirroring", "terroring", "uttering", "ordering", "murdering", "bordering",
+            "surrendering", "rendering", "hindering", "pondering", "thundering",
+            "plundering", "squandering", "wandering", "floundering", "laundering",
+            "lingering", "fingering", "angering", "hungering", "lingering",
+            "developing", "enveloping", "galloping", "worshiping", "worshipping",
+            "gossiping", "camping", "jumping", "pumping", "dumping", "bumping",
+            "stamping", "cramping", "grasping", "clasping", "gasping", "lisping",
+            "whispering", "helping", "yelping", "keeping", "weeping", "sleeping",
+            "creeping", "sweeping", "peeping", "seeping", "steeping", "leaping",
+            "reaping", "heaping", "reading", "leading", "feeding", "needing",
+            "heeding", "seeding", "weeding", "deeding", "bleeding", "breeding",
+            "speeding", "succeeding", "exceeding", "proceeding", "pleading",
+            "kneading", "treading", "spreading", "heading", "shedding", "wedding",
+            "shredding", "avoiding", "guiding", "providing", "deciding", "dividing",
+            "biding", "siding", "riding", "hiding", "sliding", "gliding",
+            "striding", "chiding", "abiding", "residing", "confiding", "presiding",
+            "coinciding", "colliding", "subsiding", "loading", "goading",
+            "flooding", "brooding", "crowding", "beclouding", "shrouding",
+            "guarding", "rewarding", "regarding", "discarding", "retarding",
+            "bombarding", "hazarding", "upholding", "withholding", "beholding",
+            "holding", "folding", "unfolding", "scolding", "molding", "golding",
+            "demanding", "commanding", "standing", "understanding", "withstanding",
+            "landing", "handing", "branding", "expanding", "bending", "lending",
+            "mending", "rending", "sending", "tending", "vending", "blending",
+            "spending", "ending", "depending", "defending", "offending", "pretending",
+            "extending", "intending", "contending", "attending", "ascending",
+            "descending", "transcending", "suspending", "appending", "amending",
+            "commending", "recommending", "finding", "binding", "winding", "grinding",
+            "minding", "blinding", "reminding", "sounding", "founding", "grounding",
+            "rounding", "bounding", "pounding", "wounding", "compounding",
+            "confounding", "expounding", "astounding", "resounding", "surrounding",
+            "abounding", "rebounding",
+        }
+        if word in non_e:
+            if word in ("shining", "guiding", "providing", "deciding", "dividing", "riding", "hiding", "sliding", "gliding", "striding", "abiding", "residing", "confiding", "presiding", "coinciding", "colliding", "subsiding", "ignoring", "imploring", "exploring", "restoring", "adoring", "storing", "snoring", "promising", "rising"):
+                return stem + "e"
+            if word in ("getting", "setting", "letting", "putting", "cutting", "shutting", "rotting", "plotting", "spotting", "sitting", "hitting", "splitting", "committing", "submitting", "permitting", "admitting", "omitting", "emitting", "forgetting", "beginning", "winning", "sinning", "spinning", "thinning", "grinning", "worshipping"):
+                return stem[:-1]
+            return stem
+        return stem + "e"
+    return stem
+
+
 def clean_verb_infinitive(gloss, strip_trailing_obj=False, root_meaning_fallback=""):
-    """Turn a WBW verb gloss like '(I) seek refuge' or 'they drove you out' into a clean base verb."""
+    """Turn a WBW verb gloss like '(I) seek refuge' or 'they drove you out' or 'looking' into a clean base verb."""
     g = clean_gloss(gloss).lower().strip(" .,;:!?\"'")
     strip_rx = re.compile(
-        r"^(?:and|then|so|that|but|or|not|never|truly|surely|verily|indeed|if|when|who|which|let|lest|"
-        r"i|we|you|he|she|they|it|those|them|him|her|us|both\s+of\s+you|all\s+of\s+you|"
+        r"^(?:and|then|so|that|but|or|not|never|truly|surely|verily|indeed|if|when|who|which|let|lest|also|even|only|just|still|"
+        r"i|we|you|he|she|they|it|those|them|him|her|us|both\s+of\s+you|all\s+of\s+you|my\s+lord|his\s+lord|our\s+lord|your\s+lord|"
         r"do|does|did|don't|didn't|won't|will|shall|would|should|may|might|can|could|must|"
-        r"has|have|had|be|is|are|was|were|am|being|been|to)\s+"
+        r"has|have|had|be|is|are|was|were|am|being|been|to)[,]?\s+"
     )
-    for _ in range(6):
+    for _ in range(8):
         nxt = strip_rx.sub("", g)
         if nxt == g:
             break
         g = nxt
-    g = g.strip()
+    g = g.strip(" ,")
 
     if strip_trailing_obj and g:
-        # Remove trailing direct-object pronouns that came from an attached suffix (e.g. "write it" -> "write", "drove you out" -> "drive out")
         g = re.sub(r"\b(?:both of them|both of you|all of them|all of you|them|him|her|it|you|me|us)\b", " ", g)
         g = re.sub(r"\s+", " ", g).strip()
 
@@ -777,8 +938,15 @@ def clean_verb_infinitive(gloss, strip_trailing_obj=False, root_meaning_fallback
                 return rm[3:].strip() or "do"
         return "be" if "not" in (gloss or "").lower() else "do"
 
+    if g == "away with":
+        return "take away"
+    if g == "away":
+        return "go away"
+    if g == "astray":
+        return "go astray"
+
     words = g.split()
-    first = words[0]
+    first = words[0].strip(" ,")
     if len(first) > 3 and first.endswith("s") and first not in KEEP_FINAL_S and not first.endswith("ss"):
         if first.endswith("ies") and len(first) > 4:
             first = first[:-3] + "y"
@@ -786,10 +954,11 @@ def clean_verb_infinitive(gloss, strip_trailing_obj=False, root_meaning_fallback
             first = first[:-2]
         else:
             first = first[:-1]
-    # Normalize past-tense first verb back to base infinitive if WBW used past (e.g. "drove" -> "drive", "created" -> "create")
     rev_irreg = {v: k for k, v in IRREG_PAST.items() if k != "be" and v != k}
     if first in rev_irreg:
         first = rev_irreg[first]
+    elif first.endswith("ing") and len(first) > 4:
+        first = _degerund_en(first)
     elif len(first) > 4 and first.endswith("ied"):
         first = first[:-3] + "y"
     elif len(first) > 4 and first.endswith("ed") and not first.endswith(("eed", "ied")):
@@ -811,6 +980,8 @@ def to_past_en(base_verb):
     v = words[0]
     if v in IRREG_PAST:
         past = IRREG_PAST[v]
+    elif v.endswith("eed"):
+        past = v + "ed"
     elif v.endswith("ed"):
         past = v
     elif v.endswith("e"):

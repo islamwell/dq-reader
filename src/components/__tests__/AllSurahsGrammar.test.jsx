@@ -313,4 +313,37 @@ describe('All 114 Surahs Enhanced v2 Grammar Coverage', () => {
     const s62 = loadSurah(62);
     expect(s62.ayahs['3'].words[3].sarf.verb.mood_en).toBe('Jussive (Jazm)'); // وَلَمَّا يَلْحَقُوا۟
   });
+
+  it('normalizes English verb conjugations (no -inged, proper -eed pasts, dual fixes) and preserves accurate past/present on 59:16:4', () => {
+    const loadSurah = (n) => JSON.parse(fs.readFileSync(path.join(grammarDir, `surah_${n}.json`), 'utf-8'));
+
+    // 59:16:4 قَالَ -> Past verb, conjugation table shows he said / he says
+    const s59 = loadSurah(59);
+    const qala = s59.ayahs['16'].words[3];
+    expect(qala.sarf.verb.tense_en).toBe('Past');
+    expect(qala.sarf.verb.person_en).toBe('He (3rd masc. singular)');
+    expect(qala.sarf.verb.conjugation_table.rows[0].past_en).toBe('he said');
+    expect(qala.sarf.verb.conjugation_table.rows[0].present_en).toBe('he says');
+
+    // Gerunds normalized (no "he afflictinged" / "he lookinged" / "to doing")
+    const s2 = loadSurah(2);
+    expect(s2.ayahs['49'].words[5].sarf.verb.conjugation_table.verb_lemma_en).toBe('to afflict');
+    expect(s2.ayahs['49'].words[5].sarf.verb.conjugation_table.rows[0].past_en).toBe('he afflicted');
+    expect(s2.ayahs['50'].words[9].sarf.verb.conjugation_table.verb_lemma_en).toBe('to look');
+    expect(s2.ayahs['57'].words[17].sarf.verb.conjugation_table.verb_lemma_en).toBe('to do wrong');
+    expect(s2.ayahs['284'].words[17].sarf.verb.conjugation_table.verb_lemma_en).not.toContain('then,');
+
+    // -eed verbs properly conjugated ("he succeeded", "he exceeded")
+    const s5 = loadSurah(5);
+    expect(s5.ayahs['35'].words[12].sarf.verb.conjugation_table.rows[0].past_en).toBe('he succeeded');
+    expect(s5.ayahs['77'].words[4].sarf.verb.conjugation_table.rows[0].past_en).toBe('he exceeded');
+
+    // Dual person fixes
+    const s3 = loadSurah(3);
+    expect(s3.ayahs['122'].words[5].sarf.verb.person_en).toBe('They both (3rd fem. dual)');
+    const s35 = loadSurah(35);
+    expect(s35.ayahs['41'].words[6].sarf.verb.person_en).toBe('They both (3rd fem. dual)');
+    const s46 = loadSurah(46);
+    expect(s46.ayahs['17'].words[5].sarf.verb.person_en).toBe('You both (2nd masc. dual)');
+  });
 });
