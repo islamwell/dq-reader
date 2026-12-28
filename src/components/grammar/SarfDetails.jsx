@@ -677,9 +677,23 @@ export const MorphologyTab = ({
 
 export const SyntaxTab = ({ word, theme, cardBg }) => {
   const dark = isDarkSurface(theme);
+  const rawRole = (word.role_en || '').trim();
+  const rawIrab = (word.irab?.en || '').trim();
+  let cleanedIrabEn = rawIrab;
+  let showRoleBox = Boolean(rawRole);
+
+  if (rawRole && rawIrab && rawIrab.toLowerCase().startsWith(rawRole.toLowerCase())) {
+    const remainder = rawIrab.slice(rawRole.length).replace(/^\s*[-—–:]\s*/, '').trim();
+    if (remainder) {
+      cleanedIrabEn = remainder.charAt(0).toUpperCase() + remainder.slice(1);
+    } else {
+      showRoleBox = false;
+    }
+  }
+
   return (
     <div className="space-y-3.5">
-      {word.role_en && (
+      {showRoleBox && (
         <div className={`px-3.5 py-2.5 rounded-2xl border flex items-center gap-2.5 ${cardBg}`}>
           <span
             className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
@@ -694,12 +708,12 @@ export const SyntaxTab = ({ word, theme, cardBg }) => {
               Role in This Ayah:
             </span>
             <span className="text-xs sm:text-sm font-semibold leading-snug">
-              <MixedArabicText text={word.role_en} />
+              <MixedArabicText text={rawRole} />
             </span>
           </div>
         </div>
       )}
-      {word.irab?.en && (
+      {cleanedIrabEn && (
         <div className={`p-4 rounded-2xl border-l-4 border-l-blue-500 border flex items-start gap-3 ${cardBg}`}>
           <span
             className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${
@@ -714,7 +728,7 @@ export const SyntaxTab = ({ word, theme, cardBg }) => {
               How It Works (Grammar)
             </div>
             <p className="text-sm opacity-90 mt-1 leading-relaxed">
-              <MixedArabicText text={word.irab.en} />
+              <MixedArabicText text={cleanedIrabEn} />
             </p>
           </div>
         </div>

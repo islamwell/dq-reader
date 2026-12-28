@@ -147,7 +147,9 @@ const TONE_HEX = {
   ending: ['#7c3aed', '#a78bfa'],
   habit: ['#0891b2', '#22d3ee'],
   root: ['#b45309', '#fbbf24'],
-  role: ['#4f46e5', '#818cf8']
+  role: ['#4f46e5', '#818cf8'],
+  related: ['#059669', '#34d399'],
+  contrast: ['#e11d48', '#fb7185']
 };
 
 const getToneColor = (tone, dark, palette = 'surah_103') => {
@@ -606,6 +608,26 @@ export const buildDiagramChips = (word, palette, dark) => {
           color: getToneColor('harf', dark, palette)
         };
       }
+      if (seg.tag === 'PREV' || posLow.includes('preventive')) {
+        return {
+          segIndex: idx,
+          id: `seg-${idx}`,
+          icon: 'emphasis',
+          title: 'Only',
+          value: 'restricts',
+          color: getToneColor('harf', dark, palette)
+        };
+      }
+      if (seg.tag === 'RET' || posLow.includes('retraction')) {
+        return {
+          segIndex: idx,
+          id: `seg-${idx}`,
+          icon: 'link',
+          title: 'Rather',
+          value: 'shifts point',
+          color: getToneColor('harf', dark, palette)
+        };
+      }
       if (seg.tag === 'P' || posLow.includes('preposition')) {
         const gloss = seg.text.startsWith('ل')
           ? 'for / to'
@@ -679,12 +701,73 @@ export const buildDiagramChips = (word, palette, dark) => {
     }
 
     if (seg.tag === 'REL' || s(seg.pos_name_en).includes('relative')) {
+      const bareSeg = String(seg.text || '').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '');
+      const isMa = bareSeg === 'ما' || bareSeg === 'مَّا'.replace(/[\u064B-\u065F]/g, '');
+      const isMan = bareSeg === 'من';
       return {
         segIndex: idx,
         id: `seg-${idx}`,
-        icon: 'plur',
-        title: 'Who',
-        value: 'those who',
+        icon: isMa || isMan ? 'link' : 'plur',
+        title: isMa ? 'What' : 'Who',
+        value: isMa ? 'that which' : isMan ? 'the one who' : 'those who',
+        color: getToneColor('ism', dark, palette)
+      };
+    }
+
+    if (seg.tag === 'INTG' || s(seg.pos_name_en).includes('question')) {
+      const bareSeg = String(seg.text || '').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '');
+      const qVal = bareSeg.includes('كيف')
+        ? 'how?'
+        : bareSeg.includes('أين')
+          ? 'where?'
+          : bareSeg.includes('أيان') || bareSeg.includes('متى')
+            ? 'when?'
+            : bareSeg.includes('أنى')
+              ? 'how / where?'
+              : bareSeg === 'من'
+                ? 'who?'
+                : 'what?';
+      return {
+        segIndex: idx,
+        id: `seg-${idx}`,
+        icon: 'particle',
+        title: 'Question',
+        value: qVal,
+        color: getToneColor('ism', dark, palette)
+      };
+    }
+
+    if (seg.tag === 'COND' || s(seg.pos_name_en).includes('conditional')) {
+      const isMan = String(seg.text || '').includes('مَن') || String(seg.text || '').includes('مَّن');
+      return {
+        segIndex: idx,
+        id: `seg-${idx}`,
+        icon: 'link',
+        title: 'If / Whoever',
+        value: isMan ? 'whoever' : 'whatever',
+        color: getToneColor('ism', dark, palette)
+      };
+    }
+
+    if (seg.tag === 'DEM' || s(seg.pos_name_en).includes('demonstrative')) {
+      return {
+        segIndex: idx,
+        id: `seg-${idx}`,
+        icon: 'target',
+        title: 'Pointer',
+        value: cleanShortMeaning(word.translation, 'this / that'),
+        color: getToneColor('ism', dark, palette)
+      };
+    }
+
+    if (seg.tag === 'T' && segments.filter((x) => x.tag === 'T').length >= 2) {
+      const tPos = segments.slice(0, idx).filter((x) => x.tag === 'T').length;
+      return {
+        segIndex: idx,
+        id: `seg-${idx}`,
+        icon: 'past',
+        title: tPos === 0 ? 'Time' : 'Then',
+        value: tPos === 0 ? 'Day of' : 'that time',
         color: getToneColor('ism', dark, palette)
       };
     }
@@ -1146,11 +1229,12 @@ export const buildFeatureGroups = (word, palette, dark) => {
     });
 
     return [
-      { key: 'verb-col', title: 'فعل', ar: '', color: verbColor, tiles: verbTiles },
+      { key: 'verb-col', title: 'فعل', ar: '', showHeading: false, color: verbColor, tiles: verbTiles },
       {
         key: 'subject-col',
         title: subjectTitle,
         ar: suffixSeg?.text || '',
+        showHeading: true,
         color: verbColor,
         tiles: subjectTiles
       }
@@ -1237,7 +1321,12 @@ export const buildFeatureGroups = (word, palette, dark) => {
         subtitle: sarf.word_type_en || 'Arabic word pattern (wazn)',
         color: getToneColor('verseRole', dark, palette)
       });
-    } else if (word.role_en) {
+    } else if (
+      word.role_en &&
+      !/^(?:Noun|Proper name|Adjective|Time noun|Place noun|Verbal noun)(?:\s*\((?:Rafa|Nasab|Jar)\))?$/i.test(
+        word.role_en.trim()
+      )
+    ) {
       formTiles.push({
         key: 'role',
         icon: 'verse',
@@ -1248,8 +1337,8 @@ export const buildFeatureGroups = (word, palette, dark) => {
     }
 
     return [
-      { key: 'noun-col', title: 'Noun', ar: stemSeg?.text || word.text_uthmani, color: ismColor, tiles: nounTiles },
-      { key: 'form-col', title: 'Form', ar: n.number_ar?.split(' ')[0] || '', color: getToneColor('role', dark, palette), tiles: formTiles }
+      { key: 'noun-col', title: 'Noun', ar: stemSeg?.text || word.text_uthmani, showHeading: false, color: ismColor, tiles: nounTiles },
+      { key: 'form-col', title: 'Form', ar: n.number_ar?.split(' ')[0] || '', showHeading: false, color: getToneColor('role', dark, palette), tiles: formTiles }
     ];
   }
 
@@ -1277,8 +1366,15 @@ export const buildFeatureGroups = (word, palette, dark) => {
 
   const isRoleRedundant = (() => {
     if (!word?.role_en || segments.length > 1) return true;
-    const roleLow = word.role_en.toLowerCase();
-    const sharedStems = ['except', 'preposition', 'pronoun', 'emph', 'question', 'negat', 'time word', 'pointer'];
+    const roleLow = word.role_en.toLowerCase().trim();
+    const segPosLow = (segments[0]?.pos_name_en || '').toLowerCase().trim();
+    if (roleLow === segPosLow) return true;
+    if (segTextCombined.includes(roleLow)) return true;
+    if (segPosLow.length >= 4 && roleLow.includes(segPosLow)) return true;
+    const stopWords = new Set(['particle', 'word', 'noun', 'fixed', 'this', 'that', 'with', 'from']);
+    const roleWords = roleLow.match(/[a-z]{4,}/g) || [];
+    if (roleWords.some((rw) => !stopWords.has(rw) && segTextCombined.includes(rw))) return true;
+    const sharedStems = ['except', 'preposition', 'pronoun', 'emph', 'question', 'negat', 'time word', 'pointer', 'conjunction'];
     return sharedStems.some((stem) => roleLow.includes(stem) && segTextCombined.includes(stem));
   })();
 
@@ -1329,6 +1425,7 @@ export const buildFeatureGroups = (word, palette, dark) => {
       key: 'main-col',
       title: isHarf ? 'Particle' : 'Who',
       ar: word?.text_uthmani || '',
+      showHeading: false,
       color: mainColor,
       tiles: leftTiles
     },
@@ -1336,6 +1433,7 @@ export const buildFeatureGroups = (word, palette, dark) => {
       key: 'effect-col',
       title: segments.length > 1 ? 'Parts' : isHarf ? 'Effect' : 'Meaning',
       ar: '',
+      showHeading: false,
       color: getToneColor('habit', dark, palette),
       tiles: rightTiles
     }
@@ -1469,17 +1567,19 @@ const VisualDuoRow = ({ word, theme, palette, dark, cardBg, reduce }) => {
 
   const rootLetters = word?.sarf?.root || [];
   const hasRoot = rootLetters.length > 0;
-  const hasWordRelations = Boolean(word?.synonym || word?.opposite);
-  const showRootCard = hasRoot || hasWordRelations;
+  const hasLeftCard = Boolean(word?.idafa || verseEq);
+  const showRootCard = hasRoot;
   const deletedRadicals = word?.sarf?.deleted_radicals || [];
   const slotKeys = rootLetters.length === 4 ? ['f', 'a', 'l', 'l2'] : ['f', 'a', 'l'];
+
+  if (!hasLeftCard && !showRootCard) return null;
 
   return (
     <div
       data-testid="visual-duo-row"
-      className={`grid grid-cols-1 ${showRootCard ? 'sm:grid-cols-[1.45fr_1fr]' : ''} gap-3 pt-1`}
+      className={`grid grid-cols-1 ${hasLeftCard && showRootCard ? 'sm:grid-cols-[1.45fr_1fr]' : ''} gap-3 pt-1`}
     >
-      {/* Left Card: Compact Possessive Pair (Iḍāfa) when present, otherwise "In this verse" */}
+      {/* Left Card: Compact Possessive Pair (Iḍāfa) or "In this verse" equation */}
       {word?.idafa ? (
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 12 }}
@@ -1488,98 +1588,83 @@ const VisualDuoRow = ({ word, theme, palette, dark, cardBg, reduce }) => {
         >
           <IdafaCard idafa={word.idafa} theme={theme} compact />
         </motion.div>
-      ) : (
+      ) : verseEq ? (
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={reduce ? { duration: 0.01 } : { delay: 0.22, duration: 0.35 }}
           className={`rounded-[20px] p-3.5 border ${cardBg}`}
         >
-        <h4
-          className="flex items-center gap-2 text-[11px] font-bold tracking-[0.14em] uppercase mb-2.5"
-          style={{ color: habitColor }}
-        >
-          <GrammarVisualIcon name="verse" className="w-[18px] h-[18px] shrink-0" />
-          <span>In this verse</span>
-        </h4>
+          <h4
+            className="flex items-center gap-2 text-[11px] font-bold tracking-[0.14em] uppercase mb-2.5"
+            style={{ color: habitColor }}
+          >
+            <GrammarVisualIcon name="verse" className="w-[18px] h-[18px] shrink-0" />
+            <span>In this verse</span>
+          </h4>
 
-        {verseEq ? (
-          <>
-            <div dir="rtl" className="flex items-center justify-center gap-2 flex-wrap">
-              <div
-                className="grammar-eq-blk text-center px-3 py-1 rounded-2xl"
-                style={{ '--c': verseEq.a.color }}
+          <div dir="rtl" className="flex items-center justify-center gap-2 flex-wrap">
+            <div
+              className="grammar-eq-blk text-center px-3 py-1 rounded-2xl"
+              style={{ '--c': verseEq.a.color }}
+            >
+              <b
+                className="block quran-text-pak !text-2xl !leading-[1.55] [text-shadow:none]"
+                style={{ color: verseEq.a.color }}
               >
-                <b
-                  className="block quran-text-pak !text-2xl !leading-[1.55] [text-shadow:none]"
-                  style={{ color: verseEq.a.color }}
-                >
-                  {verseEq.a.ar}
-                </b>
-                <span dir="ltr" className="block text-[11px] font-bold opacity-85">
-                  <MixedArabicText text={verseEq.a.en} />
-                </span>
-              </div>
-
-              <span className="text-lg font-light opacity-50 select-none" aria-hidden="true">
-                {verseEq.op}
+                {verseEq.a.ar}
+              </b>
+              <span dir="ltr" className="block text-[11px] font-bold opacity-85">
+                <MixedArabicText text={verseEq.a.en} />
               </span>
-
-              <div
-                className="grammar-eq-blk text-center px-3 py-1 rounded-2xl"
-                style={{ '--c': verseEq.b.color }}
-              >
-                <b
-                  className="block quran-text-pak !text-2xl !leading-[1.55] [text-shadow:none]"
-                  style={{ color: verseEq.b.color }}
-                >
-                  {verseEq.b.ar}
-                </b>
-                <span dir="ltr" className="block text-[11px] font-bold opacity-85">
-                  <MixedArabicText text={verseEq.b.en} />
-                </span>
-              </div>
             </div>
+
+            <span className="text-lg font-light opacity-50 select-none" aria-hidden="true">
+              {verseEq.op}
+            </span>
 
             <div
-              className={`mt-2.5 px-3 py-2 rounded-2xl flex items-center justify-center gap-2.5 ${
-                dark
-                  ? 'bg-cyan-950/50 border border-cyan-500/30'
-                  : 'bg-gradient-to-r from-cyan-50 to-indigo-50 border border-cyan-200/70'
-              }`}
+              className="grammar-eq-blk text-center px-3 py-1 rounded-2xl"
+              style={{ '--c': verseEq.b.color }}
             >
-              <GrammarVisualIcon
-                name="loop"
-                className="w-5 h-5 shrink-0 grammar-loop-spin"
-              />
-              <div className="min-w-0 text-left">
-                <div className="text-sm font-extrabold leading-tight">
-                  <MixedArabicText text={verseEq.result} />
-                </div>
-                {verseEq.note && (
-                  <small className="block text-[11px] opacity-75 leading-snug mt-0.5">
-                    <MixedArabicText text={verseEq.note} />
-                  </small>
-                )}
-              </div>
+              <b
+                className="block quran-text-pak !text-2xl !leading-[1.55] [text-shadow:none]"
+                style={{ color: verseEq.b.color }}
+              >
+                {verseEq.b.ar}
+              </b>
+              <span dir="ltr" className="block text-[11px] font-bold opacity-85">
+                <MixedArabicText text={verseEq.b.en} />
+              </span>
             </div>
-          </>
-        ) : (
-          <div className="space-y-2">
-            {word?.role_en && (
-              <p className="text-sm font-bold leading-snug">
-                <MixedArabicText text={word.role_en} />
-              </p>
-            )}
-            <p className="text-xs opacity-80 leading-relaxed">
-              <MixedArabicText text={word?.irab?.en || word?.ayahStructure?.en || 'Tap the In this verse tab for full sentence flow.'} />
-            </p>
           </div>
-        )}
-        </motion.div>
-      )}
 
-      {/* Right Card: Root letter blocks + Synonym & Opposite */}
+          <div
+            className={`mt-2.5 px-3 py-2 rounded-2xl flex items-center justify-center gap-2.5 ${
+              dark
+                ? 'bg-cyan-950/50 border border-cyan-500/30'
+                : 'bg-gradient-to-r from-cyan-50 to-indigo-50 border border-cyan-200/70'
+            }`}
+          >
+            <GrammarVisualIcon
+              name="loop"
+              className="w-5 h-5 shrink-0 grammar-loop-spin"
+            />
+            <div className="min-w-0 text-left">
+              <div className="text-sm font-extrabold leading-tight">
+                <MixedArabicText text={verseEq.result} />
+              </div>
+              {verseEq.note && (
+                <small className="block text-[11px] opacity-75 leading-snug mt-0.5">
+                  <MixedArabicText text={verseEq.note} />
+                </small>
+              )}
+            </div>
+          </div>
+        </motion.div>
+      ) : null}
+
+      {/* Right Card: Root letter blocks (shown only when word has a root) */}
       {showRootCard && (
         <motion.div
           data-testid="visual-root-card"
@@ -1597,101 +1682,30 @@ const VisualDuoRow = ({ word, theme, palette, dark, cardBg, reduce }) => {
           </h4>
 
           <div className="my-auto">
-            {hasRoot ? (
-              <>
-                <div dir="rtl" className="flex items-center justify-center gap-2">
-                  {rootLetters.map((letter, idx) => {
-                    const isDropped = deletedRadicals.includes(slotKeys[idx]);
-                    return (
-                      <i
-                        key={`${letter}-${idx}`}
-                        style={{ '--rd': `${0.25 + idx * 0.13}s` }}
-                        title={isDropped ? 'Dropped in this spelling for smoother pronunciation' : undefined}
-                        className={`grammar-root-tile not-italic quran-text-pak !text-2xl !leading-none [text-shadow:none] w-11 h-12 grid place-items-center rounded-[13px] border-[1.5px] font-bold ${
-                          isDropped ? 'border-dashed opacity-70 line-through' : ''
-                        } ${
-                          dark
-                            ? 'bg-amber-950/55 border-amber-500/50 !text-amber-300'
-                            : 'bg-amber-50 border-amber-300 !text-amber-800'
-                        }`}
-                      >
-                        {letter}
-                      </i>
-                    );
-                  })}
-                </div>
-                <p className="text-center mt-2.5 text-xs sm:text-[13px] font-bold leading-snug opacity-90">
-                  <MixedArabicText text={word.sarf.root_meaning} />
-                </p>
-              </>
-            ) : (
-              <p className="text-center text-xs font-semibold opacity-70 py-1">
-                Fixed word — no 3-letter root
-              </p>
-            )}
-
-            {hasWordRelations && (
-              <div
-                data-testid="root-synonym-opposite"
-                className={`mt-3 pt-2.5 border-t space-y-1.5 text-left ${
-                  dark ? 'border-white/10' : 'border-slate-200/80'
-                }`}
-              >
-                {word.synonym && (
-                  <div className="flex flex-wrap items-center justify-between gap-1.5 text-xs">
-                    <span
-                      className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider shrink-0 ${
-                        dark
-                          ? 'bg-emerald-950/80 text-emerald-300 border border-emerald-500/40'
-                          : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                      }`}
-                    >
-                      Related
-                    </span>
-                    <div className="flex items-center gap-1.5 min-w-0 flex-wrap justify-end flex-1">
-                      <span
-                        dir="rtl"
-                        className={`quran-text-pak !text-xl !leading-[1.5] [text-shadow:none] font-bold ${
-                          dark ? '!text-emerald-200' : '!text-emerald-800'
-                        }`}
-                      >
-                        {word.synonym.ar}
-                      </span>
-                      {word.synonym.en && (
-                        <span className="text-[11px] opacity-75">({word.synonym.en})</span>
-                      )}
-                    </div>
-                  </div>
-                )}
-
-                {word.opposite && (
-                  <div className="flex flex-wrap items-center justify-between gap-1.5 text-xs">
-                    <span
-                      className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider shrink-0 ${
-                        dark
-                          ? 'bg-rose-950/80 text-rose-300 border border-rose-500/40'
-                          : 'bg-rose-50 text-rose-700 border border-rose-200'
-                      }`}
-                    >
-                      Contrast
-                    </span>
-                    <div className="flex items-center gap-1.5 min-w-0 flex-wrap justify-end flex-1">
-                      <span
-                        dir="rtl"
-                        className={`quran-text-pak !text-xl !leading-[1.5] [text-shadow:none] font-bold ${
-                          dark ? '!text-rose-200' : '!text-rose-800'
-                        }`}
-                      >
-                        {word.opposite.ar}
-                      </span>
-                      {word.opposite.en && (
-                        <span className="text-[11px] opacity-75">({word.opposite.en})</span>
-                      )}
-                    </div>
-                  </div>
-                )}
-              </div>
-            )}
+            <div dir="rtl" className="flex items-center justify-center gap-2">
+              {rootLetters.map((letter, idx) => {
+                const isDropped = deletedRadicals.includes(slotKeys[idx]);
+                return (
+                  <i
+                    key={`${letter}-${idx}`}
+                    style={{ '--rd': `${0.25 + idx * 0.13}s` }}
+                    title={isDropped ? 'Dropped in this spelling for smoother pronunciation' : undefined}
+                    className={`grammar-root-tile not-italic quran-text-pak !text-2xl !leading-none [text-shadow:none] w-11 h-12 grid place-items-center rounded-[13px] border-[1.5px] font-bold ${
+                      isDropped ? 'border-dashed opacity-70 line-through' : ''
+                    } ${
+                      dark
+                        ? 'bg-amber-950/55 border-amber-500/50 !text-amber-300'
+                        : 'bg-amber-50 border-amber-300 !text-amber-800'
+                    }`}
+                  >
+                    {letter}
+                  </i>
+                );
+              })}
+            </div>
+            <p className="text-center mt-2.5 text-xs sm:text-[13px] font-bold leading-snug opacity-90">
+              <MixedArabicText text={word.sarf.root_meaning} />
+            </p>
           </div>
         </motion.div>
       )}
@@ -1741,21 +1755,23 @@ const FactsPanel = ({ word, theme, palette, cardBg, dark, reduce, onOpenAyah }) 
       >
         {groups.map((group) => (
           <div key={group.key} data-testid={`feature-group-${group.key}`}>
-            <div
-              className="grammar-group-heading flex items-center gap-2 text-[11px] font-bold tracking-[0.14em] uppercase mb-2.5"
-              style={{ '--c': group.color }}
-            >
-              <span>{group.title}</span>
-              {group.ar && (
-                <em
-                  dir="rtl"
-                  className="not-italic quran-text-pak !text-xl !leading-none [text-shadow:none] tracking-normal"
-                  style={{ color: group.color }}
-                >
-                  {group.ar}
-                </em>
-              )}
-            </div>
+            {group.showHeading && (
+              <div
+                className="grammar-group-heading flex items-center gap-2 text-[11px] font-bold tracking-[0.14em] uppercase mb-2.5"
+                style={{ '--c': group.color }}
+              >
+                <span>{group.title}</span>
+                {group.ar && (
+                  <em
+                    dir="rtl"
+                    className="not-italic quran-text-pak !text-xl !leading-none [text-shadow:none] tracking-normal"
+                    style={{ color: group.color }}
+                  >
+                    {group.ar}
+                  </em>
+                )}
+              </div>
+            )}
 
             <div className="space-y-2">
               {group.tiles.map((tile, k) => (
@@ -1809,6 +1825,94 @@ const FactsPanel = ({ word, theme, palette, cardBg, dark, reduce, onOpenAyah }) 
             </div>
           </div>
         ))}
+
+        {/* Related & Contrast moved into the same large .grammar-tile pill style */}
+        {(word?.synonym || word?.opposite) && (
+          <div
+            data-testid="root-synonym-opposite"
+            className="col-span-full grid grid-cols-1 sm:grid-cols-2 gap-2"
+          >
+            {word.synonym && (() => {
+              const relColor = getToneColor('related', dark, palette);
+              return (
+                <motion.div
+                  data-testid="related-contrast-tile"
+                  initial={reduce ? false : { opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={reduce ? { duration: 0.01 } : { delay: 0.16, duration: 0.32, ease: 'easeOut' }}
+                  style={{ '--c': relColor, '--p': '0.4s' }}
+                  className="grammar-tile relative flex items-center gap-3 p-2.5 rounded-[18px]"
+                >
+                  <div className="grammar-ic flex-none w-11 h-11 rounded-[14px] grid place-items-center">
+                    <GrammarVisualIcon name="link" className="w-5 h-5" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center justify-between gap-1.5">
+                      <b
+                        className="block text-[15px] font-extrabold tracking-tight leading-tight"
+                        style={{ color: relColor }}
+                      >
+                        Related
+                      </b>
+                      <span
+                        dir="rtl"
+                        className="quran-text-pak !text-xl !leading-[1.45] [text-shadow:none] font-bold"
+                        style={{ color: relColor }}
+                      >
+                        {word.synonym.ar}
+                      </span>
+                    </div>
+                    {word.synonym.en && (
+                      <span className="block text-xs opacity-75 leading-snug mt-0.5">
+                        <MixedArabicText text={word.synonym.en} />
+                      </span>
+                    )}
+                  </div>
+                </motion.div>
+              );
+            })()}
+
+            {word.opposite && (() => {
+              const oppColor = getToneColor('contrast', dark, palette);
+              return (
+                <motion.div
+                  data-testid="related-contrast-tile"
+                  initial={reduce ? false : { opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={reduce ? { duration: 0.01 } : { delay: 0.22, duration: 0.32, ease: 'easeOut' }}
+                  style={{ '--c': oppColor, '--p': '0.9s' }}
+                  className="grammar-tile relative flex items-center gap-3 p-2.5 rounded-[18px]"
+                >
+                  <div className="grammar-ic flex-none w-11 h-11 rounded-[14px] grid place-items-center">
+                    <GrammarVisualIcon name="loop" className="w-5 h-5" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center justify-between gap-1.5">
+                      <b
+                        className="block text-[15px] font-extrabold tracking-tight leading-tight"
+                        style={{ color: oppColor }}
+                      >
+                        Contrast
+                      </b>
+                      <span
+                        dir="rtl"
+                        className="quran-text-pak !text-xl !leading-[1.45] [text-shadow:none] font-bold"
+                        style={{ color: oppColor }}
+                      >
+                        {word.opposite.ar}
+                      </span>
+                    </div>
+                    {word.opposite.en && (
+                      <span className="block text-xs opacity-75 leading-snug mt-0.5">
+                        <MixedArabicText text={word.opposite.en} />
+                      </span>
+                    )}
+                  </div>
+                </motion.div>
+              );
+            })()}
+          </div>
+        )}
       </div>
 
       {/* Ending Reason Card (kasra / fatḥa / ḍamma trigger & explanation) */}

@@ -308,10 +308,12 @@ describe('Surah 1 Root synonyms/opposites, Same Root in Qur\'an, and duplicate c
     expect(screen.queryByText('Count & Gender')).not.toBeInTheDocument();
     expect(screen.queryByTestId('root-summary-card')).not.toBeInTheDocument();
 
-    // Synonym & Opposite rendered inside Root card
+    // Synonym & Opposite moved into visual-feature-groups as full-sized .grammar-tile pills
+    const featureGroups = screen.getByTestId('visual-feature-groups');
     const rootCard = screen.getByTestId('visual-root-card');
     const lexBlock = screen.getByTestId('root-synonym-opposite');
-    expect(rootCard).toContainElement(lexBlock);
+    expect(featureGroups).toContainElement(lexBlock);
+    expect(rootCard).not.toContainElement(lexBlock);
     expect(lexBlock).toHaveTextContent('Related');
     expect(lexBlock).toHaveTextContent(alHamd.synonym.ar);
     expect(lexBlock).toHaveTextContent('Contrast');
@@ -344,14 +346,14 @@ describe('Surah 1 Root synonyms/opposites, Same Root in Qur\'an, and duplicate c
     expect(onOpenAyah).toHaveBeenCalledWith(51, 56);
   });
 
-  it('shows synonym & opposite inside the Root card for rootless fixed word 1:5 إِيَّاكَ', () => {
+  it('shows synonym & opposite in visual-feature-groups without a redundant Root card for rootless fixed word 1:5 إِيَّاكَ', () => {
     const iyyaka = getSurahWords(surah1).find((w) => w.ayahNumber === 5 && w.position === 1);
     render(<GrammarBottomSheet word={iyyaka} onClose={vi.fn()} />);
 
-    const rootCard = screen.getByTestId('visual-root-card');
-    expect(rootCard).toHaveTextContent('Fixed word — no 3-letter root');
+    expect(screen.queryByTestId('visual-root-card')).not.toBeInTheDocument();
+    const featureGroups = screen.getByTestId('visual-feature-groups');
     const lexBlock = screen.getByTestId('root-synonym-opposite');
-    expect(rootCard).toContainElement(lexBlock);
+    expect(featureGroups).toContainElement(lexBlock);
     expect(lexBlock).toHaveTextContent(iyyaka.synonym.ar);
     expect(lexBlock).toHaveTextContent(iyyaka.opposite.ar);
   });

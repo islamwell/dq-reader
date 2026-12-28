@@ -59,6 +59,58 @@ const buildFallbackConjugationTable = (word) => {
   };
 };
 
+const getRowSpotterMeta = (row) => {
+  const key = row?.pronoun_ar || '';
+  const pastAr = String(row?.past_ar || '');
+  const presentAr = String(row?.present_ar || '');
+  const hasPresent = Boolean(presentAr && presentAr !== '—');
+
+  const roles = {
+    هُوَ: '3rd masc. sg.',
+    هِيَ: '3rd fem. sg.',
+    هُمْ: '3rd masc. pl.',
+    هُنَّ: '3rd fem. pl.',
+    أَنتَ: '2nd masc. sg.',
+    أَنتِ: '2nd fem. sg.',
+    أَنتُمْ: '2nd masc. pl.',
+    أَنَا: '1st singular',
+    نَحْنُ: '1st plural'
+  };
+
+  const pastClueMap = {
+    هُوَ: 'base stem',
+    هِيَ: 'ـتْ',
+    هُمْ: pastAr.endsWith('وْا') || pastAr.endsWith('وْا۟') ? 'ـَوْا' : 'ـُوا',
+    هُنَّ: 'ـْنَ',
+    أَنتَ: 'ـْتَ',
+    أَنتِ: 'ـْتِ',
+    أَنتُمْ: 'ـْتُمْ',
+    أَنَا: 'ـْتُ',
+    نَحْنُ: 'ـْنَا'
+  };
+
+  let presentClue = null;
+  if (hasPresent) {
+    const pref = presentAr.startsWith('آ') ? 'آـ' : `${presentAr.slice(0, 2)}ـ`;
+    const prefBare = pref.replace(/ـ$/, '');
+    if (key === 'هُمْ' || key === 'أَنتُمْ') {
+      presentClue = `${prefBare}…${presentAr.endsWith('َوْنَ') ? 'ـَوْنَ' : 'ـُونَ'}`;
+    } else if (key === 'أَنتِ') {
+      presentClue = `${prefBare}…${presentAr.endsWith('َيْنَ') ? 'ـَيْنَ' : 'ـِينَ'}`;
+    } else if (key === 'هُنَّ') {
+      presentClue = `${prefBare}…ـْنَ`;
+    } else {
+      presentClue = pref;
+    }
+  }
+
+  return {
+    roleLabel: roles[key] || row?.pronoun_en || '',
+    pastClue: pastClueMap[key] || 'base stem',
+    presentClue
+  };
+};
+
 const THEME_CONJ_SURFACES = {
   green: {
     surface: 'bg-emerald-50 text-emerald-950 border-emerald-300 shadow-2xl shadow-emerald-950/20',
@@ -278,12 +330,12 @@ const VerbConjugationModal = ({ isOpen, onClose, word, theme = 'light', onOpenAy
         >
           <table className="text-xs sm:text-sm">
             <caption id={captionId} className="sr-only">
-              Active voice conjugation across pronouns for {tableData.verb_lemma_en}
+              Active voice conjugation by subject clue for {tableData.verb_lemma_en}
             </caption>
             <thead className={stickyHeaderBg}>
               <tr>
                 <th scope="col" className="text-left px-3 py-2.5 font-bold">
-                  Pronoun
+                  Spotter Clues
                 </th>
                 <th scope="col" className="text-center px-3 py-2.5 font-bold">
                   <span className={dark ? 'text-emerald-300' : 'text-emerald-800'}>
@@ -300,6 +352,7 @@ const VerbConjugationModal = ({ isOpen, onClose, word, theme = 'light', onOpenAy
             <tbody className="divide-y divide-current/10">
               {tableData.rows.map((row) => {
                 const highlightRow = Boolean(row.in_ayah);
+                const spotter = getRowSpotterMeta(row);
                 return (
                   <tr
                     key={row.pronoun_en}
@@ -324,23 +377,49 @@ const VerbConjugationModal = ({ isOpen, onClose, word, theme = 'light', onOpenAy
                           : stickyRowHeaderBg
                       }`}
                     >
-                      <div className="flex items-center justify-between gap-2">
-                        <span>{row.pronoun_en}</span>
-                        {row.pronoun_ar && (
-                          <span dir="rtl" className="quran-text-pak !text-lg !leading-[1.5] [text-shadow:none] !text-inherit font-bold">
-                            {row.pronoun_ar}
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="text-[11px] font-bold tracking-tight">
+                          {spotter.roleLabel}
+                        </span>
+                        {highlightRow && (
+                          <span
+                            className={`inline-block text-[10px] font-bold uppercase px-1.5 py-0.5 rounded ${
+                              dark ? 'bg-emerald-500/30 text-emerald-200' : 'bg-emerald-700 text-white'
+                            }`}
+                          >
+                            In this Ayah
                           </span>
                         )}
                       </div>
-                      {highlightRow && (
+                      <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[10px] font-medium">
                         <span
-                          className={`mt-0.5 inline-block text-[10px] font-bold uppercase px-1.5 py-0.5 rounded ${
-                            dark ? 'bg-emerald-500/30 text-emerald-200' : 'bg-emerald-700 text-white'
+                          dir={spotter.pastClue === 'base stem' ? 'ltr' : 'rtl'}
+                          className={`inline-flex items-center px-1.5 py-0.5 rounded-md border ${
+                            spotter.pastClue === 'base stem' ? '' : 'quran-text-pak !text-sm !leading-none [text-shadow:none]'
+                          } ${
+                            dark
+                              ? 'bg-emerald-950/80 border-emerald-600/50 text-emerald-300'
+                              : 'bg-emerald-50 border-emerald-300 text-emerald-800'
                           }`}
                         >
-                          In this Ayah
+                          {spotter.pastClue}
                         </span>
-                      )}
+                        {spotter.presentClue && (
+                          <>
+                            <span className="opacity-40" aria-hidden="true">·</span>
+                            <span
+                              dir="rtl"
+                              className={`inline-flex items-center px-1.5 py-0.5 rounded-md border quran-text-pak !text-sm !leading-none [text-shadow:none] ${
+                                dark
+                                  ? 'bg-green-950/80 border-green-600/50 text-green-300'
+                                  : 'bg-green-50 border-green-300 text-green-700'
+                              }`}
+                            >
+                              {spotter.presentClue}
+                            </span>
+                          </>
+                        )}
+                      </div>
                     </th>
 
                     {/* Past Cell */}

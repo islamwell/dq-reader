@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import React from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent, within } from '@testing-library/react';
 import GrammarBottomSheet, {
   buildFeatureGroups,
   resolveVerbTense
@@ -345,5 +345,122 @@ describe('All 114 Surahs Enhanced v2 Grammar Coverage', () => {
     expect(s35.ayahs['41'].words[6].sarf.verb.person_en).toBe('They both (3rd fem. dual)');
     const s46 = loadSurah(46);
     expect(s46.ayahs['17'].words[5].sarf.verb.person_en).toBe('You both (2nd masc. dual)');
+  });
+
+  it('upgrades Surahs 70–114 with 100% Related/Contrast relations, fused words, hamza orthography, chained idafa, zero duplicate Conjunction, and Spotter Clues column', () => {
+    const loadSurah = (n) => JSON.parse(fs.readFileSync(path.join(grammarDir, `surah_${n}.json`), 'utf-8'));
+
+    // 1. Every word in Surahs 70–114 has synonym & opposite (where opposite !== null)
+    for (let s = 70; s <= 114; s++) {
+      const data = loadSurah(s);
+      for (const ayahObj of Object.values(data.ayahs)) {
+        for (const w of ayahObj.words) {
+          expect(w.synonym?.ar, `Missing synonym.ar on ${s}:${ayahObj.verse_number}:${w.position}`).toBeTruthy();
+          expect(w.synonym?.en, `Missing synonym.en on ${s}:${ayahObj.verse_number}:${w.position}`).toBeTruthy();
+          if (w.opposite !== null) {
+            expect(w.opposite?.ar, `Missing opposite.ar on ${s}:${ayahObj.verse_number}:${w.position}`).toBeTruthy();
+            expect(w.opposite?.en, `Missing opposite.en on ${s}:${ayahObj.verse_number}:${w.position}`).toBeTruthy();
+          }
+        }
+      }
+    }
+
+    // 2. Two-words-combined / fused tokens: 78:1:1 عَمَّ, 79:43:1 فِيمَ, 86:5:3 مِمَّ, 75:3:3 أَلَّن, 75:10:3 يَوْمَئِذٍ
+    const s78 = loadSurah(78);
+    const amma = s78.ayahs['1'].words[0];
+    expect(amma.role_en).toContain('Two Words Combined');
+    expect(amma.in_verse?.a?.ar).toBe('عَنْ');
+    expect(amma.in_verse?.b?.ar).toBe('مَا');
+    expect(amma.irab?.en).toContain('عَنْ');
+
+    const s79 = loadSurah(79);
+    const fima = s79.ayahs['43'].words[0];
+    expect(fima.role_en).toContain('Two Words Combined');
+    expect(fima.in_verse?.b?.ar).toBe('مَا');
+
+    const s86 = loadSurah(86);
+    const mimma86 = s86.ayahs['5'].words[2];
+    expect(mimma86.segments.some((sg) => sg.tag === 'INTG')).toBe(true);
+    expect(mimma86.segments.some((sg) => sg.tag === 'REL')).toBe(false);
+    expect(mimma86.in_verse?.a?.ar).toBe('مِنْ');
+    expect(mimma86.in_verse?.b?.ar).toBe('مَا');
+
+    const s75 = loadSurah(75);
+    const allan = s75.ayahs['3'].words[2];
+    expect(allan.in_verse?.a?.ar).toBe('أَنْ');
+    expect(allan.in_verse?.b?.ar).toBe('لَنْ');
+    const yawmaidhin = s75.ayahs['10'].words[2];
+    expect(yawmaidhin.role_en).toContain('Two Time Words Combined');
+    expect(yawmaidhin.in_verse?.b?.ar).toBe('إِذٍ');
+
+    // 3. Medial hamza seats on 78:1:2 يَتَسَآءَلُونَ
+    const yatasaaluna = s78.ayahs['1'].words[1];
+    expect(yatasaaluna.sarf.verb.conjugation.map((c) => c.ar)).toEqual(
+      expect.arrayContaining(['تَسَاءَلَ', 'يَتَسَاءَلُ', 'تَسَاؤُل', 'مُتَسَائِل'])
+    );
+
+    // 4. Prohibitive لَا + emphatic verb in 71:23:2–3 & 71:23:5–6
+    const s71 = loadSurah(71);
+    expect(s71.ayahs['23'].words[1].segments.some((sg) => sg.tag === 'PRO')).toBe(true);
+    expect(s71.ayahs['23'].words[2].sarf.verb.mood_en).toBe('Jussive (Jazm)');
+    expect(s71.ayahs['23'].words[4].segments.some((sg) => sg.tag === 'PRO')).toBe(true);
+    expect(s71.ayahs['23'].words[5].sarf.verb.mood_en).toBe('Jussive (Jazm)');
+
+    // 5. Transitive آمَنَ ("grant security") on 106:4:5 وَءَامَنَهُم
+    const s106 = loadSurah(106);
+    const amanahum = s106.ayahs['4'].words[4];
+    expect(amanahum.sarf.verb.conjugation_table.verb_lemma_en).toContain('security');
+    expect(amanahum.sarf.verb.conjugation_table.rows[0].past_en).not.toBe('he believed');
+
+    // 6. Future particle سَوْفَ vs prefix سَـ
+    const s84 = loadSurah(84);
+    expect(s84.ayahs['8'].words[0].role_en).toBe('Future particle (sawfa)');
+    const s102 = loadSurah(102);
+    expect(s102.ayahs['3'].words[1].role_en).toBe('Future particle (sawfa)');
+
+    // 7. Chained iḍāfa on 111:1:2–4 يَدَآ أَبِى لَهَبٍ
+    const s111 = loadSurah(111);
+    expect(s111.ayahs['1'].words[1].sarf.noun.definiteness_en).toBe('Definite (Muḍāf)');
+    expect(s111.ayahs['1'].words[2].sarf.noun.definiteness_en).toBe('Definite (Muḍāf)');
+
+    // 8. UI: ثُمَّ (95:5:1) has zero duplicate "Conjunction" on Facts tab & renders Related/Contrast in visual-feature-groups
+    const s95 = loadSurah(95);
+    const thumma = { ...s95.ayahs['5'].words[0], surahNumber: 95, ayahNumber: 5 };
+    const { rerender } = render(
+      <GrammarBottomSheet
+        word={thumma}
+        theme="light"
+        onClose={vi.fn()}
+        onNavigateWord={vi.fn()}
+        hasPreviousWord={false}
+        hasNextWord={true}
+      />
+    );
+    const factsPanel = screen.getByTestId('facts-panel');
+    expect(within(factsPanel).getAllByText(/^Conjunction$/i)).toHaveLength(1);
+    expect(screen.queryByTestId('visual-root-card')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('visual-duo-row')).not.toBeInTheDocument();
+    const featureGroups = screen.getByTestId('visual-feature-groups');
+    expect(featureGroups).toContainElement(screen.getByTestId('root-synonym-opposite'));
+    expect(screen.getAllByTestId('related-contrast-tile')).toHaveLength(2);
+
+    // 9. UI: Conjugation Table replaces "Pronoun" column with "Spotter Clues" (never renders "Pronoun")
+    rerender(
+      <GrammarBottomSheet
+        word={{ ...yatasaaluna, surahNumber: 78, ayahNumber: 1 }}
+        theme="light"
+        onClose={vi.fn()}
+        onNavigateWord={vi.fn()}
+        hasPreviousWord={true}
+        hasNextWord={false}
+      />
+    );
+    fireEvent.click(screen.getByTestId('open-conjugation-modal'));
+    const modal = screen.getByTestId('verb-conjugation-modal');
+    expect(within(modal).getByRole('columnheader', { name: /Spotter Clues/i })).toBeInTheDocument();
+    expect(within(modal).queryByRole('columnheader', { name: /Pronoun/i })).not.toBeInTheDocument();
+    expect(within(modal).getByTestId('conjugation-ayah-row')).toHaveTextContent('3rd masc. pl.');
+    expect(within(modal).getByTestId('conjugation-ayah-row')).toHaveTextContent('ـُوا');
+    expect(within(modal).getByTestId('conjugation-ayah-row')).toHaveTextContent('يَ…ـُونَ');
   });
 });
