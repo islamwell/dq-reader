@@ -28,3 +28,7 @@ dist-ssr
 .env
 .env*.local
 *.keystore
+
+# Python bytecode
+__pycache__/
+*.py[cod]

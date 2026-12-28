@@ -309,6 +309,25 @@ LEMMA_FIXES = {
     "أَغْنَتْ": "أَغْنَى",
     "تَبْتَئِسْ": "اِبْتَأَسَ",
     "حَىَّ": "حَيِيَ",
+    # Surahs 60–70 passive, defective, imperative & unvoweled verb lemmas
+    "تَعالَ": "تَعَالَىٰ",
+    "تَنادَ": "تَنَادَىٰ",
+    "عَصا": "عَصَىٰ",
+    "تَلَى": "تَلَا",
+    "غَدَ": "غَدَا",
+    "تَدْرِي": "دَرَىٰ",
+    "اقْتَدِهْ": "اِقْتَدَىٰ",
+    "يَتَسَنَّهْ": "تَسَنَّهَ",
+    "أُوذِيَ": "آذَىٰ",
+    "أُدْخِلَ": "أَدْخَلَ",
+    "حُمِّلَ": "حَمَّلَ",
+    "أُفِكَ": "أَفَكَ",
+    "قُطِعَ": "قَطَعَ",
+    "أَعْلَن": "أَعْلَنَ",
+    "أَسْكَن": "أَسْكَنَ",
+    "صَغَتْ": "صَغَا",
+    "تَظاهَرُ": "تَظَاهَرَ",
+    "جَرَيْ": "جَرَىٰ",
 }
 
 # Verified corrections to Quranic Arabic Corpus v0.4 verb tagging errors
@@ -548,6 +567,39 @@ VERB_CORPUS_OVERRIDES = {
     (43, 62, 2): {"mood": "JUS"},
     (71, 23, 3): {"mood": "JUS"},
     (71, 23, 6): {"mood": "JUS"},
+    # 6 Subjunctive 3FP verbs in 60:12 (after عَلَىٰٓ أَن لَّا) mistagged JUS in QAC v0.4
+    (60, 12, 10): {"mood": "SUBJ"},
+    (60, 12, 14): {"mood": "SUBJ"},
+    (60, 12, 16): {"mood": "SUBJ"},
+    (60, 12, 18): {"mood": "SUBJ"},
+    (60, 12, 21): {"mood": "SUBJ"},
+    (60, 12, 28): {"mood": "SUBJ"},
+    # 10 Form IV أَغْنَىٰ verbs mistagged VF:1 in QAC v0.4
+    (7, 48, 9): {"vf": "4"},
+    (15, 84, 2): {"vf": "4"},
+    (26, 207, 2): {"vf": "4"},
+    (39, 50, 7): {"vf": "4"},
+    (40, 82, 21): {"vf": "4"},
+    (46, 26, 13): {"vf": "4"},
+    (53, 48, 3): {"vf": "4"},
+    (69, 28, 2): {"vf": "4"},
+    (93, 8, 3): {"vf": "4"},
+    (111, 2, 2): {"vf": "4"},
+    # 4 Form I غَنِيَ verbs whose LEM was mistagged as أَغْنَى
+    (7, 92, 6): {"lem": "غَنِيَ"},
+    (10, 24, 37): {"lem": "غَنِيَ"},
+    (11, 68, 3): {"lem": "غَنِيَ"},
+    (11, 95, 3): {"lem": "غَنِيَ"},
+    # 8 Form VI تَعَالَوْا۟ / تَعَالَيْنَ mistagged VF:4 + 68:21:1 فَتَنَادَوْا۟ mistagged VF:1
+    (3, 61, 11): {"vf": "6", "lem": "تَعَالَىٰ"},
+    (3, 64, 4): {"vf": "6", "lem": "تَعَالَىٰ"},
+    (3, 167, 6): {"vf": "6", "lem": "تَعَالَىٰ"},
+    (4, 61, 4): {"vf": "6", "lem": "تَعَالَىٰ"},
+    (5, 104, 4): {"vf": "6", "lem": "تَعَالَىٰ"},
+    (6, 151, 2): {"vf": "6", "lem": "تَعَالَىٰ"},
+    (33, 28, 11): {"vf": "6", "lem": "تَعَالَىٰ"},
+    (63, 5, 4): {"vf": "6", "lem": "تَعَالَىٰ"},
+    (68, 21, 1): {"vf": "6", "lem": "تَنَادَىٰ"},
 }
 
 VERB_PERSON_CODES = (
@@ -603,6 +655,52 @@ IRREG_PAST = {
     "breed": "bred", "bleed": "bled", "speed": "sped", "have": "had", "repay": "repaid",
     "let": "let", "quit": "quit", "cost": "cost", "hit": "hit", "rid": "rid",
     "bet": "bet", "fit": "fit", "wet": "wet", "upset": "upset",
+    "burst": "burst", "broadcast": "broadcast",
+    # Common CVC doubled-consonant past forms
+    "commit": "committed", "admit": "admitted", "permit": "permitted",
+    "submit": "submitted", "omit": "omitted", "emit": "emitted",
+    "slip": "slipped", "occur": "occurred", "rebel": "rebelled",
+    "regret": "regretted", "compel": "compelled", "expel": "expelled",
+    "repel": "repelled", "stop": "stopped", "drop": "dropped",
+    "plot": "plotted", "plan": "planned", "step": "stepped",
+    "strip": "stripped", "wrap": "wrapped", "drag": "dragged",
+    "beg": "begged", "rob": "robbed", "refer": "referred",
+    "prefer": "preferred", "transfer": "transferred", "confer": "conferred",
+    "worship": "worshipped", "travel": "travelled", "quarrel": "quarrelled",
+    "cancel": "cancelled", "stir": "stirred", "mar": "marred",
+    "scar": "scarred", "bar": "barred", "ban": "banned", "sin": "sinned",
+    "dip": "dipped", "tip": "tipped", "rip": "ripped", "grin": "grinned",
+}
+
+# Irregular English past participles for clean passive rows ("was thrown", not "was threw")
+IRREG_PARTICIPLE = {
+    "be": "been", "say": "said", "make": "made", "know": "known", "give": "given",
+    "take": "taken", "come": "come", "go": "gone", "see": "seen", "do": "done",
+    "bring": "brought", "send": "sent", "tell": "told", "hear": "heard", "find": "found",
+    "leave": "left", "keep": "kept", "put": "put", "set": "set", "hold": "held",
+    "stand": "stood", "eat": "eaten", "drink": "drunk", "read": "read", "write": "written",
+    "speak": "spoken", "break": "broken", "choose": "chosen", "forget": "forgotten",
+    "hide": "hidden", "lead": "led", "meet": "met", "pay": "paid", "rise": "risen",
+    "run": "run", "seek": "sought", "sell": "sold", "show": "shown", "sleep": "slept",
+    "spend": "spent", "strike": "struck", "swear": "sworn", "teach": "taught",
+    "think": "thought", "throw": "thrown", "understand": "understood", "win": "won",
+    "begin": "begun", "bear": "borne", "buy": "bought", "cast": "cast", "cut": "cut",
+    "draw": "drawn", "drive": "driven", "fall": "fallen", "feed": "fed", "feel": "felt",
+    "fight": "fought", "flee": "fled", "forgive": "forgiven", "get": "gotten",
+    "grow": "grown", "hurt": "hurt", "lose": "lost", "mean": "meant", "sit": "sat",
+    "wear": "worn", "become": "become", "build": "built", "spread": "spread",
+    "split": "split", "forbid": "forbidden", "strive": "striven", "bind": "bound",
+    "grind": "ground", "wind": "wound", "shine": "shone", "arise": "arisen",
+    "awake": "awoken", "wake": "woken", "tear": "torn", "shake": "shaken",
+    "forsake": "forsaken", "overtake": "overtaken", "undertake": "undertaken",
+    "partake": "partaken", "mistake": "mistaken", "withdraw": "withdrawn",
+    "withhold": "withheld", "uphold": "upheld", "behold": "beheld", "overcome": "overcome",
+    "outdo": "outdone", "undo": "undone", "mislead": "misled", "sink": "sunk",
+    "shrink": "shrunk", "sing": "sung", "ring": "rung", "spring": "sprung",
+    "fly": "flown", "blow": "blown", "slay": "slain", "lay": "laid", "lie": "lain",
+    "bite": "bitten", "ride": "ridden", "smite": "smitten", "stride": "stridden",
+    "freeze": "frozen", "weave": "woven", "steal": "stolen", "beat": "beaten",
+    "swim": "swum", "prove": "proven", "burst": "burst",
 }
 
 # Words ending in 's' that should NOT have 's' stripped as 3rd-person singular
@@ -974,6 +1072,7 @@ def clean_verb_infinitive(gloss, strip_trailing_obj=False, root_meaning_fallback
     strip_rx = re.compile(
         r"^(?:and|then|so|that|but|or|not|never|truly|surely|verily|indeed|certainly|already|soon|hereafter|henceforth|"
         r"if|when|while|whether|who|whom|whose|which|where|whatever|whoever|whenever|wherever|let|lest|also|even|only|just|still|"
+        r"both|there|almost|nearly|progressively|gradually|"
         r"as\s+long\s+as|long\s+as|as\s+much\s+as|allah|god|"
         r"i|we|you|he|she|they|it|those|them|him|her|us|both\s+of\s+you|all\s+of\s+you|my\s+lord|his\s+lord|our\s+lord|your\s+lord|"
         r"do|does|did|don't|didn't|won't|will|shall|would|should|may|might|can|could|must|"
@@ -987,22 +1086,85 @@ def clean_verb_infinitive(gloss, strip_trailing_obj=False, root_meaning_fallback
     g = g.strip(" ,")
 
     # Handle specific awkward WBW phrasings before stripping pronouns
-    if re.match(r"^voluntarily\s+does$", g):
-        return "do voluntarily"
+    idiom_map = {
+        "voluntarily does": "do voluntarily",
+        "stain has covered": "cover over",
+        "deluded are they": "delude",
+        "your turn comes": "retaliate in kind",
+        "turn comes": "retaliate in kind",
+        "backup each other": "back each other up",
+        "back up each other": "back each other up",
+        "call is made": "call out",
+        "called is made": "call out",
+        "evil is": "be evil",
+        "great is": "be great",
+        "blessed is": "be blessed",
+        "bless is": "be blessed",
+        "wretched is": "be wretched",
+        "excellent is": "be excellent",
+        "gone from": "escape from",
+        "have gone from": "escape from",
+        "gone": "be gone",
+        "have gone": "go",
+        "there came": "strike suddenly",
+        "came": "come",
+        "almost": "be about to",
+        "does": "do",
+        "did": "do",
+        "beware of": "be wary of",
+        "beware": "be wary",
+        "without": "be self-sufficient",
+        "do without": "be self-sufficient",
+        "able": "be able",
+        "certain": "be certain",
+        "hopeful": "hope",
+        "enemy": "show hostility",
+        "enemies": "show hostility",
+        "lawful": "be lawful",
+        "wrath": "be angry",
+        "stern": "be stern",
+        "jew": "be Jewish",
+        "jews": "be Jewish",
+        "mercy upon": "show mercy to",
+        "have mercy upon": "show mercy to",
+        "conscious of": "heed",
+        "power": "have power",
+        "have power": "have power",
+        "progressively lead": "lead on gradually",
+        "away with": "take away",
+        "away": "go away",
+        "astray": "go astray",
+        "hidden": "be hidden",
+        "known": "know",
+        "thrown": "throw",
+    }
+    g_no_obj = re.sub(r"\s+\b(?:them|him|her|it|you|me|us)\b$", "", g).strip()
+    if g in idiom_map:
+        return idiom_map[g]
+    if g_no_obj in idiom_map:
+        return idiom_map[g_no_obj]
+    if re.match(r"^can\s+do\s+without(?:\s+(?:them|him|her|us|you))?$", g):
+        return "be self-sufficient"
+    if re.match(r"^both\s+turn\b", g):
+        return "turn in repentance"
+    if re.match(r"^both\s+betray(?:ed)?\b", g):
+        return "betray"
     if re.match(r"^(?:his|their|its|your|my|our)?\s*account\s+will\s+be\s+taken$", g):
         return "call to account"
     if re.match(r"^(?:their|his|your)\s+necks?\s+will\s+be\s+encircled$", g):
         return "encircle"
-    if re.match(r"^stain\s+has\s+covered$", g):
-        return "cover over"
     if re.match(r"^gives?\s+(?:them|you|him|her|us|me)?\s*security$", g):
         return "grant security"
-    if re.match(r"^deluded\s+are\s+they$", g):
-        return "delude"
+    if re.match(r"^ransome?d?$", g):
+        return "ransom"
+    if re.match(r"^progressively\s+lead\b", g):
+        return "lead on gradually"
+    if re.match(r"^be\s+conscious\s+of\b", g) or g == "conscious":
+        return "heed"
     m_inv = re.match(r"^([a-z]+)\s+(?:is|are|was|were)\s+(?:he|she|they|it)$", g)
     if m_inv:
         adj = m_inv.group(1)
-        if adj in ("ungrateful", "high", "sufficient", "wretched", "excellent", "great", "exalted"):
+        if adj in ("ungrateful", "high", "sufficient", "wretched", "excellent", "great", "exalted", "blessed", "evil", "certain", "able", "stern", "hidden", "lawful"):
             return f"be {adj}"
         return adj
     # Topicalized object clauses like "crimes you commit", "sins we committed", "response you received"
@@ -1015,6 +1177,7 @@ def clean_verb_infinitive(gloss, strip_trailing_obj=False, root_meaning_fallback
         g = re.sub(r"\s+", " ", g).strip()
     # Strip trailing subject/object pronouns from inverted/optative clauses ("perish he", "think they", "distresses you")
     g = re.sub(r"\s+\b(?:he|she|they|we|you|him|her|them|it|us|me)\b$", "", g).strip()
+    g = re.sub(r"^both\s+", "", g).strip()
 
     if not g or g.split()[0] in BAD_INFINITIVE_HEADS or re.search(r"\b(?:you|we|they|he|she)\b", g):
         if root_meaning_fallback:
@@ -1022,18 +1185,20 @@ def clean_verb_infinitive(gloss, strip_trailing_obj=False, root_meaning_fallback
             if rm.startswith("to "):
                 return rm[3:].strip() or "do"
             if rm:
-                return rm.split()[0] if len(rm.split()) == 1 else rm
+                fb = rm.split()[0] if len(rm.split()) == 1 else rm
+                if len(fb.split()) == 1 and fb.endswith("ing") and len(fb) > 4:
+                    fb = _degerund_en(fb)
+                return fb
         return "be" if "not" in (gloss or "").lower() else "do"
 
-    if g == "away with":
-        return "take away"
-    if g == "away":
-        return "go away"
-    if g == "astray":
-        return "go astray"
+    if g in idiom_map:
+        return idiom_map[g]
 
     words = g.split()
     first = words[0].strip(" ,")
+    if first in ("blessed", "wretched", "exalted", "lawful", "certain", "able", "stern", "hidden"):
+        words[0] = first
+        return "be " + " ".join(words)
     if len(first) > 3 and first.endswith("s") and first not in KEEP_FINAL_S and not first.endswith("ss"):
         if first.endswith("ies") and len(first) > 4:
             first = first[:-3] + "y"
@@ -1042,21 +1207,117 @@ def clean_verb_infinitive(gloss, strip_trailing_obj=False, root_meaning_fallback
         else:
             first = first[:-1]
     rev_irreg = {v: k for k, v in IRREG_PAST.items() if k != "be" and v != k}
+    rev_pp = {v: k for k, v in IRREG_PARTICIPLE.items() if k != "be" and v != k}
     if first in rev_irreg:
         first = rev_irreg[first]
+    elif first in rev_pp:
+        first = rev_pp[first]
     elif first.endswith("ing") and len(first) > 4:
         first = _degerund_en(first)
     elif len(first) > 4 and first.endswith("ied"):
         first = first[:-3] + "y"
     elif len(first) > 4 and first.endswith("ed") and not first.endswith(("eed", "ied")):
+        silent_e_ed = {
+            "believ", "divorc", "recompens", "avail", "despair", "inclin",
+            "receiv", "deceiv", "achiev", "forgiv", "griev", "striv",
+            "caus", "prais", "rais", "pleas", "amus", "disgrac", "disput",
+            "dispers", "convers", "disclos", "reduc", "produc", "seduc",
+            "introduc", "induc", "deduc", "advanc", "balanc", "forc", "notic",
+            "rejoic", "denounc", "announc", "pronounc", "silenc", "commenc",
+            "convinc", "enabl", "humbl", "assembl", "resembl", "troubl", "doubl",
+            "settl", "battl", "handl", "kindl", "dazzl", "trampl", "mingl",
+            "engag", "enrag", "manag", "damag", "discourag", "encourag",
+            "imagin", "examin", "determin", "combin", "defin", "refin", "confin",
+            "declin", "reclin", "shin", "aton", "postpon", "ignor", "explor",
+            "implor", "restor", "ador", "assur", "ensur", "secur", "endur",
+            "incur", "injur", "measur", "treasur", "pressur", "captur", "tortur",
+            "nurtur", "prepar", "compar", "declar", "shar", "spar", "car", "dar",
+            "argu", "continu", "pursu", "rescu", "valu", "issu", "subdu",
+            "observ", "serv", "deserv", "preserv", "reserv", "carv", "starv",
+            "perceiv", "conceiv", "surviv", "reviv", "deriv", "depriv", "arriv",
+            "thriv", "escap", "shap", "hop", "wip", "rac", "plac", "replac",
+            "embrac", "fac", "trac", "creat", "hat", "relat", "separat",
+            "celebrat", "hesitat", "meditat", "decid", "provid", "divid", "guid",
+            "abid", "resid", "judg", "chang", "challeng", "arrang", "enlarg",
+            "emerg", "submerg", "exchang", "aveng", "acknowledg", "pledg", "charg",
+            "urg", "purg", "clos", "us", "abus", "accus", "excus", "refus",
+            "confus", "oppos", "propos", "compos", "expos", "suppos", "impos",
+            "dispos", "promis", "practis", "recogniz", "realiz", "despis",
+            "recit", "invit", "incit", "excit", "ignit", "unit", "tast", "wast",
+            "hast", "liv", "lov", "mov", "sav", "prov", "approv", "remov",
+            "desir", "inquir", "expir", "retir", "inspir", "rule", "rul", "smil",
+            "exil", "reconcil", "compil", "welcom", "consum", "assum", "presum",
+            "resum", "blam", "nam", "fram", "sham", "tam", "tim", "evok", "invok",
+            "provok", "revok", "chok", "smok", "awak", "bak", "quak", "wak",
+            "overtak", "undertak", "forsak",
+        }
         cand = first[:-2]
-        if len(cand) >= 3 and cand[-1] == cand[-2] and cand[-1] not in "aeioulsz":
+        if cand in silent_e_ed:
+            first = cand + "e"
+        elif cand.endswith(("at", "iz", "is", "ur", "ul", "ac", "ic", "uc", "ag", "ig", "ug", "od", "ud", "id", "ov", "iv", "am", "om", "um", "on", "un", "ap", "ip", "op", "up")) and cand not in (
+            "occur", "prefer", "refer", "confer", "transfer", "visit", "limit",
+            "benefit", "inherit", "exhibit", "inhibit", "prohibit", "deposit",
+            "orbit", "edit", "credit", "profit", "deliver", "discover", "cover",
+            "recover", "develop", "envelop", "consider", "wander", "wonder",
+            "answer", "gather", "scatter", "suffer", "offer", "enter", "alter",
+            "utter", "appear", "disappear", "despair", "impair", "repair",
+            "avail", "prevail", "fail", "mail", "sail", "tail", "wail", "bewail",
+            "rebel", "cancel", "travel", "quarrel", "counsel", "compel", "expel",
+            "repel", "excel", "propel", "dispel", "worship", "equip", "favor",
+            "honor", "labor", "harbor", "anchor", "monitor", "mirror", "terror",
+            "poison", "prison", "reason", "season", "pardon", "beckon", "reckon",
+            "listen", "hasten", "fasten", "lessen", "worsen", "loosen", "open",
+            "happen", "ripen", "deepen", "sharpen", "weaken", "awaken", "waken",
+            "threaten", "straighten", "strengthen", "brighten", "frighten",
+            "darken", "soften", "harden", "quicken", "thicken", "sweeten",
+            "abandon", "summon", "contain", "retain", "sustain", "maintain",
+            "obtain", "remain", "attain", "restrain", "abstain", "complain",
+            "explain", "proclaim", "exclaim", "claim", "train", "strain", "drain",
+            "rain", "pain", "gain", "stain", "join", "coin", "ruin", "return",
+            "turn", "burn", "learn", "earn", "yearn", "warn", "mourn", "adorn",
+            "scorn", "concern", "discern", "govern", "pour", "devour", "scour",
+        ):
+            first = cand + "e"
+        elif len(cand) >= 3 and cand[-1] == cand[-2] and cand[-1] not in "aeioulz" and not cand.endswith("ss"):
             first = cand[:-1]
-        elif cand.endswith(("at", "iv", "ov", "ul", "ur", "id", "ud", "ac", "ag", "ak", "am", "ap", "ar", "as", "av", "az", "ib", "ic", "ig", "ik", "il", "im", "ip", "ir", "is", "it", "iz", "ob", "oc", "od", "og", "ok", "ol", "om", "op", "or", "os", "ot", "oz", "ub", "uc", "ug", "uk", "um", "up", "us", "ut", "uz")):
-            first = first[:-1]
+        elif cand.endswith("ll") and cand not in ("call", "fall", "kill", "fill", "will", "tell", "sell", "roll", "pull", "yell", "dwell", "swell", "spell", "smell", "stroll", "scroll", "enroll", "install", "recall", "fulfill", "distill", "beffall", "thrill", "chill", "drill", "grill", "spill", "still", "null", "lull", "cull", "bull"):
+            first = cand[:-1]
         else:
             first = cand
+    if first in ("bewar",):
+        first = "beware"
+    if first == "ransome":
+        first = "ransom"
+    if first == "despaire":
+        first = "despair"
+    if first == "availe":
+        first = "avail"
+    if first == "appeare":
+        first = "appear"
+    if first == "exhibite":
+        first = "exhibit"
+    if first == "recompens":
+        first = "recompense"
+    if first == "divorc":
+        first = "divorce"
+    if first == "inclin":
+        first = "incline"
+    if first == "believ":
+        first = "believe"
     words[0] = first
+    return " ".join(words)
+
+
+def to_past_participle_en(base_verb):
+    words = base_verb.split()
+    if not words:
+        return "acted"
+    v = words[0]
+    if v in IRREG_PARTICIPLE:
+        pp = IRREG_PARTICIPLE[v]
+    else:
+        pp = to_past_en(v)
+    words[0] = pp
     return " ".join(words)
 
 
@@ -1219,6 +1480,14 @@ def is_malformed_past_lemma(lemma, r, form_roman):
     if (lemma.endswith("تْ") or lemma.endswith("تَ")) and last_root != "ت":
         return True
     if lemma.endswith(("ْ", "ُ")):
+        return True
+    # Reject unvoweled past lemmas ending in a bare consonant (e.g. أَعْلَن, أَسْكَن, تَدْرِي)
+    if not re.search(r"[َٰىاّ]$", lemma):
+        return True
+    # Reject passive 3ms lemmas like أُوذِيَ, أُدْخِلَ, حُمِّلَ, أُفِكَ, قُطِعَ, بُشِّرَ
+    if re.search(r"^[ءأإا]ُ", lemma):
+        return True
+    if re.search(r"^[^أإآا]ُ.*(?:ِّ|ِ[^َُِ]+َ|ِيَ)$", lemma):
         return True
     if form_roman != "I" and len(strip_marks(lemma)) < 3:
         return True
@@ -1497,6 +1766,7 @@ def make_conjugation_table(root_str, form_roman, lemma_ar, gloss, person_code, t
 
     base_en = clean_verb_infinitive(gloss, strip_trailing_obj=has_obj_pron, root_meaning_fallback=root_meaning)
     past_en = to_past_en(base_en)
+    pp_en = to_past_participle_en(base_en)
     pres3s_en = to_pres3s_en(base_en)
     pres_3ms, cmd_2ms, masdar, doer, pass_past, pass_pres = derive_principal_parts(r, form_roman)
 
@@ -1608,8 +1878,8 @@ def make_conjugation_table(root_str, form_roman, lemma_ar, gloss, person_code, t
         "form": form_label,
         "rows": rows,
         "passive": [
-            {"label_en": "Past Passive", "ar": pass_past, "en": f"was {past_en}"},
-            {"label_en": "Present Passive", "ar": pass_pres, "en": f"is {past_en}"},
+            {"label_en": "Past Passive", "ar": pass_past, "en": f"was {pp_en}"},
+            {"label_en": "Present Passive", "ar": pass_pres, "en": f"is {pp_en}"},
         ],
         "imperative": [
             {"pronoun_ar": "أَنتَ", "pronoun_en": "You (m. sg.)", "ar": cmd_2ms, "en": f"{base_en.capitalize()}!"},
@@ -1781,6 +2051,8 @@ def resolve_segment_meta(pos, feats, seg_text, is_verb_word, is_subj_pron=False)
             return "harf", "DIST", "suffix", "Distance marker", "Indicates farther distance (\"that\")"
         if feats.get("INL"):
             return "harf", "INL", "stem", "Opening letters", "Standalone letters opening a surah"
+        if feats.get("SIL"):
+            return "harf", "SIL", "suffix", "Pause hāʾ (hāʾ al-sakt)", "Soft breath marking the verse pause; adds no pronoun meaning"
         if feats.get("P"):
             stripped_p = strip_marks(seg_text)
             role = "prefix" if feats.get("PREF") else "stem"
@@ -2013,6 +2285,23 @@ def apply_fused_word_enrichment(word_obj, segments, s_feats, gloss):
         word_obj["irab"] = {
             "en": "Combined particle: إِنْ (if) + reinforcing مَا (نْ merges into مّ) — means “either / whether”."
         }
+    # Case H: أَمَّنْ / أَمَّن (أَمْ + مَنْ) — e.g. 67:20:1, 67:21:1, 67:22:7
+    elif bare == "أمن" and "CONJ" in tags and any(t in tags for t in ("INTG", "REL")):
+        is_intg = "INTG" in tags
+        sec_en = "who? (question word)" if is_intg else "the one who (relative)"
+        sec_label = "Question مَنْ" if is_intg else "Relative مَنْ"
+        word_obj["role_en"] = f"Two Words Combined: أَمْ (or) + {sec_label}"
+        word_obj["sarf_note_en"] = f"{u_word} fuses أَمْ (or) + مَنْ ({sec_en}); مْ merges into مّ."
+        word_obj["in_verse"] = {
+            "a": {"ar": "أَمْ", "en": "or (conjunction)", "tone": "harf"},
+            "op": "+",
+            "b": {"ar": "مَنْ", "en": sec_en, "tone": "ism"},
+            "result": f"{u_word} — “{g_clean}”",
+            "note": "مْ assimilates into مّ for smooth pronunciation",
+        }
+        word_obj["irab"] = {
+            "en": f"Combined word: conjunction أَمْ (or) + {'question word' if is_intg else 'relative pronoun'} مَنْ ({sec_en})."
+        }
 
 
 def detect_idafa_pairs(ayah_words, surah_num, vn):
@@ -2062,9 +2351,18 @@ def detect_idafa_pairs(ayah_words, surah_num, vn):
         ):
             nxt = ayah_words[i + 1]
             nxt_noun = (nxt.get("sarf") or {}).get("noun") or {}
-            nxt_case = nxt_noun.get("case_en", "")
+            nxt_role = nxt.get("role_en", "")
+            nxt_stem_seg = next((sg for sg in nxt["segments"] if sg["role"] == "stem"), nxt["segments"][0])
+            nxt_case = nxt_noun.get("case_en", "") or (
+                "Genitive (Jar)" if "(Jar)" in nxt_role else (
+                    "Accusative (Nasab)" if "(Nasab)" in nxt_role else (
+                        "Nominative (Rafa)" if "(Rafa)" in nxt_role else ""
+                    )
+                )
+            )
             nxt_has_prep = any(s["tag"] == "P" for s in nxt["segments"])
             nxt_idafa_type = (nxt.get("idafa") or {}).get("type")
+            nxt_is_rootless_def = nxt_stem_seg["tag"] in ("PN", "PRON", "DEM", "REL")
             can_link_nxt = (
                 nxt["primary_category"] == "ism"
                 and "Jar" in nxt_case
@@ -2104,7 +2402,7 @@ def detect_idafa_pairs(ayah_words, surah_num, vn):
                     nxt.pop("in_verse", None)
                 w_noun = (w.get("sarf") or {}).get("noun")
                 nxt_def = nxt_noun.get("definiteness_en", "")
-                if w_noun and nxt_def and "Indefinite" not in nxt_def:
+                if w_noun and ((nxt_def and "Indefinite" not in nxt_def) or nxt_is_rootless_def):
                     w_noun["definiteness_en"] = "Definite (Muḍāf)"
                     w_noun["definiteness_reason_en"] = f"Linked as Muḍāf to {nxt['text_uthmani']}"
                 w.pop("in_verse", None)
@@ -2141,6 +2439,8 @@ def fluid_irab_for_ism(case_en, segs, feats):
         return "Fixed place word — tells where something happens."
     if feats.get("PRON"):
         return "Fixed pronoun — stands in for a person or thing."
+    if feats.get("NV"):
+        return "Fixed verbal noun (ism fiʿl) — carries the force of a command verb."
     return "Fixed noun — keeps one spelling across sentences."
 
 
@@ -2180,8 +2480,8 @@ def main():
         # Fix Corpus mis-tagging of interrogative/equalization hamza أَ/ءَ as N
         if pos == "N" and ((feats.get("INTG") and feats.get("PREF")) or feats.get("EQ")):
             pos = "P"
-        # Fix 86:5:3 مِمَّ (dropped alif proves interrogative مَا, not relative مَا)
-        if (s_n, v_n, w_n) == (86, 5, 3) and feats.get("REL"):
+        # Fix 86:5:3 مِمَّ (dropped alif proves interrogative مَا, not relative مَا) & 69:26:3 مَا (indirect question after أَدْرِ)
+        if (s_n, v_n, w_n) in ((86, 5, 3), (69, 26, 3)) and feats.get("REL"):
             feats.pop("REL", None)
             feats["INTG"] = True
             feats["raw"] = [t for t in feats["raw"] if t != "REL"] + ["INTG"]
@@ -2213,6 +2513,9 @@ def main():
                 feats["PASS"] = True
                 if "PASS" not in feats["raw"]:
                     feats["raw"].append("PASS")
+            if "lem" in ov:
+                feats["LEM"] = ov["lem"]
+                feats["raw"] = [t for t in feats["raw"] if not t.startswith("LEM:")] + [f"LEM:{ov['lem']}"]
         morph.setdefault((s_n, v_n, w_n), []).append((parts[1], pos, feats))
         r_str = feats.get("ROOT")
         if r_str:
@@ -2229,6 +2532,23 @@ def main():
         orig = morph[(37, 130, 3)]
         morph[(37, 130, 3)] = [("إِلْ", orig[0][1], orig[0][2])]
         morph[(37, 130, 4)] = [("يَاسِينَ", orig[0][1], orig[0][2])]
+
+    # Normalize 6 Surah 69 hāʾ al-sakt words to 3 consistent segments ending in ("هْ", "P", SIL|SUFF)
+    # and fix 69:25:10 كِتَـٰبِيَهْ case from NOM -> ACC (direct object of لَمْ أُوتَ)
+    ha_sakt_specs = {
+        (69, 19, 9): ("كِتَٰبِ", "ROOT:كتب|LEM:كِتاب|M|ACC"),
+        (69, 20, 5): ("حِسَابِ", "VN|VF:3|ROOT:حسب|LEM:حِساب|M|ACC"),
+        (69, 25, 10): ("كِتَٰبِ", "ROOT:كتب|LEM:كِتاب|M|ACC"),
+        (69, 26, 4): ("حِسَابِ", "VN|VF:3|ROOT:حسب|LEM:حِساب|M|NOM"),
+        (69, 28, 4): ("مَالِ", "ROOT:مول|LEM:مال|M|NOM"),
+        (69, 29, 3): ("سُلْطَٰنِ", "ROOT:سلط|LEM:سُلْطان|M|NOM"),
+    }
+    for loc, (stem_txt, stem_feat_str) in ha_sakt_specs.items():
+        morph[loc] = [
+            (stem_txt, "N", parse_feats(stem_feat_str)),
+            ("يَ", "N", parse_feats("PRON|SUFF|1S")),
+            ("هْ", "P", parse_feats("SIL|SUFF")),
+        ]
 
     # Fetch WBW for ALL 114 surahs so family entries can show real English word glosses
     print("Fetching/loading WBW data for all 114 surahs...")
@@ -2457,6 +2777,24 @@ def main():
                         if extra:
                             noun_meta.update({k: v for k, v in extra.items() if v})
 
+                        # Handle implicit dropped 1st-person pronoun ـِى (e.g. 63:10:12 رَبِّ)
+                        has_dropped_1s = any(
+                            p == "N" and ft.get("PRON") and ft.get("SUFF") and ft.get("1S") and not t
+                            for t, p, ft in raw_segs
+                        )
+                        if has_dropped_1s and not has_pron_suff:
+                            noun_meta["definiteness_en"] = "Definite (Muḍāf)"
+                            noun_meta["definiteness_reason_en"] = "Possessive pronoun ـِى (“my”) is shortened to a kasra at the end"
+                            word_obj["ending_note"] = {
+                                "badge": "Dropped ـِى",
+                                "title": f"Why does {u_word} end in kasra?",
+                                "trigger_ar": "ـِى",
+                                "trigger_en": "implied “my”",
+                                "target_ar": u_word,
+                                "target_en": "kasra stands for ـِى",
+                                "reason": f"The possessive pronoun ـِى (“my”) is dropped in calling/direct speech, leaving the kasra ({u_word}) to carry the meaning “my {clean_gloss(gloss).replace('my ', '').replace('My ', '')}”.",
+                            }
+
                         word_obj["role_en"] = f"{stem_label} ({(case_en or 'Rafa').split('(')[1].rstrip(')')})" if case_en else stem_label
                         word_obj["sarf"] = {
                             "root": r_letters,
@@ -2522,9 +2860,9 @@ def main():
 
                 apply_fused_word_enrichment(word_obj, segments, s_feats, gloss)
                 syn_obj, opp_obj, used_fb = resolve_word_relations(
-                    word_obj, root_str, s_feats, segments, harvested_root_rel, is_surah_70_plus=(s_num >= 70)
+                    word_obj, root_str, s_feats, segments, harvested_root_rel, is_surah_70_plus=(s_num >= 60)
                 )
-                if s_num >= 70:
+                if s_num >= 60:
                     assert not used_fb, f"Missing curated relation on {word_obj['id']} {u_word} root={root_str} segs={segments}"
                 word_obj["synonym"] = syn_obj
                 word_obj["opposite"] = opp_obj

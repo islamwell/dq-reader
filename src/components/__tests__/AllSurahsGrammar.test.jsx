@@ -350,8 +350,8 @@ describe('All 114 Surahs Enhanced v2 Grammar Coverage', () => {
   it('upgrades Surahs 70–114 with 100% Related/Contrast relations, fused words, hamza orthography, chained idafa, zero duplicate Conjunction, and Spotter Clues column', () => {
     const loadSurah = (n) => JSON.parse(fs.readFileSync(path.join(grammarDir, `surah_${n}.json`), 'utf-8'));
 
-    // 1. Every word in Surahs 70–114 has synonym & opposite (where opposite !== null)
-    for (let s = 70; s <= 114; s++) {
+    // 1. Every word in Surahs 60–114 has synonym & opposite (where opposite !== null)
+    for (let s = 60; s <= 114; s++) {
       const data = loadSurah(s);
       for (const ayahObj of Object.values(data.ayahs)) {
         for (const w of ayahObj.words) {
@@ -462,5 +462,79 @@ describe('All 114 Surahs Enhanced v2 Grammar Coverage', () => {
     expect(within(modal).getByTestId('conjugation-ayah-row')).toHaveTextContent('3rd masc. pl.');
     expect(within(modal).getByTestId('conjugation-ayah-row')).toHaveTextContent('ـُوا');
     expect(within(modal).getByTestId('conjugation-ayah-row')).toHaveTextContent('يَ…ـُونَ');
+  });
+
+  it('upgrades Surahs 60–70 with ha al-sakt, fused amman, idafa to proper names, QAC overrides, and clean verb English', () => {
+    const loadSurah = (n) => JSON.parse(fs.readFileSync(path.join(grammarDir, `surah_${n}.json`), 'utf-8'));
+
+    // 1. Fused أَمَّنْ / أَمَّن (67:20:1, 67:21:1, 67:22:7)
+    const s67 = loadSurah(67);
+    for (const [vn, idx, expectedTag] of [[20, 0, 'INTG'], [21, 0, 'INTG'], [22, 6, 'REL']]) {
+      const w = s67.ayahs[String(vn)].words[idx];
+      expect(w.role_en).toContain('Two Words Combined');
+      expect(w.in_verse?.a?.ar).toBe('أَمْ');
+      expect(w.in_verse?.b?.ar).toBe('مَنْ');
+      expect(w.segments.some((sg) => sg.tag === expectedTag)).toBe(true);
+    }
+
+    // 2. Surah 69 hāʾ al-sakt words (3 segments ending in SIL) + 69:25:10 ACC + 69:26:3 INTG + 69:28:2 Form IV
+    const s69 = loadSurah(69);
+    for (const [vn, idx, expectedCase] of [
+      [19, 8, 'Accusative (Nasab)'],
+      [20, 4, 'Accusative (Nasab)'],
+      [25, 9, 'Accusative (Nasab)'],
+      [26, 3, 'Nominative (Rafa)'],
+      [28, 3, 'Nominative (Rafa)'],
+      [29, 2, 'Nominative (Rafa)']
+    ]) {
+      const w = s69.ayahs[String(vn)].words[idx];
+      expect(w.segments).toHaveLength(3);
+      expect(w.segments[2].tag).toBe('SIL');
+      expect(w.sarf.noun.case_en).toBe(expectedCase);
+      expect(w.sarf.noun.definiteness_en).toBe('Definite (Muḍāf)');
+    }
+    expect(s69.ayahs['26'].words[2].segments.some((sg) => sg.tag === 'INTG')).toBe(true);
+    expect(s69.ayahs['28'].words[1].sarf.verb.form).toBe('IV');
+    expect(s69.ayahs['19'].words[6].irab.en).toContain('ism fiʿl');
+
+    // 3. Form VI overrides (63:5:4 تَعَالَوْا۟ & 68:21:1 فَتَنَادَوْا۟)
+    const s63 = loadSurah(63);
+    const s68 = loadSurah(68);
+    expect(s63.ayahs['5'].words[3].sarf.verb.form).toBe('VI');
+    expect(s68.ayahs['21'].words[0].sarf.verb.form).toBe('VI');
+
+    // 4. 60:12 6× Subjunctive (Nasab) 3FP verbs
+    const s60 = loadSurah(60);
+    for (const wPos of [10, 14, 16, 18, 21, 28]) {
+      const v = s60.ayahs['12'].words[wPos - 1].sarf.verb;
+      expect(v.mood_en).toBe('Subjunctive (Nasab)');
+    }
+
+    // 5. Implicit dropped ـِى on 63:10:12 رَبِّ
+    const rabbi = s63.ayahs['10'].words[11];
+    expect(rabbi.sarf.noun.definiteness_en).toBe('Definite (Muḍāf)');
+    expect(rabbi.ending_note?.badge).toContain('Dropped');
+
+    // 6. Iḍāfa linking to rootless proper names (66:12:2–3 ٱبْنَتَ عِمْرَٰنَ, 61:6:6–7 يَـٰبَنِىٓ إِسْرَٰٓءِيلَ)
+    const s66 = loadSurah(66);
+    expect(s66.ayahs['12'].words[1].idafa?.type).toBe('mudaf');
+    expect(s66.ayahs['12'].words[1].sarf.noun.definiteness_en).toBe('Definite (Muḍāf)');
+    expect(s66.ayahs['12'].words[2].idafa?.type).toBe('mudaf_ilayhi');
+    const s61 = loadSurah(61);
+    expect(s61.ayahs['6'].words[5].idafa?.type).toBe('mudaf');
+    expect(s61.ayahs['6'].words[5].sarf.noun.definiteness_en).toBe('Definite (Muḍāf)');
+    expect(s61.ayahs['6'].words[6].idafa?.type).toBe('mudaf_ilayhi');
+
+    // 7. Clean English verb lemmas & past forms in Surahs 60–69
+    expect(s60.ayahs['4'].words[22].sarf.verb.conjugation_table.verb_lemma_en).toBe('to appear');
+    expect(s60.ayahs['4'].words[39].sarf.verb.conjugation_table.verb_lemma_en).toBe('to have power');
+    expect(s60.ayahs['1'].words[42].sarf.verb.conjugation_table.verb_lemma_en).toBe('to do');
+    expect(s63.ayahs['4'].words[17].sarf.verb.conjugation_table.rows[0].past_en).toBe('he was wary of');
+    expect(s66.ayahs['4'].words[1].sarf.verb.conjugation_table.verb_lemma_en).toBe('to turn');
+    expect(s67.ayahs['1'].words[0].sarf.verb.conjugation_table.verb_lemma_en).toBe('to be blessed');
+    expect(s67.ayahs['8'].words[0].sarf.verb.conjugation_table.verb_lemma_en).toBe('to be about to');
+    expect(s68.ayahs['44'].words[5].sarf.verb.conjugation_table.rows[0].past_en).toBe('he led');
+    expect(s69.ayahs['12'].words[3].sarf.verb.conjugation_table.verb_lemma_en).toBe('to heed');
+    expect(s69.ayahs['29'].words[0].sarf.verb.conjugation_table.verb_lemma_en).toBe('to be gone');
   });
 });

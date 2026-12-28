@@ -406,6 +406,16 @@ export const buildDiagramChips = (word, palette, dark) => {
           color: getToneColor('harf', dark, palette)
         };
       }
+      if (seg.tag === 'SIL' || posLow.includes('pause h')) {
+        return {
+          segIndex: idx,
+          id: `seg-${idx}`,
+          icon: 'particle',
+          title: 'Pause hāʾ',
+          value: 'sakt (silent)',
+          color: getToneColor('harf', dark, palette)
+        };
+      }
       if (seg.tag === 'CONJ' || posLow.includes('conjunction')) {
         const isFa = seg.text.startsWith('ف');
         return {
