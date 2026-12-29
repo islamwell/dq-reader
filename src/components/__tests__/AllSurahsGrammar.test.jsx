@@ -350,8 +350,8 @@ describe('All 114 Surahs Enhanced v2 Grammar Coverage', () => {
   it('upgrades Surahs 70–114 with 100% Related/Contrast relations, fused words, hamza orthography, chained idafa, zero duplicate Conjunction, and Spotter Clues column', () => {
     const loadSurah = (n) => JSON.parse(fs.readFileSync(path.join(grammarDir, `surah_${n}.json`), 'utf-8'));
 
-    // 1. Every word in Surahs 60–114 has synonym & opposite (where opposite !== null)
-    for (let s = 60; s <= 114; s++) {
+    // 1. Every word in Surahs 50–114 has synonym & opposite (where opposite !== null)
+    for (let s = 50; s <= 114; s++) {
       const data = loadSurah(s);
       for (const ayahObj of Object.values(data.ayahs)) {
         for (const w of ayahObj.words) {
@@ -536,5 +536,81 @@ describe('All 114 Surahs Enhanced v2 Grammar Coverage', () => {
     expect(s68.ayahs['44'].words[5].sarf.verb.conjugation_table.rows[0].past_en).toBe('he led');
     expect(s69.ayahs['12'].words[3].sarf.verb.conjugation_table.verb_lemma_en).toBe('to heed');
     expect(s69.ayahs['29'].words[0].sarf.verb.conjugation_table.verb_lemma_en).toBe('to be gone');
+  });
+
+  it('upgrades Surahs 50–59 with QAC VF/voice fixes, prohibitive la, fused words, dual/idafa cases, and clean verb English', () => {
+    const loadSurah = (n) => JSON.parse(fs.readFileSync(path.join(grammarDir, `surah_${n}.json`), 'utf-8'));
+
+    const s50 = loadSurah(50);
+    const s51 = loadSurah(51);
+    const s53 = loadSurah(53);
+    const s54 = loadSurah(54);
+    const s55 = loadSurah(55);
+    const s56 = loadSurah(56);
+    const s57 = loadSurah(57);
+    const s58 = loadSurah(58);
+    const s59 = loadSurah(59);
+
+    // 1. QAC VF / voice / lemma overrides
+    expect(s53.ayahs['8'].words[2].sarf.verb.form).toBe('V');
+    expect(s53.ayahs['12'].words[0].sarf.verb.form).toBe('III');
+    expect(s53.ayahs['12'].words[0].sarf.verb.voice_en).toBe('Active voice');
+    expect(s53.ayahs['51'].words[2].sarf.verb.form).toBe('IV');
+    expect(s54.ayahs['29'].words[2].sarf.verb.form).toBe('VI');
+    expect(s54.ayahs['9'].words[8].sarf.verb.conjugation_table.verb_lemma_ar).toBe('اِزْدَجَرَ');
+
+    // 2. Prohibitive لَا
+    expect(s51.ayahs['59'].words[7].segments.some((sg) => sg.tag === 'PRO')).toBe(true);
+    expect(s59.ayahs['10'].words[12].segments.some((sg) => sg.tag === 'PRO')).toBe(true);
+
+    // 3. Fused words & compound لَدَىَّ
+    expect(s51.ayahs['5'].words[0].segments.some((sg) => sg.tag === 'REL')).toBe(true);
+    expect(s51.ayahs['5'].words[0].in_verse?.b?.en).toContain('relative');
+    expect(s55.ayahs['8'].words[0].role_en).toContain('Two Words Combined');
+    expect(s55.ayahs['8'].words[0].in_verse?.b?.ar).toBe('لَا');
+    expect(s59.ayahs['23'].words[17].role_en).toContain('Two Words Combined');
+    expect(s59.ayahs['23'].words[17].in_verse?.a?.ar).toBe('عَنْ');
+    expect(s50.ayahs['23'].words[4].idafa?.type).toBe('compound');
+    expect(s50.ayahs['23'].words[4].idafa?.mudaf_ilayhi_ar).toBe('ـِى');
+
+    // 4. Dual oblique cases & iḍāfa pairs
+    expect(s50.ayahs['14'].words[0].idafa?.type).toBe('mudaf');
+    expect(s50.ayahs['14'].words[1].idafa?.type).toBe('mudaf_ilayhi');
+    expect(s53.ayahs['9'].words[1].idafa?.type).toBe('mudaf');
+    expect(s53.ayahs['9'].words[2].sarf.noun.case_en).toBe('Genitive (Jar)');
+    expect(s53.ayahs['49'].words[2].idafa?.type).toBe('mudaf');
+    expect(s53.ayahs['49'].words[3].sarf.noun.case_en).toBe('Genitive (Jar)');
+    expect(s54.ayahs['41'].words[2].idafa?.type).toBe('mudaf');
+    expect(s54.ayahs['41'].words[3].idafa?.type).toBe('mudaf_ilayhi');
+    expect(s54.ayahs['41'].words[3].role_en).toContain('(Jar)');
+    expect(s55.ayahs['17'].words[0].idafa?.type).toBe('mudaf');
+    expect(s55.ayahs['17'].words[1].sarf.noun.case_en).toBe('Genitive (Jar)');
+    expect(s55.ayahs['17'].words[2].idafa?.type).toBe('mudaf');
+    expect(s55.ayahs['17'].words[3].sarf.noun.case_en).toBe('Genitive (Jar)');
+    expect(s55.ayahs['54'].words[6].idafa?.type).toBe('mudaf');
+    expect(s55.ayahs['54'].words[7].sarf.noun.case_en).toBe('Genitive (Jar)');
+    expect(s57.ayahs['27'].words[7].idafa?.type).toBe('mudaf');
+    expect(s57.ayahs['27'].words[8].role_en).toContain('(Jar)');
+    expect(s57.ayahs['27'].words[13].idafa?.type).toBe('mudaf');
+    expect(s57.ayahs['27'].words[14].idafa?.type).toBe('mudaf_ilayhi');
+    expect(s58.ayahs['12'].words[7].idafa?.type).toBe('mudaf');
+    expect(s58.ayahs['12'].words[8].idafa?.type).toBe('mudaf');
+    expect(s58.ayahs['12'].words[8].sarf.noun.case_en).toBe('Genitive (Jar)');
+    expect(s58.ayahs['12'].words[9].idafa?.type).toBe('compound');
+
+    // 5. Clean English verb conjugations (50–59 + 92:14:3)
+    expect(s50.ayahs['15'].words[0].sarf.verb.conjugation_table.verb_lemma_en).toBe('to grow weary');
+    expect(s51.ayahs['10'].words[0].sarf.verb.conjugation_table.verb_lemma_en).toBe('to be cursed');
+    expect(s53.ayahs['2'].words[4].sarf.verb.conjugation_table.verb_lemma_en).toBe('to err');
+    expect(s53.ayahs['11'].words[1].sarf.verb.conjugation_table.rows[0].past_en).toBe('he lied');
+    expect(s53.ayahs['53'].words[1].sarf.verb.conjugation_table.rows[0].past_en).toBe('he overthrew');
+    expect(s54.ayahs['29'].words[3].sarf.verb.conjugation_table.rows[0].past_en).toBe('he hamstrung');
+    expect(s54.ayahs['45'].words[0].sarf.verb.conjugation_table.verb_lemma_en).toBe('to defeat');
+    expect(s55.ayahs['19'].words[2].sarf.verb.conjugation_table.verb_lemma_en).toBe('to meet');
+    expect(s56.ayahs['60'].words[1].sarf.verb.conjugation_table.verb_lemma_en).toBe('to decree');
+    expect(s58.ayahs['12'].words[4].sarf.verb.conjugation_table.rows[0].past_en).toBe('he consulted privately');
+    expect(s59.ayahs['10'].words[10].sarf.verb.conjugation_table.verb_lemma_en).toBe('to precede');
+    const s92 = loadSurah(92);
+    expect(s92.ayahs['14'].words[2].sarf.verb.conjugation_table.verb_lemma_en).toBe('to blaze');
   });
 });
