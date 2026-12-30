@@ -149,7 +149,8 @@ const TONE_HEX = {
   root: ['#b45309', '#fbbf24'],
   role: ['#4f46e5', '#818cf8'],
   related: ['#059669', '#34d399'],
-  contrast: ['#e11d48', '#fb7185']
+  contrast: ['#e11d48', '#fb7185'],
+  masdar: ['#0f766e', '#2dd4bf']
 };
 
 const getToneColor = (tone, dark, palette = 'surah_103') => {
@@ -1020,7 +1021,7 @@ const WordBracketDiagram = ({ word, theme, palette, dark, onCopyWord }) => {
         onClick={onCopyWord}
         title="Tap to copy"
         aria-label={`Copy ${word.text_uthmani} to clipboard`}
-        className="quran-text-pak !text-5xl sm:!text-6xl !leading-[1.65] [text-shadow:none] !text-inherit inline-block scale-[0.97] appearance-none bg-transparent border-0 p-0 cursor-pointer rounded-xl transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400"
+        className="quran-text-pak !text-5xl sm:!text-6xl !leading-[1.95] [text-shadow:none] !text-inherit inline-block scale-[0.97] appearance-none bg-transparent border-0 pt-2 pb-0 px-1 cursor-pointer rounded-xl transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400"
       >
         {segments.map((seg, i) => (
           <span
@@ -1923,6 +1924,50 @@ const FactsPanel = ({ word, theme, palette, cardBg, dark, reduce, onOpenAyah }) 
             })()}
           </div>
         )}
+
+        {/* Maṣdar (Verbal Noun) tile */}
+        {word?.masdar && (() => {
+          const masdarColor = getToneColor('masdar', dark, palette);
+          const hasMasdarAr = Boolean(word.masdar.ar && word.masdar.ar !== '—');
+          return (
+            <motion.div
+              data-testid="masdar-tile"
+              initial={reduce ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={reduce ? { duration: 0.01 } : { delay: 0.18, duration: 0.32, ease: 'easeOut' }}
+              style={{ '--c': masdarColor, '--p': '0.7s' }}
+              className="col-span-full grammar-tile relative flex items-center gap-3 p-2.5 rounded-[18px]"
+            >
+              <div className="grammar-ic flex-none w-11 h-11 rounded-[14px] grid place-items-center">
+                <GrammarVisualIcon name={hasMasdarAr ? 'root' : 'verse'} className="w-5 h-5" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center justify-between gap-1.5">
+                  <b
+                    className="block text-[15px] font-extrabold tracking-tight leading-tight"
+                    style={{ color: masdarColor }}
+                  >
+                    Maṣdar <span className="text-[11px] font-semibold opacity-75">(Verbal Noun)</span>
+                  </b>
+                  {hasMasdarAr && (
+                    <span
+                      dir="rtl"
+                      className="quran-text-pak !text-xl !leading-[1.45] [text-shadow:none] font-bold"
+                      style={{ color: masdarColor }}
+                    >
+                      {word.masdar.ar}
+                    </span>
+                  )}
+                </div>
+                {word.masdar.en && (
+                  <span className="block text-xs opacity-75 leading-snug mt-0.5">
+                    <MixedArabicText text={word.masdar.en} />
+                  </span>
+                )}
+              </div>
+            </motion.div>
+          );
+        })()}
       </div>
 
       {/* Ending Reason Card (kasra / fatḥa / ḍamma trigger & explanation) */}
@@ -2017,7 +2062,7 @@ const SaveWordButton = ({ word, dark, reduce }) => {
       onClick={handleClick}
       aria-pressed={saved}
       aria-label={saved ? 'Remove word from bookmarks' : 'Save word to bookmarks'}
-      title={saved ? 'Saved — tap to remove' : 'Save to Bookmarks'}
+      title={saved ? 'Saved — tap to remove (W)' : 'Save to Bookmarks (W)'}
       className={`group absolute top-2.5 right-2.5 z-10 w-9 h-9 rounded-full border grid place-items-center backdrop-blur-sm transition-all duration-200 active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${
         saved ? active : idle
       }`}
@@ -2304,7 +2349,7 @@ const Sheet = ({
             {/* Hero Stage: Animated Bracket Diagram + Gloss + Badges */}
             <div
               data-testid="grammar-hero-stage"
-              className={`relative rounded-[22px] border text-center px-3 sm:px-5 pt-2 pb-4 mb-4 ${cardBg}`}
+              className={`relative rounded-[22px] border text-center px-3 sm:px-5 pt-6 sm:pt-7 pb-4 mb-4 ${cardBg}`}
             >
               {copiedWord && (
                 <span
@@ -2339,7 +2384,7 @@ const Sheet = ({
                   onClick={handleCopyWord}
                   title="Tap to copy"
                   aria-label={`Copy ${word.text_uthmani} to clipboard`}
-                  className="quran-text-pak !text-4xl sm:!text-5xl !leading-[1.7] [text-shadow:none] !text-inherit inline-block scale-[0.97] appearance-none bg-transparent border-0 p-0 cursor-pointer rounded-xl transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400"
+                  className="quran-text-pak !text-4xl sm:!text-5xl !leading-[1.95] [text-shadow:none] !text-inherit inline-block scale-[0.97] appearance-none bg-transparent border-0 pt-2 pb-0 px-1 cursor-pointer rounded-xl transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400"
                 >
                   {segments.map((seg, i) => (
                     <span
@@ -2419,6 +2464,7 @@ const Sheet = ({
                       <VerbConjugationModal
                         inline
                         isOpen={true}
+                        onClose={() => setActiveTab('morphology')}
                         word={word}
                         theme={theme}
                         onOpenAyah={onOpenAyah}
@@ -2572,7 +2618,7 @@ const Sheet = ({
                     <span>Tabs</span>
                   </>
                 )}
-                <kbd className={`px-1.5 py-0.5 rounded text-[10px] ${kbd}`}>B</kbd>
+                <kbd className={`px-1.5 py-0.5 rounded text-[10px] ${kbd}`}>W</kbd>
                 <span>Save</span>
                 <kbd className={`px-1.5 py-0.5 rounded text-[10px] ${kbd}`}>?</kbd>
                 <span>Color guide</span>
@@ -2643,7 +2689,7 @@ const GrammarBottomSheet = ({
         return;
       }
 
-      if ((e.key === 'b' || e.key === 'B') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      if ((e.key === 'w' || e.key === 'W') && !e.ctrlKey && !e.metaKey && !e.altKey) {
         const tag = e.target?.tagName;
         if (tag === 'INPUT' || tag === 'TEXTAREA' || e.target?.isContentEditable) return;
         e.preventDefault();

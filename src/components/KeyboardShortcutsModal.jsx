@@ -31,7 +31,8 @@ export const KEYBOARD_SHORTCUT_GROUPS = [
     items: [
       { keys: ['Space'], description: 'Play / Pause ayah audio' },
       { keys: ['X'], description: 'Stop audio playback' },
-      { keys: ['M'], description: 'Toggle bookmark on current ayah' }
+      { keys: ['M'], description: 'Toggle bookmark on current ayah' },
+      { keys: ['W'], description: 'Save / unsave word (grammar modal)' }
     ]
   },
   {

@@ -1,6 +1,6 @@
 import React from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 import fs from 'node:fs';
 import path from 'node:path';
 import AyahGrammarText from '../grammar/AyahGrammarText';
@@ -113,8 +113,14 @@ describe('Surah Al-Fatiha (Surah 1) grammar data & clean inline UX', () => {
     expect(rootedWords).toHaveLength(23);
   });
 
-  it('includes complete conjugation tables for all 4 verbs in Surah 1 (5:2, 5:4, 6:1, 7:3)', () => {
+  it('includes complete 7-row Past/Present/Command conjugation tables (no imperative section) for all 4 verbs and masdar for all 29 words in Surah 1', () => {
     const words = getSurahWords(surah1);
+    expect(words).toHaveLength(29);
+    words.forEach((word) => {
+      expect(word.masdar?.ar).toBeTruthy();
+      expect(word.masdar?.en).toBeTruthy();
+    });
+
     const verbs = words.filter((w) => w.segments.some((s) => s.tag === 'V'));
     expect(verbs.map((v) => `${v.ayahNumber}:${v.position}`)).toEqual([
       '5:2',
@@ -127,12 +133,106 @@ describe('Surah Al-Fatiha (Surah 1) grammar data & clean inline UX', () => {
       const ct = verb.sarf?.verb?.conjugation_table;
       expect(ct).toBeTruthy();
       expect(Array.isArray(ct.rows)).toBe(true);
-      expect(ct.rows.length).toBeGreaterThanOrEqual(5);
+      expect(ct.rows).toHaveLength(7);
+      ct.rows.forEach((row) => {
+        expect(row.command_ar).toBeTruthy();
+        expect(row.command_en).toBeTruthy();
+      });
+      expect(ct.imperative).toBeUndefined();
       expect(Array.isArray(ct.passive)).toBe(true);
       expect(ct.passive.length).toBeGreaterThanOrEqual(2);
-      expect(Array.isArray(ct.imperative)).toBe(true);
-      expect(ct.imperative.length).toBeGreaterThanOrEqual(3);
     });
+  });
+
+  it('renders Past/Present/Command columns without Spotter Clues or redundant Command section for Surah 1 verbs', () => {
+    const nabudu = getSurahWords(surah1).find((w) => w.ayahNumber === 5 && w.position === 2);
+    const ihdina = getSurahWords(surah1).find((w) => w.ayahNumber === 6 && w.position === 1);
+    const anamta = getSurahWords(surah1).find((w) => w.ayahNumber === 7 && w.position === 3);
+
+    const { rerender } = render(<GrammarBottomSheet word={nabudu} onClose={vi.fn()} />);
+    fireEvent.click(screen.getByTestId('open-conjugation-modal'));
+    let modal = screen.getByTestId('verb-conjugation-modal');
+    expect(within(modal).getByRole('columnheader', { name: /Past/i })).toBeInTheDocument();
+    expect(within(modal).getByRole('columnheader', { name: /Present/i })).toBeInTheDocument();
+    expect(within(modal).getByRole('columnheader', { name: /Command/i })).toBeInTheDocument();
+    expect(within(modal).queryByRole('columnheader', { name: /Spotter Clues/i })).not.toBeInTheDocument();
+    expect(within(modal).queryByTestId('conjugation-imperative-section')).not.toBeInTheDocument();
+    expect(within(modal).getByTestId('conjugation-ayah-row')).toHaveTextContent('In this Ayah');
+    expect(within(modal).getByTestId('conjugation-ayah-row')).toHaveTextContent('نَعْبُدُ');
+    expect(within(modal).getByTestId('conjugation-ayah-row')).toHaveTextContent('لِنَعْبُدْ');
+
+    rerender(<GrammarBottomSheet word={ihdina} onClose={vi.fn()} />);
+    fireEvent.click(screen.getByTestId('open-conjugation-modal'));
+    modal = screen.getByTestId('verb-conjugation-modal');
+    expect(within(modal).queryByTestId('conjugation-imperative-section')).not.toBeInTheDocument();
+    expect(within(modal).getByTestId('conjugation-ayah-row')).toHaveTextContent('ٱهْدِنَا');
+    expect(within(modal).getByTestId('conjugation-ayah-row')).toHaveTextContent('In this Ayah');
+
+    rerender(<GrammarBottomSheet word={anamta} onClose={vi.fn()} />);
+    fireEvent.click(screen.getByTestId('open-conjugation-modal'));
+    modal = screen.getByTestId('verb-conjugation-modal');
+    expect(within(modal).queryByTestId('conjugation-imperative-section')).not.toBeInTheDocument();
+    expect(within(modal).getByTestId('conjugation-ayah-row')).toHaveTextContent('أَنْعَمْتَ');
+    expect(within(modal).getByTestId('conjugation-ayah-row')).toHaveTextContent('أَنْعِمْ');
+    expect(within(modal).getByTestId('conjugation-ayah-row')).toHaveTextContent('In this Ayah');
+  });
+
+  it('closes inline Conjugation tab back to Facts when X button is clicked without closing GrammarBottomSheet', () => {
+    const nabudu = getSurahWords(surah1).find((w) => w.ayahNumber === 5 && w.position === 2);
+    const onClose = vi.fn();
+
+    render(<GrammarBottomSheet word={nabudu} onClose={onClose} />);
+    fireEvent.click(screen.getByRole('tab', { name: /Conjugation/i }));
+    expect(screen.getByTestId('verb-conjugation-inline')).toBeInTheDocument();
+    expect(screen.queryByTestId('facts-panel')).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Close verb conjugation' }));
+    expect(screen.queryByTestId('verb-conjugation-inline')).not.toBeInTheDocument();
+    expect(screen.getByTestId('facts-panel')).toBeInTheDocument();
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
+  it('displays Maṣdar tile in Facts panel for Surah 1 verbs and non-derived words', () => {
+    const nabudu = getSurahWords(surah1).find((w) => w.ayahNumber === 5 && w.position === 2);
+    const anamta = getSurahWords(surah1).find((w) => w.ayahNumber === 7 && w.position === 3);
+    const iyyaka = getSurahWords(surah1).find((w) => w.ayahNumber === 5 && w.position === 1);
+
+    const { rerender } = render(<GrammarBottomSheet word={nabudu} onClose={vi.fn()} />);
+    expect(screen.getByTestId('masdar-tile')).toHaveTextContent('عِبَادَة');
+
+    rerender(<GrammarBottomSheet word={anamta} onClose={vi.fn()} />);
+    expect(screen.getByTestId('masdar-tile')).toHaveTextContent('إِنْعَام');
+
+    rerender(<GrammarBottomSheet word={iyyaka} onClose={vi.fn()} />);
+    expect(screen.getByTestId('masdar-tile')).toHaveTextContent(/no maṣdar/i);
+  });
+
+  it('uses W shortcut (not B) to save/unsave a word in GrammarBottomSheet and shows W in footer', () => {
+    window.localStorage.clear();
+    const word = getSurahWords(surah1).find((w) => w.ayahNumber === 1 && w.position === 1);
+    render(<GrammarBottomSheet word={word} onClose={vi.fn()} />);
+
+    const saveBtn = screen.getByTestId('grammar-save-word');
+    expect(saveBtn).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByText('W')).toBeInTheDocument();
+
+    // Pressing B must NOT toggle grammar word bookmarking
+    fireEvent.keyDown(window, { key: 'b' });
+    expect(saveBtn).toHaveAttribute('aria-pressed', 'false');
+
+    // Pressing W toggles saved on and off
+    fireEvent.keyDown(window, { key: 'w' });
+    expect(saveBtn).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.keyDown(window, { key: 'W' });
+    expect(saveBtn).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  it('gives top clearance in the hero box for tall diacritics like أَنْعَمْتَ', () => {
+    const anamta = getSurahWords(surah1).find((w) => w.ayahNumber === 7 && w.position === 3);
+    render(<GrammarBottomSheet word={anamta} onClose={vi.fn()} />);
+
+    expect(screen.getByTestId('grammar-hero-stage').className).toContain('pt-6');
+    expect(screen.getByTestId('grammar-hero-word').className).toContain('!leading-[1.95]');
   });
 
   it('excludes Surah 1 from inline interlinear cards and underlines', () => {

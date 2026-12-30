@@ -169,6 +169,10 @@
           "opposite": {
             "ar": "غَفْلَة / إِغْفَال",
             "en": "omission / heedlessness"
+          },
+          "masdar": {
+            "ar": "سُمُوّ",
+            "en": "loftiness, elevation (from سَمَا — to rise high)"
           }
         },
         {
@@ -276,6 +280,10 @@
           "opposite": {
             "ar": "مَخْلُوق",
             "en": "created being (contrast, not a peer)"
+          },
+          "masdar": {
+            "ar": "أُلُوهِيَّة / إِلَاهَة",
+            "en": "divinity, worthiness of worship (root أ-ل-ه)"
           }
         },
         {
@@ -381,6 +389,10 @@
           "opposite": {
             "ar": "ٱلْقَاسِي",
             "en": "the harsh / unmerciful"
+          },
+          "masdar": {
+            "ar": "رَحْمَة",
+            "en": "mercy, compassion (from رَحِمَ)"
           }
         },
         {
@@ -487,6 +499,10 @@
           "opposite": {
             "ar": "ٱلشَّدِيدُ / ٱلْغَلِيظُ",
             "en": "the severe / stern"
+          },
+          "masdar": {
+            "ar": "رَحْمَة",
+            "en": "mercy, compassion (from رَحِمَ)"
           }
         }
       ]
@@ -601,6 +617,10 @@
           "opposite": {
             "ar": "ٱلذَّمُّ",
             "en": "blame / censure"
+          },
+          "masdar": {
+            "ar": "حَمْد",
+            "en": "praising with love & gratitude (this word itself is the maṣdar)"
           }
         },
         {
@@ -743,6 +763,10 @@
           "opposite": {
             "ar": "مَخْلُوق",
             "en": "created being (contrast, not a peer)"
+          },
+          "masdar": {
+            "ar": "أُلُوهِيَّة / إِلَاهَة",
+            "en": "divinity, worthiness of worship (root أ-ل-ه)"
           }
         },
         {
@@ -886,6 +910,10 @@
           "opposite": {
             "ar": "ٱلْعَبْدُ",
             "en": "servant / subject"
+          },
+          "masdar": {
+            "ar": "رَبّ / تَرْبِيَة",
+            "en": "nurturing, sustaining, raising to perfection"
           }
         },
         {
@@ -1002,6 +1030,10 @@
           "opposite": {
             "ar": "ٱلْخَالِقُ",
             "en": "the Creator"
+          },
+          "masdar": {
+            "ar": "عِلْم",
+            "en": "knowledge, knowing (each world is a sign by which the Creator is known)"
           }
         }
       ]
@@ -1114,6 +1146,10 @@
           "opposite": {
             "ar": "ٱلْقَاسِي",
             "en": "the harsh / unmerciful"
+          },
+          "masdar": {
+            "ar": "رَحْمَة",
+            "en": "mercy, compassion (from رَحِمَ)"
           }
         },
         {
@@ -1220,6 +1256,10 @@
           "opposite": {
             "ar": "ٱلشَّدِيدُ / ٱلْغَلِيظُ",
             "en": "the severe / stern"
+          },
+          "masdar": {
+            "ar": "رَحْمَة",
+            "en": "mercy, compassion (from رَحِمَ)"
           }
         }
       ]
@@ -1335,6 +1375,10 @@
           "opposite": {
             "ar": "مَمْلُوك",
             "en": "owned / subject"
+          },
+          "masdar": {
+            "ar": "مُلْك / مِلْك",
+            "en": "sovereignty, ownership, dominion (from مَلَكَ)"
           }
         },
         {
@@ -1442,6 +1486,10 @@
           "opposite": {
             "ar": "لَيْل",
             "en": "night"
+          },
+          "masdar": {
+            "ar": "—",
+            "en": "Non-derived time noun (ism jāmid) — not formed from a verb"
           }
         },
         {
@@ -1558,6 +1606,10 @@
           "opposite": {
             "ar": "ٱلْإِهْمَالُ",
             "en": "neglect / unaccountability"
+          },
+          "masdar": {
+            "ar": "دِين",
+            "en": "recompense, reckoning, obedience (this word itself is the maṣdar)"
           }
         }
       ]
@@ -1634,6 +1686,10 @@
           "opposite": {
             "ar": "غَيْرَكَ",
             "en": "other than You"
+          },
+          "masdar": {
+            "ar": "—",
+            "en": "Fixed pronoun — pronouns have no maṣdar"
           }
         },
         {
@@ -1703,8 +1759,8 @@
                     "past_en": "he worshipped",
                     "present_ar": "يَعْبُدُ",
                     "present_en": "he worships",
-                    "future_ar": "سَيَعْبُدُ",
-                    "future_en": "he will worship"
+                    "command_ar": "لِيَعْبُدْ",
+                    "command_en": "let him worship"
                   },
                   {
                     "pronoun_ar": "هِيَ",
@@ -1713,8 +1769,8 @@
                     "past_en": "she worshipped",
                     "present_ar": "تَعْبُدُ",
                     "present_en": "she worships",
-                    "future_ar": "سَتَعْبُدُ",
-                    "future_en": "she will worship"
+                    "command_ar": "لِتَعْبُدْ",
+                    "command_en": "let her worship"
                   },
                   {
                     "pronoun_ar": "هُمْ",
@@ -1723,8 +1779,8 @@
                     "past_en": "they worshipped",
                     "present_ar": "يَعْبُدُونَ",
                     "present_en": "they worship",
-                    "future_ar": "سَيَعْبُدُونَ",
-                    "future_en": "they will worship"
+                    "command_ar": "لِيَعْبُدُوا",
+                    "command_en": "let them worship"
                   },
                   {
                     "pronoun_ar": "أَنْتَ",
@@ -1733,8 +1789,8 @@
                     "past_en": "you worshipped",
                     "present_ar": "تَعْبُدُ",
                     "present_en": "you worship",
-                    "future_ar": "سَتَعْبُدُ",
-                    "future_en": "you will worship"
+                    "command_ar": "اُعْبُدْ",
+                    "command_en": "worship! (you)"
                   },
                   {
                     "pronoun_ar": "أَنْتُمْ",
@@ -1743,8 +1799,8 @@
                     "past_en": "you all worshipped",
                     "present_ar": "تَعْبُدُونَ",
                     "present_en": "you all worship",
-                    "future_ar": "سَتَعْبُدُونَ",
-                    "future_en": "you all will worship"
+                    "command_ar": "اُعْبُدُوا",
+                    "command_en": "worship! (you all)"
                   },
                   {
                     "pronoun_ar": "أَنَا",
@@ -1753,8 +1809,8 @@
                     "past_en": "I worshipped",
                     "present_ar": "أَعْبُدُ",
                     "present_en": "I worship",
-                    "future_ar": "سَأَعْبُدُ",
-                    "future_en": "I will worship"
+                    "command_ar": "لِأَعْبُدْ",
+                    "command_en": "let me worship"
                   },
                   {
                     "pronoun_ar": "نَحْنُ",
@@ -1763,8 +1819,8 @@
                     "past_en": "we worshipped",
                     "present_ar": "نَعْبُدُ",
                     "present_en": "we worship",
-                    "future_ar": "سَنَعْبُدُ",
-                    "future_en": "we will worship",
+                    "command_ar": "لِنَعْبُدْ",
+                    "command_en": "let us worship",
                     "in_ayah": true
                   }
                 ],
@@ -1778,26 +1834,6 @@
                     "label_en": "Present Passive",
                     "ar": "يُعْبَدُ",
                     "en": "He/It is worshipped"
-                  }
-                ],
-                "imperative": [
-                  {
-                    "pronoun_ar": "أَنْتَ",
-                    "pronoun_en": "You (sg.)",
-                    "ar": "اُعْبُدْ",
-                    "en": "Worship!"
-                  },
-                  {
-                    "pronoun_ar": "أَنْتُمْ",
-                    "pronoun_en": "You all",
-                    "ar": "اُعْبُدُوا",
-                    "en": "Worship! (pl.)"
-                  },
-                  {
-                    "pronoun_ar": "لَا تَعْبُدُوا",
-                    "pronoun_en": "Do not (pl.)",
-                    "ar": "لَا تَعْبُدُوا",
-                    "en": "Do not worship!"
                   }
                 ]
               }
@@ -1863,6 +1899,10 @@
           "opposite": {
             "ar": "نَعْصِي / نَسْتَكْبِرُ",
             "en": "we disobey / act arrogant"
+          },
+          "masdar": {
+            "ar": "عِبَادَة",
+            "en": "worship, humble servitude (from عَبَدَ)"
           }
         },
         {
@@ -1941,6 +1981,10 @@
           "opposite": {
             "ar": "غَيْرَكَ",
             "en": "other than You"
+          },
+          "masdar": {
+            "ar": "—",
+            "en": "Fixed conjunction + pronoun — no maṣdar"
           }
         },
         {
@@ -2050,8 +2094,8 @@
                     "past_en": "he sought help",
                     "present_ar": "يَسْتَعِينُ",
                     "present_en": "he seeks help",
-                    "future_ar": "سَيَسْتَعِينُ",
-                    "future_en": "he will seek help"
+                    "command_ar": "لِيَسْتَعِنْ",
+                    "command_en": "let him seek help"
                   },
                   {
                     "pronoun_ar": "هِيَ",
@@ -2060,8 +2104,8 @@
                     "past_en": "she sought help",
                     "present_ar": "تَسْتَعِينُ",
                     "present_en": "she seeks help",
-                    "future_ar": "سَتَسْتَعِينُ",
-                    "future_en": "she will seek help"
+                    "command_ar": "لِتَسْتَعِنْ",
+                    "command_en": "let her seek help"
                   },
                   {
                     "pronoun_ar": "هُمْ",
@@ -2070,8 +2114,8 @@
                     "past_en": "they sought help",
                     "present_ar": "يَسْتَعِينُونَ",
                     "present_en": "they seek help",
-                    "future_ar": "سَيَسْتَعِينُونَ",
-                    "future_en": "they will seek help"
+                    "command_ar": "لِيَسْتَعِينُوا",
+                    "command_en": "let them seek help"
                   },
                   {
                     "pronoun_ar": "أَنْتَ",
@@ -2080,8 +2124,18 @@
                     "past_en": "you sought help",
                     "present_ar": "تَسْتَعِينُ",
                     "present_en": "you seek help",
-                    "future_ar": "سَتَسْتَعِينُ",
-                    "future_en": "you will seek help"
+                    "command_ar": "اِسْتَعِنْ",
+                    "command_en": "seek help! (you)"
+                  },
+                  {
+                    "pronoun_ar": "أَنْتُمْ",
+                    "pronoun_en": "You all",
+                    "past_ar": "اِسْتَعَنْتُمْ",
+                    "past_en": "you all sought help",
+                    "present_ar": "تَسْتَعِينُونَ",
+                    "present_en": "you all seek help",
+                    "command_ar": "اِسْتَعِينُوا",
+                    "command_en": "seek help! (you all)"
                   },
                   {
                     "pronoun_ar": "أَنَا",
@@ -2090,8 +2144,8 @@
                     "past_en": "I sought help",
                     "present_ar": "أَسْتَعِينُ",
                     "present_en": "I seek help",
-                    "future_ar": "سَأَسْتَعِينُ",
-                    "future_en": "I will seek help"
+                    "command_ar": "لِأَسْتَعِنْ",
+                    "command_en": "let me seek help"
                   },
                   {
                     "pronoun_ar": "نَحْنُ",
@@ -2100,8 +2154,8 @@
                     "past_en": "we sought help",
                     "present_ar": "نَسْتَعِينُ",
                     "present_en": "we seek help",
-                    "future_ar": "سَنَسْتَعِينُ",
-                    "future_en": "we will seek help",
+                    "command_ar": "لِنَسْتَعِنْ",
+                    "command_en": "let us seek help",
                     "in_ayah": true
                   }
                 ],
@@ -2115,26 +2169,6 @@
                     "label_en": "Present Passive",
                     "ar": "يُسْتَعَانُ",
                     "en": "Help is sought"
-                  }
-                ],
-                "imperative": [
-                  {
-                    "pronoun_ar": "أَنْتَ",
-                    "pronoun_en": "You (sg.)",
-                    "ar": "اِسْتَعِنْ",
-                    "en": "Seek help!"
-                  },
-                  {
-                    "pronoun_ar": "أَنْتُمْ",
-                    "pronoun_en": "You all",
-                    "ar": "اِسْتَعِينُوا",
-                    "en": "Seek help! (pl.)"
-                  },
-                  {
-                    "pronoun_ar": "لَا تَسْتَعِنْ",
-                    "pronoun_en": "Do not",
-                    "ar": "لَا تَسْتَعِنْ",
-                    "en": "Do not seek help from others!"
                   }
                 ]
               }
@@ -2200,6 +2234,10 @@
           "opposite": {
             "ar": "نَسْتَغْنِي",
             "en": "we claim self-sufficiency"
+          },
+          "masdar": {
+            "ar": "اِسْتِعَانَة",
+            "en": "seeking help, asking for aid (Form X of ع-و-ن)"
           }
         }
       ]
@@ -2329,8 +2367,8 @@
                     "past_en": "He guided",
                     "present_ar": "يَهْدِى",
                     "present_en": "He guides",
-                    "future_ar": "سَيَهْدِى",
-                    "future_en": "He will guide"
+                    "command_ar": "لِيَهْدِ",
+                    "command_en": "let him guide"
                   },
                   {
                     "pronoun_ar": "هِيَ",
@@ -2339,8 +2377,18 @@
                     "past_en": "she guided",
                     "present_ar": "تَهْدِى",
                     "present_en": "she guides",
-                    "future_ar": "سَتَهْدِى",
-                    "future_en": "she will guide"
+                    "command_ar": "لِتَهْدِ",
+                    "command_en": "let her guide"
+                  },
+                  {
+                    "pronoun_ar": "هُمْ",
+                    "pronoun_en": "They (m.)",
+                    "past_ar": "هَدَوْا",
+                    "past_en": "they guided",
+                    "present_ar": "يَهْدُونَ",
+                    "present_en": "they guide",
+                    "command_ar": "لِيَهْدُوا",
+                    "command_en": "let them guide"
                   },
                   {
                     "pronoun_ar": "أَنْتَ",
@@ -2349,8 +2397,19 @@
                     "past_en": "You guided",
                     "present_ar": "تَهْدِى",
                     "present_en": "You guide",
-                    "future_ar": "سَتَهْدِى",
-                    "future_en": "You will guide"
+                    "command_ar": "ٱهْدِنَا",
+                    "command_en": "Guide us! (base: ٱهْدِ)",
+                    "in_ayah": true
+                  },
+                  {
+                    "pronoun_ar": "أَنْتُمْ",
+                    "pronoun_en": "You all",
+                    "past_ar": "هَدَيْتُمْ",
+                    "past_en": "you all guided",
+                    "present_ar": "تَهْدُونَ",
+                    "present_en": "you all guide",
+                    "command_ar": "اِهْدُوا",
+                    "command_en": "guide! (you all)"
                   },
                   {
                     "pronoun_ar": "أَنَا",
@@ -2359,8 +2418,8 @@
                     "past_en": "I guided",
                     "present_ar": "أَهْدِى",
                     "present_en": "I guide",
-                    "future_ar": "سَأَهْدِى",
-                    "future_en": "I will guide"
+                    "command_ar": "لِأَهْدِ",
+                    "command_en": "let me guide"
                   },
                   {
                     "pronoun_ar": "نَحْنُ",
@@ -2369,8 +2428,8 @@
                     "past_en": "we guided",
                     "present_ar": "نَهْدِى",
                     "present_en": "we guide",
-                    "future_ar": "سَنَهْدِى",
-                    "future_en": "we will guide"
+                    "command_ar": "لِنَهْدِ",
+                    "command_en": "let us guide"
                   }
                 ],
                 "passive": [
@@ -2383,27 +2442,6 @@
                     "label_en": "Present Passive",
                     "ar": "يُهْدَىٰ",
                     "en": "he is guided"
-                  }
-                ],
-                "imperative": [
-                  {
-                    "pronoun_ar": "أَنْتَ",
-                    "pronoun_en": "Prayer (You)",
-                    "ar": "ٱهْدِنَا",
-                    "en": "Guide us!",
-                    "in_ayah": true
-                  },
-                  {
-                    "pronoun_ar": "أَنْتُمْ",
-                    "pronoun_en": "You all",
-                    "ar": "ٱهْدُوا",
-                    "en": "Guide! (pl.)"
-                  },
-                  {
-                    "pronoun_ar": "لَا تَهْدِ",
-                    "pronoun_en": "Negative",
-                    "ar": "لَا تَهْدِ",
-                    "en": "Do not guide"
                   }
                 ]
               }
@@ -2469,6 +2507,10 @@
           "opposite": {
             "ar": "أَضِلَّنَا",
             "en": "leave us astray"
+          },
+          "masdar": {
+            "ar": "هِدَايَة / هُدًى",
+            "en": "guidance, showing the right way (from هَدَىٰ)"
           }
         },
         {
@@ -2575,6 +2617,10 @@
           "opposite": {
             "ar": "ٱلتِّيهُ / ٱلْمَتَاهَةُ",
             "en": "wandering / dead-end maze"
+          },
+          "masdar": {
+            "ar": "—",
+            "en": "Non-derived noun (ism jāmid) — a clear, broad path; not formed from a verb"
           }
         },
         {
@@ -2721,6 +2767,10 @@
           "opposite": {
             "ar": "ٱلْمُعْوَجَّ",
             "en": "crooked / bent"
+          },
+          "masdar": {
+            "ar": "اِسْتِقَامَة",
+            "en": "uprightness, steadfastness, straightness (Form X of ق-و-م)"
           }
         }
       ]
@@ -2835,6 +2885,10 @@
           "opposite": {
             "ar": "ٱلتِّيهُ / ٱلْمَتَاهَةُ",
             "en": "wandering / dead-end maze"
+          },
+          "masdar": {
+            "ar": "—",
+            "en": "Non-derived noun (ism jāmid) — a clear, broad path; not formed from a verb"
           }
         },
         {
@@ -2905,6 +2959,10 @@
           "opposite": {
             "ar": "غَيْرُهُمْ",
             "en": "others besides them"
+          },
+          "masdar": {
+            "ar": "—",
+            "en": "Fixed relative pronoun — no maṣdar"
           }
         },
         {
@@ -2984,19 +3042,18 @@
                     "past_en": "He bestowed favor",
                     "present_ar": "يُنْعِمُ",
                     "present_en": "He bestows favor",
-                    "future_ar": "سَيُنْعِمُ",
-                    "future_en": "He will bestow favor"
+                    "command_ar": "لِيُنْعِمْ",
+                    "command_en": "let him bestow favor"
                   },
                   {
-                    "pronoun_ar": "أَنْتَ",
-                    "pronoun_en": "You (m.)",
-                    "past_ar": "أَنْعَمْتَ",
-                    "past_en": "You bestowed favor",
+                    "pronoun_ar": "هِيَ",
+                    "pronoun_en": "She",
+                    "past_ar": "أَنْعَمَتْ",
+                    "past_en": "she bestowed favor",
                     "present_ar": "تُنْعِمُ",
-                    "present_en": "You bestow favor",
-                    "future_ar": "سَتُنْعِمُ",
-                    "future_en": "You will bestow favor",
-                    "in_ayah": true
+                    "present_en": "she bestows favor",
+                    "command_ar": "لِتُنْعِمْ",
+                    "command_en": "let her bestow favor"
                   },
                   {
                     "pronoun_ar": "هُمْ",
@@ -3005,8 +3062,29 @@
                     "past_en": "they bestowed favor",
                     "present_ar": "يُنْعِمُونَ",
                     "present_en": "they bestow favor",
-                    "future_ar": "سَيُنْعِمُونَ",
-                    "future_en": "they will bestow favor"
+                    "command_ar": "لِيُنْعِمُوا",
+                    "command_en": "let them bestow favor"
+                  },
+                  {
+                    "pronoun_ar": "أَنْتَ",
+                    "pronoun_en": "You (m.)",
+                    "past_ar": "أَنْعَمْتَ",
+                    "past_en": "You bestowed favor",
+                    "present_ar": "تُنْعِمُ",
+                    "present_en": "You bestow favor",
+                    "command_ar": "أَنْعِمْ",
+                    "command_en": "bestow favor! (you)",
+                    "in_ayah": true
+                  },
+                  {
+                    "pronoun_ar": "أَنْتُمْ",
+                    "pronoun_en": "You all",
+                    "past_ar": "أَنْعَمْتُمْ",
+                    "past_en": "you all bestowed favor",
+                    "present_ar": "تُنْعِمُونَ",
+                    "present_en": "you all bestow favor",
+                    "command_ar": "أَنْعِمُوا",
+                    "command_en": "bestow favor! (you all)"
                   },
                   {
                     "pronoun_ar": "أَنَا",
@@ -3015,8 +3093,8 @@
                     "past_en": "I bestowed favor",
                     "present_ar": "أُنْعِمُ",
                     "present_en": "I bestow favor",
-                    "future_ar": "سَأُنْعِمُ",
-                    "future_en": "I will bestow favor"
+                    "command_ar": "لِأُنْعِمْ",
+                    "command_en": "let me bestow favor"
                   },
                   {
                     "pronoun_ar": "نَحْنُ",
@@ -3025,8 +3103,8 @@
                     "past_en": "we bestowed favor",
                     "present_ar": "نُنْعِمُ",
                     "present_en": "we bestow favor",
-                    "future_ar": "سَنُنْعِمُ",
-                    "future_en": "we will bestow favor"
+                    "command_ar": "لِنُنْعِمْ",
+                    "command_en": "let us bestow favor"
                   }
                 ],
                 "passive": [
@@ -3039,26 +3117,6 @@
                     "label_en": "Present Passive",
                     "ar": "يُنْعَمُ",
                     "en": "favor is bestowed"
-                  }
-                ],
-                "imperative": [
-                  {
-                    "pronoun_ar": "أَنْتَ",
-                    "pronoun_en": "You (sg.)",
-                    "ar": "أَنْعِمْ",
-                    "en": "Bestow favor!"
-                  },
-                  {
-                    "pronoun_ar": "أَنْتُمْ",
-                    "pronoun_en": "You all",
-                    "ar": "أَنْعِمُوا",
-                    "en": "Bestow favor!"
-                  },
-                  {
-                    "pronoun_ar": "لَا تُنْعِمْ",
-                    "pronoun_en": "Negative",
-                    "ar": "لَا تُنْعِمْ",
-                    "en": "Do not withhold favor"
                   }
                 ]
               }
@@ -3124,6 +3182,10 @@
           "opposite": {
             "ar": "حَرَمْتَ / عَاقَبْتَ",
             "en": "You withheld / punished"
+          },
+          "masdar": {
+            "ar": "إِنْعَام",
+            "en": "bestowing favor, blessing generously (Form IV of ن-ع-م)"
           }
         },
         {
@@ -3192,6 +3254,10 @@
           "opposite": {
             "ar": "دُونَهُمْ / تَحْتَهُمْ",
             "en": "apart from / beneath them"
+          },
+          "masdar": {
+            "ar": "—",
+            "en": "Fixed preposition + pronoun — no maṣdar"
           }
         },
         {
@@ -3300,6 +3366,10 @@
           "opposite": {
             "ar": "مِثْلُ / نَفْسُ",
             "en": "like / the very same as"
+          },
+          "masdar": {
+            "ar": "تَغْيِير / غَيْرِيَّة",
+            "en": "difference, otherness (root غ-ي-ر; غَيْر itself is a noun of exclusion)"
           }
         },
         {
@@ -3416,6 +3486,10 @@
           "opposite": {
             "ar": "ٱلْمَرْضِيِّ عَنْهُمْ",
             "en": "those with whom Allah is pleased"
+          },
+          "masdar": {
+            "ar": "غَضَب",
+            "en": "anger, wrath (from غَضِبَ)"
           }
         },
         {
@@ -3484,6 +3558,10 @@
           "opposite": {
             "ar": "دُونَهُمْ / تَحْتَهُمْ",
             "en": "apart from / beneath them"
+          },
+          "masdar": {
+            "ar": "—",
+            "en": "Fixed preposition + pronoun — no maṣdar"
           }
         },
         {
@@ -3552,6 +3630,10 @@
           "opposite": {
             "ar": "بَلَىٰ / نَعَمْ",
             "en": "yes / indeed"
+          },
+          "masdar": {
+            "ar": "—",
+            "en": "Fixed particles — particles have no maṣdar"
           }
         },
         {
@@ -3698,6 +3780,10 @@
           "opposite": {
             "ar": "ٱلْمُهْتَدِينَ",
             "en": "the rightly guided"
+          },
+          "masdar": {
+            "ar": "ضَلَال / ضَلَالَة",
+            "en": "straying, losing the path (from ضَلَّ)"
           }
         }
       ]

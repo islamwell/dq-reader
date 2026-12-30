@@ -169,6 +169,15 @@ const VerbConjugationModal = ({ isOpen, onClose, word, theme = 'light', onOpenAy
   const dark = isDarkSurface(theme);
 
   const tableData = buildFallbackConjugationTable(word);
+  const hasCommandColumn = Boolean(tableData?.rows?.some((row) => Boolean(row.command_ar)));
+  const activeAyahTense = (() => {
+    const raw = String(word?.sarf?.verb?.tense_en || word?.sarf?.verb?.tense || '').toLowerCase();
+    if (/command|imperative|amr|prayer/.test(raw)) return 'command';
+    if (/present|imperfect|mu[dḍ][aā]ri/.test(raw)) return 'present';
+    return 'past';
+  })();
+  const showPassiveSection = Boolean(tableData?.passive?.length > 0);
+  const showImperativeSection = Boolean(!hasCommandColumn && tableData?.imperative?.length > 0);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -272,6 +281,18 @@ const VerbConjugationModal = ({ isOpen, onClose, word, theme = 'light', onOpenAy
                   {tableData.form}
                 </span>
               )}
+              {word?.masdar?.ar && word.masdar.ar !== '—' && (
+                <span
+                  className={`inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-full border ${
+                    dark ? 'bg-teal-950/60 border-teal-600/50 text-teal-200' : 'bg-teal-50 border-teal-200 text-teal-800'
+                  }`}
+                >
+                  <span>Maṣdar:</span>
+                  <span dir="rtl" className="quran-text-pak !text-base !leading-none [text-shadow:none] !text-inherit font-bold">
+                    {word.masdar.ar}
+                  </span>
+                </span>
+              )}
             </div>
 
             <h2 id={titleId} className="flex flex-wrap items-baseline gap-2.5 text-lg sm:text-xl font-bold">
@@ -293,7 +314,7 @@ const VerbConjugationModal = ({ isOpen, onClose, word, theme = 'light', onOpenAy
             type="button"
             autoFocus
             onClick={handleDialogClose}
-            aria-label="Close verb conjugation sub-modal"
+            aria-label={inline ? 'Close verb conjugation' : 'Close verb conjugation sub-modal'}
             className={`p-2 rounded-xl border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 ${
               dark ? 'border-white/20 hover:bg-white/10' : 'border-slate-300 hover:bg-slate-100'
             }`}
@@ -330,13 +351,17 @@ const VerbConjugationModal = ({ isOpen, onClose, word, theme = 'light', onOpenAy
         >
           <table className="text-xs sm:text-sm">
             <caption id={captionId} className="sr-only">
-              Active voice conjugation by subject clue for {tableData.verb_lemma_en}
+              {hasCommandColumn
+                ? `Active voice conjugation (Past, Present, and Command) for ${tableData.verb_lemma_en}`
+                : `Active voice conjugation by subject clue for ${tableData.verb_lemma_en}`}
             </caption>
             <thead className={stickyHeaderBg}>
               <tr>
-                <th scope="col" className="text-left px-3 py-2.5 font-bold">
-                  Spotter Clues
-                </th>
+                {!hasCommandColumn && (
+                  <th scope="col" className="text-left px-3 py-2.5 font-bold">
+                    Spotter Clues
+                  </th>
+                )}
                 <th scope="col" className="text-center px-3 py-2.5 font-bold">
                   <span className={dark ? 'text-emerald-300' : 'text-emerald-800'}>
                     Past
@@ -347,12 +372,28 @@ const VerbConjugationModal = ({ isOpen, onClose, word, theme = 'light', onOpenAy
                     Present
                   </span>
                 </th>
+                {hasCommandColumn && (
+                  <th scope="col" className="text-center px-3 py-2.5 font-bold">
+                    <span className={dark ? 'text-teal-300' : 'text-teal-700'}>
+                      Command
+                    </span>
+                  </th>
+                )}
               </tr>
             </thead>
             <tbody className="divide-y divide-current/10">
               {tableData.rows.map((row) => {
                 const highlightRow = Boolean(row.in_ayah);
-                const spotter = getRowSpotterMeta(row);
+                const spotter = hasCommandColumn ? null : getRowSpotterMeta(row);
+                const ayahBadge = (
+                  <span
+                    className={`mt-1 inline-block text-[10px] font-bold uppercase px-1.5 py-0.5 rounded ${
+                      dark ? 'bg-emerald-500/30 text-emerald-200' : 'bg-emerald-700 text-white'
+                    }`}
+                  >
+                    In this Ayah
+                  </span>
+                );
                 return (
                   <tr
                     key={row.pronoun_en}
@@ -367,60 +408,62 @@ const VerbConjugationModal = ({ isOpen, onClose, word, theme = 'light', onOpenAy
                           : 'hover:bg-slate-50/80'
                     }
                   >
-                    <th
-                      scope="row"
-                      className={`text-left px-3 py-2 font-semibold whitespace-nowrap ${
-                        highlightRow
-                          ? dark
-                            ? 'bg-emerald-950 text-emerald-200 border-r border-emerald-800'
-                            : 'bg-emerald-100/90 text-emerald-950 border-r border-emerald-300'
-                          : stickyRowHeaderBg
-                      }`}
-                    >
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="text-[11px] font-bold tracking-tight">
-                          {spotter.roleLabel}
-                        </span>
-                        {highlightRow && (
-                          <span
-                            className={`inline-block text-[10px] font-bold uppercase px-1.5 py-0.5 rounded ${
-                              dark ? 'bg-emerald-500/30 text-emerald-200' : 'bg-emerald-700 text-white'
-                            }`}
-                          >
-                            In this Ayah
+                    {!hasCommandColumn && (
+                      <th
+                        scope="row"
+                        className={`text-left px-3 py-2 font-semibold whitespace-nowrap ${
+                          highlightRow
+                            ? dark
+                              ? 'bg-emerald-950 text-emerald-200 border-r border-emerald-800'
+                              : 'bg-emerald-100/90 text-emerald-950 border-r border-emerald-300'
+                            : stickyRowHeaderBg
+                        }`}
+                      >
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="text-[11px] font-bold tracking-tight">
+                            {spotter.roleLabel}
                           </span>
-                        )}
-                      </div>
-                      <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[10px] font-medium">
-                        <span
-                          dir={spotter.pastClue === 'base stem' ? 'ltr' : 'rtl'}
-                          className={`inline-flex items-center px-1.5 py-0.5 rounded-md border ${
-                            spotter.pastClue === 'base stem' ? '' : 'quran-text-pak !text-sm !leading-none [text-shadow:none]'
-                          } ${
-                            dark
-                              ? 'bg-emerald-950/80 border-emerald-600/50 text-emerald-300'
-                              : 'bg-emerald-50 border-emerald-300 text-emerald-800'
-                          }`}
-                        >
-                          {spotter.pastClue}
-                        </span>
-                        {spotter.presentClue && (
-                          <>
-                            <span className="opacity-40" aria-hidden="true">·</span>
+                          {highlightRow && (
                             <span
-                              dir="rtl"
-                              className={`inline-flex items-center px-1.5 py-0.5 rounded-md border quran-text-pak !text-sm !leading-none [text-shadow:none] ${
-                                dark
-                                  ? 'bg-green-950/80 border-green-600/50 text-green-300'
-                                  : 'bg-green-50 border-green-300 text-green-700'
+                              className={`inline-block text-[10px] font-bold uppercase px-1.5 py-0.5 rounded ${
+                                dark ? 'bg-emerald-500/30 text-emerald-200' : 'bg-emerald-700 text-white'
                               }`}
                             >
-                              {spotter.presentClue}
+                              In this Ayah
                             </span>
-                          </>
-                        )}
-                      </div>
-                    </th>
+                          )}
+                        </div>
+                        <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[10px] font-medium">
+                          <span
+                            dir={spotter.pastClue === 'base stem' ? 'ltr' : 'rtl'}
+                            className={`inline-flex items-center px-1.5 py-0.5 rounded-md border ${
+                              spotter.pastClue === 'base stem' ? '' : 'quran-text-pak !text-sm !leading-none [text-shadow:none]'
+                            } ${
+                              dark
+                                ? 'bg-emerald-950/80 border-emerald-600/50 text-emerald-300'
+                                : 'bg-emerald-50 border-emerald-300 text-emerald-800'
+                            }`}
+                          >
+                            {spotter.pastClue}
+                          </span>
+                          {spotter.presentClue && (
+                            <>
+                              <span className="opacity-40" aria-hidden="true">·</span>
+                              <span
+                                dir="rtl"
+                                className={`inline-flex items-center px-1.5 py-0.5 rounded-md border quran-text-pak !text-sm !leading-none [text-shadow:none] ${
+                                  dark
+                                    ? 'bg-green-950/80 border-green-600/50 text-green-300'
+                                    : 'bg-green-50 border-green-300 text-green-700'
+                                }`}
+                              >
+                                {spotter.presentClue}
+                              </span>
+                            </>
+                          )}
+                        </div>
+                      </th>
+                    )}
 
                     {/* Past Cell */}
                     <td className="text-center px-3 py-2">
@@ -433,6 +476,7 @@ const VerbConjugationModal = ({ isOpen, onClose, word, theme = 'light', onOpenAy
                         {row.past_ar}
                       </div>
                       <div className="text-[11px] opacity-85"><MixedArabicText text={row.past_en} /></div>
+                      {hasCommandColumn && highlightRow && activeAyahTense === 'past' && ayahBadge}
                     </td>
 
                     {/* Present Cell */}
@@ -446,7 +490,26 @@ const VerbConjugationModal = ({ isOpen, onClose, word, theme = 'light', onOpenAy
                         {row.present_ar}
                       </div>
                       <div className="text-[11px] opacity-85"><MixedArabicText text={row.present_en} /></div>
+                      {hasCommandColumn && highlightRow && activeAyahTense === 'present' && ayahBadge}
                     </td>
+
+                    {/* Command Cell (Surah 1) */}
+                    {hasCommandColumn && (
+                      <td className="text-center px-3 py-2">
+                        <div
+                          dir="rtl"
+                          className={`quran-text-pak !text-2xl !leading-[1.6] [text-shadow:none] font-bold ${
+                            dark ? '!text-teal-300' : '!text-teal-600'
+                          }`}
+                        >
+                          {row.command_ar || '—'}
+                        </div>
+                        {row.command_en && (
+                          <div className="text-[11px] opacity-85"><MixedArabicText text={row.command_en} /></div>
+                        )}
+                        {highlightRow && activeAyahTense === 'command' && ayahBadge}
+                      </td>
+                    )}
                   </tr>
                 );
               })}
@@ -455,78 +518,80 @@ const VerbConjugationModal = ({ isOpen, onClose, word, theme = 'light', onOpenAy
         </div>
 
         {/* Passive Voice ("It was…") & Imperative ("Command / Amr!") */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {tableData.passive?.length > 0 && (
-            <div className={`p-4 rounded-2xl border ${cardBg}`} data-testid="conjugation-passive-section">
-              <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider mb-3">
-                <SafeIcon icon={FiShield} className={dark ? 'text-emerald-300' : 'text-emerald-700'} />
-                <span>Passive Voice (&ldquo;It was…&rdquo;)</span>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {tableData.passive.map((p) => (
-                  <div
-                    key={p.label_en}
-                    className={`p-2.5 rounded-xl border text-center ${
-                      p.in_ayah
-                        ? dark
-                          ? 'bg-emerald-950/70 border-emerald-500 ring-1 ring-emerald-400'
-                          : 'bg-emerald-50 border-emerald-400 ring-1 ring-emerald-400'
-                        : dark
-                          ? 'bg-black/25 border-white/10'
-                          : 'bg-white border-slate-200'
-                    }`}
-                  >
-                    <div className="text-[10px] font-semibold uppercase tracking-wide opacity-75">
-                      {p.label_en}
-                    </div>
+        {(showPassiveSection || showImperativeSection) && (
+          <div className={`grid grid-cols-1 ${showPassiveSection && showImperativeSection ? 'md:grid-cols-2' : ''} gap-4`}>
+            {showPassiveSection && (
+              <div className={`p-4 rounded-2xl border ${cardBg}`} data-testid="conjugation-passive-section">
+                <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider mb-3">
+                  <SafeIcon icon={FiShield} className={dark ? 'text-emerald-300' : 'text-emerald-700'} />
+                  <span>Passive Voice (&ldquo;It was…&rdquo;)</span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {tableData.passive.map((p) => (
                     <div
-                      dir="rtl"
-                      className={`quran-text-pak !text-2xl !leading-[1.6] [text-shadow:none] font-bold ${
-                        dark ? '!text-emerald-300' : '!text-emerald-800'
+                      key={p.label_en}
+                      className={`p-2.5 rounded-xl border text-center ${
+                        p.in_ayah
+                          ? dark
+                            ? 'bg-emerald-950/70 border-emerald-500 ring-1 ring-emerald-400'
+                            : 'bg-emerald-50 border-emerald-400 ring-1 ring-emerald-400'
+                          : dark
+                            ? 'bg-black/25 border-white/10'
+                            : 'bg-white border-slate-200'
                       }`}
                     >
-                      {p.ar}
+                      <div className="text-[10px] font-semibold uppercase tracking-wide opacity-75">
+                        {p.label_en}
+                      </div>
+                      <div
+                        dir="rtl"
+                        className={`quran-text-pak !text-2xl !leading-[1.6] [text-shadow:none] font-bold ${
+                          dark ? '!text-emerald-300' : '!text-emerald-800'
+                        }`}
+                      >
+                        {p.ar}
+                      </div>
+                      <div className="text-xs font-medium mt-0.5">{p.en}</div>
                     </div>
-                    <div className="text-xs font-medium mt-0.5">{p.en}</div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
-            </div>
-          )}
+            )}
 
-          {tableData.imperative?.length > 0 && (
-            <div className={`p-4 rounded-2xl border ${cardBg}`} data-testid="conjugation-imperative-section">
-              <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider mb-3">
-                <SafeIcon icon={FiCommand} className={dark ? 'text-teal-300' : 'text-teal-700'} />
-                <span>Command (Amr!) &amp; Do Not</span>
-              </div>
-              <div className="grid grid-cols-2 gap-2">
-                {tableData.imperative.map((cmd) => (
-                  <div
-                    key={cmd.pronoun_en}
-                    className={`p-2.5 rounded-xl border text-center ${
-                      dark ? 'bg-black/25 border-white/10' : 'bg-white border-slate-200'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between text-[11px] opacity-75 px-1">
-                      <span>{cmd.pronoun_en}</span>
-                      <span dir="rtl" className="quran-text-pak !text-base !leading-[1.4] [text-shadow:none] !text-inherit font-bold">{cmd.pronoun_ar}</span>
-                    </div>
+            {showImperativeSection && (
+              <div className={`p-4 rounded-2xl border ${cardBg}`} data-testid="conjugation-imperative-section">
+                <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider mb-3">
+                  <SafeIcon icon={FiCommand} className={dark ? 'text-teal-300' : 'text-teal-700'} />
+                  <span>Command (Amr!) &amp; Do Not</span>
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  {tableData.imperative.map((cmd) => (
                     <div
-                      dir="rtl"
-                      className={`quran-text-pak !text-2xl !leading-[1.6] [text-shadow:none] font-bold ${
-                        dark ? '!text-teal-300' : '!text-teal-600'
+                      key={cmd.pronoun_en}
+                      className={`p-2.5 rounded-xl border text-center ${
+                        dark ? 'bg-black/25 border-white/10' : 'bg-white border-slate-200'
                       }`}
                     >
-                      {cmd.ar}
+                      <div className="flex items-center justify-between text-[11px] opacity-75 px-1">
+                        <span>{cmd.pronoun_en}</span>
+                        <span dir="rtl" className="quran-text-pak !text-base !leading-[1.4] [text-shadow:none] !text-inherit font-bold">{cmd.pronoun_ar}</span>
+                      </div>
+                      <div
+                        dir="rtl"
+                        className={`quran-text-pak !text-2xl !leading-[1.6] [text-shadow:none] font-bold ${
+                          dark ? '!text-teal-300' : '!text-teal-600'
+                        }`}
+                      >
+                        {cmd.ar}
+                      </div>
+                      <div className="text-xs font-semibold mt-0.5">{cmd.en}</div>
                     </div>
-                    <div className="text-xs font-semibold mt-0.5">{cmd.en}</div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
-            </div>
-          )}
-        </div>
+            )}
+          </div>
+        )}
 
         {/* Verb Details rendered directly inside the Conjugation Table modal (no extra toggle button) */}
         {typeof renderMoreDetails === 'function' && (

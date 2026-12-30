@@ -261,7 +261,7 @@ const Layout = () => {
             <Link to="/credits" className="opacity-80 hover:opacity-100 hover:underline transition-opacity">Credits</Link>
           </div>
           <div className="text-xs opacity-75 font-mono">
-            v1.1.60 (updated 2026-12-29 23:59)
+            v1.1.61 (updated 2026-12-30 16:33)
           </div>
         </div>
       </footer>
